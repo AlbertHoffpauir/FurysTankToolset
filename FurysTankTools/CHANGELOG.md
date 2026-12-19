@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.19.01
+- **New: German, French, Spanish, Russian, Japanese and Chinese.** Tank Toolset is ready for other languages: it now shows its texts in the language your game client uses. Every text moved into lang/en.lua, with one file per language next to it. These are first translations, using the game's own terms where possible; better wording is welcome. English is unchanged.
+- Buff, debuff and champion star names on the tank page stay in English for now (they are matched against the game's own names), and fights and cards you saved keep the words they were saved with.
+- Needs a full game restart (not just /reloadui) the first time, because new files were added. Needs LibFury 2026.12.19.04 or newer.
+
 ## 2026.12.18.02
 - **New name: Fury's Tank Toolset** (was Fury's Tank Tools), to match Guild Toolset and Armory Toolset. Only the name changes: your settings, saved fights, cards, keys and /ftank stay as they are.
 
