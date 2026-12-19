@@ -99,7 +99,7 @@ function TT.InitSettings()
     panel = LAM:RegisterAddonPanel("FurysTankTools_Settings", {
         type = "panel",
         name = TT.title,
-        displayName = "|cA08CFF" .. TT.title .. "|r",
+        displayName = "|c" .. TT.Theme.HEX.VIOLET .. TT.title .. "|r",
         author = "Furyous",
         version = TT.version,
         registerForRefresh = true,
@@ -426,6 +426,7 @@ function TT.InitSettings()
         }, "fightOn"),
     }
     for _, o in ipairs(TT.Theme.ChatOptions()) do options[#options + 1] = o end   -- 2026.12.11: Chat messages
+    for _, o in ipairs(TT.Theme.ThemeOptions()) do options[#options + 1] = o end   -- 2026.12.19: Theme (Fury's theme / ESO theme)
     options = TT.Theme.Boxes(options)   -- 1.0.18: sorts the boxes A to Z
     TT.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysTankTools_Settings", options)

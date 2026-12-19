@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.19.02
+- **New: Theme box.** Pick "Fury's theme" or the "ESO theme" (the game's own look) for all Fury addons at once, or for Tank Toolset alone. Its tank page, mini meter, timers, alerts and cards follow it after a reload of the UI. Needs LibFury 2026.12.19.05.
+
 ## 2026.12.19.01
 - **New: German, French, Spanish, Russian, Japanese and Chinese.** Tank Toolset is ready for other languages: it now shows its texts in the language your game client uses. Every text moved into lang/en.lua, with one file per language next to it. These are first translations, using the game's own terms where possible; better wording is welcome. English is unchanged.
 - Buff, debuff and champion star names on the tank page stay in English for now (they are matched against the game's own names), and fights and cards you saved keep the words they were saved with.

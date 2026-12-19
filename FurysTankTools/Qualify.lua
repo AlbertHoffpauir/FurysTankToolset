@@ -523,7 +523,7 @@ end
 ------------------------------------------------------------------------------
 local function Label(name, parent, font, color, align)
     local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
-    label:SetFont(font)
+    label:SetFont(TT.Theme.Font(font))
     label:SetColor(color:UnpackRGBA())
     label:SetHorizontalAlignment(align or TEXT_ALIGN_LEFT)
     return label
@@ -959,7 +959,7 @@ local function BuildCard()
     local verifyHead = Label(NAME .. "CardVerifyHead", win, "$(ANTIQUE_FONT)|14|soft-shadow-thin", T.MUTED)
     verifyHead:SetAnchor(TOPLEFT, c.seal, TOPRIGHT, 14, 0)
     verifyHead:SetText(GetString(FURYSTANKTOOLS_VERIFY_IN_GAME_FTANK_VERIFY_CODE))
-    c.code = Label(NAME .. "CardCode", win, "$(ANTIQUE_FONT)|22|soft-shadow-thick", ZO_ColorDef:New("D9D2FF"))
+    c.code = Label(NAME .. "CardCode", win, "$(ANTIQUE_FONT)|22|soft-shadow-thick", T.SUB)
     c.code:SetAnchor(TOPLEFT, verifyHead, BOTTOMLEFT, 0, 2)
     c.checks = Label(NAME .. "CardChecks", win, "$(ANTIQUE_FONT)|14|soft-shadow-thin", T.SUB)
     c.checks:SetAnchor(TOPLEFT, c.code, BOTTOMLEFT, 0, 2)

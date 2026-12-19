@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.19.01"
+TT.version = "2026.12.19.02"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -317,7 +317,7 @@ end
 -- a fight. Clicking it puts the meter and the Battle Box away until the next fight.
 function TT.AddCloseX(box, name)
     local x = WINDOW_MANAGER:CreateControl(name, box, CT_LABEL)
-    x:SetFont("$(ANTIQUE_FONT)|16|soft-shadow-thin")
+    x:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|16|soft-shadow-thin"))
     x:SetText("X")
     x:SetColor(TT.Theme.VIOLET:UnpackRGBA())
     x:SetAnchor(BOTTOMRIGHT, box, TOPRIGHT, -2, -1)

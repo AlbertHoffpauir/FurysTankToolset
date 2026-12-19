@@ -567,13 +567,13 @@ Build = function()
     for _, spec in ipairs(ROWS) do
         local row = {}
         row.name = WINDOW_MANAGER:CreateControl(NAME .. spec.key .. "Name", box, CT_LABEL)
-        row.name:SetFont("$(ANTIQUE_FONT)|16|soft-shadow-thin")
+        row.name:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|16|soft-shadow-thin"))
         T.Paint(row.name, T.SUB)
         row.name:SetText(spec.label)
         row.name:SetMouseEnabled(true)
         T.Tip(row.name, spec.tip)
         row.value = WINDOW_MANAGER:CreateControl(NAME .. spec.key .. "Value", box, CT_LABEL)
-        row.value:SetFont("$(ANTIQUE_FONT)|16|soft-shadow-thin")
+        row.value:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|16|soft-shadow-thin"))
         row.value:SetHorizontalAlignment(TEXT_ALIGN_RIGHT)
         T.Paint(row.value, T.TEXT)
         rows[spec.key] = row

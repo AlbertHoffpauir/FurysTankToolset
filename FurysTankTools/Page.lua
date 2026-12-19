@@ -340,12 +340,12 @@ local function Cell(col, text, font, color, align, tip, oneLine)
             measureLabel = WINDOW_MANAGER:CreateControl("FurysTankTools_PageMeasure", child, CT_LABEL)
             measureLabel:SetHidden(true)
         end
-        measureLabel:SetFont(font)
+        measureLabel:SetFont(TT.Theme.Font(font))
         if measureLabel:GetStringWidth(text) > col[2] then font = "$(ANTIQUE_FONT)|16|soft-shadow-thick" end
     end
     if state.font ~= font then
         state.font = font
-        label:SetFont(font)
+        label:SetFont(TT.Theme.Font(font))
     end
     if state.width ~= col[2] then
         state.width = col[2]

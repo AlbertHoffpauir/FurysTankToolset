@@ -183,10 +183,10 @@ local function Row(key, text, tip)
         local T = TT.Theme
         row = {}
         row.name = WINDOW_MANAGER:CreateControl("FurysTankTools_Meter" .. key .. "Name", box, CT_LABEL)
-        row.name:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thin")
+        row.name:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|18|soft-shadow-thin"))
         T.Paint(row.name, T.SUB)
         row.value = WINDOW_MANAGER:CreateControl("FurysTankTools_Meter" .. key .. "Value", box, CT_LABEL)
-        row.value:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thick")
+        row.value:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|18|soft-shadow-thick"))
         row.value:SetHorizontalAlignment(TEXT_ALIGN_RIGHT)
         T.Paint(row.value, T.TEXT)
         rows[key] = row
