@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.19.05"
+TT.version = "2026.12.19.06"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -193,7 +193,7 @@ function TT.CopyToAllCharacters()
     if not TT.IsPerCharacter() then return end
     TT.Theme.Confirm(GetString(FURYSTANKTOOLS_COPY_TO_ALL_CHARACTERS),
         GetString(FURYSTANKTOOLS_YOUR_CHARACTERS_THAT_USE_THE_SHARED),
-        GetString(FURYSTANKTOOLS_COPY),
+        GetString(SI_UI_ERROR_COPY),
         function()
             for key in pairs(shared) do
                 if not NOT_COPIED[key] and sv[key] == nil then shared[key] = nil end
@@ -474,7 +474,7 @@ end
 -- Slash commands
 ------------------------------------------------------------------------------
 local function Help()
-    Say(TT.title .. " v" .. TT.version .. GetString(FURYSTANKTOOLS_COMMANDS))
+    Say(string.format(GetString(FURYSTANKTOOLS_TITLE_VERSION_COMMANDS), TT.title, TT.version))
     Say(GetString(FURYSTANKTOOLS_FTANK_OPEN_OR_CLOSE_THE_TANK))
     Say(GetString(FURYSTANKTOOLS_FTANK_START_THE_START_HERE_GUIDE))
     Say(GetString(FURYSTANKTOOLS_FTANK_GUIDE_OPEN_OR_CLOSE_THE))
