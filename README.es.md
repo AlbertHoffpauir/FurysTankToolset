@@ -25,7 +25,7 @@ Necesitas cuatro bibliotecas pequeñas. Son gratis, y el addon no carga sin ella
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), de Scootworks y Baertram. Pone el nombre de tu comida en la página 2 de la Tarjeta de Cualificación.
 
-El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando. Algunas cosas leen nombres en inglés, así que necesitan el cliente del juego en inglés: las líneas de buffs Major y Minor en los detalles del combate, los tiempos de recarga de los conjuntos en el Cuadro de Temporizadores y en el Examen de cualificación, y la línea del Mundus en la página 2 de la tarjeta.
+El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando. Algunas cosas leen nombres en inglés, así que necesitan el cliente del juego en inglés: las líneas de ventajas Major y Minor en los detalles del combate, los tiempos de recarga de los conjuntos en el Cuadro de Temporizadores y en el Examen de cualificación, y la línea del Mundus en la página 2 de la tarjeta.
 
 ## Tus primeros cinco minutos
 
@@ -55,7 +55,7 @@ Una vez activadas las cosas, esto es lo que debes hacer cuando las veas:
 1. **Un icono junto a tu retícula**: el enemigo al que miras está en el combate, pero nadie lo ha provocado. Provócalo.
 2. **Una barra de la lista de provocaciones se vuelve naranja**, o suena el sonido de provocación: quedan 5 segundos. Vuelve a provocar.
 3. **Una fila de la lista de provocaciones parpadea en rojo y dice Perdida**: tu provocación se acabó. **Azul y Quitada**: otro te la quitó.
-4. **Un «caído» rojo en el Cuadro de Temporizadores**: un debuff que pusiste al jefe se ha caído. Vuelve a ponerlo.
+4. **Un «caído» rojo en el Cuadro de Temporizadores**: una desventaja que pusiste al jefe se ha caído. Vuelve a ponerla.
 5. **Una palabra grande en el centro de la pantalla**: hazlo ya (Bloquear, Esquivar o Interrumpir).
 6. **Un número del medidor en amarillo o rojo**: estás por encima del límite. Esos puntos se desperdician.
 7. **Después del combate**, escribe `/ftank` para ver cómo fue.
@@ -79,7 +79,7 @@ Escribe `/ftank`. Funciona enseguida, sin nada activado.
 - Cuánto daño físico y de hechizo detienes, sin bloquear y bloqueando, y en qué se queda un golpe de 100,000.
 - Tu salud efectiva y cuánto aguantas bloqueando.
 - Tus estrellas de campeón defensivas (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff y más), contadas en los números.
-- Tus buffs defensivos (Resolve, Protection, Evasion) y los debuffs en tu objetivo, con su tiempo activo en el último combate.
+- Tus ventajas defensivas (Resolve, Protection, Evasion) y las desventajas en tu objetivo, con su tiempo activo en el último combate.
 - **Comparar equipo**: guarda tus números, cambia de equipo y mira qué ha cambiado.
 - **Fijar** mantiene la página en pantalla mientras juegas.
 
@@ -97,7 +97,7 @@ Lo que ves:
 - **Recursos**: aguante y magia gastados y recuperados, medias y tiempo por debajo del 25%.
 - **Usos**: provocaciones por minuto, las habilidades que usaste, ataques ligeros y fuertes, golpes con escudo y esquivas rodando.
 - **Aturdimientos y sinergias**: cuántas veces te aturdieron, cuántas veces te liberaste y las sinergias que usaste.
-- Victoria o wipe, los efectos propios de tus conjuntos y los buffs Major y Minor de tu grupo.
+- Victoria o wipe, los efectos propios de tus conjuntos y las ventajas Major y Minor de tu grupo.
 
 Lo que puedes hacer con un combate:
 
@@ -137,16 +137,16 @@ Suena un sonido una vez cuando a una de tus provocaciones le quedan 5 segundos. 
 Una caja pequeña con tus propios números. Activa **Mostrar el medidor de tanque** y luego elige sus partes:
 
 - **Resistencias**: física y de hechizo, frente al límite de 33,100. Blanco es por debajo, verde es en el límite, amarillo y rojo significan puntos desperdiciados.
-- **Salud y resistencia a críticos**.
+- **Salud y resistencia al daño crítico**.
 - **Bloqueo**: cuánto de un golpe detiene tu bloqueo (verde en el límite del 90%, rojo por encima) y el coste del bloqueo.
 - **Mitigación**: daño detenido y el golpe de 100,000, sin bloquear y bloqueando.
-- **Regeneración**: regeneración de aguante y de magia. Una línea se vuelve roja y dice **Detenida** cuando esa regeneración es 0.
+- **Recuperación**: recuperación de aguante y de magia. Una línea se vuelve roja y dice **Detenida** cuando esa recuperación es 0.
 
 Puedes desactivar líneas sueltas. También puedes mostrarlo en el inventario (mira cómo cambian los números al cambiar de equipo), solo en combate, o solo mientras tu rol de grupo sea Tanque.
 
 ## Cuadro de Temporizadores
 
-- **En el jefe**: una barra por cada debuff que pones al jefe (debuffs Major y Minor, Crusher y los debuffs de tus conjuntos) con el tiempo restante. Se vuelve naranja en los últimos 3 segundos. Un **caído** rojo significa que se ha caído, así que vuelve a ponerlo.
+- **En el jefe**: una barra por cada desventaja que pones al jefe (desventajas Major y Minor, Crusher y las desventajas de tus conjuntos) con el tiempo restante. Se vuelve naranja en los últimos 3 segundos. Un **caído** rojo significa que se ha caído, así que vuelve a ponerla.
 - **Off Balance** y su inmunidad comparten una barra: violeta mientras está activo, gris mientras el jefe es inmune.
 - **Tus conjuntos**: una fila por cada conjunto con efecto que llevas. **listo** en verde, o los segundos hasta que pueda volver a activarse.
 
@@ -164,7 +164,7 @@ Cuando el juego da un consejo de combate, recibes una palabra grande en el centr
 Una caja pequeña con números en vivo durante el combate: tiempo de combate, tiempo de provocación activa, tiempo de bloqueo activo, salud, aguante y magia medios (y tiempo por debajo del 25%), daño recibido y curación recibida (total y por segundo), absorbido por escudos, golpes bloqueados y el golpe más grande.
 
 - **Solo con la base**: cuánto daño habrías recibido solo con tus resistencias, y cuánto te ahorró tu mitigación activa.
-- **Tiempo de perjuicios**: Major y Minor Breach, Minor Vulnerability y Off Balance en tu objetivo.
+- **Tiempo de desventajas**: Major y Minor Breach, Minor Vulnerability y Off Balance en tu objetivo.
 - **Bloqueos fallados**: los golpes grandes que recibiste sin bloquear (ver más abajo).
 - Activa o desactiva cada línea. Muéstrala solo en combate, solo en combates de jefe, o solo mientras tu rol de grupo sea Tanque. Elige su tamaño.
 
@@ -192,7 +192,7 @@ Haz clic en **Mover mis ventanas** (en la guía, o en Ajustes de Tank Toolset > 
 
 Demuestra a un grupo que sabes tanquear.
 
-1. Ve a Asylum Sanctorium veterano, solo (sin grupo y sin compañero fuera). El registro de encuentros tiene que estar activado.
+1. Ve al Santuario del Amparo veterano, solo (sin grupo y sin compañero fuera). El registro de encuentros tiene que estar activado.
 2. Haz clic en **Examen de tanque** en la página de tanque, o escribe `/ftank test`.
 3. Haz clic en **Empezar examen de cualificación**. No empieza nada antes de eso.
 4. Aguanta al jefe durante 10 minutos. Mantén tu provocación activa todo el tiempo y no mueras.
@@ -201,12 +201,12 @@ Demuestra a un grupo que sabes tanquear.
 Los niveles de la tarjeta:
 
 - **Básico**: has aprobado.
-- **Avanzado**: 3 de tus buffs y debuffs estuvieron activos el 50% o más del tiempo que podían estarlo.
+- **Avanzado**: 3 de tus ventajas y desventajas estuvieron activas el 50% o más del tiempo que podían estarlo.
 - **Experto**: 5 de ellos estuvieron activos el 80% o más.
 
-Solo cuentan los efectos que pones tú: debuffs en el jefe y buffs que tus habilidades o conjuntos dan al grupo.
+Solo cuentan los efectos que pones tú: desventajas en el jefe y ventajas que tus habilidades o conjuntos dan al grupo.
 
-**Página 2: Estadísticas de tanque.** Todo lo que otro tanque necesita para juzgar tu configuración o copiarla: daño recibido, golpes bloqueados, curación recibida, escudos, provocaciones, golpe más grande y aturdimientos; tus estadísticas de defensa; tu tiempo de provocación activa por cada habilidad de provocación y cada buff y debuff tuyo; habilidades de ambas barras; equipo con conjuntos, rasgos y encantamientos; estrellas de campeón, clase, raza, atributos, Mundus, comida y poción. **Copiar para Discord** crea una publicación que lo resume todo.
+**Página 2: Estadísticas de tanque.** Todo lo que otro tanque necesita para juzgar tu arquetipo o copiarlo: daño recibido, golpes bloqueados, curación recibida, escudos, provocaciones, golpe más grande y aturdimientos; tus estadísticas de defensa; tu tiempo de provocación activa por cada habilidad de provocación y cada ventaja y desventaja tuya; habilidades de ambas barras; equipo con conjuntos, rasgos y encantamientos; estrellas de campeón, clase, raza, atributos, Mundus, comida y poción. **Copiar para Discord** crea una publicación que lo resume todo.
 
 **Guarda tus mejores tarjetas.** Haz clic en **Conservar esta tarjeta** (hasta 5). **Mis tarjetas** (o `/ftank cards`) las lista. Haz clic en una para abrirla.
 
@@ -253,13 +253,13 @@ Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) insta
 
 ## Más de Fury
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): haz que tus otras cuentas en este PC coincidan con la principal: ajustes, asignación de teclas, ajustes de addons y configuraciones.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más configuraciones que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): haz que tus otras cuentas en este PC coincidan con la principal: ajustes, asignación de teclas, ajustes de addons y arquetipos.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más arquetipos que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un solo tablero: líneas de habilidad, artesanía, investigación, encargos diarios, monedero y equipo.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): una pequeña franja con recuentos en vivo de todos tus addons de Fury (solicitudes, alertas del banco, encargos, espacio en la bolsa y más), y una ventana con una tarjeta para cada uno.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): herramientas para oficiales: alertas del banco, informes de miembros e inactividad, totales semanales del comerciante, sorteos, inscripciones a eventos y reclutamiento.
 - [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): todos tus objetos en una sola lista, de todos tus personajes, el banco y tus casas, con exportación a Excel.
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades para el juego diario: Seleccionar todo al desmontar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas puesto.
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades para el juego diario: Seleccionar todo al desmantelar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas puesto.
 
 Todos gratis en ESOUI y en Minion.
 

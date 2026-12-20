@@ -25,7 +25,7 @@ Du brauchst vier kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), von Scootworks und Baertram. Sie nennt dein Essen auf Seite 2 der Qualifikationskarte.
 
-Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet. Ein paar Dinge lesen englische Namen und brauchen deshalb den englischen Spielclient: die Zeilen zu Major- und Minor-Buffs in den Kampfdetails, die Set-Abklingzeiten in der Timer-Box und im Qualifikationstest sowie die Mundus-Zeile auf Seite 2 der Karte.
+Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet. Ein paar Dinge lesen englische Namen und brauchen deshalb den englischen Spielclient: die Zeilen zu Major- und Minor-Verbesserungen in den Kampfdetails, die Set-Abklingzeiten in der Timer-Box und im Qualifikationstest sowie die Mundus-Zeile auf Seite 2 der Karte.
 
 ## Deine ersten fünf Minuten
 
@@ -55,7 +55,7 @@ Sobald Dinge eingeschaltet sind, tust du Folgendes, wenn du sie siehst:
 1. **Ein Symbol neben deinem Fadenkreuz**: Der Gegner, den du ansiehst, ist im Kampf, aber niemand hat ihn verspottet. Verspotte ihn.
 2. **Ein Balken der Spottliste wird orange**, oder der Spott-Ton spielt: noch 5 Sekunden. Verspotte erneut.
 3. **Eine Zeile der Spottliste blinkt rot und sagt Verloren**: Dein Spott ist abgelaufen. **Blau und Übernommen**: Jemand anderes hat ihn übernommen.
-4. **Ein rotes „aus“ in der Timer-Box**: Ein Debuff, den du auf den Boss gelegt hast, ist abgefallen. Lege ihn wieder auf.
+4. **Ein rotes „aus“ in der Timer-Box**: Eine Beeinträchtigung, die du auf den Boss gelegt hast, ist abgefallen. Lege sie wieder auf.
 5. **Ein großes Wort in der Bildschirmmitte**: Tu es jetzt (Blocken, Ausweichen oder Unterbrechen).
 6. **Eine Zahl im Meter in Gelb oder Rot**: Du bist über dem Cap. Diese Punkte sind verschwendet.
 7. **Nach dem Kampf** gib `/ftank` ein, um zu sehen, wie es gelaufen ist.
@@ -79,7 +79,7 @@ Gib `/ftank` ein. Das funktioniert sofort, auch wenn nichts eingeschaltet ist.
 - Wie viel physischen und Magieschaden du abfängst, ohne und mit Blocken, und was aus einem 100.000er-Treffer wird.
 - Dein effektives Leben und dein Block-Sustain.
 - Deine defensiven Championsterne (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff und mehr), in die Zahlen eingerechnet.
-- Deine defensiven Buffs (Resolve, Protection, Evasion) und die Debuffs auf deinem Ziel, mit ihrer Uptime im letzten Kampf.
+- Deine defensiven Verbesserungen (Resolve, Protection, Evasion) und die Beeinträchtigungen auf deinem Ziel, mit ihrer Uptime im letzten Kampf.
 - **Ausrüstung vergleichen**: Speichere deine Zahlen, wechsle die Ausrüstung und sieh, was sich geändert hat.
 - **Anheften** hält die Seite beim Spielen auf dem Bildschirm.
 
@@ -97,7 +97,7 @@ Was du siehst:
 - **Ressourcen**: verbrauchte und zurückerhaltene Ausdauer und Magicka, Durchschnitte und Zeit unter 25%.
 - **Wirkungen**: Spotts pro Minute, die Fertigkeiten, die du gewirkt hast, leichte und schwere Angriffe, Schildstöße und Ausweichrollen.
 - **Betäubungen und Synergien**: wie oft du betäubt wurdest, wie oft du dich befreit hast, und die Synergien, die du genommen hast.
-- Sieg oder Wipe, die eigenen Effekte deiner Sets und Major- und Minor-Buffs auf deiner Gruppe.
+- Sieg oder Wipe, die eigenen Effekte deiner Sets und Major- und Minor-Verbesserungen auf deiner Gruppe.
 
 Was du mit einem Kampf tun kannst:
 
@@ -137,7 +137,7 @@ Ein Ton spielt einmal, wenn einer deiner Spotts noch 5 Sekunden hat. Das funktio
 Eine kleine Box mit deinen eigenen Zahlen. Schalte **Tank-Meter anzeigen** ein und wähle dann ihre Teile:
 
 - **Resistenzen**: physisch und Magie, im Vergleich zum Cap von 33.100. Weiß ist darunter, grün ist am Cap, gelb und rot bedeuten verschwendete Punkte.
-- **Leben und Krit-Resistenz**.
+- **Leben und kritische Resistenz**.
 - **Block**: wie viel von einem Treffer dein Block abfängt (grün am Cap von 90%, rot darüber), und die Blockkosten.
 - **Schadensminderung**: abgefangener Schaden und der 100.000er-Treffer, ohne und mit Blocken.
 - **Regeneration**: Ausdauer- und Magicka-Regeneration. Eine Zeile wird rot und sagt **Gestoppt**, wenn diese Regeneration 0 ist.
@@ -146,7 +146,7 @@ Du kannst einzelne Zeilen ausschalten. Du kannst das Meter auch im Inventar zeig
 
 ## Timer-Box
 
-- **Auf dem Boss**: ein Balken für jeden Debuff, den du auf den Boss legst (Major- und Minor-Debuffs, Crusher und die Debuffs deiner Sets), mit der Restzeit. In den letzten 3 Sekunden wird er orange. Ein rotes **aus** bedeutet, dass er abgefallen ist, also lege ihn wieder auf.
+- **Auf dem Boss**: ein Balken für jede Beeinträchtigung, die du auf den Boss legst (Major- und Minor-Beeinträchtigungen, Crusher und die Beeinträchtigungen deiner Sets), mit der Restzeit. In den letzten 3 Sekunden wird er orange. Ein rotes **aus** bedeutet, dass sie abgefallen ist, also lege sie wieder auf.
 - **Off Balance** und seine Immunität teilen sich einen Balken: violett, solange es aktiv ist, grau, solange der Boss immun ist.
 - **Deine Sets**: eine Zeile für jedes Proc-Set, das du trägst. Grünes **bereit**, oder die Sekunden, bis es wieder auslösen kann.
 
@@ -164,7 +164,7 @@ Wenn das Spiel einen Kampftipp gibt, bekommst du ein großes Wort in der Bildsch
 Eine kleine Box mit Live-Zahlen während des Kampfes: Kampfzeit, Spott-Uptime, Block-Uptime, durchschnittliches Leben, Ausdauer und Magicka (und Zeit unter 25%), erlittener Schaden und erhaltene Heilung (gesamt und pro Sekunde), abgeschirmt, geblockte Treffer und größter Treffer.
 
 - **Nur Resistenzen**: wie hoch der Schaden nur mit deinen Resistenzen gewesen wäre, und wie viel deine aktive Schadensminderung gespart hat.
-- **Debuff-Uptime**: Major und Minor Breach, Minor Vulnerability und Off Balance auf deinem Ziel.
+- **Uptime der Beeinträchtigungen**: Major und Minor Breach, Minor Vulnerability und Off Balance auf deinem Ziel.
 - **Verpasste Blocks**: die großen Treffer, die du ohne Blocken erlitten hast (siehe unten).
 - Schalte jede Zeile ein oder aus. Zeige sie nur im Kampf, nur in Bosskämpfen oder nur, solange deine Gruppenrolle Tank ist. Wähle ihre Größe.
 
@@ -192,7 +192,7 @@ Klicke auf **Meine Fenster verschieben** (in der Anleitung oder unter Tank Tools
 
 Zeige einer Gruppe, dass du tanken kannst.
 
-1. Geh allein nach Anstalt Zuflucht (Veteran) (keine Gruppe, kein Begleiter draußen). Das Begegnungsprotokoll muss an sein.
+1. Geh allein in die Anstalt Sanctorium (Veteran) (keine Gruppe, kein Gefährte draußen). Das Begegnungsprotokoll muss an sein.
 2. Klicke auf der Tank-Seite auf **Tank-Test**, oder gib `/ftank test` ein.
 3. Klicke auf **Qualifikationstest starten**. Vorher läuft nichts.
 4. Halte den Boss 10 Minuten lang. Halte deinen Spott die ganze Zeit aktiv und stirb nicht.
@@ -201,12 +201,12 @@ Zeige einer Gruppe, dass du tanken kannst.
 Die Stufen der Karte:
 
 - **Basic**: Du hast bestanden.
-- **Advanced**: 3 deiner Buffs und Debuffs waren 50% oder mehr der Zeit aktiv, die sie aktiv sein konnten.
+- **Advanced**: 3 deiner Verbesserungen und Beeinträchtigungen waren 50% oder mehr der Zeit aktiv, die sie aktiv sein konnten.
 - **Expert**: 5 davon waren 80% oder mehr aktiv.
 
-Nur Effekte, die du aufträgst, zählen: Debuffs auf dem Boss und Buffs, die deine Fertigkeiten oder Sets der Gruppe geben.
+Nur Effekte, die du aufträgst, zählen: Beeinträchtigungen auf dem Boss und Verbesserungen, die deine Fertigkeiten oder Sets der Gruppe geben.
 
-**Seite 2: Tank-Werte.** Alles, was ein anderer Tank braucht, um deine Einrichtung zu beurteilen oder sie zu übernehmen: erlittener Schaden, geblockte Treffer, erhaltene Heilung, Schilde, Spotts, größter Treffer und Betäubungen; deine Verteidigungswerte; deine Spott-Uptime für jede Spott-Fertigkeit und jeden deiner Buffs und Debuffs; Fertigkeiten auf beiden Leisten; Ausrüstung mit Sets, Eigenschaften und Verzauberungen; Championsterne, Klasse, Volk, Attribute, Mundus, Essen und Trank. **Für Discord kopieren** erstellt einen Beitrag, der alles zusammenfasst.
+**Seite 2: Tank-Werte.** Alles, was ein anderer Tank braucht, um deine Einrichtung zu beurteilen oder sie zu übernehmen: erlittener Schaden, geblockte Treffer, erhaltene Heilung, Schilde, Spotts, größter Treffer und Betäubungen; deine Verteidigungswerte; deine Spott-Uptime für jede Spott-Fertigkeit und jede deiner Verbesserungen und Beeinträchtigungen; Fertigkeiten auf beiden Leisten; Ausrüstung mit Sets, Eigenschaften und Verzauberungen; Championsterne, Klasse, Volk, Attribute, Mundus, Essen und Trank. **Für Discord kopieren** erstellt einen Beitrag, der alles zusammenfasst.
 
 **Behalte deine besten Karten.** Klicke auf **Diese Karte behalten** (bis zu 5). **Meine Karten** (oder `/ftank cards`) listet sie auf. Klicke eine an, um sie zu öffnen.
 
@@ -254,8 +254,8 @@ Wenn [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) inst
 ## Mehr von Fury
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): Bring deine anderen Accounts auf diesem PC auf den Stand deines Hauptaccounts: Einstellungen, Tastenbelegung, Addon-Einstellungen und Builds.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Builds, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Checkliste Schritt für Schritt.
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Forschung, tägliche Schriebe, Geldbörse und Ausrüstung.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Zusammenstellungen, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Checkliste Schritt für Schritt.
+- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): eine kleine Leiste mit Live-Zählern aus all deinen Fury-Addons (Bewerbungen, Bankwarnungen, Schriebe, Inventarplatz und mehr) und ein Fenster mit einer Karte für jedes.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): Ein Werkzeugkasten für Offiziere: Bankwarnungen, Mitglieder- und Inaktivitätsberichte, Händler-Wochensummen, Verlosungen, Event-Anmeldungen und Anwerbung.
 - [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.

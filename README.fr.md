@@ -25,14 +25,14 @@ Il vous faut quatre petites bibliothèques. Elles sont gratuites, et l'addon ne 
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), par Scootworks et Baertram. Elle donne le nom de votre nourriture sur la page 2 de la Carte de qualification.
 
-L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette. Quelques éléments lisent des noms anglais et ont donc besoin du client de jeu anglais : les lignes des buffs Major et Minor dans les détails du combat, les temps de recharge des ensembles dans le cadre Minuteurs et le test de qualification, et la ligne du Mundus sur la page 2 de la carte.
+L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette. Quelques éléments lisent des noms anglais et ont donc besoin du client de jeu anglais : les lignes des bonus Major et Minor dans les détails du combat, les temps de recharge des ensembles dans le cadre Minuteurs et le test de qualification, et la ligne du Mundus sur la page 2 de la carte.
 
 ## Vos cinq premières minutes
 
 1. Installez l'addon et les quatre bibliothèques, puis lancez le jeu.
 2. Tapez `/ftank` dans la discussion et appuyez sur Entrée. La page du tank s'ouvre.
 3. La première fois, le guide **Commencer ici** s'ouvre aussi. Suivez-le. Chaque étape contient les vrais interrupteurs.
-4. Dans le guide, cliquez sur **Déplacer mes fenêtres** et faites glisser chaque élément où vous voulez. Cliquez sur **Terminé** ou appuyez sur Esc.
+4. Dans le guide, cliquez sur **Déplacer mes fenêtres** et faites glisser chaque élément où vous voulez. Cliquez sur **Terminé** ou appuyez sur Échap.
 5. Allez attirer un ennemi. Regardez votre écran.
 
 ## Le guide « Commencer ici »
@@ -55,14 +55,14 @@ Une fois les éléments activés, voici quoi faire quand vous les voyez :
 1. **Une icône près de votre réticule** : l'ennemi que vous regardez est dans le combat, mais personne ne l'a provoqué. Provoquez-le.
 2. **Une barre de la liste des provocations devient orange**, ou le son de provocation retentit : il reste 5 secondes. Provoquez à nouveau.
 3. **Une ligne de la liste des provocations clignote en rouge et indique Perdue** : votre provocation a expiré. **Bleu et Prise** : quelqu'un d'autre l'a prise.
-4. **Un « inactif » rouge dans le cadre Minuteurs** : un debuff que vous avez mis sur le boss est tombé. Remettez-le.
+4. **Un « inactif » rouge dans le cadre Minuteurs** : un malus que vous avez mis sur le boss est tombé. Remettez-le.
 5. **Un mot en grand au milieu de l'écran** : faites-le maintenant (Bloquez, Esquivez ou Interrompez).
 6. **Un chiffre du compteur en jaune ou en rouge** : vous êtes au-dessus du plafond. Ces points sont perdus.
 7. **Après le combat**, tapez `/ftank` pour voir comment ça s'est passé.
 
 ## Où sont les paramètres
 
-Appuyez sur Esc, cliquez sur **Paramètres**, cliquez sur **Extensions**, puis cliquez sur **Fury's Tank Toolset**. Ou tapez `/ftank settings`.
+Appuyez sur Échap, cliquez sur **Réglages**, cliquez sur **Extensions**, puis cliquez sur **Fury's Tank Toolset**. Ou tapez `/ftank settings`.
 
 Chaque fonction a son propre cadre. Cliquez sur le nom du cadre pour l'ouvrir. Les cadres sont en deux groupes :
 
@@ -79,7 +79,7 @@ Tapez `/ftank`. Cela fonctionne tout de suite, sans rien activer.
 - Combien de dégâts physiques et magiques vous arrêtez, sans bloquer et en bloquant, et ce que devient un coup de 100 000.
 - Votre santé effective et votre tenue en blocage.
 - Vos étoiles de champion défensives (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff et d'autres), comptées dans les chiffres.
-- Vos buffs défensifs (Resolve, Protection, Evasion) et les debuffs sur votre cible, avec leur durée active pendant le dernier combat.
+- Vos bonus défensifs (Resolve, Protection, Evasion) et les malus sur votre cible, avec leur durée active pendant le dernier combat.
 - **Comparer l'équipement** : enregistrez vos chiffres, changez d'équipement, et voyez ce qui a changé.
 - **Épingler** garde la page à l'écran pendant que vous jouez.
 
@@ -97,7 +97,7 @@ Ce que vous voyez :
 - **Ressources** : vigueur et magie dépensées et récupérées, moyennes, et temps sous 25 %.
 - **Lancers** : provocations par minute, les compétences que vous avez lancées, attaques légères et lourdes, coups de bouclier et roulades d'esquive.
 - **Étourdissements et synergies** : combien de fois vous avez été étourdi, combien de fois vous vous êtes libéré, et les synergies que vous avez prises.
-- Victoire ou wipe, les effets propres à vos ensembles, et les buffs Major et Minor sur votre groupe.
+- Victoire ou wipe, les effets propres à vos ensembles, et les bonus Major et Minor sur votre groupe.
 
 Ce que vous pouvez faire d'un combat :
 
@@ -130,14 +130,14 @@ Une ligne pour chaque ennemi que vous avez provoqué.
 
 ## Son de provocation
 
-Un son retentit une fois quand il reste 5 secondes à l'une de vos provocations. Il fonctionne même quand la liste des provocations est masquée. Choisissez n'importe quel son du jeu, et cliquez sur **Jouer le son** pour l'entendre. Le volume est le volume Interface du jeu (Paramètres > Audio).
+Un son retentit une fois quand il reste 5 secondes à l'une de vos provocations. Il fonctionne même quand la liste des provocations est masquée. Choisissez n'importe quel son du jeu, et cliquez sur **Jouer le son** pour l'entendre. Le volume est le volume Interface du jeu (Réglages > Audio).
 
 ## Compteur de tank
 
 Un petit cadre avec vos propres chiffres. Activez **Afficher le compteur de tank**, puis choisissez ses parties :
 
 - **Résistances** : physique et magique, face au plafond de 33 100. Blanc signifie en dessous, vert au plafond, jaune et rouge signifient des points perdus.
-- **Santé et résistance critique**.
+- **Santé et résistance aux coups critiques**.
 - **Blocage** : quelle part d'un coup votre blocage arrête (vert au plafond de 90 %, rouge au-delà), et le coût du blocage.
 - **Atténuation** : dégâts arrêtés et le coup de 100 000, sans bloquer et en bloquant.
 - **Récupération** : récupération de vigueur et de magie. Une ligne devient rouge et indique **Arrêtée** quand cette récupération est à 0.
@@ -146,7 +146,7 @@ Vous pouvez désactiver des lignes séparément. Vous pouvez aussi l'afficher da
 
 ## Cadre Minuteurs
 
-- **Sur le boss** : une barre pour chaque debuff que vous mettez sur le boss (debuffs Major et Minor, Crusher, et les debuffs de vos ensembles) avec le temps restant. Elle devient orange pendant les 3 dernières secondes. Un **inactif** rouge signifie qu'il est tombé : remettez-le.
+- **Sur le boss** : une barre pour chaque malus que vous mettez sur le boss (malus Major et Minor, Crusher, et les malus de vos ensembles) avec le temps restant. Elle devient orange pendant les 3 dernières secondes. Un **inactif** rouge signifie qu'il est tombé : remettez-le.
 - **Off Balance** et son immunité partagent une barre : violette tant qu'il est actif, grise tant que le boss est immunisé.
 - **Vos ensembles** : une ligne pour chaque ensemble à déclenchement que vous portez. **prêt** en vert, ou les secondes avant qu'il puisse se déclencher à nouveau.
 
@@ -157,14 +157,14 @@ Au départ, il ne s'affiche qu'en combat. Vous pouvez aussi ne l'afficher que si
 Quand le jeu donne un conseil de combat, vous obtenez un mot en grand au milieu de l'écran (Bloquez, Esquivez, Interrompez) au lieu du petit conseil du jeu.
 
 - Choisissez sa taille, sa position, son son, et combien de fois le son est joué. **Tester** l'affiche.
-- Il faut que les conseils du jeu soient activés : appuyez sur Esc, cliquez sur **Paramètres**, cliquez sur **Combat**, et réglez **Conseils de combat actifs** sur **Toujours**. Sans cela, le jeu n'envoie aucun conseil.
+- Il faut que les conseils du jeu soient activés : appuyez sur Échap, cliquez sur **Réglages**, cliquez sur **Combat**, et réglez **Aide au combat** sur **Toujours montrer**. Sans cela, le jeu n'envoie aucun conseil.
 
 ## Battle Box
 
 Un petit cadre avec des chiffres en direct pendant le combat : durée du combat, durée active de la provocation, durée de blocage, santé, vigueur et magie moyennes (et temps sous 25 %), dégâts subis et soins reçus (total et par seconde), absorbé, coups bloqués, et plus gros coup.
 
 - **Avec la base seule** : ce qu'auraient été les dégâts avec seulement vos résistances, et combien votre atténuation active a épargné.
-- **Durée des debuffs** : Major et Minor Breach, Minor Vulnerability et Off Balance sur votre cible.
+- **Durée des malus** : Major et Minor Breach, Minor Vulnerability et Off Balance sur votre cible.
 - **Blocages manqués** : les gros coups que vous avez subis sans bloquer (voir plus bas).
 - Activez ou désactivez chaque ligne. Ne l'affichez qu'en combat, que dans les combats de boss, ou que si votre rôle de groupe est Tank. Choisissez sa taille.
 
@@ -184,7 +184,7 @@ Cliquez sur **Déplacer mes fenêtres** (dans le guide, ou paramètres de Tank T
 
 1. Tout ce que vous avez activé s'affiche, déverrouillé. Les fenêtres de vos autres addons de Fury se déverrouillent aussi, pour que vous puissiez les aligner.
 2. Faites glisser chaque élément avec la souris.
-3. Cliquez sur **Terminé** ou appuyez sur Esc. Tout se verrouille sur place.
+3. Cliquez sur **Terminé** ou appuyez sur Échap. Tout se verrouille sur place.
 
 **Réinit. positions** remet tous les éléments là où ils étaient au départ.
 
@@ -192,7 +192,7 @@ Cliquez sur **Déplacer mes fenêtres** (dans le guide, ou paramètres de Tank T
 
 Montrez à un groupe que vous savez tanker.
 
-1. Allez à Asylum Sanctorium vétéran, seul (pas de groupe, pas de compagnon sorti). Le journal des rencontres doit être activé.
+1. Allez à l'Asile sanctuaire vétéran, seul (pas de groupe, pas de compagnon sorti). Le registre des rencontres doit être activé.
 2. Cliquez sur **Test de tank** sur la page du tank, ou tapez `/ftank test`.
 3. Cliquez sur **Démarrer le test de qualification**. Rien ne se lance avant cela.
 4. Tenez le boss pendant 10 minutes. Gardez votre provocation active tout le temps, et ne mourez pas.
@@ -201,16 +201,16 @@ Montrez à un groupe que vous savez tanker.
 Les niveaux de la carte :
 
 - **Basique** : vous avez réussi.
-- **Avancé** : 3 de vos buffs et debuffs étaient actifs 50 % ou plus du temps où ils pouvaient l'être.
+- **Avancé** : 3 de vos bonus et malus étaient actifs 50 % ou plus du temps où ils pouvaient l'être.
 - **Expert** : 5 d'entre eux étaient actifs 80 % ou plus.
 
-Seuls les effets que vous mettez en place comptent : les debuffs sur le boss, et les buffs que vos compétences ou vos ensembles donnent au groupe.
+Seuls les effets que vous mettez en place comptent : les malus sur le boss, et les bonus que vos compétences ou vos ensembles donnent au groupe.
 
-**Page 2 : Stats de tank.** Tout ce dont un autre tank a besoin pour juger votre configuration ou la copier : dégâts subis, coups bloqués, soins reçus, boucliers, provocations, plus gros coup et étourdissements ; vos stats de défense ; la durée active de votre provocation pour chaque compétence de provocation et chacun de vos buffs et debuffs ; les compétences des deux barres ; l'équipement avec ensembles, traits et enchantements ; étoiles de champion, classe, race, attributs, Mundus, nourriture et potion. **Copier pour Discord** crée un message qui résume tout.
+**Page 2 : Stats de tank.** Tout ce dont un autre tank a besoin pour juger votre configuration ou la copier : dégâts subis, coups bloqués, soins reçus, boucliers, provocations, plus gros coup et étourdissements ; vos stats de défense ; la durée active de votre provocation pour chaque compétence de provocation et chacun de vos bonus et malus ; les compétences des deux barres ; l'équipement avec ensembles, traits et enchantements ; étoiles de champion, classe, race, caractéristiques, Mundus, nourriture et potion. **Copier pour Discord** crée un message qui résume tout.
 
 **Gardez vos meilleures cartes.** Cliquez sur **Garder cette carte** (jusqu'à 5). **Mes cartes** (ou `/ftank cards`) les liste. Cliquez sur l'une d'elles pour l'ouvrir.
 
-**Vérifier une carte.** Toute personne qui a Tank Toolset peut taper `/ftank verify CODE @account`. Le code détecte une carte modifiée. Le journal des rencontres de ce combat est la vraie preuve.
+**Vérifier une carte.** Toute personne qui a Tank Toolset peut taper `/ftank verify CODE @account`. Le code détecte une carte modifiée. Le registre des rencontres de ce combat est la vraie preuve.
 
 ## Tous les personnages ou un seul
 
@@ -229,17 +229,17 @@ Tous vos personnages partagent les mêmes paramètres. Vous voulez qu'un personn
 - `/ftank help` liste toutes les commandes.
 - `/furytank` fait la même chose, au cas où un autre addon utilise `/ftank`.
 
-**Touches :** appuyez sur Esc, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Tank Toolset**, vous pouvez définir des touches pour la page du tank, la page qui explique à quoi sert chaque fonction, Déplacer, et le rangement des cadres après un combat. Elles commencent sans touche.
+**Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Tank Toolset**, vous pouvez définir des touches pour la page du tank, la page qui explique à quoi sert chaque fonction, Déplacer, et le rangement des cadres après un combat. Elles commencent sans touche.
 
 ## Questions
 
 **D'où viennent les chiffres des provocations ?** Du jeu. La durée d'une provocation, le compteur de provocations et l'immunité sont lus en direct, donc un changement du jeu ne les casse pas.
 
-**Les chiffres des combats sont-ils justes ?** Ils ont été comparés, combat par combat, avec ESO Logs et le journal des rencontres du jeu jusqu'à ce qu'ils correspondent.
+**Les chiffres des combats sont-ils justes ?** Ils ont été comparés, combat par combat, avec ESO Logs et le registre des rencontres du jeu jusqu'à ce qu'ils correspondent.
 
 **Ai-je besoin d'un site web pour mes combats ?** Non. Les combats enregistrés restent dans le jeu, sur votre PC.
 
-**Pourquoi l'alerte de combat ne s'affiche-t-elle pas ?** Le réglage Conseils de combat actifs du jeu est désactivé. Activez-le (Paramètres > Combat, Toujours est le mieux).
+**Pourquoi l'alerte de combat ne s'affiche-t-elle pas ?** Le réglage Aide au combat du jeu est désactivé. Activez-le (Réglages > Combat, Toujours montrer est le mieux).
 
 **Pourquoi le compte pour la provocation de zone n'inclut-il pas tous les ennemis ?** Le jeu ne signale pas aux addons les ennemis que personne n'a encore provoqués, donc seuls les ennemis de votre liste comptent.
 
@@ -253,8 +253,8 @@ Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) inst
 
 ## Plus de Fury
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html) : alignez vos autres comptes sur ce PC sur votre compte principal : paramètres, raccourcis, paramètres d'addons et builds.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus de builds que l'armurerie n'a d'emplacements : variantes illimitées de compétences, barres, attributs, équipement et points de champion, chargées avec une liste de contrôle étape par étape.
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html) : alignez vos autres comptes sur ce PC sur votre compte principal : réglages, raccourcis, réglages des addons et archétypes.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus d'archétypes que l'armurerie n'a d'emplacements : variantes illimitées de compétences, barres, caractéristiques, équipement et points de champion, chargées avec une liste de contrôle étape par étape.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html) : tous vos personnages sur un seul tableau : lignes de compétences, artisanat, recherche, commandes quotidiennes, bourse et équipement.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) : une petite barre de compteurs en direct de tous vos addons Fury (candidatures, alertes de banque, commandes, place dans le sac et plus), et une fenêtre avec une carte pour chacun.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html) : la boîte à outils de l'officier : alertes de banque, rapports de membres et d'inactivité, totaux hebdomadaires du marchand, tombolas, inscriptions aux événements et recrutement.
