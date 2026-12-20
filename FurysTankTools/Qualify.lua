@@ -919,7 +919,7 @@ local function BuildCard()
         local bar = WINDOW_MANAGER:CreateControl(base .. "Bar", win, CT_TEXTURE)
         bar:SetDrawLayer(DL_CONTROLS)
         bar:SetAnchor(TOPLEFT, win, TOPLEFT, x + 44, y + 26)
-        T.Corners(bar, T.VIOLET, 0.8, 1, 0.8, 1)
+        T.Corners(bar, T.ESO and T.SUB or T.VIOLET, 0.8, 1, 0.8, 1)   -- 2026.12.19.04: ESO accent is white
         c.rows[i] = { icon = icon, name = name, pct = pct, track = track, bar = bar, width = colW - 44, edge = edge }
     end
     c.effNote = Label(NAME .. "CardEffNote", win, "$(ANTIQUE_FONT)|14|soft-shadow-thin", T.MUTED)
