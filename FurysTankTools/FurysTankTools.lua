@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.19.06"
+TT.version = "2026.12.20.01"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
