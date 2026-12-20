@@ -1027,6 +1027,16 @@ local function DrawDetails(dd)
         for _, entry in ipairs(dd.synergies) do
             Row("    " .. entry.name, { tostring(entry.n), T.TEXT }, PerMinute(entry.n))
         end
+        -- 2026.12.20.02: synergies you gave (saved fights from before have none).
+        if dd.given then
+            local gave = 0
+            for _, entry in ipairs(dd.given) do gave = gave + entry.n end
+            Row(GetString(FURYSTANKTOOLS_SYNERGIES_YOU_GAVE), { tostring(gave), T.TEXT }, PerMinute(gave), nil,
+                GetString(FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP))
+            for _, entry in ipairs(dd.given) do
+                Row("    " .. entry.name, { tostring(entry.n), T.TEXT }, PerMinute(entry.n))
+            end
+        end
     end
 
     if #dd.sets > 0 then

@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.20.01"
+TT.version = "2026.12.20.02"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -418,6 +418,7 @@ local START_SECTIONS = {
       lines = {
           GetString(FURYSTANKTOOLS_A_TANK_TEST_YOU_CAN_SHOW),
           GetString(FURYSTANKTOOLS_PASS_AND_YOU_GET_A_QUALIFICATION),
+          GetString(FURYSTANKTOOLS_SYNERGIES_COUNT_TOO),
           GetString(FURYSTANKTOOLS_KEEP_YOUR_BEST_CARDS_PRESS_KEEP),
           GetString(FURYSTANKTOOLS_TAKE_A_SCREENSHOT_OF_THE_CARD),
       } },

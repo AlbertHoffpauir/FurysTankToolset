@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.20.02
+- **Synergies you give count on the Qualification Card.** A skill that offers a synergy counts like a buff or debuff: it is up for 20 seconds after each cast (each player can take a synergy once every 20 seconds), so a fresh one every 20 seconds is 100%. Cards you already have are unchanged.
+- **Synergies you gave in the fight details.** The Stuns and synergies section now also counts your casts of skills that offer a synergy.
+
 ## 2026.12.20.01
 - **Smoother translations.** Sentences in German, French, Spanish, Russian, Japanese and Chinese that were joined from older pieces were reread and reworded so they read as one natural sentence (word order, agreement, counts, punctuation). English is unchanged.
 
