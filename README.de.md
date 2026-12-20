@@ -140,7 +140,7 @@ Eine kleine Box mit deinen eigenen Zahlen. Schalte **Tank-Meter anzeigen** ein u
 - **Leben und Krit-Resistenz**.
 - **Block**: wie viel von einem Treffer dein Block abfängt (grün am Cap von 90%, rot darüber), und die Blockkosten.
 - **Schadensminderung**: abgefangener Schaden und der 100.000er-Treffer, ohne und mit Blocken.
-- **Erholung**: Ausdauer- und Magicka-Erholung. Eine Zeile wird rot und sagt **Gestoppt**, wenn diese Erholung 0 ist.
+- **Regeneration**: Ausdauer- und Magicka-Regeneration. Eine Zeile wird rot und sagt **Gestoppt**, wenn diese Regeneration 0 ist.
 
 Du kannst einzelne Zeilen ausschalten. Du kannst das Meter auch im Inventar zeigen (sieh zu, wie sich die Zahlen ändern, während du Ausrüstung wechselst), nur im Kampf oder nur, solange deine Gruppenrolle Tank ist.
 
@@ -192,7 +192,7 @@ Klicke auf **Meine Fenster verschieben** (in der Anleitung oder unter Tank Tools
 
 Zeige einer Gruppe, dass du tanken kannst.
 
-1. Geh allein in die Veteranen-Version von Asylum Sanctorium (keine Gruppe, kein Begleiter draußen). Das Begegnungsprotokoll muss an sein.
+1. Geh allein nach Anstalt Zuflucht (Veteran) (keine Gruppe, kein Begleiter draußen). Das Begegnungsprotokoll muss an sein.
 2. Klicke auf der Tank-Seite auf **Tank-Test**, oder gib `/ftank test` ein.
 3. Klicke auf **Qualifikationstest starten**. Vorher läuft nichts.
 4. Halte den Boss 10 Minuten lang. Halte deinen Spott die ganze Zeit aktiv und stirb nicht.
