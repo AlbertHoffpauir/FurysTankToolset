@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.19.05
+- **Translations use the game's own words.** German, French, Spanish, Russian, Japanese and Chinese texts now use the exact terms the game's client shows for its menus, windows, items, stats and qualities (for example German "Fundbericht", Spanish "gremio"). English is unchanged.
+
 ## 2026.12.19.04
 - ESO theme: the Qualification Card's stat bars are the game's tan instead of solid white.
 
