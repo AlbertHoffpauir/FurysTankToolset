@@ -11,7 +11,7 @@
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Tank Toolset[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Hold your taunts, watch your resists, see every fight. Turn on only what you want.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages: English, German, French, Spanish, Russian, Japanese and Chinese (follows your game client). [URL="https://github.com/AlbertHoffpauir/FurysTankToolset"]README in each language on GitHub[/URL].[/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
 Lost a taunt and didn't notice until the healer died? This addon puts the things a tank watches on your screen in small pieces you can move. It also gives you a tank page with your mitigation, the caps, and a full breakdown of every fight.
 
