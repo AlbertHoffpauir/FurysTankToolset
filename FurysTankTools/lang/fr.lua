@@ -856,5 +856,17 @@ FURYSTANKTOOLS_NO_EFFECTS_SYN = "Aucun de vos bonus, malus ou synergies n'a ét�
 FURYSTANKTOOLS_OF_THEIR_EFFECTS_AT = "%d de ses bonus, malus ou synergies à %s ou plus",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE = "Synergies données",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP = "Vos lancements de compétences qui offrent une synergie. Le jeu ne dit pas aux addons qui les a prises.",
+FURYSTANKTOOLS_OTHER_TANK_S = "autre tank  %ds",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS = "Afficher les provocations des autres tanks",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS_TIP = "Un ennemi provoqué par un autre tank a sa propre ligne, en bleu, avec le temps restant de cette provocation. Cela fonctionne avec deux tanks, trois ou plus. Le jeu ne dit pas de quel tank il s'agit.",
+FURYSTANKTOOLS_AREA_SOUND = "Son quand 3 ennemis ou plus sont prêts pour une provocation de zone",
+FURYSTANKTOOLS_AREA_SOUND_TIP = "Joue une fois le son choisi ci-dessus quand 3 de vos ennemis ou plus sont prêts pour une provocation de zone. Il peut rejouer une fois que le nombre est repassé sous 3.",
+FURYSTANKTOOLS_TIMERS_AREA = "      Provocation de zone",
+FURYSTANKTOOLS_TIMERS_AREA_TIP = "Une ligne : combien de vos ennemis une provocation de zone prendrait maintenant, ou les secondes avant que le prochain soit prêt.",
+FURYSTANKTOOLS_AREA_TAUNT = "Provocation de zone",
+FURYSTANKTOOLS_N_READY = "%d prêts",
+FURYSTANKTOOLS_TIMERS_SYNERGIES = "      Synergies",
+FURYSTANKTOOLS_TIMERS_SYNERGIES_TIP = "Une ligne par synergie prise dans ce combat : \"prêt\" en vert, ou les secondes avant de pouvoir la reprendre. Vous pouvez prendre la même synergie une fois toutes les 20 secondes.",
+FURYSTANKTOOLS_SYNERGIES = "Synergies",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

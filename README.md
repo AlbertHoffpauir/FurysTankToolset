@@ -19,7 +19,7 @@ Everything starts turned off. Nothing shows until you turn it on.
 You need four small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.06 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), by Scootworks and Baertram. It names your food on page 2 of the Qualification Card.
 
@@ -123,6 +123,8 @@ One row for each enemy you taunted.
 - **No taunt**: your taunt skill hit an enemy but no taunt followed. The row flashes orange and says so.
 - An enemy that dies just leaves the list.
 - **Count mobs ready for an area taunt**: area taunts like Unstoppable take up to 6 enemies. The list's title says how many of your enemies one would take right now.
+- **Show taunts held by other tanks**: an enemy another tank has taunted gets its own blue row with the time left on that taunt. It works with two tanks, three or more. The game doesn't say which tank it was.
+- **Sound when 3 or more are ready for an area taunt**: plays your taunt sound once, and again after the count has dropped under 3.
 - **Only bosses and big adds** leaves trash off the list.
 - **Most rows**: how many rows it shows, most urgent first.
 
@@ -147,6 +149,8 @@ You can turn single lines off. You can also show it in the inventory (watch the 
 - **On the boss**: one bar for each debuff you put on the boss (Major and Minor debuffs, Crusher, and your sets' debuffs) with the time left. It turns orange in the last 3 seconds. A red **off** means it dropped, so put it back up.
 - **Off Balance** and its immunity share one bar: violet while it is up, grey while the boss is immune.
 - **Your sets**: one row for each proc set you wear. Green **ready**, or the seconds until it can go off again.
+- **Area taunt**: one row with how many of your enemies an area taunt would take right now, or the seconds until the next one is ready.
+- **Synergies**: one row per synergy you took in this fight. Green **ready**, or the seconds until you can take it again (the same synergy once every 20 seconds).
 
 It shows only in combat to begin with. You can also show it only while your group role is Tank, and pick its size.
 

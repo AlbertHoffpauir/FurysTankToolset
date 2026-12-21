@@ -856,5 +856,17 @@ FURYSTANKTOOLS_NO_EFFECTS_SYN = "本场战斗中没有看到你的增益、减�
 FURYSTANKTOOLS_OF_THEIR_EFFECTS_AT = "其 %d 个增益、减益或协同达到 %s 或以上",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE = "给出的协同",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP = "你施放提供协同的技能的次数。游戏不会告诉插件谁使用了它们。",
+FURYSTANKTOOLS_OTHER_TANK_S = "其他坦克  %d秒",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS = "显示其他坦克的嘲讽",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS_TIP = "其他坦克嘲讽的敌人会有自己的一行，以蓝色显示该嘲讽的剩余时间。两个、三个或更多坦克都适用。游戏不会说明是哪个坦克。",
+FURYSTANKTOOLS_AREA_SOUND = "3 个或更多可范围嘲讽时播放声音",
+FURYSTANKTOOLS_AREA_SOUND_TIP = "当你的敌人中有 3 个或更多可范围嘲讽时，播放一次上面选择的声音。数量降到 3 以下之后，可以再次播放。",
+FURYSTANKTOOLS_TIMERS_AREA = "      范围嘲讽",
+FURYSTANKTOOLS_TIMERS_AREA_TIP = "一行：范围嘲讽现在能嘲讽你的多少敌人，或距下一个就绪的秒数。",
+FURYSTANKTOOLS_AREA_TAUNT = "范围嘲讽",
+FURYSTANKTOOLS_N_READY = "%d 就绪",
+FURYSTANKTOOLS_TIMERS_SYNERGIES = "      协同",
+FURYSTANKTOOLS_TIMERS_SYNERGIES_TIP = "本场战斗中你使用过的每个协同一行：绿色的\"就绪\"，或可再次使用前的秒数。同一个协同每 20 秒可以使用一次。",
+FURYSTANKTOOLS_SYNERGIES = "协同",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

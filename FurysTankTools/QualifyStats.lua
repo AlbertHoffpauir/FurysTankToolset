@@ -155,14 +155,9 @@ local HEAL = {
     [ACTION_RESULT_HEAL] = true, [ACTION_RESULT_CRITICAL_HEAL] = true,
     [ACTION_RESULT_HOT_TICK] = true, [ACTION_RESULT_HOT_TICK_CRITICAL] = true,
 }
--- 2026.12.17.03 (ESOUI review): one listener per result, filtered by the game.
-local HIT_RESULTS = {
-    ACTION_RESULT_HEAL, ACTION_RESULT_CRITICAL_HEAL, ACTION_RESULT_HOT_TICK, ACTION_RESULT_HOT_TICK_CRITICAL,
-    ACTION_RESULT_DAMAGE_SHIELDED,
-    ACTION_RESULT_DAMAGE, ACTION_RESULT_CRITICAL_DAMAGE, ACTION_RESULT_BLOCKED_DAMAGE,
-    ACTION_RESULT_DOT_TICK, ACTION_RESULT_DOT_TICK_CRITICAL,
-}
+-- 2026.12.21.05: hits on you come from LibFury.Fight's "hitOnPlayer" feed (damage and heals only).
 local POWERS = { POWERTYPE_STAMINA, POWERTYPE_MAGICKA, POWERTYPE_ULTIMATE }
+local POWER_FEEDS = { "stamina", "magicka", "ultimate" }   -- LibFury.Fight feeds, one per power above
 local STATS = { "health", "stamina", "magicka", "physical", "spell", "critResist", "block", "blockCost", "regen", "mitigation" }
 
 local function OnHitOnYou(_, result, isError, abilityName, _, _, _, _, _, _, hitValue)
@@ -213,7 +208,7 @@ end
 -- knows its skill.
 function Q.StatsArm()
     lastCast, lastCastAt = nil, nil
-    EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTION_SLOT_ABILITY_USED, OnSlotUsed)
+    TT.Feed(NAME, "slotUsed", OnSlotUsed)
 end
 
 -- The clock started.
@@ -226,19 +221,9 @@ function Q.StatsBegin(now)
     }
     for _, key in ipairs(STATS) do st.sum[key], st.most[key] = 0, 0 end
     for _, powerType in ipairs(POWERS) do st.power[powerType] = { spent = 0, gained = 0 } end
-    for index, result in ipairs(HIT_RESULTS) do
-        local name = NAME .. "Hit" .. index
-        EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnHitOnYou)
-        EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result,
-            REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
-    end
-    for _, powerType in ipairs(POWERS) do
-        local name = NAME .. "Power" .. powerType
-        EVENT_MANAGER:RegisterForEvent(name, EVENT_POWER_UPDATE, OnPower)
-        EVENT_MANAGER:AddFilterForEvent(name, EVENT_POWER_UPDATE, REGISTER_FILTER_UNIT_TAG, "player",
-            REGISTER_FILTER_POWER_TYPE, powerType)
-    end
-    EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_STUNNED_STATE_CHANGED, OnStunned)
+    TT.Feed(NAME .. "Hit", "hitOnPlayer", OnHitOnYou)
+    for _, feed in ipairs(POWER_FEEDS) do TT.Feed(NAME .. "Power", feed, OnPower) end
+    TT.Feed(NAME, "stunned", OnStunned)
 end
 
 -- When your taunt on the boss began, or nil when it is down. A new start time is a new taunt.
@@ -289,14 +274,10 @@ end
 function Q.StatsStop()
     st = nil
     lastCast, lastCastAt = nil, nil
-    EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOT_ABILITY_USED)
-    for index in ipairs(HIT_RESULTS) do
-        EVENT_MANAGER:UnregisterForEvent(NAME .. "Hit" .. index, EVENT_COMBAT_EVENT)
-    end
-    EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_STUNNED_STATE_CHANGED)
-    for _, powerType in ipairs(POWERS) do
-        EVENT_MANAGER:UnregisterForEvent(NAME .. "Power" .. powerType, EVENT_POWER_UPDATE)
-    end
+    TT.FeedOff(NAME, "slotUsed")
+    TT.FeedOff(NAME .. "Hit", "hitOnPlayer")
+    TT.FeedOff(NAME, "stunned")
+    for _, feed in ipairs(POWER_FEEDS) do TT.FeedOff(NAME .. "Power", feed) end
 end
 
 -- At the pass: the numbers the card keeps (call before StatsStop).

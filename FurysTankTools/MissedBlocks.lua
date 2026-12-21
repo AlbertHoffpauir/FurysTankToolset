@@ -97,22 +97,13 @@ function TT.RefreshMissed()
     local want = TT.MissedTracking() or debugOn
     if want == listening then return end
     listening = want
-    local results = { ACTION_RESULT_DAMAGE, ACTION_RESULT_CRITICAL_DAMAGE, ACTION_RESULT_BLOCKED_DAMAGE }
-    for index, result in ipairs(results) do
-        local name = NAME .. index
-        if want then
-            EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnHit)
-            EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT,
-                REGISTER_FILTER_COMBAT_RESULT, result,
-                REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
-        else
-            EVENT_MANAGER:UnregisterForEvent(name, EVENT_COMBAT_EVENT)
-        end
-    end
     if want then
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE, OnCombatState)
+        TT.Feed(NAME .. "Hit", "hitOnPlayer", OnHit,
+            { ACTION_RESULT_DAMAGE, ACTION_RESULT_CRITICAL_DAMAGE, ACTION_RESULT_BLOCKED_DAMAGE })
+        TT.Feed(NAME, "combat", OnCombatState)
     else
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE)
+        TT.FeedOff(NAME .. "Hit", "hitOnPlayer")
+        TT.FeedOff(NAME, "combat")
     end
 end
 

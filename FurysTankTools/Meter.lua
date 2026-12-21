@@ -312,9 +312,9 @@ function TT.RefreshMeter()
     hud.Set(sv.meterBg, sv.moving)
 
     local anyOn = #order > 0
-    EVENT_MANAGER:UnregisterForEvent(UPDATE_NAME, EVENT_PLAYER_COMBAT_STATE)
+    TT.FeedOff(UPDATE_NAME, "combat")
     if anyOn and sv.meterCombatOnly then
-        EVENT_MANAGER:RegisterForEvent(UPDATE_NAME, EVENT_PLAYER_COMBAT_STATE, OnCombat)
+        TT.Feed(UPDATE_NAME, "combat", OnCombat)
     end
     local needed = anyOn and (sv.moving or not sv.meterCombatOnly or IsUnitInCombat("player") or TT.BoxesHeld())
     if needed then StartLoop() else StopLoop() end

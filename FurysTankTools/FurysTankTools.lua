@@ -18,7 +18,29 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.21.04"
+TT.version = "2026.12.21.05"
+
+-- The fight is read through LibFury's shared reader (LibFury.Fight): Fury's role toolsets ask the
+-- game once between them. A handler keeps the game event's own shape (event code first). `keep`
+-- is an optional list of ACTION_RESULT values: other results of the feed are dropped here.
+function TT.Feed(owner, feed, handler, keep)
+    if not keep then
+        LibFury.Fight.On(owner, feed, function(...) handler(nil, ...) end)
+        return
+    end
+    local wanted = {}
+    for _, result in ipairs(keep) do wanted[result] = true end
+    LibFury.Fight.On(owner, feed, function(result, ...)
+        if wanted[result] then handler(nil, result, ...) end
+    end)
+end
+function TT.FeedOff(owner, feed) LibFury.Fight.Off(owner, feed) end
+-- Your own death and revive only (the shared feed carries every unit's).
+function TT.FeedPlayerDeath(owner, handler)
+    LibFury.Fight.On(owner, "death", function(unitTag, isDead)
+        if unitTag == "player" then handler(nil, unitTag, isDead) end
+    end)
+end
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -54,6 +76,8 @@ local defaults = {
     listMax = 6,               -- most rows shown
     tauntStolenBlue = false,   -- 1.0.15: a taunt another tank took flashes blue ("Taken") instead of red
     listAreaReady = false,     -- 2026.12.17.02: "N ready for area taunt" in the list's title
+    listOthers = false,        -- 2026.12.21.05: a row for each mob another tank holds
+    areaSoundOn = false,       -- 2026.12.21.05: a sound when 3 or more mobs are ready for an area taunt
     tauntIdsLearned = {},      -- 2026.12.17.02: taunt effect ids learned in game (area taunts)
     tauntSoundOn = false,      -- a sound when one of your taunts has 5 seconds left
     tauntSound = "DUEL_BOUNDARY_WARNING",   -- which game sound (a key of the game's SOUNDS list)
@@ -72,6 +96,8 @@ local defaults = {
     timersOn = false,          -- the box
     timersBoss = true,         -- part: your debuffs on the boss, and Off Balance
     timersSets = true,         -- part: your proc sets' cooldowns
+    timersArea = false,        -- 2026.12.21.05 part: area taunt (how many mobs are ready, or when the next is)
+    timersSynergies = false,   -- 2026.12.21.05 part: when each synergy you took can be taken again
     timersCombatOnly = true,   -- only in combat
     timersTankOnly = false,    -- only while your group role is Tank
     timersScale = 100,
@@ -310,9 +336,9 @@ function TT.WatchAfterFight()
     if want == afterFightOn then return end
     afterFightOn = want
     if want then
-        EVENT_MANAGER:RegisterForEvent(TT.name .. "AfterFight", EVENT_PLAYER_COMBAT_STATE, OnBoxesCombat)
+        TT.Feed(TT.name .. "AfterFight", "combat", OnBoxesCombat)
     else
-        EVENT_MANAGER:UnregisterForEvent(TT.name .. "AfterFight", EVENT_PLAYER_COMBAT_STATE)
+        TT.FeedOff(TT.name .. "AfterFight", "combat")
         held = false
         holdToken = holdToken + 1
     end

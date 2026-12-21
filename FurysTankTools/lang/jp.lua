@@ -856,5 +856,17 @@ FURYSTANKTOOLS_NO_EFFECTS_SYN = "この戦闘では、あなたのバフ、デ�
 FURYSTANKTOOLS_OF_THEIR_EFFECTS_AT = "バフ、デバフ、シナジー %d 個を %s 以上",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE = "出したシナジー",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP = "シナジーを出すスキルの使用回数。誰が使ったかは、ゲームがアドオンに知らせません。",
+FURYSTANKTOOLS_OTHER_TANK_S = "他のタンク  %d秒",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS = "他のタンクの挑発を表示",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS_TIP = "他のタンクが挑発した敵に、その挑発の残り時間つきの青い行が出ます。タンクが2人でも3人以上でも使えます。どのタンクかはゲームが知らせません。",
+FURYSTANKTOOLS_AREA_SOUND = "3体以上が範囲挑発可になったら音を鳴らす",
+FURYSTANKTOOLS_AREA_SOUND_TIP = "あなたの敵が3体以上範囲挑発可になったとき、上で選んだ音を1回鳴らします。数が3未満に下がった後は、また鳴ります。",
+FURYSTANKTOOLS_TIMERS_AREA = "      範囲挑発",
+FURYSTANKTOOLS_TIMERS_AREA_TIP = "1行: いま範囲挑発が取る敵の数、または次の敵が可になるまでの秒数。",
+FURYSTANKTOOLS_AREA_TAUNT = "範囲挑発",
+FURYSTANKTOOLS_N_READY = "%d 可",
+FURYSTANKTOOLS_TIMERS_SYNERGIES = "      シナジー",
+FURYSTANKTOOLS_TIMERS_SYNERGIES_TIP = "この戦闘で取ったシナジーごとに1行: 緑の「発動可」、またはもう一度取れるまでの秒数。同じシナジーは20秒に1回取れます。",
+FURYSTANKTOOLS_SYNERGIES = "シナジー",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -856,5 +856,17 @@ FURYSTANKTOOLS_NO_EFFECTS_SYN = "In diesem Kampf wurden keine Verbesserungen, Be
 FURYSTANKTOOLS_OF_THEIR_EFFECTS_AT = "%d eigene Verbesserungen, Beeinträchtigungen oder Synergien bei %s oder mehr",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE = "Gegebene Synergien",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP = "Dein Wirken von Fertigkeiten, die eine Synergie anbieten. Das Spiel sagt Addons nicht, wer sie genommen hat.",
+FURYSTANKTOOLS_OTHER_TANK_S = "anderer Tank  %ds",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS = "Spotts anderer Tanks zeigen",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS_TIP = "Ein Gegner, den ein anderer Tank verspottet hat, bekommt eine eigene Zeile in Blau mit der Restzeit dieses Spotts. Das funktioniert mit zwei, drei oder mehr Tanks. Das Spiel sagt nicht, welcher Tank es war.",
+FURYSTANKTOOLS_AREA_SOUND = "Ton, wenn 3 oder mehr für einen Flächenspott bereit sind",
+FURYSTANKTOOLS_AREA_SOUND_TIP = "Spielt den oben gewählten Ton einmal, wenn 3 oder mehr deiner Gegner für einen Flächenspott bereit sind. Er kann wieder spielen, nachdem die Zahl unter 3 gefallen ist.",
+FURYSTANKTOOLS_TIMERS_AREA = "      Flächenspott",
+FURYSTANKTOOLS_TIMERS_AREA_TIP = "Eine Zeile: wie viele deiner Gegner ein Flächenspott jetzt treffen würde, oder die Sekunden, bis der nächste bereit ist.",
+FURYSTANKTOOLS_AREA_TAUNT = "Flächenspott",
+FURYSTANKTOOLS_N_READY = "%d bereit",
+FURYSTANKTOOLS_TIMERS_SYNERGIES = "      Synergien",
+FURYSTANKTOOLS_TIMERS_SYNERGIES_TIP = "Eine Zeile pro Synergie, die du in diesem Kampf genommen hast: \"bereit\" in Grün oder die Sekunden, bis du sie wieder nehmen kannst. Dieselbe Synergie kannst du einmal alle 20 Sekunden nehmen.",
+FURYSTANKTOOLS_SYNERGIES = "Synergien",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

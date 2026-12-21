@@ -856,5 +856,17 @@ FURYSTANKTOOLS_NO_EFFECTS_SYN = "В этом бою не замечено ваш
 FURYSTANKTOOLS_OF_THEIR_EFFECTS_AT = "Положительных и отрицательных эффектов или синергий: %d на %s и более",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE = "Данные синергии",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP = "Ваши применения навыков, которые дают синергию. Игра не сообщает аддонам, кто их взял.",
+FURYSTANKTOOLS_OTHER_TANK_S = "другой танк  %dс",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS = "Показывать провокации других танков",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS_TIP = "Враг, которого спровоцировал другой танк, получает свою строку синим цветом с оставшимся временем этой провокации. Работает с двумя, тремя и более танками. Игра не сообщает, какой это был танк.",
+FURYSTANKTOOLS_AREA_SOUND = "Звук, когда 3 или больше готовы для провокации по области",
+FURYSTANKTOOLS_AREA_SOUND_TIP = "Один раз проигрывает выбранный выше звук, когда 3 или больше ваших врагов готовы для провокации по области. Он может прозвучать снова после того, как их число упадёт ниже 3.",
+FURYSTANKTOOLS_TIMERS_AREA = "      Провокация по области",
+FURYSTANKTOOLS_TIMERS_AREA_TIP = "Одна строка: сколько ваших врагов сейчас захватит провокация по области, или секунды до готовности следующего.",
+FURYSTANKTOOLS_AREA_TAUNT = "Провокация по области",
+FURYSTANKTOOLS_N_READY = "готовы: %d",
+FURYSTANKTOOLS_TIMERS_SYNERGIES = "      Синергии",
+FURYSTANKTOOLS_TIMERS_SYNERGIES_TIP = "Одна строка на каждую синергию, взятую в этом бою: зелёное \"готов\" или секунды до того, как её можно взять снова. Одну и ту же синергию можно брать раз в 20 секунд.",
+FURYSTANKTOOLS_SYNERGIES = "Синергии",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

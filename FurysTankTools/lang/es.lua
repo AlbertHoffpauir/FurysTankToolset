@@ -856,5 +856,17 @@ FURYSTANKTOOLS_NO_EFFECTS_SYN = "No se vio ninguna ventaja, desventaja ni sinerg
 FURYSTANKTOOLS_OF_THEIR_EFFECTS_AT = "%d de sus ventajas, desventajas o sinergias al %s o más",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE = "Sinergias dadas",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP = "Tus lanzamientos de habilidades que ofrecen una sinergia. El juego no dice a los addons quién las usó.",
+FURYSTANKTOOLS_OTHER_TANK_S = "otro tanque  %ds",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS = "Mostrar las provocaciones de otros tanques",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS_TIP = "Un enemigo provocado por otro tanque tiene su propia fila, en azul, con el tiempo que le queda a esa provocación. Funciona con dos tanques, tres o más. El juego no dice qué tanque fue.",
+FURYSTANKTOOLS_AREA_SOUND = "Sonido cuando 3 o más están listos para una provocación de área",
+FURYSTANKTOOLS_AREA_SOUND_TIP = "Reproduce una vez el sonido elegido arriba cuando 3 o más de tus enemigos están listos para una provocación de área. Puede volver a sonar cuando el número haya bajado de 3.",
+FURYSTANKTOOLS_TIMERS_AREA = "      Provocación de área",
+FURYSTANKTOOLS_TIMERS_AREA_TIP = "Una fila: cuántos de tus enemigos tomaría ahora una provocación de área, o los segundos hasta que el siguiente esté listo.",
+FURYSTANKTOOLS_AREA_TAUNT = "Provocación de área",
+FURYSTANKTOOLS_N_READY = "%d listos",
+FURYSTANKTOOLS_TIMERS_SYNERGIES = "      Sinergias",
+FURYSTANKTOOLS_TIMERS_SYNERGIES_TIP = "Una fila por cada sinergia que usaste en este combate: \"listo\" en verde, o los segundos hasta que puedas usarla otra vez. Puedes usar la misma sinergia una vez cada 20 segundos.",
+FURYSTANKTOOLS_SYNERGIES = "Sinergias",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -1,5 +1,12 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.05
+- **Show taunts held by other tanks** (Tank Toolset settings > Taunt list). An enemy another tank has taunted gets its own blue row with the time left on that taunt. It works with two tanks, three or more. The game doesn't say which tank it was.
+- **Sound when 3 or more are ready for an area taunt** (Tank Toolset settings > Taunt list > Sound). It plays the taunt sound you picked, once, and can play again after the count has dropped under 3.
+- **Timers box: Area taunt.** One row: how many of your enemies an area taunt would take right now, or the seconds until the next one is ready.
+- **Timers box: Synergies.** One row per synergy you took in this fight: ready, or the seconds until you can take it again (the same synergy once every 20 seconds).
+- The fight is now read through LibFury's shared fight reader, the same one Healer Toolset uses. With both toolsets on, the game is asked once for what they both need. Nothing you see changed. Needs LibFury 2026.12.21.06.
+
 ## 2026.12.21.04
 - The tank page opens without a stutter the first time: it is made ahead of time, a little at a time, while you stand idle after login. Needs LibFury 2026.12.21.05.
 

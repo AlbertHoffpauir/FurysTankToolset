@@ -863,5 +863,17 @@ FURYSTANKTOOLS_NO_EFFECTS_SYN = "No buffs, debuffs or synergies of yours were se
 FURYSTANKTOOLS_OF_THEIR_EFFECTS_AT = "%d of their buffs, debuffs or synergies at %s or more",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE = "Synergies you gave",
 FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP = "Your casts of skills that offer a synergy. The game doesn't tell addons who took them.",
+FURYSTANKTOOLS_OTHER_TANK_S = "other tank  %ds",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS = "Show taunts held by other tanks",
+FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS_TIP = "An enemy another tank has taunted gets its own row, in blue, with the time left on that taunt. It works with two tanks, three or more. The game doesn't say which tank it was.",
+FURYSTANKTOOLS_AREA_SOUND = "Sound when 3 or more are ready for an area taunt",
+FURYSTANKTOOLS_AREA_SOUND_TIP = "Plays the sound chosen above once when 3 or more of your enemies are ready for an area taunt. It can play again after the count has dropped under 3.",
+FURYSTANKTOOLS_TIMERS_AREA = "      Area taunt",
+FURYSTANKTOOLS_TIMERS_AREA_TIP = "One row: how many of your enemies an area taunt would take right now, or the seconds until the next one is ready.",
+FURYSTANKTOOLS_AREA_TAUNT = "Area taunt",
+FURYSTANKTOOLS_N_READY = "%d ready",
+FURYSTANKTOOLS_TIMERS_SYNERGIES = "      Synergies",
+FURYSTANKTOOLS_TIMERS_SYNERGIES_TIP = "One row per synergy you took in this fight: \"ready\" in green, or the seconds until you can take it again. You can take the same synergy once every 20 seconds.",
+FURYSTANKTOOLS_SYNERGIES = "Synergies",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

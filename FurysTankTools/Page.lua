@@ -1454,11 +1454,11 @@ function TT.RefreshPageTracking()
     -- starts it when a fight begins and stops it when the fight ends.
     if on and not sampling then
         sampling = true
-        EVENT_MANAGER:RegisterForEvent(NAME .. "SampleGate", EVENT_PLAYER_COMBAT_STATE, SampleGate)
+        TT.Feed(NAME .. "SampleGate", "combat", SampleGate)
         SampleGate(nil, IsUnitInCombat("player"))
     elseif not on and sampling then
         sampling = false
-        EVENT_MANAGER:UnregisterForEvent(NAME .. "SampleGate", EVENT_PLAYER_COMBAT_STATE)
+        TT.FeedOff(NAME .. "SampleGate", "combat")
         SampleGate(nil, false)
         lastTarget = nil
     end

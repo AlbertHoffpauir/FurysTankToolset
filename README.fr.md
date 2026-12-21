@@ -21,7 +21,7 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut quatre petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.06 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), par Scootworks et Baertram. Elle donne le nom de votre nourriture sur la page 2 de la Carte de qualification.
 
@@ -125,6 +125,8 @@ Une ligne pour chaque ennemi que vous avez provoqué.
 - **Sans provocation** : votre compétence de provocation a touché un ennemi mais aucune provocation n'a suivi. La ligne clignote en orange et l'indique.
 - Un ennemi qui meurt quitte simplement la liste.
 - **Compter les monstres prêts pour une provocation de zone** : les provocations de zone comme Unstoppable touchent jusqu'à 6 ennemis. Le titre de la liste indique combien de vos ennemis une telle provocation toucherait maintenant.
+- **Afficher les provocations des autres tanks** : un ennemi provoqué par un autre tank a sa propre ligne bleue avec le temps restant de cette provocation. Cela fonctionne avec deux tanks, trois ou plus. Le jeu ne dit pas de quel tank il s'agit.
+- **Son quand 3 ennemis ou plus sont prêts pour une provocation de zone** : joue une fois votre son de provocation, et de nouveau une fois que le nombre est repassé sous 3.
 - **Boss et gros adds uniquement** laisse les petits monstres hors de la liste.
 - **Lignes max** : combien de lignes elle affiche, les plus urgentes d'abord.
 
@@ -149,6 +151,8 @@ Vous pouvez désactiver des lignes séparément. Vous pouvez aussi l'afficher da
 - **Sur le boss** : une barre pour chaque malus que vous mettez sur le boss (malus Major et Minor, Crusher, et les malus de vos ensembles) avec le temps restant. Elle devient orange pendant les 3 dernières secondes. Un **inactif** rouge signifie qu'il est tombé : remettez-le.
 - **Off Balance** et son immunité partagent une barre : violette tant qu'il est actif, grise tant que le boss est immunisé.
 - **Vos ensembles** : une ligne pour chaque ensemble à déclenchement que vous portez. **prêt** en vert, ou les secondes avant qu'il puisse se déclencher à nouveau.
+- **Provocation de zone** : une ligne avec le nombre de vos ennemis qu'une provocation de zone prendrait maintenant, ou les secondes avant que le prochain soit prêt.
+- **Synergies** : une ligne par synergie prise dans ce combat. **prêt** en vert, ou les secondes avant de pouvoir la reprendre (la même synergie une fois toutes les 20 secondes).
 
 Au départ, il ne s'affiche qu'en combat. Vous pouvez aussi ne l'afficher que si votre rôle de groupe est Tank, et choisir sa taille.
 

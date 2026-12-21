@@ -21,7 +21,7 @@ Alles ist am Anfang ausgeschaltet. Nichts erscheint, bis du es einschaltest.
 Du brauchst vier kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.06 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), von Scootworks und Baertram. Sie nennt dein Essen auf Seite 2 der Qualifikationskarte.
 
@@ -125,6 +125,8 @@ Eine Zeile für jeden Gegner, den du verspottet hast.
 - **Kein Spott**: Deine Spott-Fertigkeit hat einen Gegner getroffen, aber es folgte kein Spott. Die Zeile blinkt orange und sagt das.
 - Ein Gegner, der stirbt, verlässt einfach die Liste.
 - **Mobs zählen, die bereit für einen Flächenspott sind**: Flächenspotts wie Unstoppable treffen bis zu 6 Gegner. Der Titel der Liste sagt, wie viele deiner Gegner einer gerade treffen würde.
+- **Spotts anderer Tanks zeigen**: Ein Gegner, den ein anderer Tank verspottet hat, bekommt eine eigene blaue Zeile mit der Restzeit dieses Spotts. Das funktioniert mit zwei, drei oder mehr Tanks. Das Spiel sagt nicht, welcher Tank es war.
+- **Ton, wenn 3 oder mehr für einen Flächenspott bereit sind**: spielt deinen Spott-Ton einmal, und wieder, nachdem die Zahl unter 3 gefallen ist.
 - **Nur Bosse und große Adds** lässt Trash aus der Liste.
 - **Max. Zeilen**: wie viele Zeilen sie zeigt, die dringendsten zuerst.
 
@@ -149,6 +151,8 @@ Du kannst einzelne Zeilen ausschalten. Du kannst das Meter auch im Inventar zeig
 - **Auf dem Boss**: ein Balken für jede Beeinträchtigung, die du auf den Boss legst (Major- und Minor-Beeinträchtigungen, Crusher und die Beeinträchtigungen deiner Sets), mit der Restzeit. In den letzten 3 Sekunden wird er orange. Ein rotes **aus** bedeutet, dass sie abgefallen ist, also lege sie wieder auf.
 - **Off Balance** und seine Immunität teilen sich einen Balken: violett, solange es aktiv ist, grau, solange der Boss immun ist.
 - **Deine Sets**: eine Zeile für jedes Proc-Set, das du trägst. Grünes **bereit**, oder die Sekunden, bis es wieder auslösen kann.
+- **Flächenspott**: eine Zeile mit der Zahl deiner Gegner, die ein Flächenspott jetzt treffen würde, oder den Sekunden, bis der nächste bereit ist.
+- **Synergien**: eine Zeile pro Synergie, die du in diesem Kampf genommen hast. Grünes **bereit**, oder die Sekunden, bis du sie wieder nehmen kannst (dieselbe Synergie einmal alle 20 Sekunden).
 
 Anfangs erscheint sie nur im Kampf. Du kannst sie auch nur zeigen, solange deine Gruppenrolle Tank ist, und ihre Größe wählen.
 

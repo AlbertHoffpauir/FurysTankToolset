@@ -467,9 +467,8 @@ function Q.Start()
     end
     run = { ticks = 0, samples = 0, effects = {}, sets = {}, limits = {}, group = {}, synergies = {}, downMs = 0, longest = 0 }
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
-    EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTION_SLOT_ABILITY_USED, OnSlotUsed)
-    EVENT_MANAGER:RegisterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED, OnDeath)
-    EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED, REGISTER_FILTER_UNIT_TAG, "player")
+    TT.Feed(NAME, "slotUsed", OnSlotUsed)
+    TT.FeedPlayerDeath(NAME, OnDeath)
     Q.StatsArm()
     Say(GetString(FURYSTANKTOOLS_QUALIFICATION_TEST_STARTED_TAUNT_THE_BOSS))
     ShowHud(nil)
@@ -481,8 +480,8 @@ Stop = function()
     if not run then return end
     run = nil
     EVENT_MANAGER:UnregisterForUpdate(NAME)
-    EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED)
-    EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOT_ABILITY_USED)
+    TT.FeedOff(NAME, "death")
+    TT.FeedOff(NAME, "slotUsed")
     Q.StatsStop()
     HideHud()
 end

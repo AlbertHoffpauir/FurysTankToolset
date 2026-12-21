@@ -21,7 +21,7 @@ Todo empieza desactivado. No aparece nada hasta que lo activas.
 Necesitas cuatro bibliotecas pequeñas. Son gratis, y el addon no carga sin ellas. Busca cada una en Minion e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.06 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), de Scootworks y Baertram. Pone el nombre de tu comida en la página 2 de la Tarjeta de Cualificación.
 
@@ -125,6 +125,8 @@ Una fila por cada enemigo que provocaste.
 - **Sin provocación**: tu habilidad de provocación golpeó a un enemigo pero no hubo provocación. La fila parpadea en naranja y lo dice.
 - Un enemigo que muere simplemente sale de la lista.
 - **Contar mobs listos para una provocación de área**: las provocaciones de área como Unstoppable alcanzan hasta 6 enemigos. El título de la lista dice cuántos de tus enemigos alcanzaría una ahora mismo.
+- **Mostrar las provocaciones de otros tanques**: un enemigo provocado por otro tanque tiene su propia fila azul con el tiempo que le queda a esa provocación. Funciona con dos tanques, tres o más. El juego no dice qué tanque fue.
+- **Sonido cuando 3 o más están listos para una provocación de área**: reproduce una vez tu sonido de provocación, y otra vez cuando el número haya bajado de 3.
 - **Solo jefes y adds grandes** deja fuera de la lista a los mobs normales.
 - **Máximo de filas**: cuántas filas muestra, primero las más urgentes.
 
@@ -149,6 +151,8 @@ Puedes desactivar líneas sueltas. También puedes mostrarlo en el inventario (m
 - **En el jefe**: una barra por cada desventaja que pones al jefe (desventajas Major y Minor, Crusher y las desventajas de tus conjuntos) con el tiempo restante. Se vuelve naranja en los últimos 3 segundos. Un **caído** rojo significa que se ha caído, así que vuelve a ponerla.
 - **Off Balance** y su inmunidad comparten una barra: violeta mientras está activo, gris mientras el jefe es inmune.
 - **Tus conjuntos**: una fila por cada conjunto con efecto que llevas. **listo** en verde, o los segundos hasta que pueda volver a activarse.
+- **Provocación de área**: una fila con cuántos de tus enemigos tomaría ahora una provocación de área, o los segundos hasta que el siguiente esté listo.
+- **Sinergias**: una fila por cada sinergia que usaste en este combate. **listo** en verde, o los segundos hasta que puedas usarla otra vez (la misma sinergia una vez cada 20 segundos).
 
 Al principio solo aparece en combate. También puedes mostrarlo solo mientras tu rol de grupo sea Tanque, y elegir su tamaño.
 
