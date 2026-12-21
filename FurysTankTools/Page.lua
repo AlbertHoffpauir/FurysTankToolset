@@ -85,7 +85,7 @@ local function Fmt(n)
 end
 
 local function Pct(fraction)
-    return string.format("%.1f%%", (fraction or 0) * 100)
+    return TT.Theme.Fmt("%.1f%%", (fraction or 0) * 100)
 end
 
 ------------------------------------------------------------------------------
@@ -435,7 +435,7 @@ local function CapText(value, cap, fmt)
 end
 
 local function PctPoints(n)
-    return string.format("%.1f%%", n)
+    return TT.Theme.Fmt("%.1f%%", n)
 end
 
 ------------------------------------------------------------------------------
@@ -718,8 +718,8 @@ local linesUsed, barsUsed = 0, 0
 
 local function Short(n)
     n = n or 0
-    if n >= 1000000 then return string.format("%.2fm", n / 1000000) end
-    if n >= 1000 then return string.format("%.1fk", n / 1000) end
+    if n >= 1000000 then return TT.Theme.Fmt("%.2fm", n / 1000000) end
+    if n >= 1000 then return TT.Theme.Fmt("%.1fk", n / 1000) end
     return tostring(zo_round(n))
 end
 
@@ -996,28 +996,28 @@ local function DrawDetails(dd)
             Heads(GetString(FURYSTANKTOOLS_DROPPED_AT), GetString(FURYSTANKTOOLS_DOWN_FOR), nil)
             for _, drop in ipairs(drops) do
                 downTotal = downTotal + drop.len
-                local long = drop.open and string.format(GetString(FURYSTANKTOOLS_S_NEVER_BACK), drop.len) or string.format(GetString(FURYSTANKTOOLS_S), drop.len)
+                local long = drop.open and TT.Theme.Fmt(GetString(FURYSTANKTOOLS_S_NEVER_BACK), drop.len) or TT.Theme.Fmt(GetString(FURYSTANKTOOLS_S), drop.len)
                 Row(drop.name, { Clock(drop.at), T.TEXT }, { long, drop.len >= 2 and T.BAD or T.WARN })
             end
-            Note(string.format(GetString(#drops == 1 and FURYSTANKTOOLS_N1_DROP_S_DOWN_IN_ALL or FURYSTANKTOOLS_N_DROPS_S_DOWN_IN_ALL), #drops, downTotal))
+            Note(TT.Theme.Fmt(GetString(#drops == 1 and FURYSTANKTOOLS_N1_DROP_S_DOWN_IN_ALL or FURYSTANKTOOLS_N_DROPS_S_DOWN_IN_ALL), #drops, downTotal))
         end
     end
 
     Sub(GetString(FURYSTANKTOOLS_TAUNTS_AND_SKILLS), GetString(FURYSTANKTOOLS_HOW_OFTEN_YOU_TAUNTED_THE_SKILLS))
     local perMinute = dd.taunts / (seconds / 60)
-    Row(GetString(FURYSTANKTOOLS_TAUNTS_2), { tostring(dd.taunts), T.TEXT }, { string.format(GetString(FURYSTANKTOOLS_A_MINUTE), perMinute), T.TEXT },
-        { dd.taunts > 1 and string.format(GetString(FURYSTANKTOOLS_EVERY_S), seconds / dd.taunts) or "-", T.SUB },
+    Row(GetString(FURYSTANKTOOLS_TAUNTS_2), { tostring(dd.taunts), T.TEXT }, { TT.Theme.Fmt(GetString(FURYSTANKTOOLS_A_MINUTE), perMinute), T.TEXT },
+        { dd.taunts > 1 and TT.Theme.Fmt(GetString(FURYSTANKTOOLS_EVERY_S), seconds / dd.taunts) or "-", T.SUB },
         GetString(FURYSTANKTOOLS_ALL_YOUR_TAUNTS_THIS_FIGHT_HOW))
     if #dd.casts > 0 then
         Heads(GetString(FURYSTANKTOOLS_CASTS), GetString(FURYSTANKTOOLS_A_MINUTE_2), nil)
         for _, entry in ipairs(dd.casts) do
-            Row(entry.name, { tostring(entry.n), T.TEXT }, { string.format("%.1f", entry.n / (seconds / 60)), T.SUB })
+            Row(entry.name, { tostring(entry.n), T.TEXT }, { TT.Theme.Fmt("%.1f", entry.n / (seconds / 60)), T.SUB })
         end
     end
 
     -- 1.0.51: stuns, break frees and synergies (saved fights from before 1.0.51 have none).
     if dd.cc ~= nil then
-        local function PerMinute(n) return { string.format("%.1f", n / (seconds / 60)), T.SUB } end
+        local function PerMinute(n) return { TT.Theme.Fmt("%.1f", n / (seconds / 60)), T.SUB } end
         Sub(GetString(FURYSTANKTOOLS_STUNS_AND_SYNERGIES), GetString(FURYSTANKTOOLS_HOW_OFTEN_YOU_WERE_STUNNED_OR))
         Heads(GetString(LIBFURY_W_COUNT), GetString(FURYSTANKTOOLS_A_MINUTE_2), nil)
         Row(GetString(FURYSTANKTOOLS_STUNNED_OR_KNOCKED_DOWN), { tostring(dd.cc), T.TEXT }, PerMinute(dd.cc), nil,

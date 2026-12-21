@@ -211,7 +211,7 @@ end
 
 local function Seconds(left)
     if left >= 10 then return string.format("%d", zo_round(left)) end
-    return string.format("%.1f", left)
+    return TT.Theme.Fmt("%.1f", left)
 end
 
 -- Counted debuffs: Major/Minor, Crusher, and your worn sets' names.

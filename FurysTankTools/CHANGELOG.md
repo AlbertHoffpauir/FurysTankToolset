@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.13
+- Decimals use the decimal mark of your game language (12.5 in English, 12,5 in German).
+
 ## 2026.12.21.12
 - Timers box: the parts are now headed Enemy debuffs and Set timers, the names every Fury role toolset uses. While this box shows them, the other role toolsets' boxes of the same name stay away.
 - While the combat warning is on, Healer Toolset's warning for a heavy hit on you stays quiet, so you get one warning.

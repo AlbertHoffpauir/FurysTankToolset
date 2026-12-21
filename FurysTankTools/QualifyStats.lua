@@ -336,11 +336,11 @@ local ROW = 21
 local win, pool, used = nil, {}, 0
 local function Num(n) return ZO_CommaDelimitNumber(math.floor((n or 0) + 0.5)) end
 local function Short(n)
-    if n >= 1000000 then return string.format("%.1fM", n / 1000000) end
+    if n >= 1000000 then return TT.Theme.Fmt("%.1fM", n / 1000000) end
     if n >= 10000 then return string.format("%dk", math.floor(n / 1000 + 0.5)) end
     return Num(n)
 end
-local function Pct(p) return string.format("%.1f%%", (p or 0) * 100) end
+local function Pct(p) return TT.Theme.Fmt("%.1f%%", (p or 0) * 100) end
 local function Pct0(p) return string.format("%d%%", math.floor((p or 0) + 0.5)) end
 
 local function Text(x, y, w, text, color, align, font)
@@ -423,13 +423,13 @@ local function DrawHeld(card, s, x, y)
     y = Head(x, y, COLW, GetString(FURYSTANKTOOLS_HELD_THE_BOSS), GetString(FURYSTANKTOOLS_TOTAL_PER_SECOND))
     local secs = s.seconds
     -- 2026.12.10.02 (Albert): the card's taunt uptime here too
-    local taunt = (card.permille or 0) >= 1000 and "100%" or string.format("%.1f%%", (card.permille or 0) / 10)
+    local taunt = (card.permille or 0) >= 1000 and "100%" or TT.Theme.Fmt("%.1f%%", (card.permille or 0) / 10)
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_TAUNT_UP), { taunt, "" }, { 80, 80 })
     -- 2026.12.10.03 (Albert): all the taunt lines together here: uptime per taunt skill, then casts
     for _, t in ipairs(s.taunt) do
         y = Row(x, y, COLW, "  " .. t.name, { Pct(t.pct), "" }, { 80, 80 }, T.SUB)
     end
-    y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_TAUNTS_CAST), { tostring(s.taunts), s.taunts > 0 and string.format(GetString(FURYSTANKTOOLS_EVERY_S), secs / s.taunts) or "-" }, { 80, 100 })
+    y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_TAUNTS_CAST), { tostring(s.taunts), s.taunts > 0 and TT.Theme.Fmt(GetString(FURYSTANKTOOLS_EVERY_S), secs / s.taunts) or "-" }, { 80, 100 })
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_DAMAGE_TAKEN), { Short(s.damage), Num(s.damage / secs) }, { 80, 80 })
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_HITS_BLOCKED), { s.hits > 0 and Pct(s.blocked / s.hits) or "-", string.format("%d of %d", s.blocked, s.hits) }, { 80, 80 })
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_HEALING_IN), { Short(s.heal), Num(s.heal / secs) }, { 80, 80 })
@@ -443,7 +443,7 @@ local function DrawHeld(card, s, x, y)
     y = Head(x, y + 10, COLW, GetString(LIBFURY_W_RESOURCES), GetString(FURYSTANKTOOLS_GAINED_SPENT_PER_SECOND))
     local names = { [POWERTYPE_STAMINA] = GetString(SI_ATTRIBUTES3), [POWERTYPE_MAGICKA] = GetString(SI_ATTRIBUTES2), [POWERTYPE_ULTIMATE] = GetString(SI_COMBATMECHANICFLAGS8) }
     for _, p in ipairs(s.power) do
-        local fmt = p.kind == POWERTYPE_ULTIMATE and function(v) return string.format("%.1f", v) end or Num
+        local fmt = p.kind == POWERTYPE_ULTIMATE and function(v) return TT.Theme.Fmt("%.1f", v) end or Num
         y = Row(x, y, COLW, names[p.kind], { fmt(p.gained), fmt(p.spent) }, { 80, 80 })
     end
     return y
@@ -617,7 +617,7 @@ end
 
 local function TauntText(card)
     local p = card.permille or 0
-    return p >= 1000 and "100%" or string.format("%.1f%%", p / 10)
+    return p >= 1000 and "100%" or TT.Theme.Fmt("%.1f%%", p / 10)
 end
 
 local function Post(card, keepEffects, withStars)

@@ -134,8 +134,8 @@ local PHYSICAL = {
 local outSince = 0         -- when combat last ended (0: in combat or never)
 
 local function Short(n)
-    if n >= 1000000 then return string.format("%.2fm", n / 1000000) end
-    if n >= 1000 then return string.format("%.1fk", n / 1000) end
+    if n >= 1000000 then return TT.Theme.Fmt("%.2fm", n / 1000000) end
+    if n >= 1000 then return TT.Theme.Fmt("%.1fk", n / 1000) end
     return tostring(zo_round(n))
 end
 

@@ -1006,7 +1006,7 @@ end
 
 local function TauntText(permille)
     if permille >= 1000 then return "100%" end
-    return string.format("%.1f%%", permille / 10)
+    return TT.Theme.Fmt("%.1f%%", permille / 10)
 end
 
 local function Who(card)

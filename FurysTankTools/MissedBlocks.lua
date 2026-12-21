@@ -25,7 +25,7 @@ local listening = false
 local debugOn = false
 
 local function Short(n)
-    if n >= 1000 then return string.format("%.1fk", n / 1000) end
+    if n >= 1000 then return TT.Theme.Fmt("%.1fk", n / 1000) end
     return tostring(zo_round(n))
 end
 TT.ShortNumber = Short
