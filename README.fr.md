@@ -23,7 +23,7 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut quatre petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), par Scootworks et Baertram. Elle donne le nom de votre nourriture sur la page 2 de la Carte de qualification.
 
@@ -269,6 +269,8 @@ Seuls les effets que vous mettez en place comptent : les malus sur le boss, et l
 **Gardez vos meilleures cartes.** Vos 10 cartes les plus récentes sont gardées d'office. Cliquez sur **Garder cette carte** pour en garder jusqu'à 5 de plus pour de bon : les nouvelles réussites ne les chassent jamais. **Mes cartes** (ou `/ftank cards`) les liste. Cliquez sur l'une d'elles pour l'ouvrir.
 
 **Vérifier une carte.** Toute personne qui a Tank Toolset peut taper `/ftank verify CODE @account`. Le code détecte une carte modifiée. Le registre des rencontres de ce combat est la vraie preuve.
+
+**Vos cartes dans chaque rôle.** Si une autre boîte à outils de rôle de Fury est installée, l'onglet Test liste la carte la plus récente de chaque rôle avec son niveau, sa date et sa commande de vérification.
 
 ## Tous les personnages ou un seul
 

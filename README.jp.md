@@ -23,7 +23,7 @@
 小さなライブラリが4つ必要です。無料で、これがないとアドオンは読み込まれません。Minion でそれぞれを検索してインストールしてください。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（バージョン43以降）。設定ページを作ります。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.16以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.17以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6以降）、作者 votan、Sharlikran、Dack。LibFury が必要とします。
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)、作者 Scootworks、Baertram。資格カードの2ページ目で食べ物の名前を表示します。
 
@@ -269,6 +269,8 @@ Esc を押して **設定** をクリックし、**アドオン** をクリッ�
 **良いカードを残す。** 新しい順に10枚のカードは自動で残ります。**このカードを保管** をクリックすると、さらに最大5枚をずっと残せます。新しく合格しても押し出されません。**マイカード**（または `/ftank cards`）で一覧が出ます。クリックで開きます。
 
 **カードを確認する。** Tank Toolset を持っている人なら誰でも `/ftank verify CODE @account` と入力できます。コードで編集されたカードを見抜けます。本当の証明になるのは、その戦闘のエンカウンターログです。
+
+**すべてのロールのカード。** Fury のロール用ツールセットがほかにも入っていると、「テスト」タブに各ロールの最新カードが、レベル、日付、確認コマンドとともに表示されます。
 
 ## 全キャラクター共通か、1人だけか
 

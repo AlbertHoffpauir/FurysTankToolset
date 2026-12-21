@@ -23,7 +23,7 @@
 你需要四个小型库。它们是免费的，没有它们插件无法加载。请在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。它用来生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.16 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.17 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新），作者 votan、Sharlikran 和 Dack。LibFury 需要它。
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)，作者 Scootworks 和 Baertram。它在资格卡第 2 页上显示你的食物名称。
 
@@ -269,6 +269,8 @@
 **留存你最好的资格卡。** 你最新的 10 张卡会自动保留。点击 **留存此卡** 可以再永久留存最多 5 张：新的通过记录不会把它们挤掉。**我的资格卡**（或 `/ftank cards`）会列出它们。点击其中一张即可打开。
 
 **核验资格卡。** 任何装有 Tank Toolset 的人都可以输入 `/ftank verify CODE @account`。这个代码能发现被修改过的卡。那场战斗的战斗日志才是真正的证据。
+
+**你在各职责的卡。** 如果还安装了另一个 Fury 职责工具集，“测试”标签页会列出每个职责的最新卡片，附带等级、日期和验证命令。
 
 ## 所有角色还是单个角色
 
