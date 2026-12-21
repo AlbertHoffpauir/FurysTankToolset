@@ -1673,6 +1673,25 @@ local function Setup()
     end, GetString(FURYSTANKTOOLS_DELETES_THE_FIGHT_SHOWN_HERE_ASKS))
 end
 
+-- 2026.12.21.04 (ESO Profiler: the page's first open took about 0.3 s, most of it making its
+-- labels): the window and about 170 labels are made ahead of time, a few at a time, once you
+-- stand idle after login (LibFury.Prebuild). They stay hidden until the page is drawn.
+local PREWARM_LABELS = 170
+local function PrewarmLabels(count)
+    for _ = 1, count do
+        if #labels >= PREWARM_LABELS then return end
+        local saved = used
+        used = #labels
+        local label, state = Label()
+        used = saved
+        state.hidden = true
+        label:SetHidden(true)
+    end
+end
+local prebuild = { Setup }
+for _ = 1, PREWARM_LABELS / 30 + 1 do prebuild[#prebuild + 1] = function() PrewarmLabels(30) end end
+LibFury.Prebuild(prebuild)
+
 local function IsOpen()
     return win and (pinShown or SCENE_MANAGER:IsShowing(PAGE_SCENE))
 end
