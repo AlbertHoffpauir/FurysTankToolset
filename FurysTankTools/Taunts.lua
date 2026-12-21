@@ -584,10 +584,10 @@ local function RowControls(index)
     row.fill = T.Rect(prefix .. "Fill", box, T.SELECT, DL_BACKGROUND, 3)
     row.fill:SetHeight(BAR_H)
     row.name = WINDOW_MANAGER:CreateControl(prefix .. "Name", box, CT_LABEL)
-    row.name:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|16|soft-shadow-thin"))
+    row.name:SetFont(TT.Theme.Font(LibFury.FONT_16))
     row.name:SetDrawLayer(DL_TEXT)
     row.info = WINDOW_MANAGER:CreateControl(prefix .. "Info", box, CT_LABEL)
-    row.info:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|18|soft-shadow-thick"))
+    row.info:SetFont(TT.Theme.Font(LibFury.FONT_18_THICK))
     row.info:SetHorizontalAlignment(TEXT_ALIGN_RIGHT)
     row.info:SetDrawLayer(DL_TEXT)
     local y = PAD + 22 + (index - 1) * ROW_H
@@ -735,27 +735,27 @@ end
 -- the game's own; the list keeps only the ones this game version has.
 ------------------------------------------------------------------------------
 local SOUND_CHOICES = {
-    { "DUEL_BOUNDARY_WARNING",      GetString(FURYSTANKTOOLS_DUEL_BOUNDARY_WARNING) },
-    { "GENERAL_ALERT_ERROR",        GetString(FURYSTANKTOOLS_ERROR_ALERT) },
-    { "ABILITY_ULTIMATE_READY",     GetString(FURYSTANKTOOLS_ULTIMATE_READY) },
-    { "DUEL_START",                 GetString(FURYSTANKTOOLS_DUEL_START) },
-    { "NEW_NOTIFICATION",           GetString(FURYSTANKTOOLS_NEW_NOTIFICATION) },
-    { "NEW_MAIL",                   GetString(FURYSTANKTOOLS_NEW_MAIL) },
-    { "CHAMPION_POINTS_COMMITTED",  GetString(FURYSTANKTOOLS_CHAMPION_POINTS_COMMITTED) },
-    { "LEVEL_UP",                   GetString(FURYSTANKTOOLS_LEVEL_UP) },
-    { "QUEST_COMPLETED",            GetString(FURYSTANKTOOLS_QUEST_COMPLETED) },
-    { "QUEST_ABANDONED",            GetString(FURYSTANKTOOLS_QUEST_ABANDONED) },
-    { "ACHIEVEMENT_AWARDED",        GetString(FURYSTANKTOOLS_ACHIEVEMENT) },
-    { "BOOK_ACQUIRED",              GetString(FURYSTANKTOOLS_BOOK_FOUND) },
-    { "SKILL_GAINED",               GetString(FURYSTANKTOOLS_SKILL_GAINED) },
-    { "LOCKPICKING_BREAK",          GetString(FURYSTANKTOOLS_LOCKPICK_BREAKS) },
-    { "LOCKPICKING_SUCCESS",        GetString(FURYSTANKTOOLS_LOCKPICK_OPENS) },
-    { "JUSTICE_STATE_CHANGED",      GetString(FURYSTANKTOOLS_BOUNTY) },
-    { "ENLIGHTENED_STATE_GAINED",   GetString(FURYSTANKTOOLS_ENLIGHTENED) },
-    { "RAID_TRIAL_COUNTER_UPDATE",  GetString(FURYSTANKTOOLS_TRIAL_SCORE) },
-    { "BATTLEGROUND_COUNTDOWN_FINISH", GetString(FURYSTANKTOOLS_BATTLEGROUND_COUNTDOWN) },
-    { "COUNTDOWN_TICK",             GetString(FURYSTANKTOOLS_COUNTDOWN_TICK) },
-    { "DEFAULT_CLICK",              GetString(FURYSTANKTOOLS_CLICK) },
+    { "DUEL_BOUNDARY_WARNING",      GetString(LIBFURY_W_DUEL_BOUNDARY_WARNING) },
+    { "GENERAL_ALERT_ERROR",        GetString(LIBFURY_W_ERROR_ALERT) },
+    { "ABILITY_ULTIMATE_READY",     GetString(LIBFURY_W_ULTIMATE_READY) },
+    { "DUEL_START",                 GetString(LIBFURY_W_DUEL_START) },
+    { "NEW_NOTIFICATION",           GetString(LIBFURY_W_NEW_NOTIFICATION) },
+    { "NEW_MAIL",                   GetString(LIBFURY_W_NEW_MAIL) },
+    { "CHAMPION_POINTS_COMMITTED",  GetString(LIBFURY_W_CHAMPION_POINTS_COMMITTED) },
+    { "LEVEL_UP",                   GetString(LIBFURY_W_LEVEL_UP) },
+    { "QUEST_COMPLETED",            GetString(LIBFURY_W_QUEST_COMPLETED) },
+    { "QUEST_ABANDONED",            GetString(LIBFURY_W_QUEST_ABANDONED) },
+    { "ACHIEVEMENT_AWARDED",        GetString(LIBFURY_W_ACHIEVEMENT) },
+    { "BOOK_ACQUIRED",              GetString(LIBFURY_W_BOOK_FOUND) },
+    { "SKILL_GAINED",               GetString(LIBFURY_W_SKILL_GAINED) },
+    { "LOCKPICKING_BREAK",          GetString(LIBFURY_W_LOCKPICK_BREAKS) },
+    { "LOCKPICKING_SUCCESS",        GetString(LIBFURY_W_LOCKPICK_OPENS) },
+    { "JUSTICE_STATE_CHANGED",      GetString(LIBFURY_W_BOUNTY) },
+    { "ENLIGHTENED_STATE_GAINED",   GetString(LIBFURY_W_ENLIGHTENED) },
+    { "RAID_TRIAL_COUNTER_UPDATE",  GetString(LIBFURY_W_TRIAL_SCORE) },
+    { "BATTLEGROUND_COUNTDOWN_FINISH", GetString(LIBFURY_W_BATTLEGROUND_COUNTDOWN) },
+    { "COUNTDOWN_TICK",             GetString(LIBFURY_W_COUNTDOWN_TICK) },
+    { "DEFAULT_CLICK",              GetString(LIBFURY_W_CLICK) },
 }
 TT.DEFAULT_TAUNT_SOUND = "DUEL_BOUNDARY_WARNING"
 

@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.21.02"
+TT.version = "2026.12.21.03"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -322,7 +322,7 @@ end
 -- a fight. Clicking it puts the meter and the Battle Box away until the next fight.
 function TT.AddCloseX(box, name)
     local x = WINDOW_MANAGER:CreateControl(name, box, CT_LABEL)
-    x:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|16|soft-shadow-thin"))
+    x:SetFont(TT.Theme.Font(LibFury.FONT_16))
     x:SetText("X")
     x:SetColor(TT.Theme.VIOLET:UnpackRGBA())
     x:SetAnchor(BOTTOMRIGHT, box, TOPRIGHT, -2, -1)
@@ -456,7 +456,7 @@ function TT.ShowStart()
         local video = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual("FurysTankTools_StartHereVideo", win, "ZO_DefaultButton"))
         video:SetDimensions(170, 28)
         video:SetAnchor(LEFT, win:GetNamedChild("Title"), RIGHT, T.StartOffset(win), 0)
-        video:SetText(GetString(FURYSTANKTOOLS_VIDEO_TUTORIAL))
+        video:SetText(GetString(LIBFURY_W_VIDEO_TUTORIAL))
         video:SetHandler("OnClicked", function() RequestOpenUnsafeURL(VIDEO_URL) end)
         T.Tip(video, GetString(FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE))
         -- The other Fury addons, one click each, in the title bar (LibFury).
@@ -480,7 +480,7 @@ end
 -- Slash commands
 ------------------------------------------------------------------------------
 local function Help()
-    Say(string.format(GetString(FURYSTANKTOOLS_TITLE_VERSION_COMMANDS), TT.title, TT.version))
+    Say(string.format(GetString(LIBFURY_W_N_VN_COMMANDS_2), TT.title, TT.version))
     Say(GetString(FURYSTANKTOOLS_FTANK_OPEN_OR_CLOSE_THE_TANK))
     Say(GetString(FURYSTANKTOOLS_FTANK_START_THE_START_HERE_GUIDE))
     Say(GetString(FURYSTANKTOOLS_FTANK_GUIDE_OPEN_OR_CLOSE_THE))

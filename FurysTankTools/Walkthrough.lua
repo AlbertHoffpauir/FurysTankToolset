@@ -50,7 +50,7 @@ local function StepWelcome()
             GetString(FURYSTANKTOOLS_SOME_SWITCHES_SAY_SUGGESTED_THOSE_MAKE),
             GetString(FURYSTANKTOOLS_ONE_THING_WORKS_RIGHT_AWAY_WITH),
             GetString(FURYSTANKTOOLS_WANT_A_KEY_FOR_IT_PRESS),
-            GetString(FURYSTANKTOOLS_CLICK_NEXT_TO_START),
+            GetString(LIBFURY_W_CLICK_NEXT_TO_START),
         }) }
 end
 
@@ -84,8 +84,8 @@ local function StepSound()
         intro = GetString(FURYSTANKTOOLS_A_SOUND_CAN_PLAY_WHEN_ONE),
         controls = {
             S("tauntSoundOn", true),
-            { type = "dropdown", name = GetString(FURYSTANKTOOLS_SOUND),
-              tooltip = GetString(FURYSTANKTOOLS_WHICH_GAME_SOUND_PLAYS_PICKING_ONE),
+            { type = "dropdown", name = GetString(LIBFURY_W_SOUND),
+              tooltip = GetString(LIBFURY_W_WHICH_GAME_SOUND_PLAYS_PICKING_ONE),
               choices = soundNames, choicesValues = soundKeys,
               getFunc = function() return TT.SV().tauntSound end,
               setFunc = function(value)
@@ -94,7 +94,7 @@ local function StepSound()
               end,
               disabled = function() return not TT.SV().tauntSoundOn end },
             { type = "button", name = GetString(FURYSTANKTOOLS_PLAY_SOUND), width = "half",
-              tooltip = GetString(FURYSTANKTOOLS_PLAYS_THE_CHOSEN_SOUND_ONCE_SO),
+              tooltip = GetString(LIBFURY_W_PLAYS_THE_CHOSEN_SOUND_ONCE_SO),
               func = function() TT.PlayTauntSound() end },
             { type = "description", text = GetString(FURYSTANKTOOLS_TOO_QUIET_THE_SOUND_USES_THE) },
         } }
@@ -137,7 +137,7 @@ local function StepWarning()
                 return GetString(FURYSTANKTOOLS_THE_GAME_S_OWN_COMBAT_TIPS_2)
               end },
             S("warnOn"),
-            { type = "button", name = GetString(FURYSTANKTOOLS_TEST), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_TEST), width = "half",
               tooltip = GetString(FURYSTANKTOOLS_PUTS_THIS_GUIDE_AWAY_FOR_A),
               func = function()
                   walk:Hide()
@@ -159,7 +159,7 @@ local function StepMove()
               end },
         }, Lines({
             GetString(FURYSTANKTOOLS_N1_DRAG_EACH_PIECE_WITH_THE),
-            GetString(FURYSTANKTOOLS_N2_WHEN_YOU_ARE_HAPPY_CLICK),
+            GetString(LIBFURY_W_2_WHEN_YOU_ARE_HAPPY_CLICK),
             GetString(FURYSTANKTOOLS_N3_EVERYTHING_LOCKS_IN_PLACE_AND),
             GetString(FURYSTANKTOOLS_MADE_A_MESS_TANK_TOOLSET_SETTINGS),
         })) }
@@ -243,13 +243,13 @@ local function StepDone()
             { type = "button", name = GetString(FURYSTANKTOOLS_OPEN_THE_TANK_PAGE), width = "half",
               tooltip = GetString(FURYSTANKTOOLS_OPENS_THE_TANK_PAGE_ALSO_FTANK),
               func = function() walk:Hide() TT.ShowPage() end },
-            { type = "button", name = GetString(FURYSTANKTOOLS_OPEN_SETTINGS), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_OPEN_SETTINGS), width = "half",
               tooltip = GetString(FURYSTANKTOOLS_OPENS_TANK_TOOLSET_SETTINGS_WHERE_EVERY),
               func = function() walk:Hide() TT.OpenSettings() end },
             { type = "button", name = GetString(FURYSTANKTOOLS_WHAT_EACH_FEATURE_DOES), width = "half",
               tooltip = GetString(FURYSTANKTOOLS_ONE_PAGE_THAT_EXPLAINS_EACH_FEATURE),
               func = function() walk:Hide() TT.ShowStart() end },
-            { type = "button", name = GetString(FURYSTANKTOOLS_VIDEO_TUTORIAL), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_VIDEO_TUTORIAL), width = "half",
               tooltip = GetString(FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE),
               func = function() RequestOpenUnsafeURL(TT.videoUrl) end },
             { type = "description", text = GetString(FURYSTANKTOOLS_TYPE_FTANK_HELP_TO_SEE_EVERY) },

@@ -90,7 +90,7 @@ local function ReadBars()
     local bars = {}
     for index, bar in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
         local list = {}
-        for slot = 3, 8 do list[#list + 1] = SkillName(slot, bar) or "-" end
+        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do list[#list + 1] = SkillName(slot, bar) or "-" end
         bars[index] = list
     end
     return bars
@@ -359,7 +359,7 @@ local function Text(x, y, w, text, color, align, font)
         label:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
         pool[used] = label
     end
-    label:SetFont(TT.Theme.Font(font or "$(ANTIQUE_FONT)|16|soft-shadow-thin"))
+    label:SetFont(TT.Theme.Font(font or LibFury.FONT_16))
     label:SetColor((color or T.TEXT):UnpackRGBA())
     label:SetHorizontalAlignment(align or TEXT_ALIGN_LEFT)
     label:SetDimensions(w, ROW)
@@ -372,7 +372,7 @@ end
 
 local function Head(x, y, w, text, note)
     Text(x, y, w, text, T.BLUE, TEXT_ALIGN_LEFT, T.FONT_HEADER)
-    if note then Text(x, y + 3, w, note, T.SUB, TEXT_ALIGN_RIGHT, "$(ANTIQUE_FONT)|14|soft-shadow-thin") end
+    if note then Text(x, y + 3, w, note, T.SUB, TEXT_ALIGN_RIGHT, LibFury.FONT_14) end
     return y + 28
 end
 
@@ -412,11 +412,11 @@ local function Build()
     win.tab2:SetAnchor(LEFT, win.tab1, RIGHT, 8, 0)
     win.tab2:SetEnabled(false)
     win.title = WINDOW_MANAGER:CreateControl(NAME .. "Title", win, CT_LABEL)
-    win.title:SetFont(TT.Theme.Font("$(ANTIQUE_FONT)|30|soft-shadow-thick"))
+    win.title:SetFont(TT.Theme.Font(LibFury.FONT_30_THICK))
     win.title:SetColor(T.TEXT:UnpackRGBA())
     win.title:SetAnchor(TOP, win, TOP, 0, 22)
     win.title:SetText(GetString(FURYSTANKTOOLS_TANK_STATS))
-    win.copy = T.Button(NAME .. "Copy", win, GetString(FURYSTANKTOOLS_COPY_FOR_DISCORD), function() Q.CopyDiscord(win.card) end,
+    win.copy = T.Button(NAME .. "Copy", win, GetString(LIBFURY_W_COPY_FOR_DISCORD), function() Q.CopyDiscord(win.card) end,
         GetString(FURYSTANKTOOLS_OPENS_ONE_DISCORD_POST_THAT_SUMS_2), "main")
     win.copy:SetDimensions(170, 30)
     win.copy:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -180, -24)
@@ -447,7 +447,7 @@ local function DrawHeld(card, s, x, y)
     end
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_STUNNED), { tostring(s.stuns) }, { 80 })
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_DEATHS_2), { "0" }, { 80 })
-    y = Head(x, y + 10, COLW, GetString(FURYSTANKTOOLS_RESOURCES), GetString(FURYSTANKTOOLS_GAINED_SPENT_PER_SECOND))
+    y = Head(x, y + 10, COLW, GetString(LIBFURY_W_RESOURCES), GetString(FURYSTANKTOOLS_GAINED_SPENT_PER_SECOND))
     local names = { [POWERTYPE_STAMINA] = GetString(SI_ATTRIBUTES3), [POWERTYPE_MAGICKA] = GetString(SI_ATTRIBUTES2), [POWERTYPE_ULTIMATE] = GetString(SI_COMBATMECHANICFLAGS8) }
     for _, p in ipairs(s.power) do
         local fmt = p.kind == POWERTYPE_ULTIMATE and function(v) return string.format("%.1f", v) end or Num
@@ -472,14 +472,14 @@ local function DrawDefense(s, x, y)
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_BLOCK_COST), { Num(a.blockCost), Num(m.blockCost) }, { 95, 75 })
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_HEALTH_RECOVERY), { Num(a.regen), Num(m.regen) }, { 95, 75 })
     y = Row(x, y, COLW, GetString(FURYSTANKTOOLS_HIT_STOPPED), { Pct0(a.mitigation), Pct0(m.mitigation) }, { 95, 75 })
-    Text(x, y + 2, COLW, GetString(FURYSTANKTOOLS_CAP_AT_THE_50_RESIST_CAP), T.MUTED, TEXT_ALIGN_LEFT, "$(ANTIQUE_FONT)|14|soft-shadow-thin")
+    Text(x, y + 2, COLW, GetString(FURYSTANKTOOLS_CAP_AT_THE_50_RESIST_CAP), T.MUTED, TEXT_ALIGN_LEFT, LibFury.FONT_14)
     return y + ROW
 end
 
 local function DrawSetup(s, x, y)
     y = Head(x, y + 10, COLW, GetString(FURYSTANKTOOLS_SETUP))
     local u = s.setup
-    y = Row(x, y, COLW, u.class .. ", " .. u.race, { string.format(GetString(FURYSTANKTOOLS_CP_VALUE), Num(u.cp)) }, { 90 })
+    y = Row(x, y, COLW, u.class .. ", " .. u.race, { string.format(GetString(LIBFURY_W_CP_N), Num(u.cp)) }, { 90 })
     y = Row(x, y, COLW, GetString(SI_STATS_ATTRIBUTES), { string.format(GetString(FURYSTANKTOOLS_HEALTH_MAGICKA_STAMINA), u.health, u.magicka, u.stamina) }, { 230 })
     y = Row(x, y, COLW, GetString(SI_STATS_MUNDUS_TITLE), { u.mundus }, { 230 })
     y = Row(x, y, COLW, GetString(SI_ITEMTYPE4), { u.food }, { 230 })
@@ -503,7 +503,7 @@ local function DrawKept(card, s, x, y)
         y = Row(x, y, COLW, e.name .. (e.isSet and " *" or ""), { Pct(e.pct) }, { 70 }, KeptColor(e.pct))
     end
     if anySet then
-        Text(x, y + 2, COLW, GetString(FURYSTANKTOOLS_JUDGED_AGAINST_THE_MOST_ITS_SET), T.MUTED, TEXT_ALIGN_LEFT, "$(ANTIQUE_FONT)|14|soft-shadow-thin")
+        Text(x, y + 2, COLW, GetString(FURYSTANKTOOLS_JUDGED_AGAINST_THE_MOST_ITS_SET), T.MUTED, TEXT_ALIGN_LEFT, LibFury.FONT_14)
         y = y + ROW
     end
     return y
@@ -511,7 +511,7 @@ end
 
 local function DrawSkills(s, x, y, w)
     local half = (w - 30) / 2
-    for index, label in ipairs({ GetString(FURYSTANKTOOLS_FRONT_BAR), GetString(FURYSTANKTOOLS_BACK_BAR) }) do
+    for index, label in ipairs({ GetString(FURYSTANKTOOLS_FRONT_BAR), GetString(LIBFURY_W_BACK_BAR) }) do
         local bar = s.bars[index]
         local bx = x + (index - 1) * (half + 30)
         local by = Head(bx, y, half, label, string.format(GetString(FURYSTANKTOOLS_PCT_OF_THE_TIME_CASTS), Pct0(bar.share * 100)))
@@ -524,8 +524,8 @@ local function DrawSkills(s, x, y, w)
 end
 
 local function DrawGear(s, x, y, w)
-    y = Head(x, y + 10, w, GetString(FURYSTANKTOOLS_GEAR))
-    local small = "$(ANTIQUE_FONT)|15|soft-shadow-thin"
+    y = Head(x, y + 10, w, GetString(LIBFURY_W_GEAR))
+    local small = LibFury.FONT_15
     local cols = { { 0, 190 }, { 195, 170 }, { 370, 70 }, { 445, 80 }, { 530, w - 530 } }
     for i, head in ipairs({ GetString(FURYSTANKTOOLS_SLOT), GetString(FURYSTANKTOOLS_SET), GetString(FURYSTANKTOOLS_WEIGHT), GetString(SI_SMITHING_HEADER_TRAIT), GetString(FURYSTANKTOOLS_ENCHANT) }) do
         Text(x + cols[i][1], y, cols[i][2], head, T.SUB, TEXT_ALIGN_LEFT, small)
@@ -556,7 +556,7 @@ local function DrawGear(s, x, y, w)
 end
 
 local function DrawStars(s, x, y)
-    y = Head(x, y, COLW, GetString(FURYSTANKTOOLS_CHAMPION_STARS), GetString(FURYSTANKTOOLS_SLOTTED_2))
+    y = Head(x, y, COLW, GetString(LIBFURY_W_CHAMPION_STARS), GetString(FURYSTANKTOOLS_SLOTTED_2))
     for _, tree in ipairs(s.stars) do
         Text(x, y, COLW, tree.name, T.VIOLET)
         y = y + ROW
@@ -718,6 +718,6 @@ end
 function Q.CopyDiscord(card)
     if not card then return end
     T = TT.Theme
-    Q.ShowText(GetString(FURYSTANKTOOLS_COPY_FOR_DISCORD), GetString(FURYSTANKTOOLS_PRESS_CTRL_C_THEN_PASTE_IT),
+    Q.ShowText(GetString(LIBFURY_W_COPY_FOR_DISCORD), GetString(FURYSTANKTOOLS_PRESS_CTRL_C_THEN_PASTE_IT),
         Q.DiscordPost(card), true)
 end

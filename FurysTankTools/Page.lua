@@ -341,7 +341,7 @@ local function Cell(col, text, font, color, align, tip, oneLine)
             measureLabel:SetHidden(true)
         end
         measureLabel:SetFont(TT.Theme.Font(font))
-        if measureLabel:GetStringWidth(text) > col[2] then font = "$(ANTIQUE_FONT)|16|soft-shadow-thick" end
+        if measureLabel:GetStringWidth(text) > col[2] then font = LibFury.FONT_16_THICK end
     end
     if state.font ~= font then
         state.font = font
@@ -391,7 +391,7 @@ end
 
 local function Note(text)
     local T = TT.Theme
-    local label = Cell({ 0, WIDTH }, text, "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED)
+    local label = Cell({ 0, WIDTH }, text, LibFury.FONT_16, T.MUTED)
     y = y + math.max(label:GetTextHeight(), 18) + 4
 end
 
@@ -399,9 +399,9 @@ end
 local function Row(name, v1, v2, v3, tip)
     local T = TT.Theme
     Cell(COL_NAME, name, T.FONT_BODY, T.SUB, nil, tip, true)
-    if v1 then Cell(COL_1, v1[1], "$(ANTIQUE_FONT)|18|soft-shadow-thick", v1[2], TEXT_ALIGN_RIGHT, nil, true) end
-    if v2 then Cell(COL_2, v2[1], "$(ANTIQUE_FONT)|18|soft-shadow-thick", v2[2], TEXT_ALIGN_RIGHT, nil, true) end
-    if v3 then Cell(COL_3, v3[1], "$(ANTIQUE_FONT)|18|soft-shadow-thick", v3[2], TEXT_ALIGN_RIGHT, nil, true) end
+    if v1 then Cell(COL_1, v1[1], LibFury.FONT_18_THICK, v1[2], TEXT_ALIGN_RIGHT, nil, true) end
+    if v2 then Cell(COL_2, v2[1], LibFury.FONT_18_THICK, v2[2], TEXT_ALIGN_RIGHT, nil, true) end
+    if v3 then Cell(COL_3, v3[1], LibFury.FONT_18_THICK, v3[2], TEXT_ALIGN_RIGHT, nil, true) end
     y = y + LINE_H
 end
 
@@ -569,9 +569,9 @@ local function Grid(list, has, counts, total)
                 Cell({ x, 230 }, entry.name, T.FONT_BODY, up and T.TEXT or T.MUTED, nil, entry.tip, true)
                 if counts and total and total > 0 then
                     local fraction = (counts[entry.name] or 0) / total
-                    Cell({ x + 230, 110 }, string.format("%d%%", zo_round(fraction * 100)), "$(ANTIQUE_FONT)|18|soft-shadow-thick", UptimeColor(fraction), TEXT_ALIGN_RIGHT, nil, true)
+                    Cell({ x + 230, 110 }, string.format("%d%%", zo_round(fraction * 100)), LibFury.FONT_18_THICK, UptimeColor(fraction), TEXT_ALIGN_RIGHT, nil, true)
                 else
-                    Cell({ x + 230, 110 }, up and (GetString(FURYSTANKTOOLS_UP)) or "-", "$(ANTIQUE_FONT)|18|soft-shadow-thick", up and T.GOOD or T.MUTED, TEXT_ALIGN_RIGHT, nil, true)
+                    Cell({ x + 230, 110 }, up and (GetString(FURYSTANKTOOLS_UP)) or "-", LibFury.FONT_18_THICK, up and T.GOOD or T.MUTED, TEXT_ALIGN_RIGHT, nil, true)
                 end
             end
         end
@@ -970,7 +970,7 @@ local function DrawDetails(dd)
         end
     end
 
-    Sub(GetString(FURYSTANKTOOLS_RESOURCES), GetString(FURYSTANKTOOLS_STAMINA_AND_MAGICKA_YOU_SPENT_BLOCKS))
+    Sub(GetString(LIBFURY_W_RESOURCES), GetString(FURYSTANKTOOLS_STAMINA_AND_MAGICKA_YOU_SPENT_BLOCKS))
     Heads(GetString(FURYSTANKTOOLS_SPENT), GetString(FURYSTANKTOOLS_GOT_BACK), GetString(FURYSTANKTOOLS_PER_SECOND))
     for _, entry in ipairs({ { GetString(SI_ATTRIBUTES3), dd.stamina }, { GetString(SI_ATTRIBUTES2), dd.magicka } }) do
         local net = (entry[2].gained - entry[2].spent) / seconds
@@ -1011,7 +1011,7 @@ local function DrawDetails(dd)
     if dd.cc ~= nil then
         local function PerMinute(n) return { string.format("%.1f", n / (seconds / 60)), T.SUB } end
         Sub(GetString(FURYSTANKTOOLS_STUNS_AND_SYNERGIES), GetString(FURYSTANKTOOLS_HOW_OFTEN_YOU_WERE_STUNNED_OR))
-        Heads(GetString(FURYSTANKTOOLS_COUNT), GetString(FURYSTANKTOOLS_A_MINUTE_2), nil)
+        Heads(GetString(LIBFURY_W_COUNT), GetString(FURYSTANKTOOLS_A_MINUTE_2), nil)
         Row(GetString(FURYSTANKTOOLS_STUNNED_OR_KNOCKED_DOWN), { tostring(dd.cc), T.TEXT }, PerMinute(dd.cc), nil,
             GetString(FURYSTANKTOOLS_STUNS_KNOCKBACKS_AND_KNOCKDOWNS_FEARS_LEVITATES))
         Row(GetString(FURYSTANKTOOLS_BROKE_FREE), { tostring(dd.breaks), T.TEXT }, PerMinute(dd.breaks), nil,
@@ -1585,7 +1585,7 @@ local function Setup()
     T.Tip(saveButton, GetString(FURYSTANKTOOLS_SAVES_THE_NUMBERS_YOU_HAVE_NOW))
     clearButton = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Clear", child, "ZO_DefaultButton"))
     clearButton:SetDimensions(110, 28)
-    clearButton:SetText(GetString(FURYSTANKTOOLS_CLEAR))
+    clearButton:SetText(GetString(LIBFURY_W_CLEAR))
     clearButton:SetHandler("OnClicked", ClearCompare)
     T.Tip(clearButton, GetString(FURYSTANKTOOLS_FORGETS_THE_SAVED_NUMBERS))
 
@@ -1626,7 +1626,7 @@ local function Setup()
         if not entry or entry.kind ~= "saved" then return end
         ZO_Dialogs_ShowDialog(NAME_DIALOG, { snap = entry.snap })
     end, GetString(FURYSTANKTOOLS_GIVES_THIS_SAVED_FIGHT_A_NAME))
-    postButton = FightButton("Post", GetString(FURYSTANKTOOLS_POST), 90, function()
+    postButton = FightButton("Post", GetString(LIBFURY_W_POST), 90, function()
         local entry = FightList()[viewIndex]
         local snap = entry and entry.snap or Snapshot(GetFrameTimeMilliseconds())
         if not entry then

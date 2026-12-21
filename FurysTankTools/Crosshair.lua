@@ -20,7 +20,7 @@ local TICK = 200
 local UPDATE_NAME = "FurysTankTools_Crosshair"
 
 TT.CROSS_SHAPES = {
-    { key = "shield",  name = GetString(FURYSTANKTOOLS_TANK_SHIELD),  file = "EsoUI/Art/LFG/LFG_tank_up.dds" },
+    { key = "shield",  name = GetString(LIBFURY_W_TANK_SHIELD),  file = "EsoUI/Art/LFG/LFG_tank_up.dds" },
     { key = "warning", name = GetString(FURYSTANKTOOLS_WARNING_SIGN), file = "EsoUI/Art/Miscellaneous/ESO_Icon_Warning.dds" },
     { key = "square",  name = GetString(FURYSTANKTOOLS_PLAIN_SQUARE), file = nil },
 }
