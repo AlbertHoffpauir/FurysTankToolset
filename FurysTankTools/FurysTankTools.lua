@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.20.02"
+TT.version = "2026.12.21.01"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -137,6 +137,8 @@ local function DeepCopy(value)
     return copy
 end
 
+local sharedRaw   -- the real table behind `shared` (set when the settings load)
+
 -- A copy of every setting in `source` (places, switches, saved fights, everything).
 local function CopySettings(source)
     local copy = {}
@@ -168,7 +170,7 @@ function TT.SetPerCharacter(perChar)
             GetString(FURYSTANKTOOLS_SWITCH_AND_RELOAD),
             function()
                 shared.charSettings = shared.charSettings or {}
-                shared.charSettings[id] = CopySettings(shared)
+                shared.charSettings[id] = CopySettings(sharedRaw)
                 ReloadUI("ingame")
             end,
             RefreshSettingsPanel)
@@ -195,8 +197,11 @@ function TT.CopyToAllCharacters()
         GetString(FURYSTANKTOOLS_YOUR_CHARACTERS_THAT_USE_THE_SHARED),
         GetString(SI_UI_ERROR_COPY),
         function()
-            for key in pairs(shared) do
-                if not NOT_COPIED[key] and sv[key] == nil then shared[key] = nil end
+            local gone = {}
+            for key in pairs(sharedRaw) do
+                if not NOT_COPIED[key] and sv[key] == nil then gone[#gone + 1] = key end
+            end
+            for _, key in ipairs(gone) do shared[key] = nil
             end
             for key, value in pairs(CopySettings(sv)) do shared[key] = value end
             TT.Msg(GetString(FURYSTANKTOOLS_COPIED_YOUR_CHARACTERS_ON_THE_SHARED))
@@ -561,6 +566,10 @@ local function OnAddOnLoaded(_, name)
     local newInstall
     shared, newInstall = TT.Theme.SavedVars("FurysTankTools_SV")
     sv = shared
+    -- The saved-settings object is a doorway to the real table: pairs() over it finds nothing.
+    -- Copies ("This character only", "Copy to all characters") walk the real table.
+    local meta = getmetatable(shared)
+    sharedRaw = meta and type(meta.__index) == "table" and meta.__index or shared
     -- 1.0.41 (Albert): the Battle Box is a lot on screen, so on a brand-new install it starts set
     -- to show only in combat, only in boss fights and only while your group role is Tank. It is
     -- still off until you turn it on. Settings that exist already are never changed.
@@ -571,6 +580,8 @@ local function OnAddOnLoaded(_, name)
     -- they pick it, so existing settings stay exactly as they were.
     local own = shared.charSettings and shared.charSettings[GetCurrentCharacterId()]
     if own then sv = own end
+    -- "Which fights" once saved its label instead of off: a saved text means All fights was picked
+    if type(sv.autoBossOnly) == "string" then sv.autoBossOnly = false end
     -- 1.0.29: one switch for the whole Tank meter. It is not in the defaults: a new install
     -- starts with it off, and settings made before it keep the meter as it was (on when any part
     -- of it was on).

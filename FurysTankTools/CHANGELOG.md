@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.01
+- Full code review, fixes: "Copy to all characters" and the shared settings really copy every setting now (they copied nothing); "Which fights" keeps your pick in every language; perfected sets count with their plain version on the fight details; a fight ends 3 seconds after combat on every page (two pages disagreed); the missed blocks line refreshes with the small window; the resist cap is one number everywhere.
+
 ## 2026.12.20.02
 - **Synergies you give count on the Qualification Card.** A skill that offers a synergy counts like a buff or debuff: it is up for 20 seconds after each cast (each player can take a synergy once every 20 seconds), so a fresh one every 20 seconds is 100%. Cards you already have are unchanged.
 - **Synergies you gave in the fight details.** The Stuns and synergies section now also counts your casts of skills that offer a synergy.

@@ -74,7 +74,7 @@ local lastTarget = nil         -- { name, ms, has = { [name] = true } }
 -- Uptime in the current (or last) fight, from the same half-second samples: how many samples
 -- had you in combat, how many of those had each buff on you, how many had an enemy to read
 -- (the boss, or else the enemy under your crosshair) and how many of those had each debuff.
-local FIGHT_GAP = 2000         -- ms out of combat that ends a fight
+local FIGHT_GAP = 3000         -- ms out of combat that ends a fight
 local uptime = { over = true, samples = 0, buffs = {}, targetSamples = 0, debuffs = {}, startMs = 0, lastMs = 0 }
 local sampling = false
 
@@ -1223,7 +1223,8 @@ local function PlaceFightButtons(show, entry, canSave)
     -- The page redraws while a fight runs: the list is only made again when it changed.
     local list = FightList()
     local shown = list[viewIndex]
-    local sig = table.concat({ viewIndex, #list, tostring(list[1] and list[1].snap), shown and shown.snap.title or "" }, "|")
+    local svNow = TT.SV()
+    local sig = table.concat({ viewIndex, #list, tostring(svNow.lastBoss), tostring(svNow.fights[1]), tostring(svNow.autoFights[1]), shown and shown.snap.title or "" }, "|")
     fightDrop:ClearAnchors()
     fightDrop:SetAnchor(TOPLEFT, child, TOPLEFT, 0, y)
     keepButton:ClearAnchors()

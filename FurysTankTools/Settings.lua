@@ -406,9 +406,9 @@ function TT.InitSettings()
                 GetString(FURYSTANKTOOLS_ALSO_KEEPS_YOUR_LAST_FEW_FIGHTS), nil, false),
               { type = "dropdown", name = GetString(FURYSTANKTOOLS_WHICH_FIGHTS),
                 tooltip = GetString(FURYSTANKTOOLS_BOSS_FIGHTS_ONLY_OR_ALL_FIGHTS),
-                choices = { GetString(FURYSTANKTOOLS_BOSS_FIGHTS_ONLY), GetString(FURYSTANKTOOLS_ALL_FIGHTS) }, choicesValues = { true, false },
-                getFunc = function() return TT.SV().autoBossOnly end,
-                setFunc = function(value) TT.SV().autoBossOnly = value end, default = true,
+                choices = { GetString(FURYSTANKTOOLS_BOSS_FIGHTS_ONLY), GetString(FURYSTANKTOOLS_ALL_FIGHTS) }, choicesValues = { "boss", "all" },   -- words, not true/false: a false value is read as "no value"
+                getFunc = function() return TT.SV().autoBossOnly == true and "boss" or "all" end,
+                setFunc = function(value) TT.SV().autoBossOnly = (value == "boss") end, default = "boss",
                 disabled = function() return not TT.SV().autoOn end },
               Slider("autoMax", GetString(FURYSTANKTOOLS_HOW_MANY_FIGHTS), GetString(FURYSTANKTOOLS_HOW_MANY_OF_YOUR_LAST_FIGHTS), 1, 30, 1, function() end, 10),
               Slider("autoMinSeconds", GetString(FURYSTANKTOOLS_SHORTEST_FIGHT_TO_KEEP_SECONDS),

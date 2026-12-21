@@ -539,6 +539,7 @@ function TT.RefreshMiniAll()
     TT.RefreshTaunts()
     TT.RefreshPageTracking()
     TT.RefreshMini()
+    TT.RefreshMissed()   -- the missed-block reader follows the Battle Box switch too
 end
 
 local function OnMoveStop()

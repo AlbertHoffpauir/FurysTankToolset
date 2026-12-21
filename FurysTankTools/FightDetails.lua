@@ -73,8 +73,12 @@ local function ReadSets()
     for _, slot in ipairs(WORN_SLOTS) do
         local link = GetItemLink(BAG_WORN, slot)
         if link ~= "" then
-            local hasSet, setName, _, numEquipped, maxEquipped = GetItemLinkSetInfo(link, true)
+            local hasSet, setName, _, numNormal, maxEquipped, setId, numPerfected = GetItemLinkSetInfo(link, true)
             if hasSet then
+                -- perfected pieces count too, under the plain set's name (its effects carry that name)
+                local numEquipped = math.min(numNormal + numPerfected, maxEquipped)
+                local base = GetItemSetUnperfectedSetId(setId)
+                if base > 0 then setName = GetItemSetName(base) end
                 local name = Clean(setName)
                 if not found[name] then
                     found[name] = true

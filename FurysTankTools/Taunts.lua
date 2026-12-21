@@ -567,7 +567,7 @@ local function OnCombat(_, inCombat)
             fightOver = true
             StopAway()
         end
-    end, 2000)
+    end, 3000)   -- the same gap the Battle Box and fight details use
 end
 
 ------------------------------------------------------------------------------

@@ -456,7 +456,7 @@ local function DrawHeld(card, s, x, y)
     return y
 end
 
-local CAP = 33000                 -- resistance for the 50% cap against PvE mobs (they have 100 penetration)
+local CAP = TT.RESIST_CAP                 -- resistance for the 50% cap against PvE mobs (they have 100 penetration)
 
 local function DrawDefense(s, x, y)
     y = Head(x, y, COLW, GetString(FURYSTANKTOOLS_DEFENSE), GetString(FURYSTANKTOOLS_IN_FIGHT_MOST))
