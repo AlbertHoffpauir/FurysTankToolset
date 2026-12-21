@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.06
+- Fixes: hits and heals that come after a fight has ended are no longer added to that fight on the Battle Box and the tank page (the killing blow still counts); missed blocks only start over when a new fight starts, so a short break in combat no longer clears them; the mundus on the Qualification Card is found in every language, not only English.
+
 ## 2026.12.21.05
 - **Show taunts held by other tanks** (Tank Toolset settings > Taunt list). An enemy another tank has taunted gets its own blue row with the time left on that taunt. It works with two tanks, three or more. The game doesn't say which tank it was.
 - **Sound when 3 or more are ready for an area taunt** (Tank Toolset settings > Taunt list > Sound). It plays the taunt sound you picked, once, and can play again after the count has dropped under 3.

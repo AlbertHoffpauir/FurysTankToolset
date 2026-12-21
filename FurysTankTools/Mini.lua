@@ -165,11 +165,14 @@ local HEAL = {
     [ACTION_RESULT_HOT_TICK] = true, [ACTION_RESULT_HOT_TICK_CRITICAL] = true,
 }
 
--- 2026.12.21.05: hits on you come from LibFury.Fight's "hitOnPlayer" feed (damage and heals only).
+-- 2026.12.21.06: hits on you come from LibFury.Fight's "hitOnPlayer" feed (damage and heals only).
 
 local function OnCombatEvent(_, result, isError, _, _, _, _, sourceType, _, _, hitValue, _, damageType)
     if isError or hitValue <= 0 then return end
     if not TT.FightTracking() then return end
+    -- 2026.12.21.06: once the fight has ended, later hits and heals are not added to it (the
+    -- killing blow that lands just after you died still counts).
+    if fight.startMs == 0 or (fight.endMs and not IsUnitDead("player")) then return end
     local now = GetFrameTimeMilliseconds()
     if HEAL[result] then
         fight.healed = fight.healed + hitValue

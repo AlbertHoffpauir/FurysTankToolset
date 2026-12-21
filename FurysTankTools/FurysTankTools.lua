@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.21.05"
+TT.version = "2026.12.21.06"
 
 -- The fight is read through LibFury's shared reader (LibFury.Fight): Fury's role toolsets ask the
 -- game once between them. A handler keeps the game event's own shape (event code first). `keep`

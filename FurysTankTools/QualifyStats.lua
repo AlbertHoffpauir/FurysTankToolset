@@ -120,7 +120,13 @@ local function ReadStars()
     return trees
 end
 
--- Mundus by the game's English buff name ("Boon: The Lord"); food by LibFoodDrinkBuff.
+local STONES = {
+    MUNDUS_STONE_APPRENTICE, MUNDUS_STONE_ATRONACH, MUNDUS_STONE_LADY, MUNDUS_STONE_LORD, MUNDUS_STONE_LOVER,
+    MUNDUS_STONE_MAGE, MUNDUS_STONE_RITUAL, MUNDUS_STONE_SERPENT, MUNDUS_STONE_SHADOW, MUNDUS_STONE_STEED,
+    MUNDUS_STONE_THIEF, MUNDUS_STONE_TOWER, MUNDUS_STONE_WARRIOR,
+}
+
+-- Mundus from the game's mundus buff indices (any language); food by LibFoodDrinkBuff.
 local function ReadSetup()
     local setup = {
         class = zo_strformat(SI_CLASS_NAME, GetUnitClass("player")),
@@ -130,11 +136,17 @@ local function ReadSetup()
         magicka = GetAttributeSpentPoints(ATTRIBUTE_MAGICKA),
         stamina = GetAttributeSpentPoints(ATTRIBUTE_STAMINA),
     }
+    -- 2026.12.21.05: the game says which buffs are mundus boons, so this works in every language.
+    -- The stone's own name ("The Lord") is shown when it is found in the boon's name.
     local mundus = {}
-    for index = 1, GetNumBuffs("player") do
+    for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
         local name = Plain(GetUnitBuffInfo("player", index))
-        local boon = string.match(name, "^Boon: (.+)$")
-        if boon then mundus[#mundus + 1] = boon end
+        local low = zo_strlower(name)
+        for _, stone in ipairs(STONES) do
+            local stoneName = Plain(GetString("SI_MUNDUSSTONE", stone))
+            if stoneName ~= "" and zo_plainstrfind(low, zo_strlower(stoneName)) then name = stoneName break end
+        end
+        if name ~= "" then mundus[#mundus + 1] = name end
     end
     setup.mundus = #mundus > 0 and table.concat(mundus, ", ") or GetString(FURYSTANKTOOLS_NONE)
     local _, _, _, foodName = LFDB:GetFoodBuffInfos("player")

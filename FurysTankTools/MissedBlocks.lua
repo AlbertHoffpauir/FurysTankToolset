@@ -19,6 +19,8 @@ local KEEP = 5             -- how many recent misses the hover tip lists
 
 local miss = { count = 0, biggest = 0, last = 0, lastMs = 0, recent = {} }
 local limit = 0            -- damage a hit must pass to count, fixed for the fight
+local NEW_FIGHT_GAP = 3000 -- ms out of combat before the next fight starts over (same as Mini.lua)
+local outSince = 0         -- when combat last ended (0: in combat or never)
 local listening = false
 local debugOn = false
 
@@ -70,6 +72,9 @@ local function OnHit(_, result, isError, abilityName, _, _, sourceName, sourceTy
         TT.Msg(string.format("Big hit: %s %s from %s%s", name, Short(hitValue), TT.PlainName(sourceName), note))
     end
     if blocking and not late then return end
+    -- 2026.12.21.06: a hit after the fight has ended is not added to it (the killing blow, which
+    -- can land after you died, still counts).
+    if not IsUnitInCombat("player") and not IsUnitDead("player") then return end
     local now = GetFrameTimeMilliseconds()
     miss.count = miss.count + 1
     miss.last = hitValue
@@ -79,8 +84,16 @@ local function OnHit(_, result, isError, abilityName, _, _, sourceName, sourceTy
     if #miss.recent > KEEP then table.remove(miss.recent) end
 end
 
+-- 2026.12.21.06: a short break in combat (under 3 seconds) is the same fight, as on the Battle
+-- Box and the tank page, so the count only starts over when a new fight starts.
 local function OnCombatState(_, inCombat)
-    if inCombat then Reset() end
+    local now = GetFrameTimeMilliseconds()
+    if inCombat then
+        if outSince == 0 or now - outSince > NEW_FIGHT_GAP then Reset() end
+        outSince = 0
+    else
+        outSince = now
+    end
 end
 
 -- True while the Battle Box shows the line, or fights are tracked for the tank page.
