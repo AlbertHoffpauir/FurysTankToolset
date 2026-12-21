@@ -1,10 +1,12 @@
+![Fury's Tank Toolset](docs/images/banner.png)
+
 # Fury's Tank Toolset
 
 [English](README.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
-**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe eines KI-Programmierassistenten (Claude von Anthropic) nach meinen Entwürfen und Anweisungen geschrieben. Ich teste jede Version im Spiel mit meinen eigenen Charakteren, bevor sie erscheint, und ich pflege sie. Bitte melde jedes Problem in den Kommentaren.
+**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe eines KI-Programmierassistenten (Claude von Anthropic) nach meinen Entwürfen und Anweisungen geschrieben. Ich teste jede Version im Spiel in meinen eigenen Gilden, bevor sie erscheint, und ich pflege sie. Bitte melde jedes Problem in den Kommentaren.
 
 <!-- md-only -->
 **Halte deine Spotts, behalte deine Resistenzen im Blick, sieh jeden Kampf. Schalte nur ein, was du willst.**
@@ -21,19 +23,20 @@ Alles ist am Anfang ausgeschaltet. Nichts erscheint, bis du es einschaltest.
 Du brauchst vier kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.06 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.11 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), von Scootworks und Baertram. Sie nennt dein Essen auf Seite 2 der Qualifikationskarte.
 
-Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet. Ein paar Dinge lesen englische Namen und brauchen deshalb den englischen Spielclient: die Zeilen zu Major- und Minor-Verbesserungen in den Kampfdetails, die Set-Abklingzeiten in der Timer-Box und im Qualifikationstest sowie die Mundus-Zeile auf Seite 2 der Karte.
+Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet. Ein paar Dinge lesen englische Namen und brauchen deshalb den englischen Spielclient: die Zeilen zu Major- und Minor-Verbesserungen in den Kampfdetails sowie die Set-Abklingzeiten in der Timer-Box und im Qualifikationstest.
 
 ## Deine ersten fünf Minuten
 
 1. Installiere das Addon und die vier Bibliotheken, dann starte das Spiel.
 2. Gib `/ftank` im Chat ein und drücke Enter. Die Tank-Seite öffnet sich.
 3. Beim ersten Mal öffnet sich auch die Anleitung **Hier starten**. Folge ihr. Jeder Schritt enthält die echten Schalter.
-4. Klicke in der Anleitung auf **Meine Fenster verschieben** und ziehe jedes Teil dorthin, wo du es haben willst. Klicke **Fertig** oder drücke Esc.
-5. Zieh etwas. Achte auf deinen Bildschirm.
+4. Wähle bei **Wo stehst du als Tank?** **Einstieg**, **Verliese** oder **Prüfungen**. Nichts wird eingeschaltet. In den folgenden Schritten tragen die Schalter deiner Stufe den Hinweis **(empfohlen)**, und du klickst die an, die du willst.
+5. Klicke in der Anleitung auf **Meine Fenster verschieben** und ziehe jedes Teil dorthin, wo du es haben willst. Klicke **Fertig** oder drücke Esc.
+6. Zieh etwas. Achte auf deinen Bildschirm.
 
 ## Die Anleitung „Hier starten“
 
@@ -42,11 +45,32 @@ Hier starten ist eine kurze Tour, Schritt für Schritt. Jeder Schritt erklärt e
 - Sie öffnet sich von selbst, wenn du die Tank-Seite zum ersten Mal öffnest.
 - Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
 - Nichts schaltet sich von selbst ein. Manche Schalter tragen den Hinweis **(empfohlen)** als gute erste Einrichtung, aber jeder bleibt aus, bis du ihn anklickst.
+- Schritt 2, **Wo stehst du als Tank?**, entscheidet, welche Schalter den Hinweis (empfohlen) tragen: Wähle **Einstieg**, **Verliese** oder **Prüfungen**. Eine spätere Stufe enthält alles aus den Stufen davor. Bis du wählst, sind die Schalter von Einstieg empfohlen.
 - Manche Schritte haben Knöpfe zum Ausprobieren: **Ton abspielen** für den Spott-Ton, **Test** für die Kampfwarnung, **Meine Fenster verschieben**, um alles zu platzieren, und **Test öffnen** für den Qualifikationstest.
-- Der letzte Schritt sagt dir, was du eingeschaltet hast.
+- Der letzte Schritt sagt dir, welche der acht Hauptfunktionen an sind.
 - Willst du sie noch einmal? Klicke auf der Tank-Seite auf **Hier starten**, oder gib `/ftank start` ein.
 
-Die Schritte: Willkommen, Fadenkreuz-Warnung, Spottliste, Spott-Ton, Tank-Meter, Timer-Box, Kampfwarnung, Dinge auf dem Bildschirm platzieren, Zahlen zum Kampf und die Battle Box, der Qualifikationstest, was dein Bildschirm dir sagt, und eine letzte Kontrolle, was eingeschaltet ist.
+Die 13 Schritte:
+
+1. **Willkommen**: was das Addon macht, und die Tank-Seite, die auch funktioniert, wenn nichts eingeschaltet ist.
+2. **Wo stehst du als Tank?**: Einstieg, Verliese oder Prüfungen.
+3. **Fadenkreuz-Warnung**: ein Symbol neben deinem Fadenkreuz für einen Gegner, den niemand verspottet hat.
+4. **Spottliste**: die Gegner, die du verspottet hast, mit der Restzeit.
+5. **Spott-Ton**: ein Ton, wenn ein Spott noch 5 Sekunden hat.
+6. **Tank-Meter**: deine Resistenzen, Block, Schadensminderung und Regeneration.
+7. **Timer-Box**: deine Beeinträchtigungen auf dem Boss und die Abklingzeiten deiner Sets.
+8. **Kampfwarnung**: ein großes Blocken, Ausweichen oder Unterbrechen.
+9. **Dinge auf dem Bildschirm platzieren**: **Meine Fenster verschieben**.
+10. **Zahlen zum Kampf**: die Kampfaufzeichnung für die Tank-Seite und die Battle Box.
+11. **Qualifikationstest**: was er ist, mit Knöpfen für den Test und **Meine Karten**.
+12. **Was dir dein Bildschirm sagt**: die Liste weiter unten.
+13. **Fertig eingerichtet**: was an ist, mit Knöpfen für die Tank-Seite, die Einstellungen und das Video.
+
+Was jede der drei Stufen empfiehlt:
+
+- **Einstieg**: Die Fadenkreuz-Warnung, die Spottliste mit ihrem Ton, das Tank-Meter mit deinen Resistenzen und die Kampfaufzeichnung für die Tank-Seite.
+- **Verliese**: Alles aus der ersten Stufe, dazu die Timer-Box, Block auf dem Tank-Meter, die Zahl der Gegner, die für einen Flächenspott bereit sind, und die Battle Box.
+- **Prüfungen**: Alles aus der Stufe davor, dazu die große Kampfwarnung, nur Bosse und große Adds auf der Spottliste und Kämpfe, die für später aufbewahrt werden.
 
 ## Was dein Bildschirm dir sagt
 
@@ -58,7 +82,7 @@ Sobald Dinge eingeschaltet sind, tust du Folgendes, wenn du sie siehst:
 4. **Ein rotes „aus“ in der Timer-Box**: Eine Beeinträchtigung, die du auf den Boss gelegt hast, ist abgefallen. Lege sie wieder auf.
 5. **Ein großes Wort in der Bildschirmmitte**: Tu es jetzt (Blocken, Ausweichen oder Unterbrechen).
 6. **Eine Zahl im Meter in Gelb oder Rot**: Du bist über dem Cap. Diese Punkte sind verschwendet.
-7. **Nach dem Kampf** gib `/ftank` ein, um zu sehen, wie es gelaufen ist.
+7. **Nach dem Kampf** gib `/ftank fights` ein, um zu sehen, wie es gelaufen ist.
 
 ## Wo die Einstellungen sind
 
@@ -69,30 +93,56 @@ Jede Funktion hat ihr eigenes Feld. Klicke auf den Namen des Feldes, um es zu ö
 - **Auf dem Bildschirm beim Spielen**: Fadenkreuz-Warnung, Auf dem Bildschirm platzieren, Tank-Meter, Spottliste, Timer, Kampfwarnung.
 - **Zahlen zum Kampf**: Nach einem Kampf, Battle Box, Qualifikationstest, Verpasste Blocks, Tank-Seite und Kämpfe.
 
-Ganz oben kannst du unter **Charaktere** einem Charakter eigene Einstellungen geben.
+Ganz oben kannst du unter **Charaktere** einem Charakter eigene Einstellungen geben. Ganz unten stehen **Chatnachrichten** und **Design** (Fury-Design oder das Aussehen des Spiels).
 
 ## Die Tank-Seite
 
-Gib `/ftank` ein. Das funktioniert sofort, auch wenn nichts eingeschaltet ist.
+Gib `/ftank` ein. Das funktioniert sofort, auch wenn nichts eingeschaltet ist. Die Seite hat fünf Reiter: **Übersicht**, **Aufbau-Check**, **Kämpfe**, **Test** und **Lernen**.
+
+**Übersicht**
 
 - Deine Schadensminderung mit der Ausrüstung, die du gerade trägst, im Vergleich zu den Caps: 33.100 Resistenz und 90% Block. Alles über einem Cap wird als verschwendet markiert.
 - Wie viel physischen und Magieschaden du abfängst, ohne und mit Blocken, und was aus einem 100.000er-Treffer wird.
 - Dein effektives Leben und dein Block-Sustain.
-- Deine defensiven Championsterne (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff und mehr), in die Zahlen eingerechnet.
 - Deine defensiven Verbesserungen (Resolve, Protection, Evasion) und die Beeinträchtigungen auf deinem Ziel, mit ihrer Uptime im letzten Kampf.
-- **Ausrüstung vergleichen**: Speichere deine Zahlen, wechsle die Ausrüstung und sieh, was sich geändert hat.
-- **Anheften** hält die Seite beim Spielen auf dem Bildschirm.
+
+**Aufbau-Check**
+
+- Deine defensiven Championsterne (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff und mehr), in die Zahlen eingerechnet.
+- **Deine Ausrüstung**, nur allgemein: wie viele Teile noch auf Gold aufgewertet werden können, unter deiner Stufe liegen oder keine Eigenschaft oder Verzauberung haben. Ein Set wird nie genannt.
+- **Ausrüstung vergleichen**: Klicke auf **Zum Vergleich speichern**, wechsle die Ausrüstung, und die Seite zeigt, was besser (grün) oder schlechter (rot) geworden ist.
+
+**Kämpfe** hat deinen letzten Kampf und deine gespeicherten Kämpfe (nächster Abschnitt). **Test** hat den Tank-Test und deine Karten. **Lernen** hat das, worin sich Tank-Guides einig sind.
+
+**Hier starten**, das Zahnrad für die Einstellungen und **Anheften** sind oben auf der Seite. **Anheften** hält die Seite beim Spielen auf dem Bildschirm.
+
+## Der Reiter Lernen
+
+Ergebnisse, keine Rezepte. Wie du dorthin kommst, entscheidest du. Nichts darauf nennt eine Fähigkeit, ein Set oder einen Championstern.
+
+**Worin sich Tank-Guides einig sind** (8 Ergebnisse, jeweils mit der Stelle, an der das Addon sie zeigt):
+
+1. Der Boss bleibt bei dir. Dein Spott läuft nie aus.
+2. Du blockst die schweren Treffer.
+3. Deine Resistenzen liegen nahe am Limit, weder weit darunter noch weit darüber.
+4. Du läufst nie leer. Es ist immer Ausdauer zum Blocken und Magicka für die nächste Fähigkeit übrig.
+5. Die Buffs, die du der Gruppe bringst, und die Debuffs, die du auf den Boss legst, bleiben aktiv.
+6. Der Boss steht still und schaut von der Gruppe weg.
+7. Herumlaufende Gegner werden schnell eingesammelt, und die Gruppe bekommt Synergien von dir.
+8. Du bleibst am Leben. Ein toter Tank hält nichts.
+
+**Warum** (5 kurze Notizen): Warum das Limit zählt. Warum du blockst. Warum die Spott-Uhr zählt. Warum deine Debuffs mehr zählen als dein Schaden. Warum Tanks leerlaufen.
 
 ## Dein letzter Kampf und gespeicherte Kämpfe
 
-Schalte **Kämpfe für die Seite aufzeichnen** ein (Tank Toolset-Einstellungen > Tank-Seite und Kämpfe). Dann zeigt die Tank-Seite deinen letzten Kampf unter **Dein letzter Kampf**.
+Schalte **Kämpfe für die Seite aufzeichnen** ein (Tank Toolset-Einstellungen > Tank-Seite und Kämpfe). Dann zeigt der Reiter **Kämpfe** deinen letzten Kampf unter **Dein letzter Kampf**. `/ftank fights` öffnet ihn.
 
 Was du siehst:
 
 - **Kampfdiagramm**: dein Leben, deine Ausdauer und Magicka, das Leben des Bosses und der Schaden, den du erlitten hast. Ein Streifen darunter ist grün, solange dein Spott aktiv war, und rot, solange er es nicht war.
 - **Spott-Uptime**, Verluste und Immunität für jeden Mob. Zeit, in der der Boss für eine Phase weg ist, ein anderer Tank ihn hält, er nicht verspottet werden kann oder du tot bist, zählt nicht gegen dich.
 - **Spottverluste**: jedes Mal, wenn dein Spott von einem Mob abfiel, bevor du ihn erneut verspottet hast, mit der Kampfzeit, dem Mob und wie lange er weg war.
-- **Treffer auf dich**: normal, kritisch, geblockt, über Zeit und abgeschirmt. Schaden nach Angriff und nach Gegner. Große Treffer.
+- **Treffer auf dich**: normal, kritisch, geblockt, über Zeit und abgeschirmt. Schaden nach Angriff und nach Gegner. Große Treffer. Dazu die großen Treffer, die du nicht geblockt hast.
 - **Tode**, der letzte Treffer vor jedem, und wer dich geheilt hat.
 - **Ressourcen**: verbrauchte und zurückerhaltene Ausdauer und Magicka, Durchschnitte und Zeit unter 25%.
 - **Wirkungen**: Spotts pro Minute, die Fertigkeiten, die du gewirkt hast, leichte und schwere Angriffe, Schildstöße und Ausweichrollen.
@@ -174,7 +224,7 @@ Eine kleine Box mit Live-Zahlen während des Kampfes: Kampfzeit, Spott-Uptime, B
 
 ## Verpasste Blocks
 
-Eine Zeile in der Battle Box, die die großen Treffer zählt, die du ohne Blocken erlitten hast. Sie zeigt den Schaden des letzten und wird nach jedem verpassten Block 2 Sekunden lang rot. Fahre mit der Maus darüber, um die letzten 5 zu sehen.
+Eine Zeile in der Battle Box, die die großen Treffer zählt, die du ohne Blocken erlitten hast. Sie zeigt den Schaden des letzten und wird nach jedem verpassten Block 2 Sekunden lang rot. Fahre mit der Maus darüber, um die letzten 5 zu sehen. Der Reiter **Kämpfe** listet sie ebenfalls auf, unter Dein letzter Kampf.
 
 Du legst fest, was als groß zählt, als % deines maximalen Lebens. Es gibt keine Liste von Boss-Angriffen, die aktuell gehalten werden muss. Ein Treffer, der mit vollem Schaden landet, während du Block hältst, bei einem Angriff, den du schon einmal geblockt hast, zählt als später Block.
 
@@ -197,7 +247,7 @@ Klicke auf **Meine Fenster verschieben** (in der Anleitung oder unter Tank Tools
 Zeige einer Gruppe, dass du tanken kannst.
 
 1. Geh allein in die Anstalt Sanctorium (Veteran) (keine Gruppe, kein Gefährte draußen). Das Begegnungsprotokoll muss an sein.
-2. Klicke auf der Tank-Seite auf **Tank-Test**, oder gib `/ftank test` ein.
+2. Öffne auf der Tank-Seite den Reiter **Test** und klicke auf **Tank-Test**, oder gib `/ftank test` ein. Der Test öffnet sich in einem eigenen kleinen Fenster, das stehen bleibt, während du kämpfst.
 3. Klicke auf **Qualifikationstest starten**. Vorher läuft nichts.
 4. Halte den Boss 10 Minuten lang. Halte deinen Spott die ganze Zeit aktiv und stirb nicht.
 5. Bestehst du, bekommst du eine **Qualifikationskarte**. Mach einen Screenshot und poste ihn in Discord.
@@ -212,7 +262,7 @@ Nur Effekte, die du aufträgst, zählen: Beeinträchtigungen auf dem Boss und Ve
 
 **Seite 2: Tank-Werte.** Alles, was ein anderer Tank braucht, um deine Einrichtung zu beurteilen oder sie zu übernehmen: erlittener Schaden, geblockte Treffer, erhaltene Heilung, Schilde, Spotts, größter Treffer und Betäubungen; deine Verteidigungswerte; deine Spott-Uptime für jede Spott-Fertigkeit und jede deiner Verbesserungen und Beeinträchtigungen; Fertigkeiten auf beiden Leisten; Ausrüstung mit Sets, Eigenschaften und Verzauberungen; Championsterne, Klasse, Volk, Attribute, Mundus, Essen und Trank. **Für Discord kopieren** erstellt einen Beitrag, der alles zusammenfasst.
 
-**Behalte deine besten Karten.** Klicke auf **Diese Karte behalten** (bis zu 5). **Meine Karten** (oder `/ftank cards`) listet sie auf. Klicke eine an, um sie zu öffnen.
+**Behalte deine besten Karten.** Deine 10 neuesten Karten bleiben von selbst erhalten. Klicke auf **Diese Karte behalten**, um bis zu 5 weitere dauerhaft zu behalten: Neue bestandene Tests verdrängen sie nie. **Meine Karten** (oder `/ftank cards`) listet sie auf. Klicke eine an, um sie zu öffnen.
 
 **Eine Karte prüfen.** Jeder mit Tank Toolset kann `/ftank verify CODE @account` eingeben. Der Code erkennt eine bearbeitete Karte. Das Begegnungsprotokoll dieses Kampfes ist der echte Beweis.
 
@@ -225,7 +275,8 @@ Alle deine Charaktere teilen dieselben Einstellungen. Soll ein Charakter eigene 
 - `/ftank` öffnet oder schließt die Tank-Seite.
 - `/ftank start` öffnet die Anleitung Hier starten.
 - `/ftank guide` öffnet die Seite dazu, was jede Funktion macht.
-- `/ftank settings` öffnet die Einstellungen.
+- `/ftank fights` öffnet den Reiter Kämpfe. `/ftank overview`, `/ftank setup` und `/ftank learn` öffnen die anderen Reiter.
+- `/ftank settings` öffnet die Einstellungen. `/ftank options` macht dasselbe.
 - `/ftank move` lässt dich die Teile auf dem Bildschirm platzieren.
 - `/ftank close` räumt das Meter und die Battle Box nach einem Kampf weg.
 - `/ftank test` öffnet den Qualifikationstest. `/ftank card` zeigt deine letzte Karte. `/ftank cards` listet deine Karten auf.
@@ -233,7 +284,7 @@ Alle deine Charaktere teilen dieselben Einstellungen. Soll ein Charakter eigene 
 - `/ftank help` listet jeden Befehl auf.
 - `/furytank` macht dasselbe, falls ein anderes Addon `/ftank` benutzt.
 
-**Tasten:** Drücke Esc, klicke auf **Steuerung**, dann auf **Fury's Addons**. Unter **Fury's Tank Toolset** kannst du Tasten für die Tank-Seite, die Seite dazu, was jede Funktion macht, das Verschieben und das Wegräumen der Boxen nach einem Kampf festlegen. Anfangs ist keine Taste belegt.
+**Tasten:** Drücke Esc, klicke auf **Steuerung**, dann auf **Fury's Addons**. Unter **Fury's Tank Toolset** kannst du Tasten für die Tank-Seite, die Seite dazu, was jede Funktion macht, das Verschieben, das Öffnen des Tank-Tests und das Wegräumen der Boxen nach einem Kampf festlegen. Anfangs ist keine Taste belegt.
 
 ## Fragen
 
@@ -249,7 +300,7 @@ Alle deine Charaktere teilen dieselben Einstellungen. Soll ein Charakter eigene 
 
 ## Optional: Fury's Command Center
 
-Wenn [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installiert ist, fügt Tank Toolset seiner Leiste eine Kachel **Resistenz über Cap** hinzu.
+Wenn [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installiert ist, fügt Tank Toolset seiner Leiste zwei Kacheln hinzu: **Resistenz über Cap** und **Vor dem Pull** (Essen oder Getränk, Mundus sowie leere Fähigkeiten- und Championplätze, nur während du in der Warteschlange bist oder in einem Verlies oder einer Prüfung in einer Gruppe bist).
 
 ## Gespeicherte Daten
 
