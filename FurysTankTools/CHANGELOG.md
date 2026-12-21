@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.02
+- **Before the pull** tile in Fury's Command Center (shared with Healer Toolset through LibFury): food or drink, mundus, empty skill and champion slots, only while you queue or are grouped in a dungeon or trial. Needs LibFury 2026.12.21.03.
+
 ## 2026.12.21.01
 - Full code review, fixes: "Copy to all characters" and the shared settings really copy every setting now (they copied nothing); "Which fights" keeps your pick in every language; perfected sets count with their plain version on the fight details; a fight ends 3 seconds after combat on every page (two pages disagreed); the missed blocks line refreshes with the small window; the resist cap is one number everywhere.
 

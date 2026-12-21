@@ -37,3 +37,8 @@ CC:RegisterTile({
     tip = GetString(FURYSTANKTOOLS_LIGHTS_UP_WHEN_YOUR_PHYSICAL_OR),
     open = function() TT.OpenSettings() end,
 })
+
+-- 2026.12.21.02 (Command Center review B1): the "Before the pull" tile, shared with Healer
+-- Toolset through LibFury (food, mundus, empty skill and champion slots, only while you queue or
+-- are grouped in a dungeon or trial). Registered once, by whichever toolset asks first.
+LibFury.Ready:Tile(CC, ADDON)
