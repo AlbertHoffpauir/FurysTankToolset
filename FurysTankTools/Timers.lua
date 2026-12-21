@@ -378,7 +378,7 @@ local function Update()
     local sv = TT.SV()
     local inCombat = IsUnitInCombat("player")
     local show = sv.moving or (sv.timersOn and (inCombat or not sv.timersCombatOnly)
-        and (not sv.timersTankOnly or TT.IsTankRole()))
+        and TT.RoleOk("timersTankOnly"))
     if not show then
         box:SetHidden(true)
         return

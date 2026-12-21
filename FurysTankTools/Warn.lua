@@ -59,6 +59,7 @@ end
 local function OnShow(_, tipId)
     local sv = TT.SV()
     if not sv.warnOn then return end
+    if LibFury.Roles.Follow() and not TT.IsTankRole() then return end
     local name, tipText = GetActiveCombatTipInfo(tipId)
     shownId = tipId
     word:SetText(zo_strformat("<<1>>", name))
