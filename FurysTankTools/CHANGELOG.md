@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.10
+- One fight, every side: with Healer Toolset or DPS Toolset installed, a kept fight on the Fights tab also shows what they saved about the same fight (your damage lines, the healer's death reviews), and they show your tank lines.
+- A kept fight remembers which Armory Toolset build was loaded, when Armory Toolset is installed.
+- Needs LibFury 2026.12.21.16.
+
 ## 2026.12.21.09
 - **With another Fury role toolset installed** (Tank, Healer, DPS): a row of role tabs sits on top of the window and switches between the toolsets' windows, and one switch on that row, "Follow my group role", makes every toolset show its boxes only while your group role is its role. With only this toolset installed nothing changes. Needs LibFury 2026.12.21.13.
 

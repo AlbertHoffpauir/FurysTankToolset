@@ -397,6 +397,12 @@ local function Note(text)
     y = y + math.max(label:GetTextHeight(), 18) + 4
 end
 
+-- A line of plain text in the normal text color.
+local function Plain(text)
+    local label = Cell({ 0, WIDTH }, text, LibFury.FONT_16, TT.Theme.TEXT)
+    y = y + math.max(label:GetTextHeight(), 18) + 4
+end
+
 -- One row: a name and up to three values on the right.
 local function Row(name, v1, v2, v3, tip)
     local T = TT.Theme
@@ -1120,6 +1126,8 @@ local function Stamp(snap, info)
     snap.zone = info.zone
     snap.boss = info.boss
     snap.duration = Duration(info.durationMs)
+    snap.seconds = zo_round((info.durationMs or 0) / 1000)
+    snap.build = LibFury.Roles.Build()   -- the Armory Toolset build that was loaded, if any
     return snap
 end
 
@@ -1176,6 +1184,38 @@ local function PostText(snap)
     local text = table.concat(parts, " ")
     if #text > 340 then text = string.sub(text, 1, 340) end
     return text
+end
+
+-- One fight, every side (LibFury.Roles): the lines of a kept fight in a time window, for another
+-- role toolset's Fights tab; and opening that fight on the tank page.
+local function FightInWindow(from, to)
+    local list = FightList()
+    local snaps = {}
+    for index, entry in ipairs(list) do snaps[index] = entry.snap end
+    local snap = LibFury.Roles.Pick(snaps, from, to, "when")
+    if not snap then return nil end
+    for index, other in ipairs(snaps) do
+        if other == snap then return snap, index end
+    end
+end
+
+local function SideLines(from, to)
+    local snap = FightInWindow(from, to)
+    if not snap then return nil end
+    local lines = {}
+    for index, line in ipairs(snap.lines) do
+        if index <= 14 then lines[#lines + 1] = line.label .. ": " .. line.text end
+    end
+    if snap.tauntNote and #snap.taunts > 0 then lines[#lines + 1] = snap.tauntNote end
+    return lines
+end
+
+local function OpenFightInWindow(from, to)
+    local snap, index = FightInWindow(from, to)
+    if not snap then return false end
+    viewIndex = index
+    TT.ShowPage("fights")
+    return true
 end
 
 -- Saves a snapshot for good (the Save button).
@@ -1290,7 +1330,13 @@ local function DrawFight(sv, now)
         PlaceFightButtons(true, entry, entry.kind ~= "saved")
         Note(string.format(GetString(FURYSTANKTOOLS_LONG), snap.boss and (snap.boss .. ", ") or "", snap.zone or "",
             snap.whenText or "", snap.duration or ""))
+        if snap.build then Note(string.format(GetString(LIBFURY_ARMORY_BUILD), snap.build)) end
         DrawSnapshot(snap, tips)
+        -- What the other role toolsets you have saved about the same fight.
+        for _, side in ipairs(LibFury.Roles.Sides("tank", snap.when)) do
+            Section(side.title)
+            for _, text in ipairs(side.lines) do Plain(text) end
+        end
         return
     end
     Section(GetString(FURYSTANKTOOLS_YOUR_LAST_FIGHT), GetString(FURYSTANKTOOLS_EVERY_NUMBER_ABOUT_YOUR_LAST_FIGHT))
@@ -1894,6 +1940,8 @@ end
 
 -- 2026.12.21.09: Fury's role toolsets know of each other through LibFury.
 LibFury.Roles.Register("tank", {
+    fight = SideLines,
+    open = OpenFightInWindow,
     show = function() TT.ShowPage() end,
     hide = function() TT.HidePage() end,
     refresh = function()
