@@ -23,7 +23,7 @@
 你需要四个小型库。它们是免费的，没有它们插件无法加载。请在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。它用来生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.11 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.13 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新），作者 votan、Sharlikran 和 Dack。LibFury 需要它。
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)，作者 Scootworks 和 Baertram。它在资格卡第 2 页上显示你的食物名称。
 
@@ -115,6 +115,8 @@
 **战斗** 里有你的上一场战斗和保存的战斗（见下一节）。**测试** 里有坦克测试和你的资格卡。**学习** 里有坦克攻略的共识。
 
 **从这里开始**、设置齿轮和 **固定** 在页面顶部。**固定** 让页面在你游戏时一直显示在屏幕上。
+
+**同时使用多个职责工具集时。** 如果你使用 Fury 的 Tank、Healer、DPS Toolset 中的两个或更多，窗口上方会出现一排职责标签（坦克、治疗、DPS），用来在它们之间切换。旁边的 **跟随我的队伍职责** 会让每个“仅当我是……时”开关都跟随你在队伍中选择的职责。
 
 ## “学习”标签页
 

@@ -21,7 +21,7 @@ Everything starts turned off. Nothing shows until you turn it on.
 You need four small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.11 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), by Scootworks and Baertram. It names your food on page 2 of the Qualification Card.
 
@@ -113,6 +113,8 @@ Type `/ftank`. This works right away, with nothing turned on. The page has five 
 **Fights** has your last fight and your saved fights (next section). **Test** has the Tank test and your cards. **Learn** has what tanking guides agree on.
 
 **Start here**, the settings gear and **Pin** are at the top of the page. **Pin** keeps the page on screen while you play.
+
+**With more than one role toolset.** If you use two or more of Fury's Tank, Healer and DPS Toolsets, a row of role tabs (Tank, Healer, DPS) sits above the window and switches between them. Next to it, **Follow my group role** makes every "only when I am a ..." switch follow the role you picked for your group.
 
 ## The Learn tab
 

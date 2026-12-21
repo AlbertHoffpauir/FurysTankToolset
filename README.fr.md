@@ -23,7 +23,7 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut quatre petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.11 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), par Scootworks et Baertram. Elle donne le nom de votre nourriture sur la page 2 de la Carte de qualification.
 
@@ -115,6 +115,8 @@ Tapez `/ftank`. Cela fonctionne tout de suite, sans rien activer. La page a cinq
 **Combats** contient votre dernier combat et vos combats enregistrés (section suivante). **Test** contient le test de tank et vos cartes. **Apprendre** contient ce sur quoi les guides de tank s'accordent.
 
 **Commencer ici**, l'engrenage des paramètres et **Épingler** sont en haut de la page. **Épingler** garde la page à l'écran pendant que vous jouez.
+
+**Avec plusieurs boîtes à outils de rôle.** Si vous utilisez au moins deux des Tank, Healer et DPS Toolsets de Fury, une rangée d'onglets de rôle (Tank, Soigneur, DPS) se place au-dessus de la fenêtre et passe de l'un à l'autre. À côté, **Suivre mon rôle de groupe** fait suivre à chaque option « seulement quand je suis ... » le rôle choisi pour votre groupe.
 
 ## L'onglet Apprendre
 
