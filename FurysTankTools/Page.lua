@@ -67,6 +67,8 @@ local labels = {}
 local used = 0
 local running = false
 local saveButton, clearButton
+-- 2026.12.21.07: the window has the same five tabs as every Fury role toolset.
+local tabUi = { tab = "overview", tabs = {}, test = {} }
 
 -- The last hostile target seen in combat, sampled for the debuff section.
 local lastTarget = nil         -- { name, ms, has = { [name] = true } }
@@ -1345,6 +1347,101 @@ local function DrawCompare(sv, s)
 end
 
 ------------------------------------------------------------------------------
+-- Setup check: your gear in general terms. Never a named set.
+------------------------------------------------------------------------------
+local function Para(text, color, font)
+    local label = Cell({ 0, WIDTH }, text, font or LibFury.FONT_16, color or TT.Theme.TEXT)
+    y = y + math.max(label:GetTextHeight(), 18) + 4
+end
+
+local GEAR_SLOTS = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
+    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
+    EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
+
+local function DrawGear()
+    local T = TT.Theme
+    Section(GetString(FURYSTANKTOOLS_SETUP_GEAR))
+    local cap = GetChampionPointsPlayerProgressionCap()
+    local capped = GetPlayerChampionPointsEarned() >= cap
+    local total, notGold, under, noEnchant, noTrait = 0, 0, 0, 0, 0
+    for _, slot in ipairs(GEAR_SLOTS) do
+        local link = GetItemLink(BAG_WORN, slot)
+        if link ~= "" then
+            total = total + 1
+            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then notGold = notGold + 1 end
+            if capped and GetItemLinkRequiredChampionPoints(link) < cap then under = under + 1 end
+            local _, header = GetItemLinkEnchantInfo(link)
+            if header == "" then noEnchant = noEnchant + 1 end
+            if GetItemLinkTraitInfo(link) == ITEM_TRAIT_TYPE_NONE then noTrait = noTrait + 1 end
+        end
+    end
+    local any = false
+    if notGold > 0 then any = true Para(string.format(GetString(FURYSTANKTOOLS_GEAR_NOT_GOLD), notGold, total), T.WARN) end
+    if under > 0 then any = true Para(string.format(GetString(FURYSTANKTOOLS_GEAR_UNDER_LEVEL), under, total), T.WARN) end
+    if noEnchant > 0 then any = true Para(string.format(GetString(FURYSTANKTOOLS_GEAR_NO_ENCHANT), noEnchant, total), T.WARN) end
+    if noTrait > 0 then any = true Para(string.format(GetString(FURYSTANKTOOLS_GEAR_NO_TRAIT), noTrait, total), T.WARN) end
+    if not any then Para(string.format(GetString(FURYSTANKTOOLS_GEAR_GOOD), total), T.GOOD) end
+end
+
+------------------------------------------------------------------------------
+-- Test tab: the Tank test and your cards (the test keeps its own window while it runs).
+------------------------------------------------------------------------------
+local function DrawTest()
+    Section(GetString(FURYSTANKTOOLS_TANK_TEST))
+    Para(GetString(FURYSTANKTOOLS_TEST_TAB_INTRO))
+    y = y + 6
+    local t = tabUi.test
+    t.open:ClearAnchors()
+    t.open:SetAnchor(TOPLEFT, child, TOPLEFT, 0, y)
+    t.last:ClearAnchors()
+    t.last:SetAnchor(LEFT, t.open, RIGHT, 10, 0)
+    t.cards:ClearAnchors()
+    t.cards:SetAnchor(LEFT, t.last, RIGHT, 10, 0)
+    local cards = TT.SV().qualifyCards
+    t.last:SetEnabled(cards ~= nil and cards[1] ~= nil)
+    y = y + 36
+end
+
+------------------------------------------------------------------------------
+-- Learn tab: outcomes in our own words, and where the addon shows each. No named skill or set.
+------------------------------------------------------------------------------
+local LEARN_GOALS = {
+    FURYSTANKTOOLS_GOAL_1, FURYSTANKTOOLS_GOAL_2, FURYSTANKTOOLS_GOAL_3, FURYSTANKTOOLS_GOAL_4,
+    FURYSTANKTOOLS_GOAL_5, FURYSTANKTOOLS_GOAL_6, FURYSTANKTOOLS_GOAL_7, FURYSTANKTOOLS_GOAL_8,
+}
+-- Where the addon shows each goal (none for the two it cannot read).
+local LEARN_WHERE = {
+    FURYSTANKTOOLS_TAUNT_LIST, FURYSTANKTOOLS_MISSED_BLOCKS, FURYSTANKTOOLS_TAB_OVERVIEW, FURYSTANKTOOLS_TAB_OVERVIEW,
+    FURYSTANKTOOLS_TIMERS, false, FURYSTANKTOOLS_TAB_FIGHTS, false,
+}
+local LEARN_WHY = {
+    { FURYSTANKTOOLS_WHY_CAP_TITLE, FURYSTANKTOOLS_WHY_CAP },
+    { FURYSTANKTOOLS_WHY_BLOCK_TITLE, FURYSTANKTOOLS_WHY_BLOCK },
+    { FURYSTANKTOOLS_WHY_TAUNT_TITLE, FURYSTANKTOOLS_WHY_TAUNT },
+    { FURYSTANKTOOLS_WHY_DEBUFF_TITLE, FURYSTANKTOOLS_WHY_DEBUFF },
+    { FURYSTANKTOOLS_WHY_SUSTAIN_TITLE, FURYSTANKTOOLS_WHY_SUSTAIN },
+}
+
+local function DrawLearn()
+    local T = TT.Theme
+    Para(GetString(FURYSTANKTOOLS_LEARN_INTRO), T.MUTED)
+    Section(GetString(FURYSTANKTOOLS_GOALS_TITLE))
+    Para(GetString(FURYSTANKTOOLS_GOALS_INTRO), T.MUTED)
+    for index, goal in ipairs(LEARN_GOALS) do
+        Para(GetString(goal))
+        local where = LEARN_WHERE[index]
+        if where then Para(string.format(GetString(FURYSTANKTOOLS_SHOWN_IN), GetString(where)), T.MUTED) end
+        y = y + 4
+    end
+    Section(GetString(FURYSTANKTOOLS_WHY_TITLE))
+    for _, card in ipairs(LEARN_WHY) do
+        Para(GetString(card[1]), T.GOOD, T.FONT_BODY)
+        Para(GetString(card[2]))
+        y = y + 8
+    end
+end
+
+------------------------------------------------------------------------------
 -- Refresh
 ------------------------------------------------------------------------------
 local function Refresh()
@@ -1354,15 +1451,30 @@ local function Refresh()
     local s = Read()
     used, y = 0, 0
     graphKept = false
-    DrawCaps(s)
-    DrawMitigation(s)
-    DrawHealth(s)
-    DrawChampion(s)
-    DrawSustain(s)
-    DrawBuffs(sv, s, now)
-    DrawTarget(sv, now)
-    DrawFight(sv, now)
-    DrawCompare(sv, s)
+    local tab = tabUi.tab
+    -- Buttons that sit in the page belong to one tab each.
+    if tab ~= "fights" then PlaceFightButtons(false) end
+    saveButton:SetHidden(tab ~= "setup")
+    clearButton:SetHidden(tab ~= "setup")
+    for _, button in pairs(tabUi.test) do button:SetHidden(tab ~= "test") end
+    if tab == "setup" then
+        DrawChampion(s)
+        DrawGear()
+        DrawCompare(sv, s)
+    elseif tab == "fights" then
+        DrawFight(sv, now)
+    elseif tab == "test" then
+        DrawTest()
+    elseif tab == "learn" then
+        DrawLearn()
+    else
+        DrawCaps(s)
+        DrawMitigation(s)
+        DrawHealth(s)
+        DrawSustain(s)
+        DrawBuffs(sv, s, now)
+        DrawTarget(sv, now)
+    end
     if not graphKept then HideGraph() end
     for index = used + 1, labelShown do
         labelState[index].hidden = true
@@ -1552,11 +1664,7 @@ local function Setup()
     pinButton:SetHandler("OnClicked", TogglePin)
     T.Tip(pinButton, GetString(FURYSTANKTOOLS_PIN_THE_PAGE_STAYS_ON_SCREEN))
     PinText()
-    -- 1.0.44 (Albert): the Qualification test, one click from the tank page.
-    local testButton = T.Button(NAME .. "Test", win, GetString(FURYSTANKTOOLS_TANK_TEST), function() TT.Qualify.ShowTest() end,
-        GetString(FURYSTANKTOOLS_OPENS_THE_QUALIFICATION_TEST_HOLD_THE))
-    testButton:SetDimensions(110, 28)
-    testButton:SetAnchor(RIGHT, pinButton, LEFT, -8, 0)
+    -- 2026.12.21.07: the Tank test moved from a title bar button to the Test tab.
     SCENE_MANAGER:RegisterCallback("SceneStateChanged", OnSceneChanged)
     pageScene = ZO_Scene:New(PAGE_SCENE, SCENE_MANAGER)
     pageScene:AddFragment(ZO_SimpleSceneFragment:New(win))
@@ -1566,7 +1674,7 @@ local function Setup()
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_ARMORY_BUILD_RESTORE_RESPONSE, ChampionChanged)
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_PLAYER_ACTIVATED, ChampionChanged)
     win:SetHandler("OnEffectivelyHidden", StopLoop)
-    T.TitleIcons(win, testButton)
+    T.TitleIcons(win, pinButton)
     -- 1.0.26 (Albert, as in the Guild Toolset): drag the top or bottom edge to make the page
     -- taller, so more of it shows without scrolling. Never shorter than before; remembered.
     pageResize = T.Resizable(win, {
@@ -1575,8 +1683,47 @@ local function Setup()
         save = function(w, h) TT.SV().pageSize = { w = w, h = h } end,
     })
     pageResize:Fit()
-    child = win:GetNamedChild("Body"):GetNamedChild("ScrollChild")
+    -- Tabs under the title bar; the page scrolls below them.
+    local TABS = { { "overview", FURYSTANKTOOLS_TAB_OVERVIEW }, { "setup", FURYSTANKTOOLS_TAB_SETUP },
+        { "fights", FURYSTANKTOOLS_TAB_FIGHTS }, { "test", FURYSTANKTOOLS_TAB_TEST },
+        { "learn", FURYSTANKTOOLS_TAB_LEARN } }
+    local previous
+    for _, t in ipairs(TABS) do
+        local key = t[1]
+        local button = T.Tab(NAME .. "Tab" .. key, win)
+        button:SetText(GetString(t[2]))
+        button:SetDimensions(button:GetLabelControl():GetTextWidth() + 24, 30)
+        if previous then
+            button:SetAnchor(LEFT, previous, RIGHT, 6, 0)
+        else
+            button:SetAnchor(TOPLEFT, win, TOPLEFT, 16, 56)
+        end
+        button:SetHandler("OnClicked", function() TT.PageTab(key) end)
+        tabUi.tabs[key] = button
+        previous = button
+    end
+    T.TabLine(NAME .. "TabLine", tabUi.tabs.overview)
+    T.TabActive(tabUi.tabs[tabUi.tab], true)
+    local body = win:GetNamedChild("Body")
+    body:ClearAnchors()
+    body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 98)
+    body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -20)
+    child = body:GetNamedChild("ScrollChild")
     child:SetWidth(WIDTH)
+
+    local function TestButton(suffix, text, width, onClick, tip)
+        local button = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual(NAME .. suffix, child, "ZO_DefaultButton"))
+        button:SetDimensions(width, 28)
+        button:SetText(text)
+        button:SetHandler("OnClicked", onClick)
+        if tip then T.Tip(button, tip) end
+        button:SetHidden(true)
+        return button
+    end
+    tabUi.test.open = TestButton("TestOpen", GetString(FURYSTANKTOOLS_TANK_TEST), 150, function() TT.Qualify.ShowTest() end,
+        GetString(FURYSTANKTOOLS_OPENS_THE_QUALIFICATION_TEST_HOLD_THE))
+    tabUi.test.last = TestButton("TestLast", GetString(FURYSTANKTOOLS_NEWEST_CARD), 150, function() TT.Qualify.ShowLastCard() end)
+    tabUi.test.cards = TestButton("TestCards", GetString(FURYSTANKTOOLS_MY_CARDS), 150, function() TT.Qualify.ShowCards() end)
 
     saveButton = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Save", child, "ZO_DefaultButton"))
     saveButton:SetDimensions(190, 28)
@@ -1696,8 +1843,20 @@ local function IsOpen()
     return win and (pinShown or SCENE_MANAGER:IsShowing(PAGE_SCENE))
 end
 
-function TT.ShowPage()
+-- Switch the window to a tab: overview, setup, fights, test or learn.
+function TT.PageTab(key)
     Setup()
+    if not tabUi.tabs[key] then key = "overview" end
+    tabUi.tab = key
+    for k, button in pairs(tabUi.tabs) do TT.Theme.TabActive(button, k == key) end
+    Refresh()
+    ZO_Scroll_ResetToTop(win:GetNamedChild("Body"))
+end
+
+-- Opens the page, on the tab you name (overview, setup, fights, test, learn) or the one you were on.
+function TT.ShowPage(key)
+    Setup()
+    if type(key) == "string" then TT.PageTab(key) end
     TT.HideStart()
     PinText()
     if TT.SV().pagePinned then

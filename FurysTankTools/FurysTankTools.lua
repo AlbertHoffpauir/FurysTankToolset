@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.21.06"
+TT.version = "2026.12.21.07"
 
 -- The fight is read through LibFury's shared reader (LibFury.Fight): Fury's role toolsets ask the
 -- game once between them. A handler keeps the game event's own shape (event code first). `keep`
@@ -514,6 +514,7 @@ local function Help()
     Say(GetString(FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS))
     Say(GetString(FURYSTANKTOOLS_FTANK_CARD_YOUR_LAST_QUALIFICATION_CARD))
     Say(GetString(FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR))
+    Say(GetString(FURYSTANKTOOLS_FTANK_FIGHTS))
     Say(GetString(FURYSTANKTOOLS_FTANK_VERIFY_CODE_ACCOUNT_CHECK_SOMEONE))
     Say(GetString(FURYSTANKTOOLS_FTANK_MOVE_PLACE_THE_CROSSHAIR_ICON))
     Say(GetString(FURYSTANKTOOLS_FTANK_CLOSE_PUT_THE_METER_AND))
@@ -539,6 +540,8 @@ local function Slash(args)
     end
     if cmd == "" or cmd == "page" then
         TT.TogglePage()
+    elseif cmd == "fights" or cmd == "overview" or cmd == "setup" or cmd == "learn" then
+        TT.ShowPage(cmd)
     elseif cmd == "start" then
         TT.ShowWalkthrough()
     elseif cmd == "guide" then

@@ -1,5 +1,11 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.07
+- **The tank page has five tabs**, the same as Fury's Healer Toolset and Fury's DPS Toolset: Overview (your numbers and the caps, health, sustain, buffs, last target), Setup check (champion points, your gear, Compare gear), Fights (your last fight and saved fights), Test (the Tank test and your cards) and Learn. Nothing was removed; the long page is split up. /ftank fights, overview, setup and learn open a tab.
+- **Setup check: Your gear.** In general terms only: how many pieces can still be upgraded to gold, are under your level, or have no trait or enchant. Never a named set.
+- **Learn tab.** What tanking guides agree on, as outcomes in our own words, with where the addon shows each one, and five short "why" notes.
+- The Tank test button moved from the title bar to the Test tab. New key: Open the Tank test (Controls > Fury's Tank Toolset).
+
 ## 2026.12.21.06
 - Fixes: hits and heals that come after a fight has ended are no longer added to that fight on the Battle Box and the tank page (the killing blow still counts); missed blocks only start over when a new fight starts, so a short break in combat no longer clears them; the mundus on the Qualification Card is found in every language, not only English.
 
