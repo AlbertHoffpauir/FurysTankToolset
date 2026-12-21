@@ -1446,6 +1446,12 @@ local function DrawTest()
     local cards = TT.SV().qualifyCards
     t.last:SetEnabled(cards ~= nil and cards[1] ~= nil)
     y = y + 36
+    -- With another role toolset installed: the newest card of every role.
+    local all = LibFury.Roles.CardLines(TT.Theme)
+    if all then
+        Section(all.title)
+        for _, text in ipairs(all.lines) do Plain(text) end
+    end
 end
 
 ------------------------------------------------------------------------------
@@ -1942,6 +1948,13 @@ end
 LibFury.Roles.Register("tank", {
     fight = SideLines,
     open = OpenFightInWindow,
+    -- The newest card of the account that is logged in, for "Your cards in every role".
+    card = function()
+        local me = GetDisplayName()
+        for _, card in ipairs(TT.SV().qualifyCards or {}) do
+            if card.account == me then return { tier = card.tier, time = card.time, code = card.code, verify = "/ftank verify" } end
+        end
+    end,
     show = function() TT.ShowPage() end,
     hide = function() TT.HidePage() end,
     refresh = function()
