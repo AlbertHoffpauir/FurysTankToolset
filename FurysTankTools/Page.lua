@@ -1364,7 +1364,7 @@ local COMPARE = {
 
 local function DrawCompare(sv, s)
     local T = TT.Theme
-    Section(GetString(FURYSTANKTOOLS_COMPARE_GEAR), GetString(FURYSTANKTOOLS_SAVE_YOUR_NUMBERS_CHANGE_GEAR_OR))
+    Section(GetString(LIBFURY_COMPARE_GEAR), GetString(LIBFURY_COMPARE_INTRO))
     saveButton:ClearAnchors()
     saveButton:SetAnchor(TOPLEFT, child, TOPLEFT, 0, y)
     clearButton:ClearAnchors()
@@ -1373,10 +1373,10 @@ local function DrawCompare(sv, s)
     y = y + 36
     local saved = sv.compare
     if not saved then
-        Note(GetString(FURYSTANKTOOLS_NOTHING_SAVED_YET))
+        Note(GetString(LIBFURY_COMPARE_NONE))
         return
     end
-    Note(string.format(GetString(FURYSTANKTOOLS_SAVED_WHEN), saved.when or ""))
+    Note(string.format(GetString(LIBFURY_COMPARE_SAVED_WHEN), saved.when or ""))
     Heads(GetString(FURYSTANKTOOLS_SAVED_4), GetString(FURYSTANKTOOLS_NOW), GetString(FURYSTANKTOOLS_CHANGE))
     for _, entry in ipairs(COMPARE) do
         local old, new = saved[entry.key] or 0, s[entry.key] or 0
@@ -1447,7 +1447,7 @@ local function DrawTest()
     t.last:SetEnabled(cards ~= nil and cards[1] ~= nil)
     y = y + 36
     -- With another role toolset installed: the newest card of every role.
-    local all = LibFury.Roles.CardLines(TT.Theme)
+    local all = LibFury.Roles.CardLines(TT.Theme, "/ftank verify")
     if all then
         Section(all.title)
         for _, text in ipairs(all.lines) do Plain(text) end
@@ -1779,14 +1779,14 @@ local function Setup()
 
     saveButton = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Save", child, "ZO_DefaultButton"))
     saveButton:SetDimensions(190, 28)
-    saveButton:SetText(GetString(FURYSTANKTOOLS_SAVE_FOR_COMPARE))
+    saveButton:SetText(GetString(LIBFURY_COMPARE_SAVE))
     saveButton:SetHandler("OnClicked", SaveCompare)
-    T.Tip(saveButton, GetString(FURYSTANKTOOLS_SAVES_THE_NUMBERS_YOU_HAVE_NOW))
+    T.Tip(saveButton, GetString(LIBFURY_COMPARE_SAVE_TIP))
     clearButton = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Clear", child, "ZO_DefaultButton"))
     clearButton:SetDimensions(110, 28)
     clearButton:SetText(GetString(LIBFURY_W_CLEAR))
     clearButton:SetHandler("OnClicked", ClearCompare)
-    T.Tip(clearButton, GetString(FURYSTANKTOOLS_FORGETS_THE_SAVED_NUMBERS))
+    T.Tip(clearButton, GetString(LIBFURY_COMPARE_CLEAR_TIP))
 
     -- Saved fights: step through, keep, delete.
     local function FightButton(suffix, text, width, onClick, tip)
@@ -1955,6 +1955,7 @@ LibFury.Roles.Register("tank", {
             if card.account == me then return { tier = card.tier, time = card.time, code = card.code, verify = "/ftank verify" } end
         end
     end,
+    check = function(code, account) return TT.Qualify.CheckText(code, account) end,
     show = function() TT.ShowPage() end,
     hide = function() TT.HidePage() end,
     refresh = function()

@@ -1396,15 +1396,21 @@ function Q.Verify(args)
         Say(GetString(FURYSTANKTOOLS_TYPE_FTANK_VERIFY_CODE_ACCOUNT_WITH))
         return
     end
+    ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(FURYSTANKTOOLS_WHAT_THE_CODE_SAYS), Q.CheckText(code, account), false)
+end
+
+-- What one code says, as text. A code for all roles ("T:.../H:.../D:...") goes to LibFury,
+-- which asks each role's toolset for its part.
+function Q.CheckText(code, account)
+    T = TT.Theme
+    if LibFury.Roles.IsAllCode(code) then return LibFury.Roles.CheckAll(code, account) end
     local card, why = ReadCode(code, account)
     if not card then
-        local text = why == "mismatch"
+        return why == "mismatch"
             and string.format(GetString(FURYSTANKTOOLS_THIS_CODE_DOES_NOT_MATCH_THE_CARD_WAS_CHANGED), account)
             or why
-        ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(FURYSTANKTOOLS_WHAT_THE_CODE_SAYS), text, false)
-        return
     end
-    local text = table.concat({
+    return table.concat({
         string.format(GetString(FURYSTANKTOOLS_THIS_CODE_MATCHES_IT_SAYS), account),
         "",
         string.format(GetString(FURYSTANKTOOLS_CARD_NO), TIERS[card.tier], card.number),
@@ -1415,7 +1421,6 @@ function Q.Verify(args)
         GetString(FURYSTANKTOOLS_IF_THE_CARD_YOU_WERE_SHOWN),
         GetString(FURYSTANKTOOLS_A_CODE_CAN_ONLY_CATCH_AN),
     }, "\n")
-    ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(FURYSTANKTOOLS_WHAT_THE_CODE_SAYS), text, false)
 end
 
 function Q.Init()

@@ -480,11 +480,11 @@ local function Build()
     bossHead = WINDOW_MANAGER:CreateControl(NAME .. "BossHead", box, CT_LABEL)
     bossHead:SetFont(TT.Theme.Font(LibFury.FONT_14))
     T.Paint(bossHead, T.MUTED)
-    bossHead:SetText(GetString(FURYSTANKTOOLS_ON_THE_BOSS_2))
+    bossHead:SetText(GetString(LIBFURY_BOX_DEBUFFS))   -- "Enemy debuffs", the name all role toolsets use
     setsHead = WINDOW_MANAGER:CreateControl(NAME .. "SetsHead", box, CT_LABEL)
     setsHead:SetFont(TT.Theme.Font(LibFury.FONT_14))
     T.Paint(setsHead, T.MUTED)
-    setsHead:SetText(GetString(FURYSTANKTOOLS_YOUR_SETS))
+    setsHead:SetText(GetString(LIBFURY_BOX_SETS))      -- "Set timers"
     synHead = WINDOW_MANAGER:CreateControl(NAME .. "SynHead", box, CT_LABEL)
     synHead:SetFont(TT.Theme.Font(LibFury.FONT_14))
     T.Paint(synHead, T.MUTED)
@@ -524,6 +524,16 @@ function TT.RefreshTimers()
     Update()
 end
 
+-- True while this box is showing that part (LibFury.RoleBox: another role toolset's Enemy
+-- debuffs or Set timers box stays away while this one shows the same thing).
+local function Showing(part)
+    local sv = TT.SV()
+    return sv.timersOn == true and sv[part] == true and (IsUnitInCombat("player") or not sv.timersCombatOnly)
+        and TT.RoleOk("timersTankOnly")
+end
+
 function TT.InitTimers()
+    LibFury.RoleBox.Claim("debuffs", "tank", function() return Showing("timersBoss") end)
+    LibFury.RoleBox.Claim("sets", "tank", function() return Showing("timersSets") end)
     TT.RefreshTimers()
 end

@@ -1,5 +1,11 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.12
+- Timers box: the parts are now headed Enemy debuffs and Set timers, the names every Fury role toolset uses. While this box shows them, the other role toolsets' boxes of the same name stay away.
+- While the combat warning is on, Healer Toolset's warning for a heavy hit on you stays quiet, so you get one warning.
+- One check code: with cards in more than one role, "Your cards in every role" on the Test tab gives one code for all of them. The verify command of any Fury role toolset checks it and shows each role's part.
+- Needs LibFury 2026.12.21.22.
+
 ## 2026.12.21.11
 - Test tab: with Healer Toolset or DPS Toolset installed, "Your cards in every role" lists your newest card of each role with its level, date and check command. Needs LibFury 2026.12.21.17.
 

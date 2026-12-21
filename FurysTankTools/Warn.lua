@@ -181,5 +181,10 @@ function TT.TestWarn()
 end
 
 function TT.InitWarn()
+    -- One heavy-hit warning: while this one is on, another role toolset's warning for a heavy
+    -- hit on you stays quiet (LibFury.RoleBox).
+    LibFury.RoleBox.Claim("heavy", "tank", function()
+        return TT.SV().warnOn == true and not (LibFury.Roles.Follow() and not TT.IsTankRole())
+    end)
     TT.RefreshWarn()
 end
