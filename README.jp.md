@@ -23,7 +23,7 @@
 小さなライブラリが4つ必要です。無料で、これがないとアドオンは読み込まれません。Minion でそれぞれを検索してインストールしてください。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（バージョン43以降）。設定ページを作ります。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.17以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.22以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6以降）、作者 votan、Sharlikran、Dack。LibFury が必要とします。
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)、作者 Scootworks、Baertram。資格カードの2ページ目で食べ物の名前を表示します。
 
@@ -117,6 +117,8 @@ Esc を押して **設定** をクリックし、**アドオン** をクリッ�
 **ここから開始**、設定の歯車、**固定** はページの上部にあります。**固定** で、プレイ中もページを画面に出したままにします。
 
 **ロール用ツールセットを複数使う場合。** Fury の Tank、Healer、DPS Toolset のうち2つ以上を使っていると、ウィンドウの上にロールのタブ（タンク、ヒーラー、DPS）が並び、切り替えられます。その横の **グループロールに合わせる** をオンにすると、「自分が…のときだけ」のスイッチがすべて、グループで選んだロールに従います。
+
+**ほかのロール用ツールセットと一緒に。** タイマーボックスの各部は **敵へのデバフ** と **セットタイマー** という見出しになりました（設定のスイッチも同じ）。ほかの Fury ロール用ツールセットと同じボックスです。複数入っていると、各ボックスは1つだけ表示され、グループのロールのツールセットが優先されます。複数のロールで得たカードは1つの確認コードを共有し、どのロール用ツールセットの確認コマンドでも読めます。
 
 ## 「学ぶ」タブ
 

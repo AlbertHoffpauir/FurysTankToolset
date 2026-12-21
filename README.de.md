@@ -23,7 +23,7 @@ Alles ist am Anfang ausgeschaltet. Nichts erscheint, bis du es einschaltest.
 Du brauchst vier kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), von Scootworks und Baertram. Sie nennt dein Essen auf Seite 2 der Qualifikationskarte.
 
@@ -117,6 +117,8 @@ Gib `/ftank` ein. Das funktioniert sofort, auch wenn nichts eingeschaltet ist. D
 **Hier starten**, das Zahnrad für die Einstellungen und **Anheften** sind oben auf der Seite. **Anheften** hält die Seite beim Spielen auf dem Bildschirm.
 
 **Mit mehr als einem Rollen-Toolset.** Nutzt du zwei oder mehr von Furys Tank-, Heiler- und DPS-Toolset, sitzt über dem Fenster eine Reihe Rollen-Reiter (Tank, Heiler, DPS), die zwischen ihnen wechselt. Daneben sorgt **Meiner Gruppenrolle folgen** dafür, dass jeder Schalter "nur wenn ich ... bin" der Rolle folgt, die du für deine Gruppe gewählt hast.
+
+**Zusammen mit den anderen Rollen-Toolsets.** Die Teile der Timer-Box heißen **Beeinträchtigungen auf Gegnern** und **Set-Timer** (auch die Schalter in den Einstellungen), dieselben Boxen wie in den anderen Rollen-Toolsets von Fury. Sind mehrere installiert, erscheint jede Box nur einmal, zuerst aus dem Toolset deiner Gruppenrolle. Karten aus mehr als einer Rolle teilen sich einen Prüfcode, den der Prüfbefehl jedes Rollen-Toolsets liest.
 
 ## Der Reiter Lernen
 

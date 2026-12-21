@@ -23,7 +23,7 @@ Todo empieza desactivado. No aparece nada hasta que lo activas.
 Necesitas cuatro bibliotecas pequeñas. Son gratis, y el addon no carga sin ellas. Busca cada una en Minion e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), de Scootworks y Baertram. Pone el nombre de tu comida en la página 2 de la Tarjeta de Cualificación.
 
@@ -117,6 +117,8 @@ Escribe `/ftank`. Funciona enseguida, sin nada activado. La página tiene cinco 
 **Empieza aquí**, el engranaje de los ajustes y **Fijar** están en la parte de arriba de la página. **Fijar** mantiene la página en pantalla mientras juegas.
 
 **Con más de un conjunto de rol.** Si usas dos o más de los Tank, Healer y DPS Toolsets de Fury, una fila de pestañas de rol (Tanque, Sanador, DPS) aparece sobre la ventana y cambia entre ellos. Al lado, **Seguir mi rol de grupo** hace que cada opción "solo cuando soy ..." siga el rol que elegiste para tu grupo.
+
+**Junto a los otros conjuntos de rol.** Las partes del cuadro de temporizadores se titulan **Desventajas en enemigos** y **Temporizadores de conjunto** (también las opciones de los ajustes), los mismos cuadros que en los otros conjuntos de rol de Fury. Con varios instalados, cada cuadro aparece una sola vez, primero el del conjunto de tu rol de grupo. Las tarjetas de más de un rol comparten un solo código, que lee el comando de verificación de cualquier conjunto de rol.
 
 ## La pestaña Aprender
 
