@@ -152,7 +152,7 @@ local function Update()
         RegenRow("stamina", "Stamina regen", STAT_STAMINA_REGEN_COMBAT, POWERTYPE_STAMINA, now)
         RegenRow("magicka", "Magicka regen", STAT_MAGICKA_REGEN_COMBAT, POWERTYPE_MAGICKA, now)
     end
-    local roleOk = not sv.meterTankOnly or TT.IsTankRole()
+    local roleOk = TT.RoleOk("meterTankOnly")
     local hide = not sv.moving and (not roleOk
         or (sv.meterCombatOnly and not IsUnitInCombat("player") and not TT.BoxesHeld()))
     box:SetHidden(hide or #order == 0)

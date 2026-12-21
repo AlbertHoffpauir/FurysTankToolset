@@ -1818,6 +1818,8 @@ local function Setup()
             Refresh()
         end)
     end, GetString(FURYSTANKTOOLS_DELETES_THE_FIGHT_SHOWN_HERE_ASKS))
+    -- 2026.12.21.09: with another Fury role toolset installed, a row of role tabs on top.
+    LibFury.Roles.Row(T, win, "tank")
 end
 
 -- 2026.12.21.04 (ESO Profiler: the page's first open took about 0.3 s, most of it making its
@@ -1889,6 +1891,21 @@ function TT.PageInfo()
         tostring(TT.SV().pagePinned), tostring(pinShown), tostring(win ~= nil and SCENE_MANAGER:IsShowing(PAGE_SCENE)),
         tostring(win ~= nil and not win:IsHidden()), scene and scene:GetName() or "none"))
 end
+
+-- 2026.12.21.09: Fury's role toolsets know of each other through LibFury.
+LibFury.Roles.Register("tank", {
+    show = function() TT.ShowPage() end,
+    hide = function() TT.HidePage() end,
+    refresh = function()
+        TT.FightTrackingChanged()
+        TT.RefreshCrosshair()
+        TT.RefreshMeter()
+        TT.RefreshMini()
+        TT.RefreshTimers()
+        TT.RefreshMissed()
+        TT.RefreshPageTracking()
+    end,
+})
 
 function TT.InitPage()
     TT.RefreshPageTracking()

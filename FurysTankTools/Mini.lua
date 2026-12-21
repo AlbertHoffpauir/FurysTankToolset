@@ -405,7 +405,7 @@ local function Update()
             Set(line.key, text, line.color)
         end
     end
-    local roleOk = not sv.miniTankOnly or TT.IsTankRole()
+    local roleOk = TT.RoleOk("miniTankOnly")
     local inCombat = IsUnitInCombat("player")
     local fightOk = inCombat or TT.BoxesHeld()
     if sv.miniCombatOnly and sv.miniBossOnly then

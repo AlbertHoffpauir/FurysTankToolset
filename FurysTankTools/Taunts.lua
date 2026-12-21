@@ -871,7 +871,8 @@ local function Update()
     -- 1.0.17: nothing on the list: draw it empty once (below), then stop the clock until your
     -- next taunt starts it again. Before, it ran ten times a second all the time, in town too.
     if next(mobs) == nil then StopLoop() end
-    if not sv.listOn then
+    -- 2026.12.21.09: with "Follow my group role" on, the list only shows while you are the tank.
+    if not sv.listOn or (LibFury.Roles.Follow() and not TT.IsTankRole() and not sv.moving) then
         -- Only the fight summary is on: keep the bookkeeping, draw nothing (1.0.27: the list may
         -- not even be made yet).
         if box then box:SetHidden(true) end

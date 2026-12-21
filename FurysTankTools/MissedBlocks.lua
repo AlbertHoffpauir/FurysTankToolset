@@ -47,7 +47,7 @@ end
 
 local function OnHit(_, result, isError, abilityName, _, _, sourceName, sourceType, _, _, hitValue)
     if isError then return end
-    if TT.SV().fightTankOnly and not TT.IsTankRole() then return end
+    if not TT.RoleOk("fightTankOnly") then return end
     if sourceType == COMBAT_UNIT_TYPE_PLAYER or sourceType == COMBAT_UNIT_TYPE_PLAYER_PET then return end
     -- 1.0.17: the name is cleaned once and remembered (Effects.lua), and a small hit is dropped
     -- before its name is looked at.

@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.09
+- **With another Fury role toolset installed** (Tank, Healer, DPS): a row of role tabs sits on top of the window and switches between the toolsets' windows, and one switch on that row, "Follow my group role", makes every toolset show its boxes only while your group role is its role. With only this toolset installed nothing changes. Needs LibFury 2026.12.21.13.
+
 ## 2026.12.21.08
 - **Start here: "Where are you as a tank?"** The same three steps as Fury's Healer Toolset and Fury's DPS Toolset: Starting out, Dungeons, Trials. Picking one turns nothing on. It decides which switches say (suggested) in the steps after it. Until you pick, the same switches as before are suggested.
 - Start here texts fixed: the first page no longer says "Nothing is turned on yet" when things are on, and the test step now says what is really kept (your 10 newest cards, plus up to 5 you mark with Keep).
