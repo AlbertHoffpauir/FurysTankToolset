@@ -133,13 +133,13 @@ end
 -- The hover tip: what the line means, and the last few misses.
 function TT.MissedTip()
     local lines = {
-        string.format(GetString(FURYSTANKTOOLS_BIG_HITS_YOU_TOOK_WITHOUT_BLOCKING), TT.SV().missPercent, ZO_CommaDelimitNumber(zo_round(limit))),
+        string.format(GetString(FURYSTANKTOOLS_BIG_HITS_YOU_TOOK_WITHOUT_BLOCKING), TT.SV().missPercent, LibFury.Num(zo_round(limit))),
     }
     if #miss.recent > 0 then
         lines[#lines + 1] = ""
         lines[#lines + 1] = GetString(FURYSTANKTOOLS_LAST_MISSED)
         for _, entry in ipairs(miss.recent) do
-            lines[#lines + 1] = string.format("%s  %s", entry.name, ZO_CommaDelimitNumber(zo_round(entry.value)))
+            lines[#lines + 1] = string.format("%s  %s", entry.name, LibFury.Num(zo_round(entry.value)))
         end
     end
     return table.concat(lines, "\n")
@@ -160,7 +160,7 @@ function TT.MissedDebug()
     debugOn = not debugOn
     TT.RefreshMissed()
     if debugOn then
-        TT.Msg(string.format(GetString(FURYSTANKTOOLS_MISSED_BLOCK_DEBUG_ON_EVERY_HIT), TT.SV().missPercent, ZO_CommaDelimitNumber(zo_round(limit))))
+        TT.Msg(string.format(GetString(FURYSTANKTOOLS_MISSED_BLOCK_DEBUG_ON_EVERY_HIT), TT.SV().missPercent, LibFury.Num(zo_round(limit))))
     else
         TT.Msg(GetString(FURYSTANKTOOLS_MISSED_BLOCK_DEBUG_OFF))
     end

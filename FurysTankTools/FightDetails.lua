@@ -384,7 +384,7 @@ function TT.DetailsStaminaDrop(drop)
     if not stunned and GetFrameTimeMilliseconds() - stunEndedAt > BREAK_AFTER_MS then return end
     local _, maxStamina = GetUnitPower("player", POWERTYPE_STAMINA)
     if maxStamina <= 0 or drop < maxStamina * BREAK_MIN_SHARE then return end
-    CountBreak(string.format("Stamina drop of %s while stunned", ZO_CommaDelimitNumber(drop)))
+    CountBreak(string.format("Stamina drop of %s while stunned", LibFury.Num(drop)))
 end
 
 local function OnYourCast(_, _, isError, abilityName)

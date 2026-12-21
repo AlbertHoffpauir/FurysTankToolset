@@ -12,10 +12,10 @@ local function Over()
     local list = {}
     local physical, spell, margin = TT.ResistWaste()
     if physical > margin then
-        list[#list + 1] = string.format(GetString(FURYSTANKTOOLS_PHYSICAL_RESIST_IS_OVER_THE_CAP), ZO_CommaDelimitNumber(physical))
+        list[#list + 1] = string.format(GetString(FURYSTANKTOOLS_PHYSICAL_RESIST_IS_OVER_THE_CAP), LibFury.Num(physical))
     end
     if spell > margin then
-        list[#list + 1] = string.format(GetString(FURYSTANKTOOLS_SPELL_RESIST_IS_OVER_THE_CAP), ZO_CommaDelimitNumber(spell))
+        list[#list + 1] = string.format(GetString(FURYSTANKTOOLS_SPELL_RESIST_IS_OVER_THE_CAP), LibFury.Num(spell))
     end
     return list
 end

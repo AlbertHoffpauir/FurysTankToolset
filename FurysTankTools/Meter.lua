@@ -53,7 +53,7 @@ local function Short(n)
 end
 
 local function Fmt(n)
-    return ZO_CommaDelimitNumber(zo_round(n or 0))
+    return LibFury.Num(zo_round(n or 0))
 end
 
 local function ResistColor(value)

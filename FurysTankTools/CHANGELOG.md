@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.14
+- Big numbers use the grouping mark of your game language (12,345 in English, 12.345 in German).
+
 ## 2026.12.21.13
 - Decimals use the decimal mark of your game language (12.5 in English, 12,5 in German).
 

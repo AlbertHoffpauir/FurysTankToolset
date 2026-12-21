@@ -334,7 +334,7 @@ local COLW = 320
 local ROW = 21
 
 local win, pool, used = nil, {}, 0
-local function Num(n) return ZO_CommaDelimitNumber(math.floor((n or 0) + 0.5)) end
+local function Num(n) return LibFury.Num(math.floor((n or 0) + 0.5)) end
 local function Short(n)
     if n >= 1000000 then return TT.Theme.Fmt("%.1fM", n / 1000000) end
     if n >= 10000 then return string.format("%dk", math.floor(n / 1000 + 0.5)) end
