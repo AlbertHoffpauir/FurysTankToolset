@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.08
+- **Start here: "Where are you as a tank?"** The same three steps as Fury's Healer Toolset and Fury's DPS Toolset: Starting out, Dungeons, Trials. Picking one turns nothing on. It decides which switches say (suggested) in the steps after it. Until you pick, the same switches as before are suggested.
+- Start here texts fixed: the first page no longer says "Nothing is turned on yet" when things are on, and the test step now says what is really kept (your 10 newest cards, plus up to 5 you mark with Keep).
+- `/ftank options` and `/ftank config` open the settings, as in every Fury addon. Needs LibFury 2026.12.21.11.
+
 ## 2026.12.21.07
 - **The tank page has five tabs**, the same as Fury's Healer Toolset and Fury's DPS Toolset: Overview (your numbers and the caps, health, sustain, buffs, last target), Setup check (champion points, your gear, Compare gear), Fights (your last fight and saved fights), Test (the Tank test and your cards) and Learn. Nothing was removed; the long page is split up. /ftank fights, overview, setup and learn open a tab.
 - **Setup check: Your gear.** In general terms only: how many pieces can still be upgraded to gold, are under your level, or have no trait or enchant. Never a named set.
