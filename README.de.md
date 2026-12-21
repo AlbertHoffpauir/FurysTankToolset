@@ -23,7 +23,7 @@ Alles ist am Anfang ausgeschaltet. Nichts erscheint, bis du es einschaltest.
 Du brauchst vier kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), von Scootworks und Baertram. Sie nennt dein Essen auf Seite 2 der Qualifikationskarte.
 
@@ -158,6 +158,8 @@ Was du mit einem Kampf tun kannst:
 - Wähle einen Kampf aus dem Auswahlmenü **Kampf**. **Löschen** entfernt einen (es fragt vorher nach).
 
 Optionale Schalter: **Meinen letzten Bosskampf behalten** (behält ihn bis zum nächsten Boss), **Meine letzten Kämpfe aufbewahren** (nur Bosskämpfe oder alle), **Keine Kampfaufzeichnung im PvP** und **Kämpfe nur aufzeichnen, wenn meine Rolle Tank ist**.
+
+**Zwischen den Toolsets geteilt.** Mit zwei oder mehr Rollen-Toolsets von Fury zeigt jeder Reiter Kämpfe auch, was die anderen zum selben Kampf gespeichert haben, unter **Derselbe Kampf: <Rolle>**. Kämpfe und Karten merken sich außerdem den Build, den du in Furys Armory Toolset geladen hattest, angezeigt als **Armory-Toolset-Build: <Name>**.
 
 ## Fadenkreuz-Warnung
 

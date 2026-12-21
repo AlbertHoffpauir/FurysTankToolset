@@ -23,7 +23,7 @@
 小さなライブラリが4つ必要です。無料で、これがないとアドオンは読み込まれません。Minion でそれぞれを検索してインストールしてください。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（バージョン43以降）。設定ページを作ります。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.13以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.16以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6以降）、作者 votan、Sharlikran、Dack。LibFury が必要とします。
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)、作者 Scootworks、Baertram。資格カードの2ページ目で食べ物の名前を表示します。
 
@@ -158,6 +158,8 @@ Esc を押して **設定** をクリックし、**アドオン** をクリッ�
 - **戦闘** ドロップダウンから戦闘を選びます。**削除** で1件消します（先に確認があります）。
 
 オプションのスイッチ: **直近のボス戦を保持**（次のボス戦まで残す）、**最近の戦闘を残す**（ボス戦のみ、またはすべて）、**PvPでは戦闘を記録しない**、**ロールがタンクのときだけ戦闘を記録**。
+
+**ツールセット間で共有。** Fury のロール用ツールセットを2つ以上使っていると、各「戦闘」タブには、ほかのツールセットが同じ戦闘について保存した内容も **同じ戦闘: <ロール>** の下に表示されます。戦闘とカードは、Fury's Armory Toolset で読み込んでいたビルドも覚えていて、**Armory Toolsetのビルド: <名前>** と表示します。
 
 ## 照準の警告
 

@@ -23,7 +23,7 @@ Todo empieza desactivado. No aparece nada hasta que lo activas.
 Necesitas cuatro bibliotecas pequeñas. Son gratis, y el addon no carga sin ellas. Busca cada una en Minion e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), de Scootworks y Baertram. Pone el nombre de tu comida en la página 2 de la Tarjeta de Cualificación.
 
@@ -158,6 +158,8 @@ Lo que puedes hacer con un combate:
 - Elige un combate en el desplegable **Combate**. **Borrar combate** quita uno (pregunta antes).
 
 Interruptores opcionales: **Conservar mi último combate de jefe** (lo guarda hasta el siguiente jefe), **Guardar mis últimos combates** (solo combates de jefe o todos), **Sin registro de combates en PvP** y **Registrar combates solo cuando mi rol es Tanque**.
+
+**Compartido entre conjuntos.** Con dos o más conjuntos de rol de Fury, cada pestaña Combates también muestra lo que los otros guardaron del mismo combate, bajo **El mismo combate: <rol>**. Los combates y las tarjetas también recuerdan la build que tenías cargada en Fury's Armory Toolset, mostrada como **Configuración de Armory Toolset: <nombre>**.
 
 ## Aviso de la retícula
 

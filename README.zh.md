@@ -23,7 +23,7 @@
 你需要四个小型库。它们是免费的，没有它们插件无法加载。请在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。它用来生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.13 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.16 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新），作者 votan、Sharlikran 和 Dack。LibFury 需要它。
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)，作者 Scootworks 和 Baertram。它在资格卡第 2 页上显示你的食物名称。
 
@@ -158,6 +158,8 @@
 - 从 **战斗** 下拉菜单中选择一场战斗。**删除** 会移除一场（会先询问）。
 
 可选开关：**保留我的上一场首领战**（保留到下一场首领战）、**留存我最近的战斗**（仅首领战或全部）、**PvP 中不追踪战斗**，以及 **仅在我的职责为坦克时追踪战斗**。
+
+**工具集之间共享。** 如果你使用两个或更多 Fury 职责工具集，每个“战斗”标签页还会在 **同一场战斗：<职责>** 下显示其他工具集为同一场战斗保存的内容。战斗和卡片也会记住你当时在 Fury's Armory Toolset 中载入的配装，显示为 **Armory Toolset 配置：<名称>**。
 
 ## 准星警告
 
