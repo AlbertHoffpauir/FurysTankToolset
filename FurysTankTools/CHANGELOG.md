@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.21.11
+- Test tab: with Healer Toolset or DPS Toolset installed, "Your cards in every role" lists your newest card of each role with its level, date and check command. Needs LibFury 2026.12.21.17.
+
 ## 2026.12.21.10
 - One fight, every side: with Healer Toolset or DPS Toolset installed, a kept fight on the Fights tab also shows what they saved about the same fight (your damage lines, the healer's death reviews), and they show your tank lines.
 - A kept fight remembers which Armory Toolset build was loaded, when Armory Toolset is installed.
