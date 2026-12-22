@@ -1,10 +1,12 @@
+![Fury's Tank Toolset](docs/images/banner.png)
+
 # Fury's Tank Toolset
 
 [English](README.md) | [Deutsch](README.de.md) | **Français** | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
 *Traduction automatique du README anglais. En cas de différence, l'original anglais fait foi. L'addon affiche ses textes dans la langue de votre client de jeu.*
 
-**À propos de l'IA :** le code de cet addon a été écrit avec l'aide d'un assistant de programmation IA (Claude d'Anthropic), à partir de mes conceptions et de mes instructions. Je teste chaque version en jeu sur mes propres personnages avant sa sortie, et je la maintiens. Signalez tout problème dans les commentaires.
+**Mention IA :** le code de cet addon a été écrit avec l'aide d'un assistant de programmation IA (Claude d'Anthropic), d'après mes plans et mes instructions. Je teste chaque version en jeu dans mes propres guildes avant sa sortie, et je la maintiens. Signalez tout problème dans les commentaires.
 
 <!-- md-only -->
 **Gardez vos provocations, surveillez vos résistances, voyez chaque combat. N'activez que ce que vous voulez.**
@@ -21,19 +23,20 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut quatre petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.06 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 - [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), par Scootworks et Baertram. Elle donne le nom de votre nourriture sur la page 2 de la Carte de qualification.
 
-L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette. Quelques éléments lisent des noms anglais et ont donc besoin du client de jeu anglais : les lignes des bonus Major et Minor dans les détails du combat, les temps de recharge des ensembles dans le cadre Minuteurs et le test de qualification, et la ligne du Mundus sur la page 2 de la carte.
+L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette. Quelques éléments lisent des noms anglais et ont donc besoin du client de jeu anglais : les lignes des bonus Major et Minor dans les détails du combat, et les temps de recharge des ensembles dans le cadre Minuteurs et le test de qualification.
 
 ## Vos cinq premières minutes
 
 1. Installez l'addon et les quatre bibliothèques, puis lancez le jeu.
 2. Tapez `/ftank` dans la discussion et appuyez sur Entrée. La page du tank s'ouvre.
 3. La première fois, le guide **Commencer ici** s'ouvre aussi. Suivez-le. Chaque étape contient les vrais interrupteurs.
-4. Dans le guide, cliquez sur **Déplacer mes fenêtres** et faites glisser chaque élément où vous voulez. Cliquez sur **Terminé** ou appuyez sur Échap.
-5. Allez attirer un ennemi. Regardez votre écran.
+4. À **Où en êtes-vous comme tank ?**, choisissez **Débuts**, **Donjons** ou **Épreuves**. Rien ne s'active. Dans les étapes suivantes, les interrupteurs de votre palier portent la mention **(conseillé)**, et vous cliquez sur ceux que vous voulez.
+5. Dans le guide, cliquez sur **Déplacer mes fenêtres** et faites glisser chaque élément où vous voulez. Cliquez sur **Terminé** ou appuyez sur Échap.
+6. Allez attirer un ennemi. Regardez votre écran.
 
 ## Le guide « Commencer ici »
 
@@ -42,11 +45,32 @@ Commencer ici est une courte visite, une étape à la fois. Chaque étape expliq
 - Il s'ouvre tout seul la première fois que vous ouvrez la page du tank.
 - Vous pouvez faire **Précédent**, **Suivant** ou **Passer** à tout moment.
 - Rien ne s'active tout seul. Certains interrupteurs portent la mention **(suggéré)** comme bonne première configuration, mais chacun reste désactivé jusqu'à ce que vous cliquiez dessus.
+- L'étape 2, **Où en êtes-vous comme tank ?**, décide quels interrupteurs portent la mention (conseillé) : choisissez **Débuts**, **Donjons** ou **Épreuves**. Un palier plus avancé contient tout ce qui est dans les paliers précédents. Tant que vous n'avez pas choisi, les interrupteurs de Débuts sont conseillés.
 - Certaines étapes ont des boutons pour essayer : **Jouer le son** pour le son de provocation, **Tester** pour l'alerte de combat, **Déplacer mes fenêtres** pour tout placer, et **Ouvrir le test** pour le test de qualification.
-- La dernière étape vous dit ce que vous avez activé.
+- La dernière étape vous dit lesquelles des huit fonctions principales sont activées.
 - Le revoir ? Cliquez sur **Commencer ici** sur la page du tank, ou tapez `/ftank start`.
 
-Les étapes : bienvenue, alerte du réticule, liste des provocations, son de provocation, compteur de tank, cadre Minuteurs, alerte de combat, placement des éléments à l'écran, chiffres du combat et Battle Box, test de qualification, ce que votre écran vous dit, et une dernière vérification de ce qui est activé.
+Les 13 étapes :
+
+1. **Bienvenue** : ce que fait l'addon, et la page du tank qui fonctionne sans rien activer.
+2. **Où en êtes-vous comme tank ?** : Débuts, Donjons ou Épreuves.
+3. **Alerte du réticule** : une icône près de votre réticule pour un ennemi que personne n'a provoqué.
+4. **Liste des provocations** : les ennemis que vous avez provoqués, avec le temps restant.
+5. **Son de provocation** : un son quand il reste 5 secondes à une provocation.
+6. **Compteur de tank** : vos résistances, le blocage, l'atténuation et la régénération.
+7. **Cadre Minuteurs** : vos malus sur le boss et les temps de recharge de vos ensembles.
+8. **Alerte de combat** : un grand Bloquer, Esquiver ou Interrompre.
+9. **Placer les éléments à l'écran** : **Déplacer mes fenêtres**.
+10. **Chiffres du combat** : le suivi des combats pour la page du tank, et la Battle Box.
+11. **Test de qualification** : ce que c'est, avec des boutons pour le test et **Mes cartes**.
+12. **Ce que votre écran vous dit** : la liste plus bas.
+13. **Vous êtes prêt** : ce qui est activé, avec des boutons pour la page du tank, les paramètres et la vidéo.
+
+Ce que chacun des trois paliers conseille :
+
+- **Débuts** : L'alerte du réticule, la liste des provocations avec son signal sonore, le compteur de tank avec vos résistances, et le suivi des combats pour la page de tank.
+- **Donjons** : Tout ce qui précède, plus le cadre des minuteurs, le blocage sur le compteur de tank, le nombre d'ennemis prêts pour une provocation de zone, et la Battle Box.
+- **Épreuves** : Tout ce qui précède, plus la grande alerte de combat, uniquement les boss et les gros adds dans la liste des provocations, et des combats conservés pour les revoir plus tard.
 
 ## Ce que votre écran vous dit
 
@@ -58,7 +82,7 @@ Une fois les éléments activés, voici quoi faire quand vous les voyez :
 4. **Un « inactif » rouge dans le cadre Minuteurs** : un malus que vous avez mis sur le boss est tombé. Remettez-le.
 5. **Un mot en grand au milieu de l'écran** : faites-le maintenant (Bloquez, Esquivez ou Interrompez).
 6. **Un chiffre du compteur en jaune ou en rouge** : vous êtes au-dessus du plafond. Ces points sont perdus.
-7. **Après le combat**, tapez `/ftank` pour voir comment ça s'est passé.
+7. **Après le combat**, tapez `/ftank fights` pour voir comment ça s'est passé.
 
 ## Où sont les paramètres
 
@@ -69,30 +93,60 @@ Chaque fonction a son propre cadre. Cliquez sur le nom du cadre pour l'ouvrir. L
 - **À l'écran pendant que vous jouez** : Alerte du réticule, Placement à l'écran, Compteur de tank, Liste des provocations, Minuteurs, Alerte de combat.
 - **Chiffres du combat** : Après un combat, Battle Box, Test de qualification, Blocages manqués, Page du tank et combats.
 
-Tout en haut, **Personnages** permet à un personnage d'avoir ses propres paramètres.
+Tout en haut, **Personnages** permet à un personnage d'avoir ses propres paramètres. Tout en bas se trouvent **Messages du chat** et **Thème** (le thème Fury ou l'apparence du jeu).
 
 ## La page du tank
 
-Tapez `/ftank`. Cela fonctionne tout de suite, sans rien activer.
+Tapez `/ftank`. Cela fonctionne tout de suite, sans rien activer. La page a cinq onglets : **Aperçu**, **Vérification du build**, **Combats**, **Test** et **Apprendre**.
+
+**Aperçu**
 
 - Votre atténuation avec l'équipement que vous portez maintenant, face aux plafonds : 33 100 de résistance et 90 % de blocage. Tout ce qui dépasse un plafond est marqué comme perdu.
 - Combien de dégâts physiques et magiques vous arrêtez, sans bloquer et en bloquant, et ce que devient un coup de 100 000.
 - Votre santé effective et votre tenue en blocage.
-- Vos étoiles de champion défensives (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff et d'autres), comptées dans les chiffres.
 - Vos bonus défensifs (Resolve, Protection, Evasion) et les malus sur votre cible, avec leur durée active pendant le dernier combat.
-- **Comparer l'équipement** : enregistrez vos chiffres, changez d'équipement, et voyez ce qui a changé.
-- **Épingler** garde la page à l'écran pendant que vous jouez.
+
+**Vérification du build**
+
+- Vos étoiles de champion défensives (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff et d'autres), comptées dans les chiffres.
+- **Votre équipement**, en termes généraux seulement : combien de pièces peuvent encore être améliorées en or, sont sous votre niveau, ou n'ont pas de trait ou d'enchantement. Aucun ensemble n'est jamais nommé.
+- **Comparer l'équipement** : cliquez sur **Enregistrer pour comparer**, changez d'équipement, et la page montre ce qui s'est amélioré (vert) ou dégradé (rouge).
+
+**Combats** contient votre dernier combat et vos combats enregistrés (section suivante). **Test** contient le test de tank et vos cartes. **Apprendre** contient ce sur quoi les guides de tank s'accordent.
+
+**Commencer ici**, l'engrenage des paramètres et **Épingler** sont en haut de la page. **Épingler** garde la page à l'écran pendant que vous jouez.
+
+**Avec plusieurs boîtes à outils de rôle.** Si vous utilisez au moins deux des Tank, Healer et DPS Toolsets de Fury, une rangée d'onglets de rôle (Tank, Soigneur, DPS) se place au-dessus de la fenêtre et passe de l'un à l'autre. À côté, **Suivre mon rôle de groupe** fait suivre à chaque option « seulement quand je suis ... » le rôle choisi pour votre groupe.
+
+**Avec les autres boîtes à outils de rôle.** Les parties du cadre des minuteurs s'intitulent **Malus sur les ennemis** et **Minuteurs d'ensemble** (les options des réglages aussi), les mêmes cadres que dans les autres boîtes à outils de rôle de Fury. Si plusieurs sont installées, chaque cadre n'apparaît qu'une fois, d'abord celui de la boîte de votre rôle de groupe. Les cartes obtenues dans plusieurs rôles partagent un seul code, lu par la commande de vérification de n'importe quelle boîte à outils de rôle.
+
+## L'onglet Apprendre
+
+Des résultats, pas des recettes. La façon d'y arriver vous appartient. Rien n'y nomme une compétence, un ensemble ou une étoile de champion.
+
+**Ce sur quoi les guides de tank s'accordent** (8 résultats, chacun avec l'endroit où l'addon le montre) :
+
+1. Le boss reste sur vous. Votre provocation n'expire jamais.
+2. Vous bloquez les gros coups.
+3. Vos résistances sont proches du plafond, ni loin en dessous ni loin au-dessus.
+4. Vous n'êtes jamais à sec. Il reste toujours de la Vigueur pour bloquer et de la Magie pour la compétence suivante.
+5. Les bonus que vous apportez au groupe et les malus que vous posez sur le boss restent actifs.
+6. Le boss reste immobile et tourne le dos au groupe.
+7. Les ennemis égarés sont vite récupérés, et le groupe reçoit des synergies de votre part.
+8. Vous restez en vie. Un tank mort ne tient rien.
+
+**Pourquoi** (5 courtes notes) : Pourquoi le plafond compte. Pourquoi bloquer. Pourquoi le minuteur de provocation compte. Pourquoi vos malus comptent plus que vos dégâts. Pourquoi les tanks tombent à sec.
 
 ## Votre dernier combat et les combats enregistrés
 
-Activez **Suivre les combats pour la page** (paramètres de Tank Toolset > Page du tank et combats). La page du tank montre alors votre dernier combat sous **Votre dernier combat**.
+Activez **Suivre les combats pour la page** (paramètres de Tank Toolset > Page du tank et combats). L'onglet **Combats** montre alors votre dernier combat sous **Votre dernier combat**. `/ftank fights` l'ouvre.
 
 Ce que vous voyez :
 
 - **Graphique du combat** : votre santé, votre vigueur et votre magie, la santé du boss, et les dégâts que vous avez subis. Une bande en dessous est verte tant que votre provocation était active et rouge quand elle ne l'était pas.
 - **Durée active de la provocation**, pertes et immunité pour chaque monstre. Le temps où le boss est absent pendant une phase, où un autre tank le tient, où il ne peut pas être provoqué, ou où vous êtes mort, ne compte pas contre vous.
 - **Provocations perdues** : chaque fois que votre provocation est tombée d'un monstre avant que vous ne le provoquiez à nouveau, avec le moment du combat, le monstre, et combien de temps elle est restée tombée.
-- **Coups reçus** : normaux, critiques, bloqués, dans la durée et absorbés. Dégâts par attaque et par ennemi. Gros coups.
+- **Coups reçus** : normaux, critiques, bloqués, dans la durée et absorbés. Dégâts par attaque et par ennemi. Gros coups. Et les gros coups que vous n'avez pas bloqués.
 - **Morts**, le dernier coup avant chacune, et qui vous a soigné.
 - **Ressources** : vigueur et magie dépensées et récupérées, moyennes, et temps sous 25 %.
 - **Lancers** : provocations par minute, les compétences que vous avez lancées, attaques légères et lourdes, coups de bouclier et roulades d'esquive.
@@ -106,6 +160,8 @@ Ce que vous pouvez faire d'un combat :
 - Choisissez un combat dans la liste déroulante **Combat**. **Supprimer** en retire un (il demande d'abord).
 
 Interrupteurs facultatifs : **Conserver mon dernier combat de boss** (le garde jusqu'au prochain boss), **Garder mes derniers combats** (combats de boss seulement ou tous), **Pas de suivi des combats en JcJ**, et **Ne suivre les combats que si mon rôle est Tank**.
+
+**Partagé entre les boîtes à outils.** Avec au moins deux boîtes à outils de rôle de Fury, chaque onglet Combats montre aussi ce que les autres ont enregistré sur le même combat, sous **Le même combat : <rôle>**. Les combats et les cartes retiennent aussi le build chargé dans Fury's Armory Toolset, affiché comme **Build Armory Toolset : <nom>**.
 
 ## Alerte du réticule
 
@@ -174,7 +230,7 @@ Un petit cadre avec des chiffres en direct pendant le combat : durée du combat,
 
 ## Blocages manqués
 
-Une ligne de la Battle Box qui compte les gros coups que vous avez subis sans bloquer. Elle montre les dégâts du dernier, et devient rouge pendant 2 secondes après chaque blocage manqué. Laissez votre souris dessus pour voir les 5 derniers.
+Une ligne de la Battle Box qui compte les gros coups que vous avez subis sans bloquer. Elle montre les dégâts du dernier, et devient rouge pendant 2 secondes après chaque blocage manqué. Laissez votre souris dessus pour voir les 5 derniers. L'onglet **Combats** les liste aussi, sous Votre dernier combat.
 
 Vous choisissez ce qui compte comme gros, en % de votre santé max. Il n'y a pas de liste d'attaques de boss à tenir à jour. Un coup qui touche avec tous ses dégâts alors que vous maintenez le blocage, sur une attaque que vous avez déjà bloquée auparavant, compte comme un blocage tardif.
 
@@ -197,7 +253,7 @@ Cliquez sur **Déplacer mes fenêtres** (dans le guide, ou paramètres de Tank T
 Montrez à un groupe que vous savez tanker.
 
 1. Allez à l'Asile sanctuaire vétéran, seul (pas de groupe, pas de compagnon sorti). Le registre des rencontres doit être activé.
-2. Cliquez sur **Test de tank** sur la page du tank, ou tapez `/ftank test`.
+2. Ouvrez l'onglet **Test** de la page du tank et cliquez sur **Test de tank**, ou tapez `/ftank test`. Le test s'ouvre dans sa propre petite fenêtre, qui reste affichée pendant que vous combattez.
 3. Cliquez sur **Démarrer le test de qualification**. Rien ne se lance avant cela.
 4. Tenez le boss pendant 10 minutes. Gardez votre provocation active tout le temps, et ne mourez pas.
 5. Réussissez et vous obtenez une **Carte de qualification**. Faites une capture d'écran et publiez-la sur Discord.
@@ -212,9 +268,11 @@ Seuls les effets que vous mettez en place comptent : les malus sur le boss, et l
 
 **Page 2 : Stats de tank.** Tout ce dont un autre tank a besoin pour juger votre configuration ou la copier : dégâts subis, coups bloqués, soins reçus, boucliers, provocations, plus gros coup et étourdissements ; vos stats de défense ; la durée active de votre provocation pour chaque compétence de provocation et chacun de vos bonus et malus ; les compétences des deux barres ; l'équipement avec ensembles, traits et enchantements ; étoiles de champion, classe, race, caractéristiques, Mundus, nourriture et potion. **Copier pour Discord** crée un message qui résume tout.
 
-**Gardez vos meilleures cartes.** Cliquez sur **Garder cette carte** (jusqu'à 5). **Mes cartes** (ou `/ftank cards`) les liste. Cliquez sur l'une d'elles pour l'ouvrir.
+**Gardez vos meilleures cartes.** Vos 10 cartes les plus récentes sont gardées d'office. Cliquez sur **Garder cette carte** pour en garder jusqu'à 5 de plus pour de bon : les nouvelles réussites ne les chassent jamais. **Mes cartes** (ou `/ftank cards`) les liste. Cliquez sur l'une d'elles pour l'ouvrir.
 
 **Vérifier une carte.** Toute personne qui a Tank Toolset peut taper `/ftank verify CODE @account`. Le code détecte une carte modifiée. Le registre des rencontres de ce combat est la vraie preuve.
+
+**Vos cartes dans chaque rôle.** Si une autre boîte à outils de rôle de Fury est installée, l'onglet Test liste la carte la plus récente de chaque rôle avec son niveau, sa date et sa commande de vérification.
 
 ## Tous les personnages ou un seul
 
@@ -225,7 +283,8 @@ Tous vos personnages partagent les mêmes paramètres. Vous voulez qu'un personn
 - `/ftank` ouvre ou ferme la page du tank.
 - `/ftank start` ouvre le guide Commencer ici.
 - `/ftank guide` ouvre la page qui explique à quoi sert chaque fonction.
-- `/ftank settings` ouvre les paramètres.
+- `/ftank fights` ouvre l'onglet Combats. `/ftank overview`, `/ftank setup` et `/ftank learn` ouvrent les autres onglets.
+- `/ftank settings` ouvre les paramètres. `/ftank options` fait la même chose.
 - `/ftank move` vous permet de placer les éléments à l'écran.
 - `/ftank close` range le compteur et la Battle Box après un combat.
 - `/ftank test` ouvre le test de qualification. `/ftank card` montre votre dernière carte. `/ftank cards` liste vos cartes.
@@ -233,7 +292,7 @@ Tous vos personnages partagent les mêmes paramètres. Vous voulez qu'un personn
 - `/ftank help` liste toutes les commandes.
 - `/furytank` fait la même chose, au cas où un autre addon utilise `/ftank`.
 
-**Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Tank Toolset**, vous pouvez définir des touches pour la page du tank, la page qui explique à quoi sert chaque fonction, Déplacer, et le rangement des cadres après un combat. Elles commencent sans touche.
+**Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Tank Toolset**, vous pouvez définir des touches pour la page du tank, la page qui explique à quoi sert chaque fonction, Déplacer, l'ouverture du test de tank, et le rangement des cadres après un combat. Elles commencent sans touche.
 
 ## Questions
 
@@ -249,7 +308,7 @@ Tous vos personnages partagent les mêmes paramètres. Vous voulez qu'un personn
 
 ## Facultatif : Fury's Command Center
 
-Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installé, Tank Toolset ajoute une tuile **Résistance au-dessus du plafond** à sa barre.
+Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installé, Tank Toolset ajoute deux tuiles à sa barre : **Résistance au-dessus du plafond**, et **Avant le pull** (nourriture ou boisson, Mundus, et emplacements vides de compétences et de champion, seulement quand vous êtes en file d'attente ou groupé dans un donjon ou une épreuve).
 
 ## Données enregistrées
 
