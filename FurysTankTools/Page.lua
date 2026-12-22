@@ -1889,8 +1889,9 @@ local function PrewarmLabels(count)
         label:SetHidden(true)
     end
 end
+-- 2026.12.22.02 (ESO Profiler after a /reloadui: 30 labels a step took about 50 ms): 10 a step.
 local prebuild = { Setup }
-for _ = 1, PREWARM_LABELS / 30 + 1 do prebuild[#prebuild + 1] = function() PrewarmLabels(30) end end
+for _ = 1, PREWARM_LABELS / 10 + 1 do prebuild[#prebuild + 1] = function() PrewarmLabels(10) end end
 LibFury.Prebuild(prebuild)
 
 local function IsOpen()

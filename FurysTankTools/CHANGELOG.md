@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.22.02
+- Smoother first seconds after a login or /reloadui: the page's labels made ahead of time are made 10 at a time instead of 30.
+
 ## 2026.12.22.01
 - **Before the pull, tank lines:** while your group role is Tank, the Before the pull tile in Fury's Command Center also says "No taunt skill on your bars" and "No Crusher enchantment on your weapons". The taunt line uses the taunt skills the taunt list has seen land for you (saved by skill, so it works in every language), so it says nothing until you have taunted with the taunt list on.
 
