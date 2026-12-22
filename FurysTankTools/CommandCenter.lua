@@ -12,10 +12,10 @@ local function Over()
     local list = {}
     local physical, spell, margin = TT.ResistWaste()
     if physical > margin then
-        list[#list + 1] = string.format(GetString(FURYSTANKTOOLS_PHYSICAL_RESIST_IS_OVER_THE_CAP), LibFury.Num(physical))
+        list[#list + 1] = string.format(GetString(SI_FURYSTANKTOOLS_PHYSICAL_RESIST_IS_OVER_THE_CAP), LibFury.Num(physical))
     end
     if spell > margin then
-        list[#list + 1] = string.format(GetString(FURYSTANKTOOLS_SPELL_RESIST_IS_OVER_THE_CAP), LibFury.Num(spell))
+        list[#list + 1] = string.format(GetString(SI_FURYSTANKTOOLS_SPELL_RESIST_IS_OVER_THE_CAP), LibFury.Num(spell))
     end
     return list
 end
@@ -23,7 +23,7 @@ end
 CC:RegisterTile({
     id = "FurysTankTools.resistCap",
     addon = ADDON,
-    name = GetString(FURYSTANKTOOLS_RESIST_OVER_CAP),
+    name = GetString(SI_FURYSTANKTOOLS_RESIST_OVER_CAP),
     glyph = "EsoUI/Art/LFG/LFG_tank_up.dds",
     order = 10,
     count = function()
@@ -31,10 +31,10 @@ CC:RegisterTile({
     end,
     line = function()
         local list = Over()
-        if #list == 0 then return GetString(FURYSTANKTOOLS_BOTH_RESISTANCES_ARE_AT_OR_UNDER) end
+        if #list == 0 then return GetString(SI_FURYSTANKTOOLS_BOTH_RESISTANCES_ARE_AT_OR_UNDER) end
         return table.concat(list, "; ")
     end,
-    tip = GetString(FURYSTANKTOOLS_LIGHTS_UP_WHEN_YOUR_PHYSICAL_OR),
+    tip = GetString(SI_FURYSTANKTOOLS_LIGHTS_UP_WHEN_YOUR_PHYSICAL_OR),
     open = function() TT.OpenSettings() end,
 })
 
