@@ -318,10 +318,10 @@ Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) insta
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): haz que tus otras cuentas en este PC coincidan con la principal: ajustes, asignación de teclas, ajustes de addons y arquetipos.
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más arquetipos que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un solo tablero: líneas de habilidad, artesanía, investigación, encargos diarios, monedero y equipo.
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un solo tablero: líneas de habilidad, artesanía, investigación, encargos diarios, monedero y equipo.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): una pequeña franja con recuentos en vivo de todos tus addons de Fury (solicitudes, alertas del banco, encargos, espacio en la bolsa y más), y una ventana con una tarjeta para cada uno.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): herramientas para oficiales: alertas del banco, informes de miembros e inactividad, totales semanales del comerciante, sorteos, inscripciones a eventos y reclutamiento.
-- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): todos tus objetos en una sola lista, de todos tus personajes, el banco y tus casas, con exportación a Excel.
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): todos tus objetos en una sola lista, de todos tus personajes, el banco y tus casas, con exportación a Excel.
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades para el juego diario: Seleccionar todo al desmantelar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas puesto.
 
 Todos gratis en ESOUI y en Minion.
