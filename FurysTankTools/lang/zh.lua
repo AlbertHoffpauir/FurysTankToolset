@@ -904,5 +904,7 @@ SI_FURYSTANKTOOLS_STEP_DONE = "已选择 %s。“从这里开始”会给它的�
 SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT = "准星警告、带提示音的嘲讽列表、显示抗性的坦克仪表，以及为坦克页面记录战斗。",
 SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT = "包含第一阶段的全部内容，另加计时器框、坦克仪表上的格挡、可以范围嘲讽的敌人数量，以及 Battle Box。",
 SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT = "包含上一阶段的全部内容，另加大号战斗警告、嘲讽列表只显示首领和大型小怪，以及保存战斗以便之后查看。",
+SI_FURYSTANKTOOLS_READY_NO_TAUNT = "技能栏上没有嘲讽技能",
+SI_FURYSTANKTOOLS_READY_NO_CRUSHER = "武器上没有 Crusher 附魔",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

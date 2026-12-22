@@ -308,7 +308,7 @@ Todos tus personajes comparten los mismos ajustes. ¿Quieres que un personaje te
 
 ## Opcional: Fury's Command Center
 
-Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) instalado, Tank Toolset añade a su franja dos casillas: **Resistencia sobre el límite** y **Antes del pull** (comida o bebida, Mundus, y huecos vacíos de habilidades y de campeón, solo mientras estás en cola o agrupado en una mazmorra o una prueba).
+Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) instalado, Tank Toolset añade a su franja dos casillas: **Resistencia sobre el límite** y **Antes del pull** (comida o bebida, Mundus, y huecos vacíos de habilidades y de campeón, solo mientras estás en cola o agrupado en una mazmorra o una prueba). Mientras tu rol de grupo es Tanque, también avisa cuando no hay ninguna habilidad de provocación en tus barras (cuando la lista de provocaciones ya ha visto tu provocación) o ningún arma tiene el encantamiento Crusher.
 
 ## Datos guardados
 

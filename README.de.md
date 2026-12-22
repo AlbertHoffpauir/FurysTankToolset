@@ -308,7 +308,7 @@ Alle deine Charaktere teilen dieselben Einstellungen. Soll ein Charakter eigene 
 
 ## Optional: Fury's Command Center
 
-Wenn [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installiert ist, fügt Tank Toolset seiner Leiste zwei Kacheln hinzu: **Resistenz über Cap** und **Vor dem Pull** (Essen oder Getränk, Mundus sowie leere Fähigkeiten- und Championplätze, nur während du in der Warteschlange bist oder in einem Verlies oder einer Prüfung in einer Gruppe bist).
+Wenn [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installiert ist, fügt Tank Toolset seiner Leiste zwei Kacheln hinzu: **Resistenz über Cap** und **Vor dem Pull** (Essen oder Getränk, Mundus sowie leere Fähigkeiten- und Championplätze, nur während du in der Warteschlange bist oder in einem Verlies oder einer Prüfung in einer Gruppe bist). Solange deine Gruppenrolle Tank ist, meldet sie auch, wenn keine Spott-Fertigkeit auf deinen Leisten liegt (sobald die Spottliste deinen Spott hat wirken sehen) oder keine Waffe die Crusher-Verzauberung hat.
 
 ## Gespeicherte Daten
 

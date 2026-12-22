@@ -911,5 +911,7 @@ SI_FURYSTANKTOOLS_STEP_DONE = "%s picked. Start here marks its switches with (su
 SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT = "The crosshair warning, the taunt list with its sound, the Tank meter with your resistances, and fight tracking for the tank page.",
 SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT = "Everything in Starting out, plus the Timers box, block on the Tank meter, the count of enemies ready for an area taunt, and the Battle Box.",
 SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT = "Everything in Dungeons, plus the big combat warning, only bosses and big adds on the taunt list, and fights kept for you to look at later.",
+SI_FURYSTANKTOOLS_READY_NO_TAUNT = "No taunt skill on your bars",
+SI_FURYSTANKTOOLS_READY_NO_CRUSHER = "No Crusher enchantment on your weapons",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

@@ -42,3 +42,30 @@ CC:RegisterTile({
 -- Toolset through LibFury (food, mundus, empty skill and champion slots, only while you queue or
 -- are grouped in a dungeon or trial). Registered once, by whichever toolset asks first.
 LibFury.Ready:Tile(CC, ADDON)
+
+-- 2026.12.22.01 (Albert E2): two tank lines on the same tile, only while your group role is Tank.
+-- "No taunt": none of the taunt skills you used before is on your bars (says nothing until the
+-- taunt list has seen a taunt skill of yours land twice). "No Crusher": no weapon on either bar
+-- has the Crusher enchantment (the game's own enchantment type, any language).
+local WEAPONS = { EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
+
+local function Tanking()
+    return GetSelectedLFGRole() == LFG_ROLE_TANK
+end
+
+local function HasCrusher()
+    for _, slot in ipairs(WEAPONS) do
+        local link = GetItemLink(BAG_WORN, slot)
+        if link ~= "" and GetEnchantSearchCategoryType(GetItemLinkFinalEnchantId(link)) == ENCHANTMENT_SEARCH_CATEGORY_REDUCE_ARMOR then
+            return true
+        end
+    end
+    return false
+end
+
+LibFury.Ready:Add("FurysTankTools.taunt", function()
+    if Tanking() and TT.TauntSlotted() == false then return GetString(SI_FURYSTANKTOOLS_READY_NO_TAUNT) end
+end)
+LibFury.Ready:Add("FurysTankTools.weapon", function()
+    if Tanking() and not HasCrusher() then return GetString(SI_FURYSTANKTOOLS_READY_NO_CRUSHER) end
+end)

@@ -308,7 +308,7 @@ Tous vos personnages partagent les mêmes paramètres. Vous voulez qu'un personn
 
 ## Facultatif : Fury's Command Center
 
-Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installé, Tank Toolset ajoute deux tuiles à sa barre : **Résistance au-dessus du plafond**, et **Avant le pull** (nourriture ou boisson, Mundus, et emplacements vides de compétences et de champion, seulement quand vous êtes en file d'attente ou groupé dans un donjon ou une épreuve).
+Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installé, Tank Toolset ajoute deux tuiles à sa barre : **Résistance au-dessus du plafond**, et **Avant le pull** (nourriture ou boisson, Mundus, et emplacements vides de compétences et de champion, seulement quand vous êtes en file d'attente ou groupé dans un donjon ou une épreuve). Tant que votre rôle de groupe est Tank, elle signale aussi quand aucune compétence de provocation n'est sur vos barres (une fois que la liste a vu votre provocation réussir) ou qu'aucune arme n'a l'enchantement Crusher.
 
 ## Données enregistrées
 

@@ -306,7 +306,7 @@ All your characters share the same settings. Want one character to have its own?
 
 ## Optional: Fury's Command Center
 
-With [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installed, Tank Toolset adds two tiles to its strip: **Resist over cap**, and **Before the pull** (food or drink, mundus, and empty skill and champion slots, only while you queue or are grouped in a dungeon or trial).
+With [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installed, Tank Toolset adds two tiles to its strip: **Resist over cap**, and **Before the pull** (food or drink, mundus, and empty skill and champion slots, only while you queue or are grouped in a dungeon or trial). While your group role is Tank, it also says when no taunt skill is on your bars (once the taunt list has seen your taunt land) or no weapon has the Crusher enchantment.
 
 ## Saved data
 

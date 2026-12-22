@@ -904,5 +904,7 @@ SI_FURYSTANKTOOLS_STEP_DONE = "%s を選びました。「ここから開始」�
 SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT = "照準の警告、音付きの挑発リスト、耐性を表示するタンク用メーター、タンクページ用の戦闘記録。",
 SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT = "最初の段階のすべてに加えて、タイマーボックス、タンク用メーターの防御、範囲挑発の準備ができた敵の数、Battle Box。",
 SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT = "前の段階のすべてに加えて、大きな戦闘警告、挑発リストをボスと大型の敵のみにする設定、後で見返すための戦闘の保存。",
+SI_FURYSTANKTOOLS_READY_NO_TAUNT = "バーに挑発スキルがありません",
+SI_FURYSTANKTOOLS_READY_NO_CRUSHER = "武器に Crusher の付呪がありません",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

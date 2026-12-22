@@ -904,5 +904,7 @@ SI_FURYSTANKTOOLS_STEP_DONE = "%s elegido. «Empieza aquí» marca sus interrupt
 SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT = "El aviso de la retícula, la lista de provocaciones con su sonido, el medidor de tanque con tus resistencias y el registro de combates para la página de tanque.",
 SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT = "Todo lo del primer paso, más el cuadro de temporizadores, el bloqueo en el medidor de tanque, el número de enemigos listos para una provocación de área y la Battle Box.",
 SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT = "Todo lo del paso anterior, más el gran aviso de combate, solo jefes y adds grandes en la lista de provocaciones, y combates guardados para verlos más tarde.",
+SI_FURYSTANKTOOLS_READY_NO_TAUNT = "Ninguna habilidad de provocación en tus barras",
+SI_FURYSTANKTOOLS_READY_NO_CRUSHER = "Ningún encantamiento Crusher en tus armas",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

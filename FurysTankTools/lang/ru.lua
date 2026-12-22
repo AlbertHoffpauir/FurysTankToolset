@@ -904,5 +904,7 @@ SI_FURYSTANKTOOLS_STEP_DONE = "Выбрано: %s. «Начать здесь» �
 SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT = "Предупреждение у прицела, список провокаций со звуком, счётчик танка с вашими сопротивлениями и запись боёв для страницы танка.",
 SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT = "Всё из первого шага, а также окно таймеров, блок на счётчике танка, число врагов, готовых к провокации по области, и Battle Box.",
 SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT = "Всё из предыдущего шага, а также крупное боевое предупреждение, только боссы и крупные адды в списке провокаций и бои, сохранённые для просмотра позже.",
+SI_FURYSTANKTOOLS_READY_NO_TAUNT = "Нет навыка провокации на ваших панелях",
+SI_FURYSTANKTOOLS_READY_NO_CRUSHER = "Нет зачарования Crusher на вашем оружии",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

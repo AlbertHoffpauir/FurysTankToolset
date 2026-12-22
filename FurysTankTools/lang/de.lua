@@ -904,5 +904,7 @@ SI_FURYSTANKTOOLS_STEP_DONE = "%s gewählt. „Hier starten“ markiert die zuge
 SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT = "Die Fadenkreuz-Warnung, die Spottliste mit ihrem Ton, das Tank-Meter mit deinen Resistenzen und die Kampfaufzeichnung für die Tank-Seite.",
 SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT = "Alles aus der ersten Stufe, dazu die Timer-Box, Block auf dem Tank-Meter, die Zahl der Gegner, die für einen Flächenspott bereit sind, und die Battle Box.",
 SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT = "Alles aus der Stufe davor, dazu die große Kampfwarnung, nur Bosse und große Adds auf der Spottliste und Kämpfe, die für später aufbewahrt werden.",
+SI_FURYSTANKTOOLS_READY_NO_TAUNT = "Keine Spott-Fertigkeit auf deinen Leisten",
+SI_FURYSTANKTOOLS_READY_NO_CRUSHER = "Keine Crusher-Verzauberung auf deinen Waffen",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

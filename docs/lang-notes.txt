@@ -855,3 +855,5 @@ SI_FURYSTANKTOOLS_NO_EFFECTS_SYN	note below the buffs list on the card | wraps |
 SI_FURYSTANKTOOLS_OF_THEIR_EFFECTS_AT	line in the verify result, their = the card owner, %d count, %s percent | no limit | card verification
 SI_FURYSTANKTOOLS_SYNERGIES_YOU_GAVE	row label in fight details, Stuns and synergies | ~30 chars | synergies
 SI_FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP	hover tip on the Synergies you gave row | wraps | synergies
+SI_FURYSTANKTOOLS_READY_NO_TAUNT	line on the Command Center "Before the pull" tile, only for tanks | ~40 chars | before the pull
+SI_FURYSTANKTOOLS_READY_NO_CRUSHER	line on the Command Center "Before the pull" tile; Crusher = the weapon enchantment, game term | ~40 chars | before the pull

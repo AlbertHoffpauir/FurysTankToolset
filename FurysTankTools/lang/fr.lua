@@ -904,5 +904,7 @@ SI_FURYSTANKTOOLS_STEP_DONE = "%s choisi. « Commencer ici » marque ses options
 SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT = "L'alerte du réticule, la liste des provocations avec son signal sonore, le compteur de tank avec vos résistances, et le suivi des combats pour la page de tank.",
 SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT = "Tout ce qui précède, plus le cadre des minuteurs, le blocage sur le compteur de tank, le nombre d'ennemis prêts pour une provocation de zone, et la Battle Box.",
 SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT = "Tout ce qui précède, plus la grande alerte de combat, uniquement les boss et les gros adds dans la liste des provocations, et des combats conservés pour les revoir plus tard.",
+SI_FURYSTANKTOOLS_READY_NO_TAUNT = "Aucune compétence de provocation sur vos barres",
+SI_FURYSTANKTOOLS_READY_NO_CRUSHER = "Aucun enchantement Crusher sur vos armes",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

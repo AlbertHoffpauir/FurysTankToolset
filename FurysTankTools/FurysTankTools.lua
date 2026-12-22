@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.21.15"
+TT.version = "2026.12.22.01"
 
 -- The fight is read through LibFury's shared reader (LibFury.Fight): Fury's role toolsets ask the
 -- game once between them. A handler keeps the game event's own shape (event code first). `keep`
@@ -79,6 +79,7 @@ local defaults = {
     listOthers = false,        -- 2026.12.21.05: a row for each mob another tank holds
     areaSoundOn = false,       -- 2026.12.21.05: a sound when 3 or more mobs are ready for an area taunt
     tauntIdsLearned = {},      -- 2026.12.17.02: taunt effect ids learned in game (area taunts)
+    tauntSkillIds = {},        -- 2026.12.22.01: ability ids of your skills that proved to taunt
     tauntSoundOn = false,      -- a sound when one of your taunts has 5 seconds left
     tauntSound = "DUEL_BOUNDARY_WARNING",   -- which game sound (a key of the game's SOUNDS list)
     listX = -560, listY = -60, -- top left corner, from the middle of the screen

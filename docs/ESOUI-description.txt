@@ -266,7 +266,7 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 
 [B]Why doesn't the area taunt count include every enemy?[/B] The game doesn't tell addons about enemies nobody has taunted yet, so only the enemies on your list count.[/SPOILER]
 [B]Works with Fury's Command Center[/B]
-[SPOILER]With [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] installed, Tank Toolset adds two tiles to its strip: [B]Resist over cap[/B], and [B]Before the pull[/B] (food or drink, mundus, and empty skill and champion slots, only while you queue or are grouped in a dungeon or trial).[/SPOILER]
+[SPOILER]With [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] installed, Tank Toolset adds two tiles to its strip: [B]Resist over cap[/B], and [B]Before the pull[/B] (food or drink, mundus, and empty skill and champion slots, only while you queue or are grouped in a dungeon or trial). While your group role is Tank, it also says when no taunt skill is on your bars (once the taunt list has seen your taunt land) or no weapon has the Crusher enchantment.[/SPOILER]
 [B]Saved data[/B]
 [SPOILER][FONT="Courier New"][B]SavedVariables\FurysTankTools_SV.lua[/B][/FONT]. Nothing leaves your PC.[/SPOILER]
 [B]More from Fury[/B]

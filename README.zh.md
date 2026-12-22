@@ -308,7 +308,7 @@
 
 ## 可选：Fury's Command Center
 
-装有 [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) 时，Tank Toolset 会在它的图标条上添加两个图块：**抗性超出上限** 和 **开怪之前**（食物或饮料、梦达思，以及空的技能栏位和勇士栏位，只在你排队时或在地下城、试炼中组队时显示）。
+装有 [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) 时，Tank Toolset 会在它的图标条上添加两个图块：**抗性超出上限** 和 **开怪之前**（食物或饮料、梦达思，以及空的技能栏位和勇士栏位，只在你排队时或在地下城、试炼中组队时显示）。当你的队伍职责是坦克时，它还会在技能栏上没有嘲讽技能（嘲讽列表已见过你的嘲讽生效之后）或没有武器带 Crusher 附魔时提示。
 
 ## 保存的数据
 

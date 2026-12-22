@@ -58,6 +58,7 @@ local LEARN_MS  = 50        -- a skill hit and your taunt this close together be
 local LAND_WAIT = 500       -- ms after a taunt skill hits before saying its taunt did not land
 local pressed = {}          -- names of the skills you pressed this session
 local tauntSkill = {}       -- skill name -> how often its hit came with your taunt (2 = taunt skill)
+local pressedId = {}        -- 2026.12.22.01: skill name -> ability id on the bar when you pressed it
 local hitSkill, hitAt = {}, {}   -- unitId -> the last pressed skill that hit it, and when
 local OnBossBar   -- set below, once CleanName exists: is a mob with this name on the boss bar?
 local StartAway   -- set below: starts the once-a-second check of a taunted boss's health
@@ -399,6 +400,10 @@ local function OnTaunt(_, changeType, _, _, _, beginTime, endTime, _, _, _, _, _
     if skill and now - hitAt[unitId] <= LEARN_MS then
         tauntSkill[skill] = (tauntSkill[skill] or 0) + 1
         hitSkill[unitId] = nil
+        -- 2026.12.22.01: a proven taunt skill is saved by its ability id (the same in every
+        -- language), so "Before the pull" can tell when none is on your bars.
+        local id = pressedId[skill]
+        if tauntSkill[skill] >= 2 and id and id ~= 0 then TT.SV().tauntSkillIds[id] = true end
     end
     if TT.FightTracking() then NewFightIfOver() end
     -- One taunt shows up as two effects (both ids), so count it once per mob within a second.
@@ -515,6 +520,19 @@ local function OnOtherTaunt(_, changeType, _, _, _, beginTime, endTime, _, _, _,
     end
 end
 
+-- 2026.12.22.01 (Before the pull): true when a taunt skill you used before is on either bar,
+-- false when none is, nil while no taunt skill has been learned yet (then nothing is said).
+function TT.TauntSlotted()
+    local known = TT.SV().tauntSkillIds
+    if next(known) == nil then return nil end
+    for _, bar in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
+        for slot = 3, 7 do
+            if known[GetSlotBoundId(slot, bar)] then return true end
+        end
+    end
+    return false
+end
+
 -- 1.0.37: "taunt didn't land". The game does not tell addons that a taunt failed, so it is
 -- worked out: a skill you pressed (bar slots 3 to 8) that hit a mob in the same moment your taunt
 -- landed on it, two times, is a taunt skill of yours (learned again each session, no list in this
@@ -523,7 +541,10 @@ end
 local function OnSlotUsed(_, slotNum)
     if slotNum < 3 then return end   -- 3 to 8: the five skills and the ultimate
     local name = TT.PlainName(GetSlotName(slotNum))
-    if name ~= "" then pressed[name] = true end
+    if name ~= "" then
+        pressed[name] = true
+        pressedId[name] = GetSlotBoundId(slotNum)   -- 2026.12.22.01: kept once it proves to be a taunt
+    end
 end
 
 local function OnMyHit(_, _, isError, abilityName, _, _, _, _, _, _, _, _, _, _, _, targetUnitId)
