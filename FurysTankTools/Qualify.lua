@@ -552,6 +552,7 @@ Pass = function(now)
     sv.qualifyCards = sv.qualifyCards or {}
     table.insert(sv.qualifyCards, 1, card)
     Q.TrimCards(sv.qualifyCards)
+    TT.ShareCards()   -- 2026.12.23.04: the card is in the shared list too (This character only)
     Say(string.format(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_PASSED_THE_TEST_IS), TIERS[tier]))
     T.Alert(string.format(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_PASSED_TIER), TIERS[tier]), "good", 6000, GetString(SI_FURYSTANKTOOLS_THE_TEST_IS_DONE_YOU_CAN), true)
     RefreshTest(string.format(GetString(SI_FURYSTANKTOOLS_PASSED_TIER_YOUR_CARD_IS_SAVED), TIERS[tier]))

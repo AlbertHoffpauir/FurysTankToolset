@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.23.03"
+TT.version = "2026.12.23.04"
 
 -- The fight is read through LibFury's shared reader (LibFury.Fight): Fury's role toolsets ask the
 -- game once between them. A handler keeps the game event's own shape (event code first). `keep`
@@ -177,6 +177,40 @@ end
 
 function TT.IsPerCharacter()
     return sv ~= shared
+end
+
+-- 2026.12.23.04: Qualification cards belong to the account, not to one character's settings.
+-- With "This character only" a new card went into that character's copy alone, other characters
+-- never listed it, and going back to "All characters" deleted it. Now the card list and the card
+-- counter are the shared ones for every character.
+-- ShareCards: after a card is made, the shared settings hold the same list and counter.
+function TT.ShareCards()
+    if sv == shared then return end
+    shared.qualifyCards = sv.qualifyCards
+    shared.qualifyCount = sv.qualifyCount
+end
+
+-- At load, for a character on its own settings: cards its copy holds that the shared list lacks
+-- are added to the shared list (newest first), and the copy then uses the shared list itself.
+local function JoinCards(own)
+    local list = shared.qualifyCards or {}
+    local seen = {}
+    for _, card in ipairs(list) do seen[card.code or (tostring(card.time) .. ":" .. tostring(card.number))] = true end
+    local added = false
+    for _, card in ipairs(own.qualifyCards or {}) do
+        local key = card.code or (tostring(card.time) .. ":" .. tostring(card.number))
+        if not seen[key] then
+            seen[key] = true
+            list[#list + 1] = card
+            added = true
+        end
+    end
+    if added then table.sort(list, function(a, b) return (a.time or 0) > (b.time or 0) end) end
+    local count = math.max(shared.qualifyCount or 0, own.qualifyCount or 0)
+    if #list > 0 then
+        shared.qualifyCards, own.qualifyCards = list, list
+    end
+    if count > 0 then shared.qualifyCount, own.qualifyCount = count, count end
 end
 
 local function RefreshSettingsPanel()
@@ -669,7 +703,10 @@ local function OnAddOnLoaded(_, name)
     -- A character that picked "This character only" uses its own copy. Nobody has one until
     -- they pick it, so existing settings stay exactly as they were.
     local own = shared.charSettings and shared.charSettings[GetCurrentCharacterId()]
-    if own then sv = own end
+    if own then
+        sv = own
+        JoinCards(own)   -- 2026.12.23.04: Qualification cards stay shared
+    end
     -- "Which fights" once saved its label instead of off: a saved text means All fights was picked
     if type(sv.autoBossOnly) == "string" then sv.autoBossOnly = false end
     -- 1.0.29: one switch for the whole Tank meter. It is not in the defaults: a new install

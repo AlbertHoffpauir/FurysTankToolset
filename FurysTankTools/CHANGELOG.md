@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.04
+- Qualification cards are shared by all your characters, also for a character set to This character only. Cards such a character earned are added to the shared list at its next login, and going back to All characters no longer deletes them.
+
 ## 2026.12.23.03
 - Champion stars are found by their id, so the defensive stars count on German, French, Spanish, Russian, Japanese and Chinese clients too. They were looked up by English name, so in other languages Damage you take, effective health, Mitigation and the card left them out.
 - Star percentages written with a decimal comma are read right.
