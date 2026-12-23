@@ -111,16 +111,19 @@ end
 --   mob, like the 100,000 hit below;  area / overtime: area or damage-over-time attacks only (not
 --   in the 100,000 hit);  stat: already inside your resistance or crit resistance numbers.
 ------------------------------------------------------------------------------
+-- 2026.12.23.03: found by the star's id, which is the same in every game language (ids read from
+-- the game with GetChampionSkillId, 2026-12-21). By English name none was found on a German,
+-- French, Spanish, Russian, Japanese or Chinese client, so every number left the stars out.
 local CP_STARS = {
-    { name = "Hardy",            kind = "physical" },
-    { name = "Elemental Aegis",  kind = "spell" },
-    { name = "Ironclad",         kind = "hit" },
-    { name = "Duelist's Rebuff", kind = "hit" },
-    { name = "Preparation",      kind = "hit" },
-    { name = "Unassailable",     kind = "area" },
-    { name = "Enduring Resolve", kind = "overtime" },
-    { name = "Bulwark",          kind = "stat" },
-    { name = "Resilience",       kind = "stat" },
+    { id = 16,  name = "Hardy",            kind = "physical" },
+    { id = 15,  name = "Elemental Aegis",  kind = "spell" },
+    { id = 265, name = "Ironclad",         kind = "hit" },
+    { id = 134, name = "Duelist's Rebuff", kind = "hit" },
+    { id = 14,  name = "Preparation",      kind = "hit" },
+    { id = 133, name = "Unassailable",     kind = "area" },
+    { id = 136, name = "Enduring Resolve", kind = "overtime" },
+    { id = 159, name = "Bulwark",          kind = "stat" },
+    { id = 13,  name = "Resilience",       kind = "stat" },
 }
 -- Last resort when the game's texts give no number: value per stage and points per stage, from
 -- the star descriptions on ESO-Hub (checked 2026-11-29). Used only when the two ways above fail.
@@ -155,7 +158,8 @@ end
 local function LastPercent(text)
     -- The game colors the numbers ("|cffffff3|r%"), so the color codes go first.
     local plain = string.gsub(text or "", "|c%x%x%x%x%x%x", "")
-    plain = string.gsub(plain, "|r", "")
+    plain = LibFury.English(string.gsub(plain, "|r", ""))   -- "3,5 %" reads as 3.5
+    plain = string.gsub(plain, "\194\160", " ")             -- the non-breaking space before a French %
     local found
     for number in string.gmatch(plain, "([%d%.]+)%s*%%") do found = number end
     return (tonumber(found or "") or 0) / 100
@@ -164,7 +168,8 @@ end
 -- The value per stage in a star's description ("by 1% per stage"), as a fraction, or 0.
 local function PerStage(text)
     local plain = string.gsub(text or "", "|c%x%x%x%x%x%x", "")
-    plain = string.gsub(plain, "|r", "")
+    plain = LibFury.English(string.gsub(plain, "|r", ""))
+    plain = string.gsub(plain, "\194\160", " ")
     local number = string.match(plain, "([%d%.]+)%s*%%%s*per stage") or string.match(plain, "([%d%.]+)%s*%%")
     return (tonumber(number or "") or 0) / 100
 end
@@ -183,17 +188,14 @@ local function ReadChampion()
     local now = GetFrameTimeMilliseconds()
     if cpCache and (now - cpReadAt < CP_WAIT or IsUnitInCombat("player")) then return cpCache end
     cpReadAt = now
-    local wanted = {}
-    for _, star in ipairs(CP_STARS) do wanted[star.name] = star end
     local slotted = SlottedStars()
     local cp = { stars = {}, physical = 0, spell = 0, hit = 0 }
-    for discipline = 1, GetNumChampionDisciplines() do
-        for index = 1, GetNumChampionDisciplineSkills(discipline) do
-            local id = GetChampionSkillId(discipline, index)
+    do
+        for _, star in ipairs(CP_STARS) do
+            local id = star.id
             local name = zo_strformat(SI_ABILITY_NAME, GetChampionSkillName(id))
-            local star = wanted[name]
             local points = GetNumPointsSpentOnChampionSkill(id)
-            if star and points > 0 then
+            if points > 0 then
                 -- The second number is the points to show the bonus for: your points (0 gives "0%").
                 local text = GetChampionSkillCurrentBonusText(id, points)
                 local description = GetChampionSkillDescription(id)
@@ -209,7 +211,7 @@ local function ReadChampion()
                     if per > 0 and stages > 0 then entry.value, entry.source = per * stages, "description x stages" end
                 end
                 -- Way 3: the numbers kept here.
-                local fallback = CP_FALLBACK[name]
+                local fallback = CP_FALLBACK[star.name]
                 if entry.value <= 0 and fallback then
                     entry.value = fallback[1] * math.floor(points / fallback[2])
                     entry.source = "built-in table"

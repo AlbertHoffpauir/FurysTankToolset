@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.03
+- Champion stars are found by their id, so the defensive stars count on German, French, Spanish, Russian, Japanese and Chinese clients too. They were looked up by English name, so in other languages Damage you take, effective health, Mitigation and the card left them out.
+- Star percentages written with a decimal comma are read right.
+
 ## 2026.12.23.02
 - Timers box: a row is only placed, written and painted again when what it shows changed (it was all redone ten times a second), and it no longer makes new tables on every tick.
 - A failed test no longer opens its window (and takes the mouse) while you are still in the fight. The alert and chat line say why; the window opens when the fight is over.
