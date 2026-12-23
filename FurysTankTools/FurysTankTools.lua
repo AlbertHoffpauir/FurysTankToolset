@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.22.02"
+TT.version = "2026.12.22.03"
 
 -- The fight is read through LibFury's shared reader (LibFury.Fight): Fury's role toolsets ask the
 -- game once between them. A handler keeps the game event's own shape (event code first). `keep`
@@ -636,6 +636,19 @@ local function OnPlayerActivated()
     end
 end
 
+local initTask
+function TT.InitInSteps(list)
+    initTask = initTask or LibAsync:Create(TT.name .. "FirstRefresh")
+    local i = 0
+    initTask:Call(function()
+        i = i + 1
+        local fn = list[i]
+        if not fn then return false end
+        fn()
+        return true
+    end)
+end
+
 local function OnAddOnLoaded(_, name)
     if name ~= TT.name then return end
     EVENT_MANAGER:UnregisterForEvent(TT.name, EVENT_ADD_ON_LOADED)
@@ -677,16 +690,14 @@ local function OnAddOnLoaded(_, name)
     TT.Theme.AddMover(TT.SetMoving)   -- 2026.12.12.01: joins the shared Move my windows screen
 
 
-    TT.InitCrosshair()
-    TT.InitMeter()
-    TT.InitTaunts()
-    TT.InitPage()
-    TT.InitMini()
-    TT.InitMissed()
-    TT.InitDetails()
+    -- 2026.12.22.03 (Albert Q247, the freeze at login, same as the Healer Toolset): the boxes are
+    -- made one per step right after the load instead of all in the load itself. The timers and the
+    -- heavy-hit warning stay here: they claim their boxes from the other role toolsets.
     TT.InitTimers()
     TT.InitWarn()
     TT.InitSettings()
+    TT.InitInSteps({ TT.InitCrosshair, TT.InitMeter, TT.InitTaunts, TT.InitPage, TT.InitMini,
+        TT.InitMissed, TT.InitDetails })
     TT.WatchAfterFight()
 
     TT.Theme.Slash(Slash, "/furytank", "/ftank")   -- 2026.12.08.01: /ftank only when it is free

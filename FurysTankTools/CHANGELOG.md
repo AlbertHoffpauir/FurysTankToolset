@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.22.03
+- Shorter freeze when the world shows after a login: the crosshair icon, meter, taunt list and Battle Box are made one at a time right after the load instead of during it.
+
 ## 2026.12.22.02
 - Smoother first seconds after a login or /reloadui: the page's labels made ahead of time are made 10 at a time instead of 30.
 
