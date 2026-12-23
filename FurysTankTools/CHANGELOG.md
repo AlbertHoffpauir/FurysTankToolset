@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.06
+- Crosshair warning: its 200 ms check now runs only while you look at a living enemy. Before it ran the whole time the warning was switched on.
+
 ## 2026.12.23.05
 - The qualification test's verify-code maths, card trimming and clock text now come from LibFury, shared with the other role toolsets. Codes of old cards read as before (checked on 20,000 made-up cards). Needs LibFury 2026.12.23.07.
 

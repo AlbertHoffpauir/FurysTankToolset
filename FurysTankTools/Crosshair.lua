@@ -161,26 +161,41 @@ function TT.TargetDebug()
     end
 end
 
-local function Update()
-    local sv = TT.SV()
-    if sv.moving then
-        icon:SetHidden(false)
-        return
-    end
-    local show = sv.crossOn and RoleAllows() and TargetNeedsTaunt()
-    icon:SetHidden(not show)
-end
+local Update
 
 local function StartLoop()
     if running then return end
     running = true
-    EVENT_MANAGER:RegisterForUpdate(UPDATE_NAME, TICK, Update)
+    EVENT_MANAGER:RegisterForUpdate(UPDATE_NAME, TICK, function() Update() end)
 end
 
 local function StopLoop()
     if not running then return end
     running = false
     EVENT_MANAGER:UnregisterForUpdate(UPDATE_NAME)
+end
+
+-- 2026.12.23.06 (full review, Albert: "Do it"): the 200 ms check ran the whole time the warning
+-- was switched on, also with nothing under the crosshair. It runs now only while you look at a
+-- living enemy that is not a player: that is the only time a taunt can land or run out on what
+-- you look at. The game says when the thing under the crosshair changes (the reticle event),
+-- and that starts or stops the check.
+local function WorthWatching()
+    local unit = "reticleover"
+    return DoesUnitExist(unit) and not IsUnitDead(unit) and not IsUnitPlayer(unit)
+        and GetUnitReaction(unit) == UNIT_REACTION_HOSTILE
+end
+
+Update = function()
+    local sv = TT.SV()
+    if sv.moving then
+        icon:SetHidden(false)
+        return
+    end
+    local on = sv.crossOn and RoleAllows()
+    if on and WorthWatching() then StartLoop() else StopLoop() end
+    local show = on and TargetNeedsTaunt()
+    icon:SetHidden(not show)
 end
 
 -- Applies the saved look and place, and starts or stops the watching.
@@ -204,10 +219,11 @@ function TT.RefreshCrosshair()
 
     EVENT_MANAGER:UnregisterForEvent(UPDATE_NAME, EVENT_RETICLE_TARGET_CHANGED)
     if sv.crossOn then
-        EVENT_MANAGER:RegisterForEvent(UPDATE_NAME, EVENT_RETICLE_TARGET_CHANGED, Update)
+        EVENT_MANAGER:RegisterForEvent(UPDATE_NAME, EVENT_RETICLE_TARGET_CHANGED, function() Update() end)
     end
     -- Not only while you are in combat: a mob can be hitting a healer before you are in the fight.
-    if sv.crossOn then StartLoop() else StopLoop() end
+    -- Update starts the 200 ms check when there is a living enemy under the crosshair.
+    if not sv.crossOn then StopLoop() end
     Update()
 end
 
