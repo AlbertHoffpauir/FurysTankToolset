@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.01
+- Faster first minute after a login or /reloadui: the page and its labels are made ahead of time only when this character opened the page in the last 7 days (needs LibFury 2026.12.23.03). Before, they were made after every login on every character, also with every feature off.
+
 ## 2026.12.22.03
 - Shorter freeze when the world shows after a login: the crosshair icon, meter, taunt list and Battle Box are made one at a time right after the load instead of during it.
 

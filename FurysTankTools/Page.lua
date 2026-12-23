@@ -1890,9 +1890,14 @@ local function PrewarmLabels(count)
     end
 end
 -- 2026.12.22.02 (ESO Profiler after a /reloadui: 30 labels a step took about 50 ms): 10 a step.
-local prebuild = { Setup }
-for _ = 1, PREWARM_LABELS / 10 + 1 do prebuild[#prebuild + 1] = function() PrewarmLabels(10) end end
-LibFury.Prebuild(prebuild)
+-- 2026.12.23.01 (full review B1, B4): the page and its labels are made ahead only when this
+-- character opened the page in the last 7 days (LibFury 2026.12.23.03; an older LibFury makes
+-- them ahead every time). They were made after every login, also with every feature off.
+-- Two jobs with one key: noteOpen() notes the opening and runs Setup only.
+local noteOpen = LibFury.Prebuild({ Setup }, "FurysTankTools.page")
+local prebuild = {}
+for _ = 1, PREWARM_LABELS / 10 do prebuild[#prebuild + 1] = function() PrewarmLabels(10) end end
+LibFury.Prebuild(prebuild, "FurysTankTools.page")
 
 local function IsOpen()
     return win and (pinShown or SCENE_MANAGER:IsShowing(PAGE_SCENE))
@@ -1910,6 +1915,7 @@ end
 
 -- Opens the page, on the tab you name (overview, setup, fights, test, learn) or the one you were on.
 function TT.ShowPage(key)
+    noteOpen()
     Setup()
     if type(key) == "string" then TT.PageTab(key) end
     TT.HideStart()
