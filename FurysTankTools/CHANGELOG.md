@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.02
+- Timers box: a row is only placed, written and painted again when what it shows changed (it was all redone ten times a second), and it no longer makes new tables on every tick.
+- A failed test no longer opens its window (and takes the mouse) while you are still in the fight. The alert and chat line say why; the window opens when the fight is over.
+- Page: the check whether a number fits its column is right at any UI scale and on 1440p and 4K screens.
+
 ## 2026.12.23.01
 - Faster first minute after a login or /reloadui: the page and its labels are made ahead of time only when this character opened the page in the last 7 days (needs LibFury 2026.12.23.03). Before, they were made after every login on every character, also with every feature off.
 

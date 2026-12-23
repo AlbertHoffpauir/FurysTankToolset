@@ -499,7 +499,18 @@ Fail = function(why)
     Say(string.format(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_FAILED_WHY), why))
     T.Alert(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_FAILED_2), "bad", 5000, why, true)
     RefreshTest(string.format(GetString(SI_FURYSTANKTOOLS_FAILED_WHY), why))
-    if test then Show(test.win) end
+    -- 2026.12.23.02 (full review C9): the window does not open (and take the mouse) while the boss
+    -- is still hitting you; the alert and the chat line say why. It opens when the fight is over.
+    if not test then return end
+    if not IsUnitInCombat("player") then
+        Show(test.win)
+        return
+    end
+    LibFury.Fight.On("FurysTankTools_TestAfter", "combat", function(inCombat)
+        if inCombat then return end
+        LibFury.Fight.Off("FurysTankTools_TestAfter", "combat")
+        if test and not run then Show(test.win) end
+    end)
 end
 
 local function ByPct(a, b)

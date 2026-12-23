@@ -343,7 +343,8 @@ local function Cell(col, text, font, color, align, tip, oneLine)
             measureLabel:SetHidden(true)
         end
         measureLabel:SetFont(TT.Theme.Font(font))
-        if measureLabel:GetStringWidth(text) > col[2] then font = LibFury.FONT_16_THICK end
+        -- 2026.12.23.02 (full review E7): GetStringWidth is in pixels, the column in UI units
+        if measureLabel:GetStringWidth(text) / GetUIGlobalScale() > col[2] then font = LibFury.FONT_16_THICK end
     end
     if state.font ~= font then
         state.font = font

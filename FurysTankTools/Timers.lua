@@ -182,30 +182,67 @@ local function PlaceRow(row, y)
     row.info:SetAnchor(RIGHT, box, TOPRIGHT, -PAD, y + BAR_H / 2)
 end
 
+-- 2026.12.23.02 (full review C3: every row was placed, written and painted again ten times a
+-- second). Each row remembers what it shows; a control is only called when its value changed.
+-- Colors are compared as the theme's own color objects, so another theme paints again.
 local function ShowRow(index, y, text, info, fraction, color, infoColor)
     local T = TT.Theme
     local row = RowControls(index)
-    PlaceRow(row, y)
-    row.back:SetHidden(false)
-    row.name:SetHidden(false)
-    row.info:SetHidden(false)
-    row.name:SetText(text)
-    row.info:SetText(info)
-    T.Paint(row.name, T.TEXT)
-    T.Paint(row.info, infoColor or T.TEXT)
-    local width = (WIDTH - 2 * PAD - 52) * zo_clamp(fraction, 0, 1)
-    row.fill:SetHidden(width < 1)
-    row.fill:SetWidth(math.max(width, 1))
-    T.Paint(row.fill, color)
+    infoColor = infoColor or T.TEXT
+    if row.y ~= y then row.y = y; PlaceRow(row, y) end
+    if row.shown ~= true then
+        row.shown = true
+        row.back:SetHidden(false)
+        row.name:SetHidden(false)
+        row.info:SetHidden(false)
+    end
+    if row.text ~= text then row.text = text; row.name:SetText(text) end
+    if row.infoText ~= info then row.infoText = info; row.info:SetText(info) end
+    if row.nameColor ~= T.TEXT then row.nameColor = T.TEXT; T.Paint(row.name, T.TEXT) end
+    if row.infoColor ~= infoColor then row.infoColor = infoColor; T.Paint(row.info, infoColor) end
+    local width = zo_floor((WIDTH - 2 * PAD - 52) * zo_clamp(fraction, 0, 1))
+    if row.width ~= width then
+        row.width = width
+        row.fill:SetHidden(width < 1)
+        row.fill:SetWidth(math.max(width, 1))
+    end
+    if row.color ~= color then row.color = color; T.Paint(row.fill, color) end
 end
 
 local function HideRows(from)
     for index = from, #rowControls do
         local row = rowControls[index]
-        row.back:SetHidden(true)
-        row.fill:SetHidden(true)
-        row.name:SetHidden(true)
-        row.info:SetHidden(true)
+        if row.shown ~= false then
+            row.shown = false
+            row.width = nil   -- the fill is hidden here too; the next ShowRow sets it again
+            row.back:SetHidden(true)
+            row.fill:SetHidden(true)
+            row.name:SetHidden(true)
+            row.info:SetHidden(true)
+        end
+    end
+end
+
+-- A section heading at y: placed and shown only when that changes. Update hides the unused ones.
+local headUsed = {}
+local headY = {}
+local function PlaceHead(head, y)
+    headUsed[head] = true
+    if headY[head] ~= y then
+        headY[head] = y
+        head:ClearAnchors()
+        head:SetAnchor(TOPLEFT, box, TOPLEFT, PAD + 2, y)
+        head:SetHidden(false)
+    end
+end
+local function HideUnusedHeads(...)
+    for i = 1, select("#", ...) do
+        local head = select(i, ...)
+        if not headUsed[head] and headY[head] ~= false then
+            headY[head] = false
+            head:SetHidden(true)
+        end
+        headUsed[head] = nil
     end
 end
 
@@ -228,6 +265,18 @@ end
 
 -- The boss's debuffs this moment: { name = { left, total } }, Off Balance and its immunity.
 local now_debuffs = {}
+-- 2026.12.23.02 (full review C3): one kept pair of numbers per name instead of a new table per
+-- debuff per tick.
+local pairsKept = {}
+local function Pair(name, left, total)
+    local p = pairsKept[name]
+    if not p then
+        p = {}
+        pairsKept[name] = p
+    end
+    p[1], p[2] = left, total
+    return p
+end
 local function ReadBoss(tag, now)
     for key in pairs(now_debuffs) do now_debuffs[key] = nil end
     local offBalance, immune
@@ -235,22 +284,23 @@ local function ReadBoss(tag, now)
         local rawName, started, ending, _, _, _, _, _, _, _, abilityId, _, byMe = GetUnitBuffInfo(tag, index)
         local name = TT.PlainName(rawName)
         if abilityId == OFF_BALANCE_IMMUNE_ID or name == OFF_BALANCE_IMMUNE then
-            immune = { ending - now, ending - started }
+            immune = Pair("\1immune", ending - now, ending - started)
         elseif name == OFF_BALANCE then
-            offBalance = { ending - now, ending - started }
+            offBalance = Pair("\1off", ending - now, ending - started)
         elseif byMe and Counts(name) then
-            now_debuffs[name] = { ending - now, ending - started }
+            now_debuffs[name] = Pair(name, ending - now, ending - started)
         end
     end
     return offBalance, immune
 end
 
+local names, namesOf, namesAt = {}, nil, -1
+local function BySeen(a, b) return seen[a] < seen[b] end
+
 local function BossRows(sv, now, index, y)
     local T = TT.Theme
     local tag = TT.TargetUnit()
-    bossHead:SetHidden(false)
-    bossHead:ClearAnchors()
-    bossHead:SetAnchor(TOPLEFT, box, TOPLEFT, PAD + 2, y)
+    PlaceHead(bossHead, y)
     y = y + HEAD_H
     if not tag then
         return index, y
@@ -262,9 +312,13 @@ local function BossRows(sv, now, index, y)
             seen[name] = seenCount
         end
     end
-    local names = {}
-    for name in pairs(seen) do names[#names + 1] = name end
-    table.sort(names, function(a, b) return seen[a] < seen[b] end)
+    -- the list in first-seen order, made again only when a new name was seen (or a new fight)
+    if namesOf ~= seen or namesAt ~= seenCount then
+        namesOf, namesAt = seen, seenCount
+        names = {}
+        for name in pairs(seen) do names[#names + 1] = name end
+        table.sort(names, BySeen)
+    end
     for _, name in ipairs(names) do
         if index > MAX_ROWS then break end
         local d = now_debuffs[name]
@@ -296,9 +350,7 @@ end
 local function SetRows(now, index, y)
     local T = TT.Theme
     if setsDirty then ReadSets() end
-    setsHead:SetHidden(false)
-    setsHead:ClearAnchors()
-    setsHead:SetAnchor(TOPLEFT, box, TOPLEFT, PAD + 2, y)
+    PlaceHead(setsHead, y)
     y = y + HEAD_H
     for _, name in ipairs(procOrder) do
         if index > MAX_ROWS then break end
@@ -339,9 +391,7 @@ end
 local function SynergyRows(now, index, y)
     local T = TT.Theme
     if #synOrder == 0 then return index, y end
-    synHead:SetHidden(false)
-    synHead:ClearAnchors()
-    synHead:SetAnchor(TOPLEFT, box, TOPLEFT, PAD + 2, y)
+    PlaceHead(synHead, y)
     y = y + HEAD_H
     for _, name in ipairs(synOrder) do
         if index > MAX_ROWS then break end
@@ -358,15 +408,11 @@ end
 
 local function Example(index, y)
     local T = TT.Theme
-    bossHead:SetHidden(false)
-    bossHead:ClearAnchors()
-    bossHead:SetAnchor(TOPLEFT, box, TOPLEFT, PAD + 2, y)
+    PlaceHead(bossHead, y)
     y = y + HEAD_H
     ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_MAJOR_BREACH), "14.3", 0.7, T.SELECT); index, y = index + 1, y + ROW_H
     ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_OFF_BALANCE_IMMUNE), "6.0", 0.4, T.EDGE, T.MUTED); index, y = index + 1, y + ROW_H
-    setsHead:SetHidden(false)
-    setsHead:ClearAnchors()
-    setsHead:SetAnchor(TOPLEFT, box, TOPLEFT, PAD + 2, y)
+    PlaceHead(setsHead, y)
     y = y + HEAD_H
     ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_EXAMPLE_SET), GetString(SI_FURYSTANKTOOLS_READY_2), 1, T.STRIPE, T.GOOD); index, y = index + 1, y + ROW_H
     return index, y
@@ -385,9 +431,6 @@ local function Update()
     end
     local now = GetFrameTimeSeconds()
     local index, y = 1, PAD + 22
-    bossHead:SetHidden(true)
-    setsHead:SetHidden(true)
-    synHead:SetHidden(true)
     if sv.moving then
         index, y = Example(index, y)
     else
@@ -397,6 +440,7 @@ local function Update()
         if sv.timersSynergies then index, y = SynergyRows(now, index, y) end
     end
     HideRows(index)
+    HideUnusedHeads(bossHead, setsHead, synHead)
     local height = y + PAD
     if height ~= shownHeight then
         shownHeight = height
@@ -422,6 +466,7 @@ local function OnCombat(_, inCombat)
     if inCombat then
         for key in pairs(seen) do seen[key] = nil end
         seenCount = 0
+        namesAt = -1   -- the kept list of names is made again
         -- A new fight: synergies that are ready again leave the box until you take them again.
         local nowS = GetFrameTimeSeconds()
         for index = #synOrder, 1, -1 do
