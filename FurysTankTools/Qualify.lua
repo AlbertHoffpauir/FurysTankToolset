@@ -52,33 +52,13 @@ local function SV() return TT.SV() end
 
 -- 2026.12.10.08: kept cards (card.keep) always stay; of the rest, the KEEP_CARDS newest stay.
 -- The list is newest first.
-function Q.TrimCards(cards)
-    local loose = 0
-    for i = 1, #cards do
-        if not cards[i].keep then loose = loose + 1 end
-    end
-    for i = #cards, 1, -1 do
-        if loose <= KEEP_CARDS then break end
-        if not cards[i].keep then
-            table.remove(cards, i)
-            loose = loose - 1
-        end
-    end
-end
+-- 2026.12.23.05: the trimming, the clock text and the verify-code maths come from LibFury
+-- (LibFury.Roles, LibFury.Clock), shared with the Healer and DPS Toolsets.
+function Q.TrimCards(cards) LibFury.Roles.TrimCards(cards, "keep", KEEP_CARDS) end
 
-local function KeptCount()
-    local n = 0
-    for _, card in ipairs(SV().qualifyCards or {}) do
-        if card.keep then n = n + 1 end
-    end
-    return n
-end
 local function Say(text) TT.Msg(text) end
 
-local function Clock(ms)
-    local s = math.floor(math.max(ms, 0) / 1000)
-    return string.format("%d:%02d", math.floor(s / 60), s % 60)
-end
+local Clock = LibFury.Clock
 
 ------------------------------------------------------------------------------
 -- The checks before Start (also watched while the test runs)
@@ -103,68 +83,29 @@ end
 ------------------------------------------------------------------------------
 -- The verify code
 ------------------------------------------------------------------------------
-local ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"   -- no I, L, O, U: nothing to mix up
-local KEY = "FurysTankTools-Qualify-1"
-local BASE_TIME = 1767225600                         -- 2026-01-01 00:00 UTC
-
-local function Hash(text, mod)
-    local h = 7
-    for i = 1, #text do h = (h * 131 + string.byte(text, i)) % mod end
-    return h
-end
-
-local function Encode(n, chars)
-    local out = {}
-    for i = chars, 1, -1 do
-        local d = n % 32
-        out[i] = string.sub(ALPHABET, d + 1, d + 1)
-        n = (n - d) / 32
-    end
-    return table.concat(out)
-end
-
-local function Decode(text)
-    local n = 0
-    for i = 1, #text do
-        local at = string.find(ALPHABET, string.sub(text, i, i), 1, true)
-        if not at then return nil end
-        n = n * 32 + at - 1
-    end
-    return n
-end
-
-local function Check(a, b0, account)
-    return Hash(KEY .. ":" .. a .. ":" .. b0 .. ":" .. zo_strlower(account), 1048573)
-end
+-- 2026.12.23.05: the maths lives in LibFury.Roles.Code; this toolset keeps its own key and what
+-- it packs, so codes of old cards read as before.
+local Code = LibFury.Roles.Code("FurysTankTools-Qualify-1")
 
 -- card: { time, permille, tier, count, number, account }
 local function MakeCode(card)
-    local minutes = math.max(math.floor((card.time - BASE_TIME) / 60), 0) % 4194304
-    local a = ((minutes * 1024 + card.permille) * 4 + card.tier) * 16 + math.min(card.count, 15)
-    local b0 = (card.number % 4096) * 65536 + Hash(zo_strlower(card.account), 65521)
-    local b = b0 * 1048576 + Check(a, b0, card.account)
-    local text = Encode(a, 8) .. Encode(b, 10)
-    return string.sub(text, 1, 6) .. "-" .. string.sub(text, 7, 12) .. "-" .. string.sub(text, 13, 18)
+    local a = ((Code.Minutes(card.time) * 1024 + card.permille) * 4 + card.tier) * 16 + math.min(card.count, 15)
+    return Code.Make(a, card.number, card.account)
 end
 
 -- Returns the card the code says, or nil and why not.
 local function ReadCode(code, account)
-    code = zo_strupper(code or "")
-    code = string.gsub(code, "[%s%-]", "")
-    code = string.gsub(code, "O", "0")
-    code = string.gsub(code, "[IL]", "1")
-    if #code ~= 18 then return nil, GetString(SI_FURYSTANKTOOLS_A_CODE_HAS_18_LETTERS_AND) end
-    local a, b = Decode(string.sub(code, 1, 8)), Decode(string.sub(code, 9, 18))
-    if not a or not b then return nil, GetString(SI_FURYSTANKTOOLS_THAT_CODE_HAS_A_LETTER_A) end
-    local check = b % 1048576
-    local b0 = (b - check) / 1048576
-    if Check(a, b0, account) ~= check then return nil, "mismatch" end
+    local a, number = Code.Read(code, account)
+    if not a then
+        if number == "length" then return nil, GetString(SI_FURYSTANKTOOLS_A_CODE_HAS_18_LETTERS_AND) end
+        if number == "letter" then return nil, GetString(SI_FURYSTANKTOOLS_THAT_CODE_HAS_A_LETTER_A) end
+        return nil, "mismatch"
+    end
     local count = a % 16; a = (a - count) / 16
     local tier = a % 4; a = (a - tier) / 4
     local permille = a % 1024; a = (a - permille) / 1024
-    local number = math.floor(b0 / 65536)
     if tier < 1 or tier > 3 or permille > 1000 then return nil, "mismatch" end
-    return { time = BASE_TIME + a * 60, permille = permille, tier = tier, count = count, number = number, account = account }
+    return { time = Code.Time(a), permille = permille, tier = tier, count = count, number = number, account = account }
 end
 
 ------------------------------------------------------------------------------

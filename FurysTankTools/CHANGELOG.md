@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.05
+- The qualification test's verify-code maths, card trimming and clock text now come from LibFury, shared with the other role toolsets. Codes of old cards read as before (checked on 20,000 made-up cards). Needs LibFury 2026.12.23.07.
+
 ## 2026.12.23.04
 - Qualification cards are shared by all your characters, also for a character set to This character only. Cards such a character earned are added to the shared list at its next login, and going back to All characters no longer deletes them.
 
