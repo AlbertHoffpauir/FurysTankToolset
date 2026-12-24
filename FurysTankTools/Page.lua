@@ -1117,7 +1117,8 @@ local function DrawSnapshot(snap, tips)
         end
     end
     TT.Trk.AddReport(snap.trk, function(text, kind)
-        if kind == "title" then Section(text) elseif kind == "sub" then Note(text) else Plain(text) end
+        local Draw = kind == "title" and Section or kind == "sub" and Note or Plain
+        Draw(text)
     end)
     if snap.details and snap.details.started then DrawDetails(snap.details) end
 end

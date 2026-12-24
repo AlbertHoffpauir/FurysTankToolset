@@ -73,7 +73,7 @@ TT.defaults = {
     tauntSkillIds = {},        -- ability ids of your skills that proved to taunt
     tauntSoundOn = false,      -- a sound when one of your taunts has 5 seconds left
     tauntSound = "DUEL_BOUNDARY_WARNING",   -- which game sound (a key of the game's SOUNDS list)
-    listX = -560, listY = -60, -- top left corner, from the middle of the screen
+    listX = 610, listY = -340, -- top left corner, from the middle of the screen
 
     -- Battle Box
     miniOn = false,            -- the small box with live fight numbers
@@ -95,7 +95,6 @@ TT.defaults = {
     timersStay = false,        -- after a fight, as meterStay
     timersTankOnly = false,    -- only while your group role is Tank
     timersScale = 100,
-    timersX = -560, timersY = 140,   -- top left corner, from the middle of the screen
 
     -- Combat warning
     warnOn = false,            -- a big word when the game gives a combat tip
@@ -107,7 +106,6 @@ TT.defaults = {
     -- Missed blocks
     missPercent = 30,          -- a hit counts as big above this % of max health (set at fight start)
     miniScale = 100,
-    miniX = 300, miniY = 200,  -- offset from the middle of the screen
 
     -- Tank page
     pagePinned = false,        -- the page stays on the game screen instead of opening like a menu
