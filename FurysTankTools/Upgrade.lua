@@ -104,6 +104,7 @@ local function Timers(sv)
 end
 
 -- Fights: the ones you saved are marked with Keep; the last boss fight and the last few join them, newest first.
+local FIGHTS = { fightOn = "fightsOn", fightTankOnly = "fightsTankOnly", autoMinSeconds = "fightsMinSeconds", autoMax = "fightsMax" }
 local function Fights(sv)
     if sv.fightOn == nil then return end
     local list, seen = {}, {}
@@ -123,7 +124,7 @@ local function Fights(sv)
     -- "Which fights" once saved its label: a saved text means All fights was picked.
     sv.fightsBossOnly = sv.autoOn ~= true or sv.autoBossOnly == true
     sv.fights, sv.lastBoss, sv.autoFights, sv.autoOn, sv.autoBossOnly, sv.holdBoss = list, nil, nil, nil, nil, nil
-    Roles.MoveFields(sv, { fightOn = "fightsOn", fightTankOnly = "fightsTankOnly", autoMinSeconds = "fightsMinSeconds", autoMax = "fightsMax" })
+    Roles.MoveFields(sv, FIGHTS)
 end
 
 local CROSS_SIZE = 40          -- the icon at 100%

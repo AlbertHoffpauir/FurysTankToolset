@@ -1,5 +1,5 @@
 ## Title: |cA08CFFFury's Tank Toolset|r |c8A86B0v2026.12.24.04|r
-## Description: Tools for tanks: taunt warning and taunt list, a tank meter and Battle Box, a tank page with your mitigation and the caps, fight details with taunt drops and saved fights, boss debuff and set timers, a big combat warning, and a Qualification test. Everything starts turned off.
+## Description: Tools for tanks: a warning when your target is not taunted, a taunt list, a Battle Box and a meter with your own numbers, enemy debuffs and set timers, a big combat warning, a setup check with your mitigation and the caps, fight reports, and a Tank Qualification test. Everything starts turned off.
 ## Author: Furyous
 ## Version: 2026.12.24.04
 ## AddOnVersion: 2026122404
@@ -11,21 +11,17 @@
 lang/strings.lua
 lang/$(language).lua
 FurysTankTools.lua
+Upgrade.lua
 Fury.lua
 StartHere.xml
-Crosshair.lua
-Meter.lua
-Taunts.lua
-MissedBlocks.lua
-FightDetails.lua
-Page.xml
-Page.lua
-Mini.lua
-Timers.lua
-Warn.lua
-Settings.lua
-Walkthrough.lua
+Fight.lua
+Report.lua
 Qualify.lua
 QualifyStats.lua
+Settings.lua
+Walkthrough.lua
+Setup.lua
+Learn.lua
 CommandCenter.lua
+Page.lua
 Bindings.xml

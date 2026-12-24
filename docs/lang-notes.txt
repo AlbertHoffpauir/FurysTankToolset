@@ -11,8 +11,6 @@ SI_FURYSTANKTOOLS_SPELL_RESIST_IS_OVER_THE_CAP	Command Center tile status, joine
 SI_FURYSTANKTOOLS_RESIST_OVER_CAP	Command Center tile name | ~25 chars (guess) | resistance cap
 SI_FURYSTANKTOOLS_BOTH_RESISTANCES_ARE_AT_OR_UNDER	Command Center tile status line | one line, ~50 chars (guess) | resistance cap
 SI_FURYSTANKTOOLS_LIGHTS_UP_WHEN_YOUR_PHYSICAL_OR	Command Center tile tooltip | long, wraps | resistance cap
-SI_FURYSTANKTOOLS_WARNING_SIGN	settings drop-down choice (icon shape) | ~25 chars | crosshair warning icon
-SI_FURYSTANKTOOLS_PLAIN_SQUARE	settings drop-down choice (icon shape) | ~25 chars | crosshair warning icon
 SI_FURYSTANKTOOLS_TARGET_WATCH_ON_CLOSE_CHAT_AND	chat line | no limit | /ftank target debug watch
 SI_FURYSTANKTOOLS_TARGET_WATCH_OFF	chat line | no limit | /ftank target debug watch
 SI_FURYSTANKTOOLS_UNKNOWN	fallback name for a healer or attack in fight details lists | tight, ~12 chars | combat log
@@ -28,42 +26,28 @@ SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_EVERYTHING_STARTS_TURNED	intro text at top of 
 SI_FURYSTANKTOOLS_N1_TURN_ON_WHAT_YOU_WANT	section title in Start here guide | one line, ~40 chars | first setup and settings
 SI_FURYSTANKTOOLS_CLICK_THE_GEAR_AT_THE_TOP	Start here guide line | long, wraps | first setup and settings
 SI_FURYSTANKTOOLS_EACH_FEATURE_HAS_ITS_OWN_BOX	Start here guide line | long, wraps | first setup and settings
-SI_FURYSTANKTOOLS_TO_PLACE_THE_CROSSHAIR_ICON_THE	Start here guide line | long, wraps | first setup and settings
 SI_FURYSTANKTOOLS_SETTINGS_ARE_SHARED_BY_ALL_YOUR	Start here guide line | long, wraps | first setup and settings
-SI_FURYSTANKTOOLS_N2_CROSSHAIR_WARNING	section title in Start here guide | one line, ~40 chars | crosshair taunt warning icon
 SI_FURYSTANKTOOLS_AN_ICON_SHOWS_NEAR_YOUR_CROSSHAIR	Start here guide line | long, wraps | crosshair taunt warning icon
 SI_FURYSTANKTOOLS_THE_GAME_DOESN_T_TELL_ADDONS	Start here guide line | long, wraps | crosshair taunt warning icon
 SI_FURYSTANKTOOLS_A_MOB_THAT_ANOTHER_TANK_HAS	Start here guide line | long, wraps | crosshair taunt warning icon
 SI_FURYSTANKTOOLS_PLAYERS_FRIENDLY_CHARACTERS_AND_DEAD_MOBS	Start here guide line | long, wraps | crosshair taunt warning icon
-SI_FURYSTANKTOOLS_THE_SETTINGS_LET_YOU_PICK_THE	Start here guide line | long, wraps | crosshair taunt warning icon
-SI_FURYSTANKTOOLS_N3_TANK_METER	section title in Start here guide | one line, ~40 chars | tank meter stats
-SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_THE_NUMBERS	Start here guide line | long, wraps | tank meter stats
 SI_FURYSTANKTOOLS_RESISTANCES_PHYSICAL_AND_SPELL_RESISTANCE_THE	Start here guide line | long, wraps | tank meter stats
 SI_FURYSTANKTOOLS_BLOCK_HOW_MUCH_DAMAGE_YOUR_BLOCK	Start here guide line | long, wraps | tank meter stats
 SI_FURYSTANKTOOLS_MITIGATION_HOW_MUCH_OF_A_PHYSICAL	Start here guide line | long, wraps | tank meter stats
-SI_FURYSTANKTOOLS_HEALTH_AND_CRIT_RESISTANCE_YOUR_MAXIMUM	Start here guide line | long, wraps | tank meter stats
 SI_FURYSTANKTOOLS_SHOW_IT_IN_THE_INVENTORY_TOO	Start here guide line | long, wraps | tank meter stats
 SI_FURYSTANKTOOLS_WITH_FURY_S_COMMAND_CENTER_INSTALLED	Start here guide line | long, wraps | tank meter stats
 SI_FURYSTANKTOOLS_REGEN_YOUR_STAMINA_AND_MAGICKA_REGEN	Start here guide line | long, wraps | tank meter stats
 SI_FURYSTANKTOOLS_ALSO_WATCH_THE_BAR_THE_LINE	Start here guide line | long, wraps | tank meter stats
-SI_FURYSTANKTOOLS_N4_TAUNT_LIST	section title in Start here guide | one line, ~40 chars | taunt list
 SI_FURYSTANKTOOLS_ONE_ROW_FOR_EACH_MOB_YOU	Start here guide line | long, wraps | taunt list
 SI_FURYSTANKTOOLS_WHEN_YOUR_TAUNT_DROPS_IT_RUNS	Start here guide line | long, wraps | taunt list
 SI_FURYSTANKTOOLS_X3_IS_THE_MOB_S_TAUNT	Start here guide line | long, wraps | taunt list
 SI_FURYSTANKTOOLS_SOUND_WITH_SOUND_WHEN_A_TAUNT	Start here guide line | long, wraps | taunt list
-SI_FURYSTANKTOOLS_COUNT_MOBS_READY_FOR_AN_AREA	Start here guide line | long, wraps | taunt list
 SI_FURYSTANKTOOLS_ONLY_BOSSES_AND_BIG_ADDS_LEAVES	Start here guide line | long, wraps | taunt list
-SI_FURYSTANKTOOLS_N5_BATTLE_BOX	section title in Start here guide | one line, ~40 chars | Battle Box fight stats
 SI_FURYSTANKTOOLS_A_SMALL_BOX_OF_ITS_OWN	Start here guide line | long, wraps | Battle Box fight stats
-SI_FURYSTANKTOOLS_TWO_OPTIONAL_LINES_DEBUFF_UPTIME_ON	Start here guide line | long, wraps | Battle Box fight stats
 SI_FURYSTANKTOOLS_THE_NUMBERS_START_OVER_WHEN_A	Start here guide line | long, wraps | Battle Box fight stats
-SI_FURYSTANKTOOLS_TURN_IT_ON_IN_TANK_TOOLSET	Start here guide line | long, wraps | Battle Box fight stats
-SI_FURYSTANKTOOLS_WHEN_THE_METER_OR_THE_BATTLE	Start here guide line | long, wraps | Battle Box fight stats
-SI_FURYSTANKTOOLS_N6_MISSED_BLOCKS	section title in Start here guide | one line, ~40 chars | missed blocks
 SI_FURYSTANKTOOLS_A_LINE_IN_THE_BATTLE_BOX	Start here guide line | long, wraps | missed blocks
 SI_FURYSTANKTOOLS_THE_GAME_DOESN_T_MARK_WHICH	Start here guide line | long, wraps | missed blocks
 SI_FURYSTANKTOOLS_A_HIT_THAT_LANDS_WHILE_YOU	Start here guide line | long, wraps | missed blocks
-SI_FURYSTANKTOOLS_TURN_IT_ON_WITH_MISSED_BLOCKS	Start here guide line | long, wraps | missed blocks
 SI_FURYSTANKTOOLS_N7_TANK_PAGE	section title in Start here guide | one line, ~40 chars | tank page and saved fights
 SI_FURYSTANKTOOLS_TYPE_FTANK_OR_CLICK_FURY_S	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_YOUR_NUMBERS_AND_THE_CAPS_PHYSICAL	Start here guide line | long, wraps | tank page and saved fights
@@ -71,101 +55,25 @@ SI_FURYSTANKTOOLS_DAMAGE_YOU_TAKE_HOW_MUCH_OF	Start here guide line | long, wrap
 SI_FURYSTANKTOOLS_CHAMPION_POINTS_DEFENSE_YOUR_DEFENSIVE_STARS	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_EFFECTIVE_HEALTH_HOW_BIG_A_HIT	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_YOUR_DEFENSIVE_BUFFS_RESOLVE_PROTECTION_AND	Start here guide line | long, wraps | tank page and saved fights
-SI_FURYSTANKTOOLS_WITH_TRACK_FIGHTS_FOR_THE_PAGE	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_PIN_TOP_RIGHT_OF_THE_PAGE	Start here guide line | long, wraps | tank page and saved fights
-SI_FURYSTANKTOOLS_ONLY_TRACK_FIGHTS_WHEN_MY_ROLE	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_FIGHT_DETAILS_WITH_TRACK_FIGHTS_FOR	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_NAME_GIVES_A_SAVED_FIGHT_A	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_SAVING_FIGHTS_UNDER_YOUR_LAST_FIGHT	Start here guide line | long, wraps | tank page and saved fights
-SI_FURYSTANKTOOLS_WITH_HOLD_MY_LAST_BOSS_FIGHT	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_COMPARE_GEAR_SAVE_FOR_COMPARE_KEEPS	Start here guide line | long, wraps | tank page and saved fights
 SI_FURYSTANKTOOLS_N8_QUALIFICATION_TEST	section title in Start here guide | one line, ~40 chars | tank qualification test
 SI_FURYSTANKTOOLS_A_TANK_TEST_YOU_CAN_SHOW	Start here guide line | long, wraps | tank qualification test
 SI_FURYSTANKTOOLS_PASS_AND_YOU_GET_A_QUALIFICATION	Start here guide line | long, wraps | tank qualification test
 SI_FURYSTANKTOOLS_KEEP_YOUR_BEST_CARDS_PRESS_KEEP	Start here guide line | long, wraps | tank qualification test
 SI_FURYSTANKTOOLS_TAKE_A_SCREENSHOT_OF_THE_CARD	Start here guide line | long, wraps | tank qualification test
-SI_FURYSTANKTOOLS_N9_TIMERS_AND_COMBAT_WARNING	section title in Start here guide | one line, ~40 chars | debuff timers and combat warning
-SI_FURYSTANKTOOLS_TIMERS_BOX_A_SMALL_BOX_WITH	Start here guide line | long, wraps | debuff timers and combat warning
-SI_FURYSTANKTOOLS_YOUR_SETS_ONE_ROW_PER_PROC	Start here guide line | long, wraps | debuff timers and combat warning
-SI_FURYSTANKTOOLS_COMBAT_WARNING_A_BIG_WORD_IN	Start here guide line | long, wraps | debuff timers and combat warning
-SI_FURYSTANKTOOLS_TURN_THEM_ON_IN_TANK_TOOLSET	Start here guide line | long, wraps | debuff timers and combat warning
 SI_FURYSTANKTOOLS_N10_COMMANDS_AND_KEYS	section title in Start here guide | one line, ~40 chars | slash commands and keybinds
 SI_FURYSTANKTOOLS_FTANK_OPENS_THE_TANK_PAGE_FTANK	Start here guide line | long, wraps | slash commands and keybinds
 SI_FURYSTANKTOOLS_UNDER_CONTROLS_FURY_S_ADDONS_FURY	Start here guide line | long, wraps | slash commands and keybinds
 SI_FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE	button tooltip | long, wraps | help video
 SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_TARGET_TURN_ON_OR_OFF	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_DEBUG_PRINT_REGEN_CHANGES_TO	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_MISSDEBUG_PRINT_EVERY_BIG_HIT	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_CPINFO_PRINT_THE_DEFENSIVE_CHAMPION	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_CCDEBUG_PRINT_A_LINE_FOR	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_TAUNTDEBUG_PRINT_A_LINE_EACH	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_PAGEINFO_PRINT_WHAT_THE_TANK	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_STOPPED	value text in a tank meter row (in place of the number) | tight, ~10 chars | resource regen
-SI_FURYSTANKTOOLS_PHYSICAL_RESIST	row label on Tank Stats and line label in the meter and its settings | ~25 chars (guess) | resistance
-SI_FURYSTANKTOOLS_SPELL_RESIST	row label on Tank Stats and line label in the meter and its settings | ~25 chars (guess) | resistance
-SI_FURYSTANKTOOLS_MAX_HEALTH	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats, health
-SI_FURYSTANKTOOLS_CRIT_RESISTANCE	row label in tank meter | tight, ~18 chars (guess) | crit resistance
-SI_FURYSTANKTOOLS_BLOCK_MITIGATION	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats, blocking
-SI_FURYSTANKTOOLS_BLOCK_COST	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats, blocking
-SI_FURYSTANKTOOLS_PHYSICAL_STOPPED	row label in tank meter | tight, ~18 chars (guess) | physical mitigation
-SI_FURYSTANKTOOLS_SPELL_STOPPED	row label in tank meter | tight, ~18 chars (guess) | spell mitigation
-SI_FURYSTANKTOOLS_N100K_PHYSICAL_HIT	row label in tank meter | tight, ~18 chars (guess) | damage mitigation
-SI_FURYSTANKTOOLS_N100K_SPELL_HIT	row label in tank meter | tight, ~18 chars (guess) | damage mitigation
-SI_FURYSTANKTOOLS_STAMINA_REGEN	row label in tank meter | tight, ~18 chars (guess) | stamina regen
-SI_FURYSTANKTOOLS_MAGICKA_REGEN	row label in tank meter | tight, ~18 chars (guess) | magicka regen
-SI_FURYSTANKTOOLS_YOUR_PHYSICAL_RESISTANCE_THE_CAP_IS	tooltip on a tank meter row | long, wraps | resistances and health
-SI_FURYSTANKTOOLS_YOUR_SPELL_RESISTANCE_THE_CAP_IS	tooltip on a tank meter row | long, wraps | resistances and health
-SI_FURYSTANKTOOLS_YOUR_MAXIMUM_HEALTH_RIGHT_NOW_WITH	tooltip on a tank meter row | long, wraps | resistances and health
-SI_FURYSTANKTOOLS_YOUR_CRITICAL_RESISTANCE_IT_LOWERS_THE	tooltip on a tank meter row | long, wraps | resistances and health
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_HIT_YOUR	tooltip on a tank meter row | long, wraps | damage mitigation
-SI_FURYSTANKTOOLS_WHAT_ONE_BLOCKED_HIT_COSTS_YOU	tooltip on a tank meter row | long, wraps | damage mitigation
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_PHYSICAL_BLEED	tooltip on a tank meter row, then how to read its two numbers | long, wraps | physical mitigation
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_FLAME_FROST	tooltip on a tank meter row, then how to read its two numbers | long, wraps | spell mitigation
-SI_FURYSTANKTOOLS_WHAT_IS_LEFT_OF_A_100	tooltip on a tank meter row, then how to read its two numbers | long, wraps | physical hit after mitigation
-SI_FURYSTANKTOOLS_WHAT_IS_LEFT_OF_A_100_2	tooltip on a tank meter row, then how to read its two numbers | long, wraps | spell hit after mitigation
-SI_FURYSTANKTOOLS_YOUR_STAMINA_REGEN_IN_COMBAT_RED	tooltip on a tank meter row | long, wraps | resource regen
-SI_FURYSTANKTOOLS_YOUR_MAGICKA_REGEN_IN_COMBAT_RED	tooltip on a tank meter row | long, wraps | resource regen
-SI_FURYSTANKTOOLS_DEBUG_ON_REGEN_CHANGES_ARE_PRINTED	chat line | no limit | regen debug
-SI_FURYSTANKTOOLS_FIGHT	Battle Box row label , also fallback name in Fight drop-down | tight, ~12 chars | fight duration
-SI_FURYSTANKTOOLS_HOW_LONG_THIS_FIGHT_HAS_GONE	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_TAUNT_UP	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats, taunt uptime
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_TIME_THE	Battle Box line tooltip (also in the settings), then its colour rule | long, wraps | taunt uptime
-SI_FURYSTANKTOOLS_BLOCK_UP	row label in Battle Box | tight, ~14 chars (guess) | block uptime
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_YOU	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_YOUR_AVERAGE_HEALTH_THIS_FIGHT_AS	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_YOUR_AVERAGE_STAMINA_THIS_FIGHT_AS	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_YOUR_AVERAGE_MAGICKA_THIS_FIGHT_AS	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_DAMAGE_TAKEN	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats
-SI_FURYSTANKTOOLS_ALL_THE_DAMAGE_YOU_TOOK_THIS	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_IF_BASE_ONLY	row label in Battle Box | tight, ~14 chars (guess) | damage without active mitigation
-SI_FURYSTANKTOOLS_WHAT_THE_DAMAGE_YOU_TOOK_THIS	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_HEALING_IN	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats
-SI_FURYSTANKTOOLS_ALL_THE_HEALING_YOU_GOT_THIS	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_THE_DAMAGE_YOUR_DAMAGE_SHIELDS_SOAKED	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_HITS_BLOCKED	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats, blocking
-SI_FURYSTANKTOOLS_HOW_MANY_ENEMY_HITS_YOU_BLOCKED	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_BIGGEST_HIT	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats
-SI_FURYSTANKTOOLS_THE_MOST_DAMAGE_ONE_HIT_DID	tooltip on a Battle Box row | long, wraps | fight stats
-SI_FURYSTANKTOOLS_MAJOR_BREACH	Timers box row label and Battle Box line, ESO buff name | tight, ~20 chars | boss debuffs
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_MAJOR	Battle Box line tooltip (also in the settings), then its colour rule | long, wraps | Major Breach uptime
-SI_FURYSTANKTOOLS_MINOR_BREACH	row label in Battle Box | tight, ~14 chars (guess) | debuff uptime
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_MINOR	Battle Box line tooltip (also in the settings), then its colour rule | long, wraps | Minor Breach uptime
-SI_FURYSTANKTOOLS_MINOR_VULN	row label in Battle Box | tight, ~14 chars (guess) | debuff uptime
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_MINOR_2	Battle Box line tooltip (also in the settings), then its colour rule | long, wraps | Minor Vulnerability uptime
-SI_FURYSTANKTOOLS_OFF_BALANCE	row label in Battle Box | tight, ~14 chars (guess) | debuff uptime
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_OFF	Battle Box line tooltip (also in the settings), then its colour rule | long, wraps | Off Balance uptime
-SI_FURYSTANKTOOLS_MISSED_BLOCKS	Battle Box row label and settings box title | ~20 chars | missed blocks
-SI_FURYSTANKTOOLS_PCT_LOW_TIME	Battle Box value, <<1>> average percent, <<2>> time spent under 25% | tight | time under 25% health/resources
-SI_FURYSTANKTOOLS_TOTAL_AVG_PER_SECOND	Battle Box value after the fight, %s total, %s average per second | tight | damage and healing
-SI_FURYSTANKTOOLS_SAVED	Battle Box row value: damage, saved percent | tight, ~16 chars | active mitigation
-SI_FURYSTANKTOOLS_NAME_LATE_BLOCK	attack name in the missed blocks tooltip, %s attack name | ~30 chars | missed blocks
-SI_FURYSTANKTOOLS_LAST	Battle Box row value: count, last hit damage | tight, ~16 chars | missed blocks
-SI_FURYSTANKTOOLS_BIG_HITS_YOU_TOOK_WITHOUT_BLOCKING	tooltip on Battle Box row | long, wraps | missed blocks
-SI_FURYSTANKTOOLS_LAST_MISSED	heading line inside missed blocks tooltip | ~20 chars | missed blocks
-SI_FURYSTANKTOOLS_MISSED_BLOCK_DEBUG_ON_EVERY_HIT	chat line | no limit | missed block debug
-SI_FURYSTANKTOOLS_MISSED_BLOCK_DEBUG_OFF	chat line | no limit | missed block debug
 SI_FURYSTANKTOOLS_MORE_PHYSICAL_AND_SPELL_RESISTANCE_ALREADY	tooltip on a buff or debuff name on the tank page | long, wraps | buffs and debuffs
 SI_FURYSTANKTOOLS_N10_LESS_DAMAGE_TAKEN_COUNTED_IN	tooltip on a buff or debuff name on the tank page | long, wraps | buffs and debuffs
 SI_FURYSTANKTOOLS_N5_LESS_DAMAGE_TAKEN_COUNTED_IN	tooltip on a buff or debuff name on the tank page | long, wraps | buffs and debuffs
@@ -183,12 +91,9 @@ SI_FURYSTANKTOOLS_AT_THE_CAP	value in tank page caps column | tight, ~14 chars |
 SI_FURYSTANKTOOLS_N_UNDER	tank page caps column, %s number | tight, ~20 chars | resistance and block caps
 SI_FURYSTANKTOOLS_NOW	column header on the tank page | very tight, ~8 chars | stats and caps, gear compare
 SI_FURYSTANKTOOLS_CAP	column header on the tank page | very tight, ~8 chars | stats and caps
-SI_FURYSTANKTOOLS_PHYSICAL_RESISTANCE	row label on the tank page and gear compare list | ~22 chars | resistances
 SI_FURYSTANKTOOLS_STOPS_PHYSICAL_BLEED_POISON_AND_DISEASE	hover tip on a row | long, wraps | physical resistance and its cap
-SI_FURYSTANKTOOLS_SPELL_RESISTANCE	row label, also a name in the gear compare list | ~33 chars | spell resistance stat
 SI_FURYSTANKTOOLS_STOPS_FLAME_FROST_SHOCK_AND_MAGIC	hover tip on a row | long, wraps | spell resistance and its cap
 SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_HIT_YOUR_2	hover tip on a row | long, wraps | block mitigation and its cap
-SI_FURYSTANKTOOLS_CRITICAL_RESISTANCE	row label, also a name in the gear compare list | ~33 chars | critical resistance stat
 SI_FURYSTANKTOOLS_NONE	value when no mundus stone (or food) was found | short | tank setup
 SI_FURYSTANKTOOLS_PVP_ONLY	value cell (3rd column) and CP status | ~22 chars (200 px) | stat or CP star that only counts in PvP
 SI_FURYSTANKTOOLS_LESS_DAMAGE_FROM_CRITICAL_HITS_IT	hover tip on a row | long, wraps | critical resistance
@@ -238,18 +143,12 @@ SI_FURYSTANKTOOLS_BLOCKS_FROM_FULL_MAGICKA	row label on the tank page (/ftank) |
 SI_FURYSTANKTOOLS_YOUR_MAX_MAGICKA_DIVIDED_BY_THE	hover tip on a row | long, wraps | block sustain
 SI_FURYSTANKTOOLS_NOT_COUNTING_REGEN_THE_REGEN_OF	note line on the tank page (/ftank) | wraps, no limit | block sustain
 SI_FURYSTANKTOOLS_UP	value cell next to a buff name | tight, ~13 chars (110 px) | buff is up now
-SI_FURYSTANKTOOLS_UPTIME_IN_YOUR_FIGHT_BRIGHT_NAME	note line on the tank page (/ftank) | wraps, no limit | buff uptime (%s is last or current)
 SI_FURYSTANKTOOLS_LAST_2	word inserted as %s: in your X fight | short | fight uptime
 SI_FURYSTANKTOOLS_CURRENT	word inserted as %s: in your X fight | short | fight uptime
 SI_FURYSTANKTOOLS_YOUR_DEFENSIVE_BUFFS	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | defensive buffs
 SI_FURYSTANKTOOLS_THE_BUFFS_ON_YOU_WITH_TRACK	hover tip on a section title | long, wraps | defensive buff uptime
 SI_FURYSTANKTOOLS_UPTIME_HOW_MUCH_OF_THE_FIGHT	hover tip on a section title | long, wraps | debuff uptime
-SI_FURYSTANKTOOLS_TURN_ON_TRACK_FIGHTS_THE_FIGHT_DROP_DOWN	note line on the tank page when fight tracking is off and fights are saved | wraps, no limit | fight tracking setting, fight picker
-SI_FURYSTANKTOOLS_TURN_ON_TRACK_FIGHTS_FOR_THE	note line on the tank page (/ftank) | wraps, no limit | fight tracking setting
 SI_FURYSTANKTOOLS_NO_TARGET_YET_FIGHT_A_BOSS	note line on the tank page (/ftank) | wraps, no limit | debuff uptime
-SI_FURYSTANKTOOLS_LAST_READ_UPTIME_IN_YOUR_FIGHT	note line on the tank page (/ftank) | wraps, no limit | debuff uptime (target, when, last/current)
-SI_FURYSTANKTOOLS_NOW_2	word inserted as %s: Last read: name, X | short | debuff uptime
-SI_FURYSTANKTOOLS_N_S_AGO	time word in the Last read note, %d seconds | short | debuff uptime
 SI_FURYSTANKTOOLS_TAUNT_UP_HOW_MUCH_OF_THE	hover tip on the taunt list | long, wraps | taunt uptime
 SI_FURYSTANKTOOLS_LONG_N_TAUNTS_CAST_ON_N_MOBS	taunt summary note on the tank page, %s Going on/Over, %s length, %d taunts (2 or more taunts), %d mobs (2 or more mobs) | wraps | taunt summary
 SI_FURYSTANKTOOLS_LONG_1_TAUNT_CAST_ON_N_MOBS	taunt summary note on the tank page, %s Going on/Over, %s length, %d taunts (1 taunt), %d mobs (2 or more mobs) | wraps | taunt summary
@@ -332,7 +231,6 @@ SI_FURYSTANKTOOLS_LOWEST	column header, tank page (/ftank) | tight, ~12 chars (1
 SI_FURYSTANKTOOLS_WHO	column header (3rd), tank page (/ftank) | ~22 chars (200 px) | group member with lowest uptime
 SI_FURYSTANKTOOLS_LAST_MISSED_BLOCKS_LIST	note line on the tank page, %s list of times | wraps | missed blocks
 SI_FURYSTANKTOOLS_BIGGEST_MISSED_BLOCK	note line on the tank page (/ftank) | wraps, no limit | missed blocks
-SI_FURYSTANKTOOLS_DEBUFFS_ON_YOUR_TARGET_UPTIME_IN	note line on the tank page (/ftank) | wraps, no limit | debuff uptime
 SI_FURYSTANKTOOLS_NO_TAUNTS_IN_THIS_FIGHT	note line on the tank page (/ftank) | wraps, no limit | taunt list
 SI_FURYSTANKTOOLS_DROPPED	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | taunt drops per mob
 SI_FURYSTANKTOOLS_IMMUNE	column header (3rd), tank page (/ftank) | ~22 chars (200 px) | taunt immune count
@@ -342,41 +240,17 @@ SI_FURYSTANKTOOLS_BLOCK_UP_2	chat post, label before a value | no limit | fight 
 SI_FURYSTANKTOOLS_HITS_BLOCKED_2	chat post, label before a value | no limit | fight summary to chat
 SI_FURYSTANKTOOLS_MISSED_BLOCKS_2	chat post, label before a value | no limit | fight summary to chat
 SI_FURYSTANKTOOLS_DEATHS_N	item in the fight summary chat post, %d count | no limit | fight summary to chat
-SI_FURYSTANKTOOLS_YOU_HAVE_SAVED_FIGHTS_THE_MOST	chat message | no limit | saved fights limit
-SI_FURYSTANKTOOLS_LAST_FIGHT_LIVE	drop-down entry | ~30 chars (240 px) | fight picker
-SI_FURYSTANKTOOLS_LAST_BOSS_FIGHT_NAME	drop-down entry, %s fight name | ~30 chars | fight picker
-SI_FURYSTANKTOOLS_SAVED_2	drop-down entry (number, fight name) | ~30 chars | fight picker
-SI_FURYSTANKTOOLS_RECENT	drop-down entry (number, fight name) | ~30 chars | fight picker
-SI_FURYSTANKTOOLS_FIGHT_2	drop-down prefix before the chosen fight | short, ~8 chars | fight picker
-SI_FURYSTANKTOOLS_WHICH_FIGHT_TO_LOOK_AT_YOUR	hover tip on the drop-down | long, wraps | fight picker
-SI_FURYSTANKTOOLS_LAST_BOSS_FIGHT_2	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | held boss fight
-SI_FURYSTANKTOOLS_YOUR_LAST_BOSS_FIGHT_HELD_SO	hover tip on a section title | long, wraps | held boss fight
-SI_FURYSTANKTOOLS_SAVED_FIGHT_OF	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | saved fight (number, count, name)
-SI_FURYSTANKTOOLS_SAVED_FIGHT_OF_2	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | saved fight
-SI_FURYSTANKTOOLS_A_FIGHT_YOU_SAVED_IT_STAYS	hover tip on a section title | long, wraps | saved fight
-SI_FURYSTANKTOOLS_RECENT_FIGHT_OF	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | recent fight (number, count)
-SI_FURYSTANKTOOLS_ONE_OF_YOUR_LAST_FIGHTS_KEPT	hover tip on a section title | long, wraps | recent fights setting
-SI_FURYSTANKTOOLS_LONG	note line on the tank page (/ftank) | wraps, no limit | fight info (boss, zone, when, length)
-SI_FURYSTANKTOOLS_EVERY_NUMBER_ABOUT_YOUR_LAST_FIGHT	hover tip on a section title | long, wraps | last fight
 SI_FURYSTANKTOOLS_MAX_STAMINA	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats
 SI_FURYSTANKTOOLS_MAX_MAGICKA	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats
 SI_FURYSTANKTOOLS_COMPARE_GEAR	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | gear compare
 SI_FURYSTANKTOOLS_SAVE_YOUR_NUMBERS_CHANGE_GEAR_OR	hover tip on a section title | long, wraps | gear compare
 SI_FURYSTANKTOOLS_NOTHING_SAVED_YET	note line on the tank page (/ftank) | wraps, no limit | gear compare
 SI_FURYSTANKTOOLS_SAVED_WHEN	note line, %s date/time | wraps | gear compare
-SI_FURYSTANKTOOLS_SAVED_4	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | saved value
-SI_FURYSTANKTOOLS_CHANGE	column header (3rd), tank page (/ftank) | ~22 chars (200 px) | difference
-SI_FURYSTANKTOOLS_UNPIN	button on the page window (Fury button) | tight, ~8 chars, font shrinks | pin page
-SI_FURYSTANKTOOLS_PIN	button on the page window (Fury button) | tight, ~8 chars, font shrinks | pin page
-SI_FURYSTANKTOOLS_PIN_THE_PAGE_STAYS_ON_SCREEN	tooltip on the Pin button of the tank page | long, wraps | window pinning
 SI_FURYSTANKTOOLS_TANK_TEST	Fury button on the tank page title bar | tight, ~12 chars (font shrinks to 13) | Qualification test
 SI_FURYSTANKTOOLS_OPENS_THE_QUALIFICATION_TEST_HOLD_THE	tooltip on the Tank test button | long, wraps | Qualification test
 SI_FURYSTANKTOOLS_SAVE_FOR_COMPARE	button below the stats on the tank page | 190 px, ~24 chars | gear comparison
 SI_FURYSTANKTOOLS_SAVES_THE_NUMBERS_YOU_HAVE_NOW	tooltip on the Save for compare button | long, wraps | gear comparison
 SI_FURYSTANKTOOLS_FORGETS_THE_SAVED_NUMBERS	tooltip on the Clear button | long, wraps | gear comparison
-SI_FURYSTANKTOOLS_FIGHT_SAVED_FIND_IT_ON_THE	chat line after saving a fight | no limit | fight tracking
-SI_FURYSTANKTOOLS_SAVES_THE_FIGHT_SHOWN_HERE_FOR	tooltip on the Save fight button | long, wraps | fight tracking
-SI_FURYSTANKTOOLS_GIVES_THIS_SAVED_FIGHT_A_NAME	tooltip on the Name button | long, wraps | fight tracking
 SI_FURYSTANKTOOLS_A_CODE_HAS_18_LETTERS_AND	error text when /ftank verify gets a code of wrong length | no limit | card verification
 SI_FURYSTANKTOOLS_THAT_CODE_HAS_A_LETTER_A	error text when /ftank verify gets a code with an invalid letter | no limit | card verification
 SI_FURYSTANKTOOLS_YOU_LEFT_ASYLUM_SANCTORIUM	fragment: fail reason, shown after Qualification test failed: in chat, alert and window | no limit | Qualification test
@@ -388,18 +262,11 @@ SI_FURYSTANKTOOLS_BOSS_LEFT_THE_FIGHT_AT	fail reason, %s boss name, %s time (m:s
 SI_FURYSTANKTOOLS_YOUR_TAUNT_ON_WAS_DOWN_FOR	fail reason, %s = boss name, %s = time m:ss | no limit | Qualification test
 SI_FURYSTANKTOOLS_THE_FIGHT_ENDED_AT_TIME	fail reason, %s time (m:ss) | no limit | Qualification test
 SI_FURYSTANKTOOLS_YOU_DIED_AT_TIME	fail reason, %s time (m:ss) | no limit | Qualification test
-SI_FURYSTANKTOOLS_YOU_DIED_BEFORE_THE_CLOCK_STARTED	fragment: fail reason, shown after Qualification test failed: in chat, alert and window | no limit | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_STARTED_TAUNT_THE_BOSS	chat line | no limit | Qualification test
-SI_FURYSTANKTOOLS_STARTED_TAUNT_THE_BOSS_YOUR_FIRST	status line in the Qualification test window | wraps | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_STOPPED	chat line | no limit | Qualification test
-SI_FURYSTANKTOOLS_STOPPED_NOTHING_WAS_RECORDED	status line in the Qualification test window | wraps | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_FAILED_WHY	chat line, %s fail reason | no limit | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_FAILED_2	center screen alert title, the reason shows below | one line, ~45 chars | Qualification test
-SI_FURYSTANKTOOLS_FAILED_WHY	status line in the test window, %s fail reason | wraps | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_PASSED_THE_TEST_IS	chat line, %s = tier name | no limit | Qualification test
-SI_FURYSTANKTOOLS_QUALIFICATION_TEST_PASSED_TIER	alert title, %s tier name | one line, ~45 chars | Qualification test
-SI_FURYSTANKTOOLS_THE_TEST_IS_DONE_YOU_CAN	center screen alert subtext after passing | one line, ~50 chars | Qualification test
-SI_FURYSTANKTOOLS_PASSED_TIER_YOUR_CARD_IS_SAVED	status line in the test window, %s tier name | wraps | Qualification test
 SI_FURYSTANKTOOLS_STOPS_THE_QUALIFICATION_TEST_NOTHING_IS	tooltip on the Stop the test button of the HUD | long, wraps | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_10_00	HUD box line while the test runs, %s = elapsed time | 234 px, ~30 chars | Qualification test
 SI_FURYSTANKTOOLS_TAUNT_THE_BOSS_TO_START	HUD box line before the clock starts | 234 px, ~30 chars | Qualification test
@@ -410,20 +277,10 @@ SI_FURYSTANKTOOLS_NOT_ON_VETERAN_DIFFICULTY	check line in the Qualification test
 SI_FURYSTANKTOOLS_ALONE_NO_GROUP_NO_COMPANION_OUT	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
 SI_FURYSTANKTOOLS_NOT_ALONE_LEAVE_YOUR_GROUP_AND	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
 SI_FURYSTANKTOOLS_ENCOUNTER_LOG_IS_ON	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
-SI_FURYSTANKTOOLS_ENCOUNTER_LOG_IS_OFF	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
 SI_FURYSTANKTOOLS_FOR_VETERAN_TRIALS_ONLY_HARD_MODES	What it shows text in the test window: what the card means, then one line per tier | wraps | Qualification test
 SI_FURYSTANKTOOLS_HOLD_THE_BOSS_IN_VETERAN_ASYLUM	intro text at the top of the Qualification test window | wraps | Qualification test
-SI_FURYSTANKTOOLS_TURN_IT_ON	Fury button next to the encounter log check line | 120 px, ~15 chars (font shrinks to 13) | encounter log
-SI_FURYSTANKTOOLS_TURNS_THE_GAME_S_ENCOUNTER_LOG	tooltip on the Turn it on button | long, wraps | encounter log
 SI_FURYSTANKTOOLS_THE_TEST_FAILS_WHEN_YOU_DIE	rules text in the Qualification test window, small font | wraps | Qualification test
-SI_FURYSTANKTOOLS_STARTS_THE_TEST_ONLY_AFTER_THIS	tooltip on the Start qualification test button | long, wraps | Qualification test
 SI_FURYSTANKTOOLS_THE_LIST_OF_YOUR_QUALIFICATION_CARDS	tooltip on the My cards button | long, wraps | Qualification Cards
-SI_FURYSTANKTOOLS_YES_3	Yes mark in front of a check line | very tight, ~5 chars | Qualification test
-SI_FURYSTANKTOOLS_NO_2	No mark in front of a check line | very tight, ~5 chars | Qualification test
-SI_FURYSTANKTOOLS_RUNNING	status line in the test window | wraps | Qualification test
-SI_FURYSTANKTOOLS_START_IS_OFF_UNTIL_EVERY_LINE_ZONE	status line in the test window when you are not in the right zone, %d zone id | wraps | Qualification test
-SI_FURYSTANKTOOLS_START_IS_OFF_UNTIL_EVERY_LINE	status line in the test window | wraps | Qualification test
-SI_FURYSTANKTOOLS_READY	status line in the test window | wraps | Qualification test
 SI_FURYSTANKTOOLS_N1_CARD	page tab button on the card | 90-110 px, ~11 chars (font shrinks to 13) | Qualification Card
 SI_FURYSTANKTOOLS_PAGE_1_THE_QUALIFICATION_CARD_THIS	tooltip on the 1 Card page tab | long, wraps | Qualification Card
 SI_FURYSTANKTOOLS_N2_STATS	page tab button on the card | 90-110 px, ~11 chars (font shrinks to 13) | Qualification Card
@@ -450,12 +307,6 @@ SI_FURYSTANKTOOLS_TIER_EARNED	tier ladder line on the card, %s tier name | ~30 c
 SI_FURYSTANKTOOLS_TIER_NOT_EARNED	tier ladder line on the card, %s tier name | ~30 chars | Qualification Card
 SI_FURYSTANKTOOLS_VETERAN_SOLO_NO_COMPANION_ENCOUNTER_LOG	footer line on the card under the code, small font | one line, ~55 chars | Qualification Card
 SI_FURYSTANKTOOLS_KEPT_OF	Keep button text when the card is kept, %d of %d | 186 px, ~22 chars (font shrinks to 13) | Qualification Cards
-SI_FURYSTANKTOOLS_MY_QUALIFICATION_CARDS	window title of the card list | one line, ~35 chars | Qualification Cards
-SI_FURYSTANKTOOLS_CLICK_A_CARD_TO_OPEN_IT	hint text at the top of the card list, %d keep limit, %d newest | wraps | Qualification Cards
-SI_FURYSTANKTOOLS_OPENS_THIS_CARD	tooltip on a row in the card list | short | Qualification Cards
-SI_FURYSTANKTOOLS_NO_3	cell in the card list, %04d = card number | tight, ~8 chars | Qualification Cards
-SI_FURYSTANKTOOLS_KEPT_OF_2	group header in the card list, %d of %d | one line, ~30 chars | Qualification Cards
-SI_FURYSTANKTOOLS_NEWEST	group header in the card list | one line, ~30 chars | Qualification Cards
 SI_FURYSTANKTOOLS_NO_CARDS_YET_FTANK_TEST_OPENS	line in the empty card list | one line, ~50 chars | Qualification Cards
 SI_FURYSTANKTOOLS_NO_QUALIFICATION_CARD_YET_FTANK_TEST	chat line on /ftank card without cards | no limit | Qualification Cards
 SI_FURYSTANKTOOLS_TYPE_FTANK_VERIFY_CODE_ACCOUNT_WITH	chat line, usage of /ftank verify | no limit | card verification
@@ -522,171 +373,23 @@ SI_FURYSTANKTOOLS_MUNDUS_FOOD_ATTRIBUTES	Discord post line (Markdown): mundus, f
 SI_FURYSTANKTOOLS_VS_THE_MOST_ITS_SET_ALLOWS_VERIFY	Discord post footnote (Markdown) when a set effect is listed, %s code, %s @account | no limit | tank qualification, verify command
 SI_FURYSTANKTOOLS_VERIFY_FTANK_VERIFY_CODE	Discord post footnote (Markdown), %s code, %s @account | no limit | tank qualification, verify command
 SI_FURYSTANKTOOLS_PRESS_CTRL_C_THEN_PASTE_IT	instruction text in the Copy for Discord popup | long, wraps | tank qualification
-SI_FURYSTANKTOOLS_LABEL_LINE	checkbox label, %s line name | ~40 chars | tank meter lines
-SI_FURYSTANKTOOLS_SHOWS_THE_LINE_ON_THE_METER	tooltip, %s line name | long, wraps | tank meter lines
-SI_FURYSTANKTOOLS_SHOWS_THIS_LINE_TIP	settings tooltip, %s the line's own tip | long, wraps | Battle Box lines
-SI_FURYSTANKTOOLS_SHOWS_THIS_LINE_2	settings tooltip | long, wraps | Battle Box lines
-SI_FURYSTANKTOOLS_THE_PARTS_OF_THE_METER_EACH	tooltip of a sub-heading in a settings box (guess) | long, wraps | tank meter parts
-SI_FURYSTANKTOOLS_TURNS_THE_WHOLE_METER_ON_OR	settings tooltip | long, wraps | tank meter
-SI_FURYSTANKTOOLS_RESISTANCES	settings checkbox label, meter part | ~40-45 chars, wraps | tank meter, resistances
-SI_FURYSTANKTOOLS_PHYSICAL_AND_SPELL_RESISTANCE_THE_CAP	settings tooltip | long, wraps | resistance cap, tank meter
-SI_FURYSTANKTOOLS_HEALTH_AND_CRIT_RESISTANCE	settings checkbox label, meter part | ~40-45 chars, wraps | tank meter, health and crit resistance
-SI_FURYSTANKTOOLS_YOUR_MAXIMUM_HEALTH_AND_YOUR_CRITICAL	settings tooltip | long, wraps | tank meter, max health and crit resistance
-SI_FURYSTANKTOOLS_BLOCK_MITIGATION_HOW_MUCH_OF_A	settings tooltip | long, wraps | block mitigation and block cost
-SI_FURYSTANKTOOLS_MITIGATION	settings checkbox label, meter part | ~40-45 chars, wraps | tank meter, damage mitigation
-SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_PHYSICAL_AND	settings tooltip | long, wraps | damage mitigation, tank meter
-SI_FURYSTANKTOOLS_REGEN	settings checkbox label, meter part | ~40-45 chars, wraps | tank meter, stamina and magicka regeneration
-SI_FURYSTANKTOOLS_STAMINA_AND_MAGICKA_REGEN_IN_COMBAT	settings tooltip | long, wraps | resource regeneration while blocking
-SI_FURYSTANKTOOLS_ALSO_WATCH_THE_BAR	settings checkbox label, indented sub-option | ~35 chars, wraps | tank meter, resource bar regeneration
-SI_FURYSTANKTOOLS_REGEN_ALSO_COUNTS_AS_STOPPED_WHEN	settings tooltip | long, wraps | resource regeneration, resource bars
-SI_FURYSTANKTOOLS_THE_BATTLE_BOX_ITSELF_AND_THE	tooltip of a sub-heading in a settings box (guess) | long, wraps | Battle Box
-SI_FURYSTANKTOOLS_A_SMALL_BOX_OF_ITS_OWN_2	settings tooltip | long, wraps | Battle Box (live fight numbers)
-SI_FURYSTANKTOOLS_MISSED_BLOCKS_IN_THE_BATTLE_BOX	settings checkbox label | ~40-45 chars, wraps | Battle Box, missed blocks
-SI_FURYSTANKTOOLS_ADDS_THE_MISSED_BLOCKS_LINE_TO	settings tooltip | long, wraps | Battle Box, missed blocks
-SI_FURYSTANKTOOLS_DEBUFF_UPTIME_IN_THE_BATTLE_BOX	settings checkbox label | ~40-45 chars, wraps | Battle Box, debuff uptime on the boss
-SI_FURYSTANKTOOLS_ADDS_HOW_MUCH_OF_THE_FIGHT	settings tooltip | long, wraps | debuff uptime on the target
 SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_FTANK_OPENS_THE	settings intro description | long, wraps | Tank Toolset overview, settings boxes, Start here guide
-SI_FURYSTANKTOOLS_OPEN_THE_TANK_PAGE	LAM button, half width | tight, ~16 chars, cut off | tank page
-SI_FURYSTANKTOOLS_CROSSHAIR_WARNING	guide step title and settings box name | one line, ~30 chars | untaunted enemy icon
-SI_FURYSTANKTOOLS_AN_ICON_NEAR_THE_CROSSHAIR_WHEN	settings box tooltip, joined after the Click to show.. fragments | long, wraps | crosshair taunt warning
-SI_FURYSTANKTOOLS_TURN_THE_WARNING_ON	tooltip of a sub-heading in a settings box (guess) | long, wraps | crosshair warning, combat warning
-SI_FURYSTANKTOOLS_WARN_WHEN_MY_TARGET_ISN_T	settings checkbox label | ~40-45 chars, wraps | crosshair taunt warning
-SI_FURYSTANKTOOLS_AN_ICON_SHOWS_NEAR_THE_CROSSHAIR	settings tooltip | long, wraps | crosshair taunt warning
-SI_FURYSTANKTOOLS_LIMITS_ON_WHEN_THE_WARNING_CAN	tooltip of a sub-heading in a settings box (guess) | long, wraps | crosshair taunt warning
-SI_FURYSTANKTOOLS_SHAPE_SIZE_AND_COLOR_OF_THE	tooltip of a sub-heading in a settings box (guess) | long, wraps | crosshair warning icon
-SI_FURYSTANKTOOLS_SHAPE	settings dropdown label | ~40 chars | crosshair warning icon
-SI_FURYSTANKTOOLS_WHAT_THE_WARNING_LOOKS_LIKE	settings dropdown tooltip | long, wraps | crosshair warning icon
-SI_FURYSTANKTOOLS_HOW_BIG_THE_WARNING_ICON_IS	settings slider tooltip | long, wraps | crosshair warning icon size
-SI_FURYSTANKTOOLS_THE_COLOR_OF_THE_WARNING_ICON	settings color picker tooltip | long, wraps | crosshair warning icon
-SI_FURYSTANKTOOLS_TANK_METER	guide step title and settings box name | one line, ~30 chars | tank stats meter
-SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_YOUR_RESISTANCES	settings box tooltip, joined after the Click to show.. fragments | long, wraps | tank meter
-SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_THE_NUMBERS_2	settings description text | long, wraps | tank meter
-SI_FURYSTANKTOOLS_SHOW_IT_IN_THE_INVENTORY_TOO_2	settings checkbox label | ~40-45 chars, wraps | tank meter visibility
-SI_FURYSTANKTOOLS_THE_METER_ALSO_SHOWS_WHILE_YOUR	settings tooltip | long, wraps | tank meter, inventory
-SI_FURYSTANKTOOLS_BACKGROUND_AND_SIZE_OF_THE_METER	tooltip of a sub-heading in a settings box (guess) | long, wraps | tank meter appearance
-SI_FURYSTANKTOOLS_DARK_BACKGROUND	settings checkbox label | ~40-45 chars, wraps | tank meter appearance
-SI_FURYSTANKTOOLS_A_DARK_BOX_BEHIND_THE_NUMBERS	settings tooltip | long, wraps | tank meter appearance
-SI_FURYSTANKTOOLS_HOW_BIG_THE_METER_IS	settings slider tooltip | long, wraps | tank meter size
-SI_FURYSTANKTOOLS_TAUNT_LIST	guide step title and settings box name | one line, ~30 chars | taunt timers list
-SI_FURYSTANKTOOLS_THE_MOBS_YOU_TAUNTED_WITH_THE	settings box tooltip, joined after the Click to show.. fragments | long, wraps | taunt list
-SI_FURYSTANKTOOLS_TURN_THE_LIST_ON_AND_PICK	tooltip of a sub-heading in a settings box (guess) | long, wraps | taunt list
-SI_FURYSTANKTOOLS_ONE_ROW_PER_MOB_YOU_TAUNTED	settings tooltip | long, wraps | taunt list, taunt timers
-SI_FURYSTANKTOOLS_FLASH_BLUE_WHEN_MY_TAUNT_IS	settings checkbox label | ~40-45 chars, wraps | taunt list, taunt taken by another tank
-SI_FURYSTANKTOOLS_WHEN_ANOTHER_TANK_OR_ANYONE_TAUNTS	settings tooltip | long, wraps | taunt list, taunt taken by another tank
-SI_FURYSTANKTOOLS_COUNT_MOBS_READY_FOR_AN_AREA_2	settings checkbox label | ~40-45 chars, wraps | taunt list, area taunts
-SI_FURYSTANKTOOLS_UPDATE_52_AREA_TAUNTS_UNSTOPPABLE_AND	settings tooltip | long, wraps | area taunts, taunt list
-SI_FURYSTANKTOOLS_MOST_ROWS	settings slider label | ~40 chars | taunt list rows
-SI_FURYSTANKTOOLS_HOW_MANY_MOBS_THE_LIST_SHOWS	settings slider tooltip | long, wraps | taunt list rows
-SI_FURYSTANKTOOLS_WHICH_MOBS	sub-heading inside a settings box (guess) | one line, ~40 chars | taunt list mob filter
-SI_FURYSTANKTOOLS_WHICH_MOBS_THE_LIST_AND_THE	tooltip of a sub-heading in a settings box (guess) | long, wraps | taunt list mob filter
-SI_FURYSTANKTOOLS_ONLY_BOSSES_AND_BIG_ADDS	settings checkbox label | ~40-45 chars, wraps | taunt list mob filter
-SI_FURYSTANKTOOLS_LEAVES_SMALL_TRASH_MOBS_OUT_OF	settings tooltip | long, wraps | taunt list mob filter
-SI_FURYSTANKTOOLS_A_SOUND_BEFORE_ONE_OF_YOUR	tooltip of a sub-heading in a settings box (guess) | long, wraps | taunt expiry sound
-SI_FURYSTANKTOOLS_SOUND_WHEN_A_TAUNT_HAS_5	settings checkbox label | ~40-45 chars, wraps | taunt expiry sound
-SI_FURYSTANKTOOLS_PLAYS_A_SOUND_ONCE_WHEN_ONE	settings tooltip | long, wraps | taunt expiry sound
-SI_FURYSTANKTOOLS_PLAY_SOUND	LAM button, half width | tight, ~14 chars, cut off | taunt sound
-SI_FURYSTANKTOOLS_TIMERS	Timers box window title and settings box name | ~20 chars | timers feature
-SI_FURYSTANKTOOLS_TIME_LEFT_ON_YOUR_DEBUFFS_ON	settings box tooltip, joined after the Click to show.. fragments | long, wraps | Timers box, debuffs, set cooldowns
-SI_FURYSTANKTOOLS_TURN_THE_BOX_ON_AND_PICK	tooltip of a sub-heading in a settings box (guess) | long, wraps | Timers box
-SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_LIVE_TIMERS	settings tooltip | long, wraps | Timers box
 SI_FURYSTANKTOOLS_ON_THE_BOSS	settings checkbox label, indented sub-option | ~35 chars | Timers box, debuffs on the boss
-SI_FURYSTANKTOOLS_ONE_BAR_PER_DEBUFF_YOU_PUT	settings tooltip | long, wraps | Timers box, debuffs on the boss
 SI_FURYSTANKTOOLS_YOUR_SETS_2	settings checkbox label, indented sub-option | ~35 chars | Timers box, proc set cooldowns
-SI_FURYSTANKTOOLS_ONE_ROW_PER_PROC_SET_YOU	settings tooltip | long, wraps | Timers box, proc set cooldowns
-SI_FURYSTANKTOOLS_PLACE_AND_SIZE_OF_THE_TIMERS	tooltip of a sub-heading in a settings box (guess) | long, wraps | Timers box appearance
-SI_FURYSTANKTOOLS_COMBAT_WARNING	guide step title and settings box name | one line, ~30 chars | block dodge interrupt warning
-SI_FURYSTANKTOOLS_A_BIG_BLOCK_DODGE_OR_INTERRUPT	settings box tooltip, joined after the Click to show.. fragments | long, wraps | combat warning (block, dodge)
-SI_FURYSTANKTOOLS_A_BIG_WORD_IN_THE_MIDDLE_TIPS_OFF	settings description text while the game's Active Combat Tips are Off; last line red | long, wraps | combat warning, game combat tips
-SI_FURYSTANKTOOLS_A_BIG_WORD_IN_THE_MIDDLE	settings description text | long, wraps | combat warning, game combat tips
-SI_FURYSTANKTOOLS_SHOW_THE_COMBAT_WARNING	settings checkbox label | ~40-45 chars, wraps | combat warning
-SI_FURYSTANKTOOLS_SHOWS_A_BIG_WORD_WHEN_THE	settings tooltip | long, wraps | combat warning
-SI_FURYSTANKTOOLS_HOW_BIG_THE_WARNING_IS_AND	tooltip of a sub-heading in a settings box (guess) | long, wraps | combat warning appearance
-SI_FURYSTANKTOOLS_HOW_BIG_THE_WARNING_WORD_IS	settings slider tooltip | long, wraps | combat warning size
-SI_FURYSTANKTOOLS_THE_SOUND_THAT_PLAYS_WITH_THE	tooltip of a sub-heading in a settings box (guess) | long, wraps | combat warning sound
-SI_FURYSTANKTOOLS_WHICH_SOUND_PLAYS_WITH_THE_WARNING	settings dropdown tooltip | long, wraps | combat warning sound
-SI_FURYSTANKTOOLS_TIMES_IT_PLAYS_LOUDER	settings slider label | ~40 chars | combat warning sound repeats
-SI_FURYSTANKTOOLS_ADDONS_CAN_T_SET_THE_VOLUME	settings slider tooltip | long, wraps | combat warning sound volume
-SI_FURYSTANKTOOLS_CLOSES_THE_SETTINGS_AND_SHOWS_THE_2	tooltip of the Test button | long, wraps | combat warning
-SI_FURYSTANKTOOLS_NUMBERS_ABOUT_THE_FIGHT	guide step title and settings header | one line, ~40 chars | fight tracking
-SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_LIVE_NUMBERS	settings box tooltip, joined after the Click to show.. fragments | long, wraps | Battle Box (live fight numbers)
-SI_FURYSTANKTOOLS_ONLY_IN_BOSS_FIGHTS	settings checkbox label, indented sub-option | ~35 chars | Battle Box, boss fights
-SI_FURYSTANKTOOLS_WITH_ONLY_IN_COMBAT_ON_THE	settings tooltip | long, wraps | Battle Box, boss fights
-SI_FURYSTANKTOOLS_OPENS_THE_QUALIFICATION_TEST_WINDOW_WHAT	button tooltip | long, wraps | tank qualification test
-SI_FURYSTANKTOOLS_WHAT_COUNTS_AS_A_BIG_HIT	settings box tooltip, joined after the Click to show.. fragments | long, wraps | missed blocks
-SI_FURYSTANKTOOLS_THE_GAME_DOESN_T_MARK_WHICH_2	settings description text | long, wraps | missed blocks, big hit threshold
-SI_FURYSTANKTOOLS_BIG_HIT_MORE_THAN_OF_MAX	settings slider label | ~40-45 chars, wraps | missed blocks, big hit threshold
-SI_FURYSTANKTOOLS_A_HIT_COUNTS_WHEN_THE_DAMAGE	settings slider tooltip | long, wraps | missed blocks, big hit threshold
 SI_FURYSTANKTOOLS_FIGHT_NUMBERS_ON_THE_TANK_PAGE	settings box tooltip, joined after the Click to show.. fragments | long, wraps | tank page, fight tracking
-SI_FURYSTANKTOOLS_FIGHT_TRACKING	sub-heading inside a settings box (guess) | one line, ~40 chars | fight tracking (recording fight data)
-SI_FURYSTANKTOOLS_TURN_FIGHT_NUMBERS_ON_AND_WHEN	tooltip of a sub-heading in a settings box (guess) | long, wraps | fight tracking
-SI_FURYSTANKTOOLS_TRACK_FIGHTS_FOR_THE_PAGE	settings checkbox label | ~40-45 chars, wraps | fight tracking
-SI_FURYSTANKTOOLS_ADDS_FIGHT_NUMBERS_TO_THE_TANK	settings tooltip | long, wraps | fight tracking, tank page
-SI_FURYSTANKTOOLS_FIGHTS_ARE_TRACKED_FOR_THE_PAGE	settings tooltip | long, wraps | group role filter, fight tracking
 SI_FURYSTANKTOOLS_NO_FIGHT_TRACKING_IN_PVP	settings checkbox label | ~40-45 chars, wraps | fight tracking in PvP
 SI_FURYSTANKTOOLS_TURNS_ALL_FIGHT_TRACKING_THE_TANK	settings tooltip | long, wraps | fight tracking in PvP zones
-SI_FURYSTANKTOOLS_SAVED_FIGHTS	sub-heading inside a settings box (guess) | one line, ~40 chars | saved fights
-SI_FURYSTANKTOOLS_FIGHTS_KEPT_FOR_YOU_TO_LOOK	tooltip of a sub-heading in a settings box (guess) | long, wraps | saved fights
-SI_FURYSTANKTOOLS_SAVING_A_FIGHT_IS_BY_HAND	settings description text | long, wraps | saved fights
-SI_FURYSTANKTOOLS_HOLD_MY_LAST_BOSS_FIGHT	settings checkbox label | ~40-45 chars, wraps | saved fights, last boss fight
-SI_FURYSTANKTOOLS_YOUR_LAST_BOSS_FIGHT_ONE_WITH	settings tooltip | long, wraps | saved fights, last boss fight
-SI_FURYSTANKTOOLS_KEEP_MY_LAST_FIGHTS	settings checkbox label | ~40-45 chars, wraps | saved fights, recent fights
-SI_FURYSTANKTOOLS_ALSO_KEEPS_YOUR_LAST_FEW_FIGHTS	settings tooltip | long, wraps | saved fights, recent fights
-SI_FURYSTANKTOOLS_WHICH_FIGHTS	settings dropdown label | ~40 chars | saved fights filter
-SI_FURYSTANKTOOLS_BOSS_FIGHTS_ONLY_OR_ALL_FIGHTS	settings dropdown tooltip | long, wraps | saved fights filter
-SI_FURYSTANKTOOLS_ALL_FIGHTS	settings dropdown choice, also quoted in a tooltip | ~30 chars | saved fights filter
-SI_FURYSTANKTOOLS_HOW_MANY_FIGHTS	settings slider label | ~40 chars | saved fights count
-SI_FURYSTANKTOOLS_HOW_MANY_OF_YOUR_LAST_FIGHTS	settings slider tooltip | long, wraps | saved fights count
-SI_FURYSTANKTOOLS_WITH_ALL_FIGHTS_FIGHTS_SHORTER_THAN	settings slider tooltip | long, wraps | saved fights, minimum length
-SI_FURYSTANKTOOLS_DELETES_EVERY_SAVED_HELD_AND_KEPT	tooltip of the Delete all fights button | long, wraps | deleting saved fights
-SI_FURYSTANKTOOLS_DELETES_EVERY_SAVED_HELD_AND_KEPT_2	confirm warning of the Delete all fights button | long, wraps | deleting saved fights
 SI_FURYSTANKTOOLS_TAUNT_DEBUG_ON_A_LINE_SHOWS	chat line | no limit | taunt debug output
 SI_FURYSTANKTOOLS_TAUNT_DEBUG_OFF	chat line | no limit | taunt debug output
-SI_FURYSTANKTOOLS_EXAMPLE_MOB	taunt list row, mob name in move preview | ~20 chars | taunting mobs
-SI_FURYSTANKTOOLS_X3_9S	taunt list row value in move preview (stacks and seconds) | tight, ~8 chars | taunting mobs
-SI_FURYSTANKTOOLS_TAUNT_DROPPED	taunt list row, mob name slot in move preview | ~20 chars | taunting mobs
-SI_FURYSTANKTOOLS_LOST	taunt list window row text | tight, ~12 chars | taunting mobs (taunt ran out)
-SI_FURYSTANKTOOLS_IMMUNE_S	taunt list row value, %d = seconds | tight, ~12 chars | taunt immunity
-SI_FURYSTANKTOOLS_NO_TAUNT	taunt list row value, may follow x3 stacks | tight, ~12 chars | taunting mobs
-SI_FURYSTANKTOOLS_TAKEN	taunt list window row text | tight, ~12 chars | taunting mobs (another player took the taunt)
-SI_FURYSTANKTOOLS_TAUNTS_READY_FOR_AREA_TAUNT	taunt list window title, %d = mob count | one line, ~35 chars | area taunts
-SI_FURYSTANKTOOLS_ON	Timers box row value: debuff active, no timer | very tight, ~6 chars | boss debuffs
-SI_FURYSTANKTOOLS_EFFECT_IMMUNE	Timers box row, %s effect name (Off Balance) | ~22 chars | off balance immunity
-SI_FURYSTANKTOOLS_OFF_BALANCE_IMMUNE	Timers box row label | tight, ~22 chars | boss debuffs and set procs (move preview, ESO status name)
-SI_FURYSTANKTOOLS_EXAMPLE_SET	Timers box row label | tight, ~22 chars | boss debuffs and set procs (move preview)
 SI_FURYSTANKTOOLS_ON_THE_BOSS_2	small section heading in Timers box | ~20 chars | boss debuffs
 SI_FURYSTANKTOOLS_THIS_GUIDE_SHOWS_YOU_EVERY_PART	guide note at the bottom of the first step | long, wraps | Start here walkthrough
-SI_FURYSTANKTOOLS_MORE_CHOICES_FOR_THIS_PART_SIZE	guide note at the bottom of middle steps | long, wraps | Start here walkthrough
 SI_FURYSTANKTOOLS_YOU_CAN_OPEN_THIS_GUIDE_AGAIN	guide note at the bottom of the last step | long, wraps | Start here walkthrough
 SI_FURYSTANKTOOLS_WELCOME_TANK_THIS_ADDON_HELPS_YOU	guide (Start here walkthrough) step text | long, wraps | welcome
 SI_FURYSTANKTOOLS_NOTHING_IS_TURNED_ON_YET_YOU	guide (Start here walkthrough) step text | long, wraps | welcome
 SI_FURYSTANKTOOLS_SOME_SWITCHES_SAY_SUGGESTED_THOSE_MAKE	guide (Start here walkthrough) step text | long, wraps | welcome, suggested switches
 SI_FURYSTANKTOOLS_ONE_THING_WORKS_RIGHT_AWAY_WITH	guide (Start here walkthrough) step text | long, wraps | tank page
 SI_FURYSTANKTOOLS_WANT_A_KEY_FOR_IT_PRESS	guide (Start here walkthrough) step text | long, wraps | keybinds
-SI_FURYSTANKTOOLS_LOOK_AT_AN_ENEMY_IF_IT	guide (Start here walkthrough) step text | long, wraps | crosshair warning, taunting
-SI_FURYSTANKTOOLS_ONLY_WHEN_MY_GROUP_ROLE_IS_2	guide (Start here walkthrough) step text | long, wraps | group role (quotes a checkbox label)
-SI_FURYSTANKTOOLS_A_SMALL_LIST_OF_THE_ENEMIES	guide (Start here walkthrough) step text | long, wraps | taunt list
-SI_FURYSTANKTOOLS_ONLY_BOSSES_AND_BIG_ADDS_LEAVES_2	guide (Start here walkthrough) step text | long, wraps | taunt list (quotes a checkbox label)
-SI_FURYSTANKTOOLS_WITH_FLASH_BLUE_ON_A_ROW	guide (Start here walkthrough) step text | long, wraps | taunt list (quotes a checkbox label)
-SI_FURYSTANKTOOLS_AREA_TAUNTS_LIKE_UNSTOPPABLE_CAN_TAUNT	guide (Start here walkthrough) step text | long, wraps | area taunts
-SI_FURYSTANKTOOLS_TAUNT_SOUND	guide step title | one line, ~40 chars | taunt sound
-SI_FURYSTANKTOOLS_A_SOUND_CAN_PLAY_WHEN_ONE	guide (Start here walkthrough) step text | long, wraps | taunt sound
-SI_FURYSTANKTOOLS_TOO_QUIET_THE_SOUND_USES_THE	guide (Start here walkthrough) step text | long, wraps | game audio settings
-SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_YOUR_OWN	guide (Start here walkthrough) step text | long, wraps | tank meter
-SI_FURYSTANKTOOLS_PARTS_OF_THE_METER	LAM header inside guide step | one line, ~40 chars | tank meter
-SI_FURYSTANKTOOLS_RESISTANCES_THE_CAP_IS_33_100	guide (Start here walkthrough) step text | long, wraps | resistance cap
-SI_FURYSTANKTOOLS_REGEN_TURNS_RED_AND_SAYS_STOPPED	guide (Start here walkthrough) step text | long, wraps | stamina and magicka regen
-SI_FURYSTANKTOOLS_TIMERS_BOX	guide step title, also list item after a colon | ~30 chars | timers feature
-SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_TWO_KINDS	guide (Start here walkthrough) step text | long, wraps | boss debuffs and proc sets
-SI_FURYSTANKTOOLS_TO_BEGIN_WITH_IT_SHOWS_ONLY	guide (Start here walkthrough) step text | long, wraps | timers box
-SI_FURYSTANKTOOLS_WHEN_THE_GAME_GIVES_A_COMBAT	guide (Start here walkthrough) step text | long, wraps | combat warning
-SI_FURYSTANKTOOLS_THE_GAME_S_OWN_COMBAT_TIPS	guide (Start here walkthrough) step text | long, wraps | game combat tips setting
-SI_FURYSTANKTOOLS_THE_GAME_S_OWN_COMBAT_TIPS_2	guide (Start here walkthrough) step text | long, wraps | game combat tips setting (path to the game option)
-SI_FURYSTANKTOOLS_PUTS_THIS_GUIDE_AWAY_FOR_A	button tooltip | long, wraps | combat warning test
 SI_FURYSTANKTOOLS_TANK_TOOLSET_CAN_KEEP_THE_NUMBERS	guide (Start here walkthrough) step text | long, wraps | fight tracking
-SI_FURYSTANKTOOLS_HOLD_MY_LAST_BOSS_FIGHT_KEEPS	guide (Start here walkthrough) step text | long, wraps | fight tracking (quotes a checkbox label)
-SI_FURYSTANKTOOLS_THE_BATTLE_BOX_SHOWS_THE_SAME	guide (Start here walkthrough) step text | long, wraps | Battle Box live stats
-SI_FURYSTANKTOOLS_ONLY_IN_BOSS_FIGHTS_2	settings checkbox label | ~40 chars | Battle Box visibility
-SI_FURYSTANKTOOLS_THE_BATTLE_BOX_POPS_UP_ONLY	settings checkbox tooltip | long, wraps | Battle Box visibility
 SI_FURYSTANKTOOLS_WANT_TO_SHOW_A_GROUP_YOU	guide (Start here walkthrough) step text | long, wraps | tank qualification test
 SI_FURYSTANKTOOLS_N1_GO_TO_VETERAN_ASYLUM_SANCTORIUM	guide (Start here walkthrough) step text | long, wraps | qualification test, trial name
 SI_FURYSTANKTOOLS_N2_OPEN_THE_TEST_AND_CLICK	guide (Start here walkthrough) step text | long, wraps | tank qualification test
@@ -702,20 +405,6 @@ SI_FURYSTANKTOOLS_N4_A_RED_OFF_IN_THE	guide (Start here walkthrough) step text |
 SI_FURYSTANKTOOLS_N5_A_BIG_WORD_IN_THE	guide (Start here walkthrough) step text | long, wraps | reading the HUD, combat warning
 SI_FURYSTANKTOOLS_N6_A_METER_NUMBER_IN_YELLOW	guide (Start here walkthrough) step text | long, wraps | reading the HUD, stat caps
 SI_FURYSTANKTOOLS_N7_AFTER_THE_FIGHT_TYPE_FTANK	guide (Start here walkthrough) step text | long, wraps | tank page
-SI_FURYSTANKTOOLS_CROSSHAIR_WARNING_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
-SI_FURYSTANKTOOLS_TAUNT_LIST_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
-SI_FURYSTANKTOOLS_TAUNT_SOUND_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
-SI_FURYSTANKTOOLS_TANK_METER_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
-SI_FURYSTANKTOOLS_COMBAT_WARNING_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
-SI_FURYSTANKTOOLS_FIGHT_TRACKING_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
-SI_FURYSTANKTOOLS_OPENS_THE_TANK_PAGE_ALSO_FTANK	button tooltip | long, wraps | tank page
-SI_FURYSTANKTOOLS_OPENS_TANK_TOOLSET_SETTINGS_WHERE_EVERY	button tooltip | long, wraps | addon settings
-SI_FURYSTANKTOOLS_TYPE_FTANK_HELP_TO_SEE_EVERY	guide (Start here walkthrough) step text | long, wraps | slash commands
-SI_FURYSTANKTOOLS_NO_SOUND	dropdown entry: combat warning sound | ~25 chars | warning sounds
-SI_FURYSTANKTOOLS_THE_GAME_S_TIP_SOUND	dropdown entry: combat warning sound | ~25 chars | warning sounds
-SI_FURYSTANKTOOLS_COMBAT_WARNING_DRAG_TO_MOVE	small line under the big warning word, move mode | ~35 chars | moving HUD windows
-SI_FURYSTANKTOOLS_A_TEST_OF_THE_COMBAT_WARNING	small line under the big warning word, test | ~35 chars | combat warning
-SI_FURYSTANKTOOLS_WARN_BLOCK	big center screen warning word | short, one word, large font | combat tip Block
 SI_FURYSTANKTOOLS_N100_000_PHYSICAL_HIT_BECOMES	row label on the tank page, shown pushed in under Physical damage stopped | ~29 chars, cut with ... | mitigation
 SI_FURYSTANKTOOLS_N100_000_SPELL_HIT_BECOMES	row label on the tank page, shown pushed in under Spell damage stopped | ~29 chars, cut with ... | mitigation
 SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO	Start here guide line and Qualification test window note | long, wraps | synergies on the card
@@ -731,3 +420,7 @@ SI_FURYSTANKTOOLS_READY_NO_CRUSHER	line on the Command Center "Before the pull" 
 SI_FURYSTANKTOOLS_GROW_START	Learn tab, Growth path | one line | the levels of the Tank test
 SI_FURYSTANKTOOLS_GROW_DUNGEON	Learn tab, Growth path | one line | the levels of the Tank test
 SI_FURYSTANKTOOLS_GROW_TRIAL	Learn tab, Growth path | one line | the levels of the Tank test
+SI_FURYSTANKTOOLS_UPTIME_IN_YOUR_FIGHT	Setup check, line over the debuffs | long, wraps | the last or current fight, its length
+SI_FURYSTANKTOOLS_FIX_TAUNT	Fights tab, What to fix | long, wraps | enemy name, share of the fight
+SI_FURYSTANKTOOLS_FIX_LAST_HIT	Fights tab, What to fix | long, wraps | attack, enemy, damage
+SI_FURYSTANKTOOLS_FIX_MISSED	Fights tab, What to fix | long, wraps | how many, the damage of the biggest
