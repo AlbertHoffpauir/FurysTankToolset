@@ -369,8 +369,9 @@ local function WatchCasts(on)
     end
 end
 
+local SynergyEnd      -- runs StopWatching once, SYNERGY_AFTER_MS after the prompt went away
 local function StopWatching()
-    EVENT_MANAGER:UnregisterForUpdate(NAME .. "SynergyEnd")
+    SynergyEnd(false)
     WatchCasts(false)
     if seenNames and offered and not seenNames.took then
         Debug(string.format("Synergy %s went away, not taken. Your casts seen meanwhile: %s", offered,
@@ -378,12 +379,13 @@ local function StopWatching()
     end
     offered, seenNames = nil, nil
 end
+SynergyEnd = LibFury.Fight.Every(SYNERGY_AFTER_MS, StopWatching)
 
 local function OnSynergy()
     local hasSynergy, synergyName = GetCurrentSynergyInfo()
     if hasSynergy then
         local name = Clean(synergyName)
-        EVENT_MANAGER:UnregisterForUpdate(NAME .. "SynergyEnd")
+        SynergyEnd(false)
         if name ~= offered then
             offered = name
             seenNames = ccDebug and {} or nil
@@ -392,7 +394,7 @@ local function OnSynergy()
         WatchCasts(true)
     elseif offered then
         -- Taking a synergy takes its prompt away, and its hit can come a moment later.
-        EVENT_MANAGER:RegisterForUpdate(NAME .. "SynergyEnd", SYNERGY_AFTER_MS, StopWatching)
+        SynergyEnd(true)
     end
 end
 

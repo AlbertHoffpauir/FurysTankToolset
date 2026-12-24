@@ -10,6 +10,7 @@
 - "Move my windows" is now called **Move my boxes**, as in Healer and DPS Toolset. **Reset places** sits next to it and asks before it puts the boxes back.
 - The window, Start here and the settings page now run on the frame Tank, Healer and DPS Toolset share in LibFury.
 - "This character only": a card you delete stays deleted. Before, it could come back from that character's older copy of the list.
+- Every repeating check of the addon now runs on one game timer that Tank, Healer and DPS Toolset share, spread over frames, so several boxes no longer update in the same frame.
 
 ## 2026.12.24.02
 - Fixed: a Qualification test card opens again and its Keep button works (a lost function stopped the card window from opening since 2026.12.23.05). One unused function removed.

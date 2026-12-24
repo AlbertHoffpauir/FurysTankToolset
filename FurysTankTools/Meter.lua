@@ -21,7 +21,6 @@ local BLOCK_CAP = 90             -- block mitigation cap, percent
 local win, box, hud, ShowX, grip
 local rows = {}          -- key -> { name = label, value = label }
 local order = {}         -- keys of the rows in use, top to bottom
-local running = false
 local meterFragment
 local inInventory = false
 local debugOn = false
@@ -241,17 +240,7 @@ local function Layout()
     win:SetDimensions(WIDTH, PAD * 2 + #order * ROW_H)
 end
 
-local function StartLoop()
-    if running then return end
-    running = true
-    EVENT_MANAGER:RegisterForUpdate(UPDATE_NAME, TICK, Update)
-end
-
-local function StopLoop()
-    if not running then return end
-    running = false
-    EVENT_MANAGER:UnregisterForUpdate(UPDATE_NAME)
-end
+local Loop = LibFury.Fight.Every(TICK, Update)
 
 local function OnCombat()
     TT.RefreshMeter()
@@ -313,7 +302,7 @@ function TT.RefreshMeter()
         TT.Feed(UPDATE_NAME, "combat", OnCombat)
     end
     local needed = anyOn and (sv.moving or not sv.meterCombatOnly or IsUnitInCombat("player") or TT.Held("meter"))
-    if needed then StartLoop() else StopLoop() end
+    Loop(needed)
     Update()
 end
 

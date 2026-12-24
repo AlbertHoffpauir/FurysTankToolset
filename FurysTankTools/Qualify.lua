@@ -277,6 +277,8 @@ local function OnDeath(_, unitTag, isDead)
     end
 end
 
+local Loop = LibFury.Fight.Every(TICK, Tick)
+
 function Q.Start()
     if run then return end
     if not AllPass() then
@@ -284,7 +286,7 @@ function Q.Start()
         return
     end
     run = { ticks = 0, samples = 0, effects = {}, sets = {}, limits = {}, group = {}, synergies = {}, downMs = 0, longest = 0 }
-    EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
+    Loop(true)
     TT.Feed(NAME, "slotUsed", OnSlotUsed)
     TT.FeedPlayerDeath(NAME, OnDeath)
     Q.StatsArm()
@@ -297,7 +299,7 @@ end
 Stop = function()
     if not run then return end
     run = nil
-    EVENT_MANAGER:UnregisterForUpdate(NAME)
+    Loop(false)
     TT.FeedOff(NAME, "death")
     TT.FeedOff(NAME, "slotUsed")
     Q.StatsStop()

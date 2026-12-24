@@ -25,7 +25,6 @@ function TT.SynergyTaken(name)
     synergies[name] = GetFrameTimeSeconds() + SYNERGY_CD
 end
 local rowControls = {}
-local running = false
 local listening = 0             -- 0 nothing, 1 the boss part, 2 also your sets
 local seen = {}                  -- debuff name -> order it was first seen this fight
 local seenCount = 0
@@ -381,17 +380,7 @@ local function Update()
     end
 end
 
-local function StartLoop()
-    if running then return end
-    running = true
-    EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-end
-
-local function StopLoop()
-    if not running then return end
-    running = false
-    EVENT_MANAGER:UnregisterForUpdate(NAME)
-end
+local Loop = LibFury.Fight.Every(TICK, Update)
 
 local function OnCombat(_, inCombat)
     if inCombat then
@@ -505,7 +494,7 @@ function TT.RefreshTimers()
     grip:SetHidden(not sv.moving)
     hud.Set(sv.meterBg, sv.moving)
     local needed = sv.moving or (sv.timersOn and (not sv.timersCombatOnly or IsUnitInCombat("player") or TT.Held("timers")))
-    if needed then StartLoop() else StopLoop() end
+    Loop(needed)
     Update()
 end
 

@@ -68,7 +68,6 @@ local DEBUFF_NAMES = {
 
 local win, box, hud, ShowX, grip
 local rows = {}
-local running = false
 local listening = false
 local shownCount = 0       -- lines the box was last sized for
 local Layout               -- defined below Update
@@ -401,17 +400,7 @@ local function Update()
     if visible ~= shownCount then Layout(sv) end
 end
 
-local function StartLoop()
-    if running then return end
-    running = true
-    EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-end
-
-local function StopLoop()
-    if not running then return end
-    running = false
-    EVENT_MANAGER:UnregisterForUpdate(NAME)
-end
+local Loop = LibFury.Fight.Every(TICK, Update)
 
 local function OnCombat(_, inCombat)
     if inCombat then sawBoss = false end
@@ -480,7 +469,7 @@ function TT.RefreshMini()
         TT.Feed(NAME, "combat", OnCombat)
     end
     local needed = sv.moving or (sv.miniOn and (not sv.miniCombatOnly or IsUnitInCombat("player") or TT.Held("mini")))
-    if needed then StartLoop() else StopLoop() end
+    Loop(needed)
     Update()
 end
 

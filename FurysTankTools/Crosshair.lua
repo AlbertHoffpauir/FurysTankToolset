@@ -19,7 +19,6 @@ TT.CROSS_SHAPES = {
 }
 
 local win, icon, grip
-local running = false
 
 local function ShapeFile(key)
     for _, shape in ipairs(TT.CROSS_SHAPES) do
@@ -117,31 +116,17 @@ local function WatchTick()
     end
 end
 
+local WatchLoop = LibFury.Fight.Every(300, WatchTick)
 function TT.TargetDebug()
     watchOn = not watchOn
     watchLast, watchListed = nil, {}
-    if watchOn then
-        EVENT_MANAGER:RegisterForUpdate("FurysTankTools_TargetWatch", 300, WatchTick)
-        TT.Msg(GetString(SI_FURYSTANKTOOLS_TARGET_WATCH_ON_CLOSE_CHAT_AND))
-    else
-        EVENT_MANAGER:UnregisterForUpdate("FurysTankTools_TargetWatch")
-        TT.Msg(GetString(SI_FURYSTANKTOOLS_TARGET_WATCH_OFF))
-    end
+    WatchLoop(watchOn)
+    TT.Msg(GetString(watchOn and SI_FURYSTANKTOOLS_TARGET_WATCH_ON_CLOSE_CHAT_AND or SI_FURYSTANKTOOLS_TARGET_WATCH_OFF))
 end
 
 local Update
 
-local function StartLoop()
-    if running then return end
-    running = true
-    EVENT_MANAGER:RegisterForUpdate(UPDATE_NAME, TICK, function() Update() end)
-end
-
-local function StopLoop()
-    if not running then return end
-    running = false
-    EVENT_MANAGER:UnregisterForUpdate(UPDATE_NAME)
-end
+local Loop = LibFury.Fight.Every(TICK, function() Update() end)
 
 -- The 200 ms check ran the whole time the warning was switched on, also with nothing under the
 -- crosshair.
@@ -158,7 +143,7 @@ Update = function()
         return
     end
     local on = sv.crossOn and RoleAllows()
-    if on and WorthWatching() then StartLoop() else StopLoop() end
+    Loop(on and WorthWatching())
     local show = on and TargetNeedsTaunt()
     icon:SetHidden(not show)
 end
@@ -189,7 +174,7 @@ function TT.RefreshCrosshair()
     end
     -- Not only while you are in combat: a mob can be hitting a healer before you are in the fight.
     -- Update starts the 200 ms check when there is a living enemy under the crosshair.
-    if not sv.crossOn then StopLoop() end
+    if not sv.crossOn then Loop(false) end
     Update()
 end
 

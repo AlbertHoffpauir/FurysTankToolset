@@ -60,7 +60,6 @@ local LINE_DEBUFF = { majorBreach = "Major Breach", minorBreach = "Minor Breach"
 local win, child
 local labels = {}
 local used = 0
-local running = false
 local saveButton, clearButton
 -- The window has the same five tabs as every Fury role toolset.
 local tabUi = { tab = "overview", tabs = {}, test = {} }
@@ -1612,17 +1611,7 @@ function TT.RefreshPageTracking()
 end
 
 -- Window
-local function StartLoop()
-    if running then return end
-    running = true
-    EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Refresh)
-end
-
-local function StopLoop()
-    if not running then return end
-    running = false
-    EVENT_MANAGER:UnregisterForUpdate(NAME)
-end
+local Loop = LibFury.Fight.Every(TICK, Refresh)
 
 local ready = false
 local pinButton
@@ -1696,12 +1685,12 @@ local function Setup()
     SCENE_MANAGER:RegisterCallback("SceneStateChanged", OnSceneChanged)
     pageScene = ZO_Scene:New(PAGE_SCENE, SCENE_MANAGER)
     pageScene:AddFragment(ZO_SimpleSceneFragment:New(win))
-    win:SetHandler("OnEffectivelyShown", function() ChampionChanged(); StartLoop(); Refresh() end)
+    win:SetHandler("OnEffectivelyShown", function() ChampionChanged(); Loop(true); Refresh() end)
     -- Read the champion points again when they can have changed.
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_CHAMPION_PURCHASE_RESULT, ChampionChanged)
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_ARMORY_BUILD_RESTORE_RESPONSE, ChampionChanged)
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_PLAYER_ACTIVATED, ChampionChanged)
-    win:SetHandler("OnEffectivelyHidden", StopLoop)
+    win:SetHandler("OnEffectivelyHidden", function() Loop(false) end)
     T.TitleIcons(win, pinButton)
     -- Drag the top or bottom edge to make the page taller, so more of it shows without scrolling.
     -- Never shorter than before; remembered.

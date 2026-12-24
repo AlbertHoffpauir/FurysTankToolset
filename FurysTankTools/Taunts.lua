@@ -24,8 +24,7 @@ local ROW_H, WIDTH, PAD, BAR_H = 24, 290, 6, 20
 local win, box, hud, title
 local rowControls = {}       -- index -> controls
 local mobs = {}              -- unitId -> { name, endMs, lenMs, lostAt, stacks, immuneEnd, difficulty, seen }
-local running = false
-local StartLoop, StopLoop    -- defined below Update
+local Loop                  -- defined below Update
 local debugOn = false     -- /ftank tauntdebug
 
 -- Fight summary for the tank page (Page.lua) and the Battle Box, kept only while "Track fights for the
@@ -157,6 +156,7 @@ TT.TauntSpan = UpSpan
 local AWAY_AFTER_MS = 15000
 local AWAY_GRACE_MS = 2000    -- a taunt that ended this close to the boss leaving is not a drop
 local AWAY_NAME = NAME .. "Away"
+local AwayLoop      -- set below, with StartAway
 -- The hits that count, one listener each, filtered by the game.
 local BOSS_HIT_RESULTS = {
     ACTION_RESULT_DAMAGE, ACTION_RESULT_CRITICAL_DAMAGE, ACTION_RESULT_BLOCKED_DAMAGE,
@@ -180,7 +180,7 @@ end
 local function StopAway()
     if not awayRunning then return end
     awayRunning = false
-    EVENT_MANAGER:UnregisterForUpdate(AWAY_NAME)
+    AwayLoop(false)
     TT.FeedOff(AWAY_NAME, "hitOnPlayer")
 end
 
@@ -235,10 +235,12 @@ local function OnPlayerDeath(_, _, isDead)
     end
 end
 
+AwayLoop = LibFury.Fight.Every(1000, AwayTick)
+
 StartAway = function()
     if awayRunning then return end
     awayRunning = true
-    EVENT_MANAGER:RegisterForUpdate(AWAY_NAME, 1000, AwayTick)
+    AwayLoop(true)
     TT.Feed(AWAY_NAME, "hitOnPlayer", OnBossHit, BOSS_HIT_RESULTS)
 end
 
@@ -311,7 +313,7 @@ local function Mob(unitId, unitName)
     if not mob then
         mob = { name = LibFury.Text.Clean(unitName), stacks = 0, immuneEnd = 0, difficulty = 0, endMs = 0, lenMs = 0 }
         mobs[unitId] = mob
-        StartLoop()   -- the list's clock runs only while there is a mob on it
+        Loop(true)   -- the list's clock runs only while there is a mob on it
     end
     if mob.difficulty == 0 then mob.difficulty = Difficulty(mob.name) end
     return mob
@@ -836,7 +838,7 @@ local function Update()
     CheckAreaSound(sv, now)
     -- Nothing on the list: draw it empty once (below), then stop the clock until your next taunt
     -- starts it again. Before, it ran ten times a second all the time, in town too.
-    if next(mobs) == nil then StopLoop() end
+    if next(mobs) == nil then Loop(false) end
     -- With "Follow my group role" on, the list only shows while you are the tank.
     if not sv.listOn or (LibFury.Roles.Follow() and not TT.IsRole() and not sv.moving) then
         -- Only the fight summary is on: keep the bookkeeping, draw nothing (the list may not even be
@@ -897,17 +899,7 @@ local function Update()
     box:SetHidden(count == 0)
 end
 
-StartLoop = function()
-    if running then return end
-    running = true
-    EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-end
-
-StopLoop = function()
-    if not running then return end
-    running = false
-    EVENT_MANAGER:UnregisterForUpdate(NAME)
-end
+Loop = LibFury.Fight.Every(TICK, Update)
 
 -- Switching on and off
 local registered = false
@@ -1029,7 +1021,7 @@ function TT.RefreshTaunts()
     local tracking = sv.listOn or sv.fightOn or sv.tauntSoundOn or sv.miniOn or sv.areaSoundOn
         or (sv.timersOn and sv.timersArea)
     if tracking then Register() else mobs = {} end
-    if tracking or sv.moving then StartLoop() else StopLoop() end
+    Loop(tracking or sv.moving)
     if not sv.listOn and not sv.moving and box then box:SetHidden(true) end
     Update()
 end
