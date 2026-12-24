@@ -22,7 +22,8 @@ TT.WARN_NO_SOUND = "none"
 
 -- The sound choices: no sound, the game's own tip sound, then the taunt list's sounds.
 function TT.WarnSoundChoices()
-    local names, keys = { GetString(SI_FURYSTANKTOOLS_NO_SOUND), GetString(SI_FURYSTANKTOOLS_THE_GAME_S_TIP_SOUND) }, { TT.WARN_NO_SOUND, TT.WARN_GAME_SOUND }
+    local names, keys = { GetString(SI_FURYSTANKTOOLS_NO_SOUND), GetString(SI_FURYSTANKTOOLS_THE_GAME_S_TIP_SOUND) },
+        { TT.WARN_NO_SOUND, TT.WARN_GAME_SOUND }
     local more, moreKeys = TT.TauntSoundChoices()
     for index = 1, #more do
         names[#names + 1] = more[index]

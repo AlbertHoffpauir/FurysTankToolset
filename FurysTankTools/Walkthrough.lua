@@ -233,8 +233,10 @@ end
 
 local function StepDone()
     local features = {
-        { "crossOn", GetString(SI_FURYSTANKTOOLS_CROSSHAIR_WARNING_2) }, { "listOn", GetString(SI_FURYSTANKTOOLS_TAUNT_LIST_2) }, { "tauntSoundOn", GetString(SI_FURYSTANKTOOLS_TAUNT_SOUND_2) },
-        { "meterOn", GetString(SI_FURYSTANKTOOLS_TANK_METER_2) }, { "timersOn", GetString(SI_FURYSTANKTOOLS_TIMERS_BOX) }, { "warnOn", GetString(SI_FURYSTANKTOOLS_COMBAT_WARNING_2) },
+        { "crossOn", GetString(SI_FURYSTANKTOOLS_CROSSHAIR_WARNING_2) }, { "listOn", GetString(SI_FURYSTANKTOOLS_TAUNT_LIST_2) },
+            { "tauntSoundOn", GetString(SI_FURYSTANKTOOLS_TAUNT_SOUND_2) },
+        { "meterOn", GetString(SI_FURYSTANKTOOLS_TANK_METER_2) }, { "timersOn", GetString(SI_FURYSTANKTOOLS_TIMERS_BOX) },
+            { "warnOn", GetString(SI_FURYSTANKTOOLS_COMBAT_WARNING_2) },
         { "fightOn", GetString(SI_FURYSTANKTOOLS_FIGHT_TRACKING_2) }, { "miniOn", GetString(SI_FURYSTANKTOOLS_BATTLE_BOX) },
     }
     return { title = GetString(SI_FURYSTANKTOOLS_YOU_RE_SET), note = NOTE_LAST,
@@ -247,7 +249,8 @@ local function StepDone()
                 if #names == 0 then
                     return GetString(SI_FURYSTANKTOOLS_NOTHING_IS_TURNED_ON_YET_SO)
                 end
-                return string.format(GetString(SI_FURYSTANKTOOLS_OF_MAIN_FEATURES_ARE_ON_NOTHING), #names, #features, table.concat(names, ", "))
+                return string.format(GetString(SI_FURYSTANKTOOLS_OF_MAIN_FEATURES_ARE_ON_NOTHING), #names, #features,
+                    table.concat(names, ", "))
               end },
             { type = "button", name = GetString(SI_FURYSTANKTOOLS_OPEN_THE_TANK_PAGE), width = "half",
               tooltip = GetString(SI_FURYSTANKTOOLS_OPENS_THE_TANK_PAGE_ALSO_FTANK),

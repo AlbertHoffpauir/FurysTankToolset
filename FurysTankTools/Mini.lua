@@ -100,7 +100,8 @@ end
 
 -- The fight's numbers.
 local function NewFight(now)
-    return { startMs = now, endMs = nil, zone = zo_strformat("<<1>>", GetUnitZone("player")), boss = nil, taken = 0, healed = 0, shield = 0, hits = 0, blocks = 0,
+    return { startMs = now, endMs = nil, zone = zo_strformat("<<1>>", GetUnitZone("player")), boss = nil, taken = 0, healed = 0, shield = 0,
+        hits = 0, blocks = 0,
              biggest = 0, base = 0, recentTaken = NewRecent(), recentHealed = NewRecent(), samples = 0, blockSamples = 0,
              level = { health = 0, stamina = 0, magicka = 0 }, low = { health = 0, stamina = 0, magicka = 0 } }
 end
@@ -297,7 +298,9 @@ function TT.LiveLines(now)
             local average = fight.level[key] / fight.samples
             local lowSeconds = fight.low[key] * TICK / 1000
             local text = string.format("%d%%", zo_round(average * 100))
-            if lowSeconds >= 1 then text = zo_strformat(GetString(SI_FURYSTANKTOOLS_PCT_LOW_TIME), text, Duration(lowSeconds * 1000)) end
+            if lowSeconds >= 1 then
+                text = zo_strformat(GetString(SI_FURYSTANKTOOLS_PCT_LOW_TIME), text, Duration(lowSeconds * 1000))
+            end
             v[key] = { text, average >= 0.6 and T.GOOD or average >= 0.35 and T.WARN or T.BAD }
         end
     end

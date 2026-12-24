@@ -178,7 +178,8 @@ local function OnCombatEvent(_, result, isError, abilityName, _, _, sourceName, 
     if kind ~= "dot" then
         local _, maxHealth = GetUnitPower("player", POWERTYPE_HEALTH)
         if hitValue >= maxHealth * BIG_SHARE then
-            table.insert(d.big, 1, { t = Seconds(GetFrameTimeMilliseconds()), name = ability, value = hitValue, blocked = kind == "blocked" })
+            table.insert(d.big, 1,
+                { t = Seconds(GetFrameTimeMilliseconds()), name = ability, value = hitValue, blocked = kind == "blocked" })
             if #d.big > KEEP_BIG then table.remove(d.big) end
         end
     end
@@ -565,7 +566,9 @@ local function Sample()
         d.groupSamples = d.groupSamples + 1
         for index = 1, GetGroupSize() do
             local tag = GetGroupUnitTagByIndex(index)
-            if tag and DoesUnitExist(tag) and IsUnitOnline(tag) and not IsUnitDead(tag) then SampleMember(tag) end
+            if tag and DoesUnitExist(tag) and IsUnitOnline(tag) and not IsUnitDead(tag) then
+                SampleMember(tag)
+            end
         end
     end
     -- The graph: a point every 2 seconds.

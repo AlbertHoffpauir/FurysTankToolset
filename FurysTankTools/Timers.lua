@@ -326,7 +326,8 @@ local function BossRows(sv, now, index, y)
             ShowRow(index, y, OFF_BALANCE, Seconds(left), left / total, T.SELECT)
         elseif immune then
             local left, total = math.max(immune[1], 0), math.max(immune[2], 0.1)
-            ShowRow(index, y, string.format(GetString(SI_FURYSTANKTOOLS_EFFECT_IMMUNE), OFF_BALANCE), Seconds(left), left / total, T.EDGE, T.MUTED)
+            ShowRow(index, y, string.format(GetString(SI_FURYSTANKTOOLS_EFFECT_IMMUNE), OFF_BALANCE), Seconds(left), left / total, T.EDGE,
+                T.MUTED)
         end
         index, y = index + 1, y + ROW_H
     end
@@ -399,7 +400,8 @@ local function Example(index, y)
     ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_OFF_BALANCE_IMMUNE), "6.0", 0.4, T.EDGE, T.MUTED); index, y = index + 1, y + ROW_H
     PlaceHead(setsHead, y)
     y = y + HEAD_H
-    ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_EXAMPLE_SET), GetString(SI_FURYSTANKTOOLS_READY_2), 1, T.STRIPE, T.GOOD); index, y = index + 1, y + ROW_H
+    ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_EXAMPLE_SET), GetString(SI_FURYSTANKTOOLS_READY_2), 1, T.STRIPE, T.GOOD); index,
+        y = index + 1, y + ROW_H
     return index, y
 end
 

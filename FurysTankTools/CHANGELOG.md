@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.09
+- Code tidy only: long lines wrapped and crammed lines opened up. Line breaks only; the compiled code is the same. Nothing changes in game.
+
 ## 2026.12.23.08
 - Nothing changes in game. Fourteen functions that nested four to six levels deep were untangled (the taunt list, fight details, the champion star reader, the qualification card), and the two checks that looked through each step's switch list now look the switch up directly.
 

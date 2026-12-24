@@ -257,7 +257,9 @@ local function GivesSynergy(id)
 end
 
 local function OnSlotUsed(_, slot)
-    if not run or not run.startMs or slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then return end
+    if not run or not run.startMs or slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then
+        return
+    end
     local bar = GetActiveHotbarCategory()
     local kind, id = GetSlotType(slot, bar), GetSlotBoundId(slot, bar)
     if kind == ACTION_TYPE_CRAFTED_ABILITY then id = GetAbilityIdForCraftedAbilityId(id)
@@ -320,7 +322,9 @@ local function Tick()
 
     local at = now - run.startMs
     local tag = BossTag(run.boss)
-    if not tag or IsUnitDead(tag) then return Fail(string.format(GetString(SI_FURYSTANKTOOLS_BOSS_LEFT_THE_FIGHT_AT), run.boss, Clock(at))) end
+    if not tag or IsUnitDead(tag) then
+        return Fail(string.format(GetString(SI_FURYSTANKTOOLS_BOSS_LEFT_THE_FIGHT_AT), run.boss, Clock(at)))
+    end
     if HasMyTaunt(tag) then
         if run.downAt then
             local gap = now - run.downAt
@@ -340,7 +344,9 @@ local function Tick()
         run.outAt = nil
     else
         run.outAt = run.outAt or now
-        if now - run.outAt > OUT_MAX then return Fail(string.format(GetString(SI_FURYSTANKTOOLS_THE_FIGHT_ENDED_AT_TIME), Clock(run.outAt - run.startMs))) end
+        if now - run.outAt > OUT_MAX then
+            return Fail(string.format(GetString(SI_FURYSTANKTOOLS_THE_FIGHT_ENDED_AT_TIME), Clock(run.outAt - run.startMs)))
+        end
     end
     Q.StatsTick(now, tag, TAUNT)
     run.ticks = run.ticks + 1
@@ -465,7 +471,8 @@ Pass = function(now)
     Q.TrimCards(sv.qualifyCards)
     TT.ShareCards()   -- the card is in the shared list too (This character only)
     Say(string.format(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_PASSED_THE_TEST_IS), TIERS[tier]))
-    T.Alert(string.format(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_PASSED_TIER), TIERS[tier]), "good", 6000, GetString(SI_FURYSTANKTOOLS_THE_TEST_IS_DONE_YOU_CAN), true)
+    T.Alert(string.format(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_PASSED_TIER), TIERS[tier]), "good", 6000,
+        GetString(SI_FURYSTANKTOOLS_THE_TEST_IS_DONE_YOU_CAN), true)
     RefreshTest(string.format(GetString(SI_FURYSTANKTOOLS_PASSED_TIER_YOUR_CARD_IS_SAVED), TIERS[tier]))
     -- The card opens at the pass itself, not when combat ends, so you know the test is done and you
     -- can quit.
@@ -591,7 +598,8 @@ end
 local CHECKS = {
     { key = "zone", yes = GetString(SI_FURYSTANKTOOLS_IN_ASYLUM_SANCTORIUM), no = GetString(SI_FURYSTANKTOOLS_NOT_IN_ASYLUM_SANCTORIUM) },
     { key = "vet", yes = GetString(SI_FURYSTANKTOOLS_VETERAN_DIFFICULTY), no = GetString(SI_FURYSTANKTOOLS_NOT_ON_VETERAN_DIFFICULTY) },
-    { key = "solo", yes = GetString(SI_FURYSTANKTOOLS_ALONE_NO_GROUP_NO_COMPANION_OUT), no = GetString(SI_FURYSTANKTOOLS_NOT_ALONE_LEAVE_YOUR_GROUP_AND) },
+    { key = "solo", yes = GetString(SI_FURYSTANKTOOLS_ALONE_NO_GROUP_NO_COMPANION_OUT),
+        no = GetString(SI_FURYSTANKTOOLS_NOT_ALONE_LEAVE_YOUR_GROUP_AND) },
     { key = "log", yes = GetString(SI_FURYSTANKTOOLS_ENCOUNTER_LOG_IS_ON), no = GetString(SI_FURYSTANKTOOLS_ENCOUNTER_LOG_IS_OFF) },
 }
 
@@ -751,7 +759,8 @@ local function BuildCard()
     c.number:SetAnchor(TOPRIGHT, win, TOPRIGHT, -80, 50)
     c.brand:SetAnchor(TOPRIGHT, c.number, BOTTOMRIGHT, 0, 2)
     -- Two pages, the card and the tank stats (QualifyStats.lua)
-    c.tab1 = T.Button(NAME .. "CardTab1", win, GetString(SI_FURYSTANKTOOLS_N1_CARD), function() end, GetString(SI_FURYSTANKTOOLS_PAGE_1_THE_QUALIFICATION_CARD_THIS))
+    c.tab1 = T.Button(NAME .. "CardTab1", win, GetString(SI_FURYSTANKTOOLS_N1_CARD), function() end,
+        GetString(SI_FURYSTANKTOOLS_PAGE_1_THE_QUALIFICATION_CARD_THIS))
     c.tab1:SetDimensions(90, 28)
     c.tab1:SetAnchor(TOPLEFT, win, TOPLEFT, 96, 42)
     c.tab1:SetEnabled(false)
@@ -910,7 +919,8 @@ local function BuildCard()
         GetString(SI_FURYSTANKTOOLS_OPENS_ONE_DISCORD_POST_THAT_SUMS), "main")
     c.copy:SetDimensions(170, 30)
     c.copy:SetAnchor(TOPRIGHT, win, TOPRIGHT, -60, footY)
-    c.done = T.Button(NAME .. "CardDone", win, GetString(SI_DIALOG_CLOSE), function() Hide(win) end, GetString(SI_FURYSTANKTOOLS_CLOSES_THE_CARD_FTANK_CARD_OPENS))
+    c.done = T.Button(NAME .. "CardDone", win, GetString(SI_DIALOG_CLOSE), function() Hide(win) end,
+        GetString(SI_FURYSTANKTOOLS_CLOSES_THE_CARD_FTANK_CARD_OPENS))
     c.done:SetDimensions(130, 30)
     c.done:SetAnchor(TOP, c.copy, BOTTOM, 0, 6)
 end
@@ -1036,7 +1046,9 @@ ShowCard = function(card)
         ShowLines(l.gold, this)
         ShowLines(l.faint, not this)
         l.bg:SetAlpha(this and 0.10 or 0.03)
-        l.text:SetText(string.format(GetString(this and SI_FURYSTANKTOOLS_TIER_THIS_CARD or (earned and SI_FURYSTANKTOOLS_TIER_EARNED or SI_FURYSTANKTOOLS_TIER_NOT_EARNED)), TIERS[i]))
+        l.text:SetText(string.format(GetString(this and SI_FURYSTANKTOOLS_TIER_THIS_CARD
+                or (earned and SI_FURYSTANKTOOLS_TIER_EARNED or SI_FURYSTANKTOOLS_TIER_NOT_EARNED)),
+            TIERS[i]))
         l.text:SetColor((this and c.G or (earned and T.SUB or T.MUTED)):UnpackRGBA())
         for _, pip in ipairs(l.pips) do pip:SetAlpha(earned and 1 or 0.3) end
     end

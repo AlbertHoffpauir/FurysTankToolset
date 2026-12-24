@@ -96,7 +96,8 @@ local function ReadStars()
         local tree = byName[treeName]
         if not tree then
             -- world = the Craft tree (riding, gathering): left out of the Discord post
-            tree = { name = treeName, stars = {}, world = discipline ~= nil and GetChampionDisciplineType(discipline) == CHAMPION_DISCIPLINE_TYPE_WORLD }
+            tree = { name = treeName, stars = {}, world = discipline ~= nil
+                and GetChampionDisciplineType(discipline) == CHAMPION_DISCIPLINE_TYPE_WORLD }
             byName[treeName] = tree
             trees[#trees + 1] = tree
         end
@@ -133,7 +134,10 @@ local function ReadSetup()
         local low = zo_strlower(name)
         for _, stone in ipairs(STONES) do
             local stoneName = Plain(GetString("SI_MUNDUSSTONE", stone))
-            if stoneName ~= "" and zo_plainstrfind(low, zo_strlower(stoneName)) then name = stoneName break end
+            if stoneName ~= "" and zo_plainstrfind(low, zo_strlower(stoneName)) then
+                name = stoneName
+                break
+            end
         end
         if name ~= "" then mundus[#mundus + 1] = name end
     end
@@ -141,7 +145,8 @@ local function ReadSetup()
     local _, _, _, foodName = LFDB:GetFoodBuffInfos("player")
     setup.food = (foodName and foodName ~= "") and foodName or GetString(SI_FURYSTANKTOOLS_NONE)
     local potion = GetSlotItemLink(GetCurrentQuickslot(), HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
-    setup.potion = (potion and potion ~= "") and zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(potion)) or GetString(SI_FURYSTANKTOOLS_NONE)
+    setup.potion = (potion and potion ~= "") and zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(potion))
+        or GetString(SI_FURYSTANKTOOLS_NONE)
     return setup
 end
 
@@ -241,7 +246,11 @@ function Q.StatsTick(now, tag, taunt)
     local dt = now - st.lastTick
     st.lastTick = now
     local pair = GetActiveWeaponPairInfo()
-    if pair == ACTIVE_WEAPON_PAIR_BACKUP then st.barMs[2] = st.barMs[2] + dt else st.barMs[1] = st.barMs[1] + dt end
+    if pair == ACTIVE_WEAPON_PAIR_BACKUP then
+        st.barMs[2] = st.barMs[2] + dt
+    else
+        st.barMs[1] = st.barMs[1] + dt
+    end
     local started = MyTauntStart(tag, taunt)
     if not started then return end
     if started ~= st.tauntStart then
@@ -382,10 +391,12 @@ local function Build()
     close:SetAnchor(TOPRIGHT, win, TOPRIGHT, -24, 24)
     close:SetHandler("OnClicked", function() SCENE_MANAGER:HideTopLevel(win) end)
     T.CloseTip(close)
-    win.tab1 = T.Button(NAME .. "Tab1", win, GetString(SI_FURYSTANKTOOLS_N1_CARD), function() Q.ShowPage(1) end, GetString(SI_FURYSTANKTOOLS_PAGE_1_THE_QUALIFICATION_CARD))
+    win.tab1 = T.Button(NAME .. "Tab1", win, GetString(SI_FURYSTANKTOOLS_N1_CARD), function() Q.ShowPage(1) end,
+        GetString(SI_FURYSTANKTOOLS_PAGE_1_THE_QUALIFICATION_CARD))
     win.tab1:SetDimensions(110, 30)
     win.tab1:SetAnchor(TOPLEFT, win, TOPLEFT, 36, 26)
-    win.tab2 = T.Button(NAME .. "Tab2", win, GetString(SI_FURYSTANKTOOLS_N2_STATS), function() end, GetString(SI_FURYSTANKTOOLS_PAGE_2_YOUR_TANK_STATS_FROM_2))
+    win.tab2 = T.Button(NAME .. "Tab2", win, GetString(SI_FURYSTANKTOOLS_N2_STATS), function() end,
+        GetString(SI_FURYSTANKTOOLS_PAGE_2_YOUR_TANK_STATS_FROM_2))
     win.tab2:SetDimensions(110, 30)
     win.tab2:SetAnchor(LEFT, win.tab1, RIGHT, 8, 0)
     win.tab2:SetEnabled(false)
@@ -414,19 +425,24 @@ local function DrawHeld(card, s, x, y)
     for _, t in ipairs(s.taunt) do
         y = Row(x, y, COLW, "  " .. t.name, { Pct(t.pct), "" }, { 80, 80 }, T.SUB)
     end
-    y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_TAUNTS_CAST), { tostring(s.taunts), s.taunts > 0 and TT.Theme.Fmt(GetString(SI_FURYSTANKTOOLS_EVERY_S), secs / s.taunts) or "-" }, { 80, 100 })
+    y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_TAUNTS_CAST),
+        { tostring(s.taunts), s.taunts > 0 and TT.Theme.Fmt(GetString(SI_FURYSTANKTOOLS_EVERY_S), secs / s.taunts) or "-" }, { 80, 100 })
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_DAMAGE_TAKEN), { Short(s.damage), Num(s.damage / secs) }, { 80, 80 })
-    y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_HITS_BLOCKED), { s.hits > 0 and Pct(s.blocked / s.hits) or "-", string.format("%d of %d", s.blocked, s.hits) }, { 80, 80 })
+    y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_HITS_BLOCKED),
+        { s.hits > 0 and Pct(s.blocked / s.hits) or "-", string.format("%d of %d", s.blocked, s.hits) }, { 80, 80 })
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_HEALING_IN), { Short(s.heal), Num(s.heal / secs) }, { 80, 80 })
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_SHIELDED), { Short(s.shield), Num(s.shield / secs) }, { 80, 80 })
     if s.biggest > 0 then
-        y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_BIGGEST_HIT), { Num(s.biggest), s.biggestBlocked and (GetString(SI_FURYSTANKTOOLS_BLOCKED_2)) or GetString(SI_FURYSTANKTOOLS_NOT_BLOCKED) }, { 80, 100 })
+        y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_BIGGEST_HIT),
+            { Num(s.biggest), s.biggestBlocked and (GetString(SI_FURYSTANKTOOLS_BLOCKED_2)) or GetString(SI_FURYSTANKTOOLS_NOT_BLOCKED) },
+            { 80, 100 })
         y = Row(x, y, COLW, "  " .. (s.biggestName or ""), {}, {}, T.SUB)
     end
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_STUNNED), { tostring(s.stuns) }, { 80 })
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_DEATHS_2), { "0" }, { 80 })
     y = Head(x, y + 10, COLW, GetString(SI_LIBFURY_W_RESOURCES), GetString(SI_FURYSTANKTOOLS_GAINED_SPENT_PER_SECOND))
-    local names = { [POWERTYPE_STAMINA] = GetString(SI_ATTRIBUTES3), [POWERTYPE_MAGICKA] = GetString(SI_ATTRIBUTES2), [POWERTYPE_ULTIMATE] = GetString(SI_COMBATMECHANICFLAGS8) }
+    local names = { [POWERTYPE_STAMINA] = GetString(SI_ATTRIBUTES3), [POWERTYPE_MAGICKA] = GetString(SI_ATTRIBUTES2),
+        [POWERTYPE_ULTIMATE] = GetString(SI_COMBATMECHANICFLAGS8) }
     for _, p in ipairs(s.power) do
         local fmt = p.kind == POWERTYPE_ULTIMATE and function(v) return TT.Theme.Fmt("%.1f", v) end or Num
         y = Row(x, y, COLW, names[p.kind], { fmt(p.gained), fmt(p.spent) }, { 80, 80 })
@@ -458,7 +474,8 @@ local function DrawSetup(s, x, y)
     y = Head(x, y + 10, COLW, GetString(SI_FURYSTANKTOOLS_SETUP))
     local u = s.setup
     y = Row(x, y, COLW, u.class .. ", " .. u.race, { string.format(GetString(SI_LIBFURY_W_CP_N), Num(u.cp)) }, { 90 })
-    y = Row(x, y, COLW, GetString(SI_STATS_ATTRIBUTES), { string.format(GetString(SI_FURYSTANKTOOLS_HEALTH_MAGICKA_STAMINA), u.health, u.magicka, u.stamina) }, { 230 })
+    y = Row(x, y, COLW, GetString(SI_STATS_ATTRIBUTES),
+        { string.format(GetString(SI_FURYSTANKTOOLS_HEALTH_MAGICKA_STAMINA), u.health, u.magicka, u.stamina) }, { 230 })
     y = Row(x, y, COLW, GetString(SI_STATS_MUNDUS_TITLE), { u.mundus }, { 230 })
     y = Row(x, y, COLW, GetString(SI_ITEMTYPE4), { u.food }, { 230 })
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_POTION_SLOTTED), { u.potion }, { 200 })
@@ -505,7 +522,9 @@ local function DrawGear(s, x, y, w)
     y = Head(x, y + 10, w, GetString(SI_LIBFURY_W_GEAR))
     local small = LibFury.FONT_15
     local cols = { { 0, 190 }, { 195, 170 }, { 370, 70 }, { 445, 80 }, { 530, w - 530 } }
-    for i, head in ipairs({ GetString(SI_FURYSTANKTOOLS_SLOT), GetString(SI_FURYSTANKTOOLS_SET), GetString(SI_FURYSTANKTOOLS_WEIGHT), GetString(SI_SMITHING_HEADER_TRAIT), GetString(SI_FURYSTANKTOOLS_ENCHANT) }) do
+    for i,
+            head in ipairs({ GetString(SI_FURYSTANKTOOLS_SLOT), GetString(SI_FURYSTANKTOOLS_SET), GetString(SI_FURYSTANKTOOLS_WEIGHT),
+                GetString(SI_SMITHING_HEADER_TRAIT), GetString(SI_FURYSTANKTOOLS_ENCHANT) }) do
         Text(x + cols[i][1], y, cols[i][2], head, T.SUB, TEXT_ALIGN_LEFT, small)
     end
     y = y + ROW
@@ -630,7 +649,9 @@ local function Post(card, keepEffects, withStars)
     add(string.format(GetString(SI_FURYSTANKTOOLS_FURY_S_TANK_TOOLSET_QUALIFICATION_CARD), zo_strupper(Q.TierName(card.tier))))
     local who = string.format(GetString(SI_FURYSTANKTOOLS_CARD_NO_2), card.number, Md(card.account))
     if card.character and card.character ~= "" then who = who .. " · " .. Md(card.character) end
-    if u then who = string.format(GetString(SI_FURYSTANKTOOLS_WHO_CLASS_RACE_CP), who, u.class, u.race, Num(u.cp)) end
+    if u then
+        who = string.format(GetString(SI_FURYSTANKTOOLS_WHO_CLASS_RACE_CP), who, u.class, u.race, Num(u.cp))
+    end
     add("-# " .. who)
     add(string.format(GetString(SI_FURYSTANKTOOLS_VAS_SOLO_HELD_DEATHS_0), Md(card.boss), Q.ClockText(card.lengthMs)))
     local taunt = string.format(GetString(SI_FURYSTANKTOOLS_TAUNT_PCT), TauntText(card))
@@ -651,7 +672,8 @@ local function Post(card, keepEffects, withStars)
         end
         add(line)
         add(GetString(SI_FURYSTANKTOOLS_DEFENSE_2))
-        local function Res(v) return v >= CAP and string.format(GetString(SI_FURYSTANKTOOLS_BOLD_VALUE_CAP), Num(v)) or "**" .. Num(v) .. "**" end
+        local function Res(v) return v >= CAP and string.format(GetString(SI_FURYSTANKTOOLS_BOLD_VALUE_CAP), Num(v)) or "**" .. Num(v)
+            .. "**" end
         add(string.format(GetString(SI_FURYSTANKTOOLS_HEALTH_PHYSICAL_SPELL_CRIT_RESIST_BLOCK),
             Num(s.avg.health), Res(s.avg.physical), Res(s.avg.spell), Num(s.avg.critResist), Pct0(s.avg.block)))
     end
@@ -679,10 +701,15 @@ local function Post(card, keepEffects, withStars)
             add(BarLine(label, s.bars[index]))
         end
         local trees = withStars and StarTrees(s) or {}
-        if #trees > 0 then add(string.format(GetString(SI_FURYSTANKTOOLS_STARS_LIST), table.concat(trees, " · "))) end
+        if #trees > 0 then
+            add(string.format(GetString(SI_FURYSTANKTOOLS_STARS_LIST), table.concat(trees, " · ")))
+        end
         add(string.format(GetString(SI_FURYSTANKTOOLS_MUNDUS_FOOD_ATTRIBUTES), Md(u.mundus), Md(u.food), u.health, u.magicka, u.stamina))
     end
-    add("-# " .. string.format(GetString(anySet and SI_FURYSTANKTOOLS_VS_THE_MOST_ITS_SET_ALLOWS_VERIFY or SI_FURYSTANKTOOLS_VERIFY_FTANK_VERIFY_CODE), card.code, card.account))
+    add("-# "
+        .. string.format(GetString(anySet and SI_FURYSTANKTOOLS_VS_THE_MOST_ITS_SET_ALLOWS_VERIFY
+                or SI_FURYSTANKTOOLS_VERIFY_FTANK_VERIFY_CODE),
+            card.code, card.account))
     return table.concat(L, "\n")
 end
 

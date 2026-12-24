@@ -73,7 +73,8 @@ local function OnHit(_, result, isError, abilityName, _, _, sourceName, sourceTy
     miss.last = hitValue
     miss.lastMs = now
     miss.biggest = math.max(miss.biggest, hitValue)
-    table.insert(miss.recent, 1, { name = late and string.format(GetString(SI_FURYSTANKTOOLS_NAME_LATE_BLOCK), name) or name, value = hitValue })
+    table.insert(miss.recent, 1,
+        { name = late and string.format(GetString(SI_FURYSTANKTOOLS_NAME_LATE_BLOCK), name) or name, value = hitValue })
     if #miss.recent > KEEP then table.remove(miss.recent) end
 end
 
@@ -153,7 +154,8 @@ function TT.MissedDebug()
     debugOn = not debugOn
     TT.RefreshMissed()
     if debugOn then
-        TT.Msg(string.format(GetString(SI_FURYSTANKTOOLS_MISSED_BLOCK_DEBUG_ON_EVERY_HIT), TT.SV().missPercent, LibFury.Num(zo_round(limit))))
+        TT.Msg(string.format(GetString(SI_FURYSTANKTOOLS_MISSED_BLOCK_DEBUG_ON_EVERY_HIT), TT.SV().missPercent,
+            LibFury.Num(zo_round(limit))))
     else
         TT.Msg(GetString(SI_FURYSTANKTOOLS_MISSED_BLOCK_DEBUG_OFF))
     end

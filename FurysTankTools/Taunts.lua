@@ -679,7 +679,10 @@ local function ResolveFaded(unitId, mob, now)
         -- crosshair here, or the death event). The counter guess alone also fires when a boss
         -- leaves for a phase or the group wipes.
         local entry = fight.mobs[unitId]
-        if entry and (looksDead or not entry.boss) then entry.dead = true; entry.deadMs = entry.deadMs or fadedAt or now end
+        if entry and (looksDead or not entry.boss) then
+            entry.dead = true
+            entry.deadMs = entry.deadMs or fadedAt or now
+        end
     else
         mob.lostAt = now
         -- Taken by another taunt: the counter went up close to when yours ended.
@@ -888,20 +891,24 @@ local function Update()
             -- Another tank's taunt, in blue, with its time left.
             local left = math.max(mob.otherEnd - now, 0)
             local fraction = mob.otherLen and mob.otherLen > 0 and left / mob.otherLen or 0
-            ShowRow(index, mob.name, string.format(GetString(SI_FURYSTANKTOOLS_OTHER_TANK_S), zo_ceil(left / 1000)), fraction, T.EDGE, T.BLUE)
+            ShowRow(index, mob.name, string.format(GetString(SI_FURYSTANKTOOLS_OTHER_TANK_S), zo_ceil(left / 1000)), fraction, T.EDGE,
+                T.BLUE)
         elseif mob.immuneEnd > now then
             local left = (mob.immuneEnd - now) / 1000
             ShowRow(index, mob.name, string.format(GetString(SI_FURYSTANKTOOLS_IMMUNE_S), zo_ceil(left)), 1, T.EDGE, T.BLUE)
         elseif mob.noTauntAt and now - mob.noTauntAt <= LOST_SHOW then
             -- Your taunt skill hit it and no taunt followed.
             local on = math.floor((now - mob.noTauntAt) / 250) % 2 == 0
-            ShowRow(index, mob.name, stacks .. GetString(SI_FURYSTANKTOOLS_NO_TAUNT), 1, on and T.ORANGE or T.STRIPE, on and T.TEXT or T.ORANGE)
+            ShowRow(index, mob.name, stacks .. GetString(SI_FURYSTANKTOOLS_NO_TAUNT), 1, on and T.ORANGE or T.STRIPE, on and T.TEXT
+                or T.ORANGE)
         elseif mob.lostAt then
             -- Flash: the red bar pulses on and off. Blue and "Taken" when another taunt took it (with
             -- "Flash blue when my taunt is taken" on).
             local on = math.floor((now - mob.lostAt) / 250) % 2 == 0
             local color, word = T.BAD, GetString(SI_FURYSTANKTOOLS_LOST)
-            if mob.stolen and sv.tauntStolenBlue then color, word = T.BLUE, GetString(SI_FURYSTANKTOOLS_TAKEN) end
+            if mob.stolen and sv.tauntStolenBlue then
+                color, word = T.BLUE, GetString(SI_FURYSTANKTOOLS_TAKEN)
+            end
             ShowRow(index, mob.name, stacks .. word, 1, on and color or T.STRIPE, on and T.TEXT or color)
         else
             local left = math.max(mob.endMs - now, 0)
@@ -916,7 +923,9 @@ local function Update()
     local titleText = GetString(SI_FURYSTANKTOOLS_TAUNTS_2)
     if sv.listAreaReady then
         local ready = TT.AreaReady(now)
-        if ready > 0 then titleText = string.format(GetString(SI_FURYSTANKTOOLS_TAUNTS_READY_FOR_AREA_TAUNT), ready) end
+        if ready > 0 then
+            titleText = string.format(GetString(SI_FURYSTANKTOOLS_TAUNTS_READY_FOR_AREA_TAUNT), ready)
+        end
     end
     if titleText ~= shownTitle then
         shownTitle = titleText
