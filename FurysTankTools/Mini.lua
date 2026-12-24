@@ -17,39 +17,39 @@ local RESOURCES = {
 }
 
 local ROWS = {
-    { key = "fight",   label = GetString(SI_FURYSTANKTOOLS_FIGHT),
-      tip = GetString(SI_FURYSTANKTOOLS_HOW_LONG_THIS_FIGHT_HAS_GONE) },
-    { key = "taunt",   label = GetString(SI_FURYSTANKTOOLS_TAUNT_UP),
-      tip = GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_TIME_THE) },
-    { key = "block",   label = GetString(SI_FURYSTANKTOOLS_BLOCK_UP),
-      tip = GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_YOU) },
+    { key = "fight",   label = GetString(SI_LIBFURY_LIVE_TIME),
+      tip = GetString(SI_LIBFURY_LIVE_TIME_TIP) },
+    { key = "taunt",   label = GetString(SI_LIBFURY_LINE_TAUNT),
+      tip = GetString(SI_LIBFURY_LINE_TAUNT_TIP) },
+    { key = "block",   label = GetString(SI_LIBFURY_LINE_BLOCK),
+      tip = GetString(SI_LIBFURY_LINE_BLOCK_TIP) },
     { key = "health",  label = GetString(SI_ATTRIBUTES1),
-      tip = GetString(SI_FURYSTANKTOOLS_YOUR_AVERAGE_HEALTH_THIS_FIGHT_AS) },
+      tip = GetString(SI_LIBFURY_LINE_HEALTH_TIP) },
     { key = "stamina", label = GetString(SI_ATTRIBUTES3),
-      tip = GetString(SI_FURYSTANKTOOLS_YOUR_AVERAGE_STAMINA_THIS_FIGHT_AS) },
+      tip = GetString(SI_LIBFURY_LINE_STAMINA_TIP) },
     { key = "magicka", label = GetString(SI_ATTRIBUTES2),
-      tip = GetString(SI_FURYSTANKTOOLS_YOUR_AVERAGE_MAGICKA_THIS_FIGHT_AS) },
-    { key = "taken",   label = GetString(SI_FURYSTANKTOOLS_DAMAGE_TAKEN),
-      tip = GetString(SI_FURYSTANKTOOLS_ALL_THE_DAMAGE_YOU_TOOK_THIS) },
-    { key = "base",    label = GetString(SI_FURYSTANKTOOLS_IF_BASE_ONLY),
-      tip = GetString(SI_FURYSTANKTOOLS_WHAT_THE_DAMAGE_YOU_TOOK_THIS) },
-    { key = "healed",  label = GetString(SI_FURYSTANKTOOLS_HEALING_IN),
-      tip = GetString(SI_FURYSTANKTOOLS_ALL_THE_HEALING_YOU_GOT_THIS) },
+      tip = GetString(SI_LIBFURY_LINE_MAGICKA_TIP) },
+    { key = "taken",   label = GetString(SI_LIBFURY_LINE_TAKEN),
+      tip = GetString(SI_LIBFURY_LINE_TAKEN_TIP) },
+    { key = "base",    label = GetString(SI_LIBFURY_LINE_BASE),
+      tip = GetString(SI_LIBFURY_LINE_BASE_TIP) },
+    { key = "healed",  label = GetString(SI_LIBFURY_LINE_HEALED),
+      tip = GetString(SI_LIBFURY_LINE_HEALED_TIP) },
     { key = "shield",  label = GetString(SI_LIBFURY_SHIELDED),
-      tip = GetString(SI_FURYSTANKTOOLS_THE_DAMAGE_YOUR_DAMAGE_SHIELDS_SOAKED) },
-    { key = "blocked", label = GetString(SI_FURYSTANKTOOLS_HITS_BLOCKED),
-      tip = GetString(SI_FURYSTANKTOOLS_HOW_MANY_ENEMY_HITS_YOU_BLOCKED) },
-    { key = "biggest", label = GetString(SI_FURYSTANKTOOLS_BIGGEST_HIT),
-      tip = GetString(SI_FURYSTANKTOOLS_THE_MOST_DAMAGE_ONE_HIT_DID) },
+      tip = GetString(SI_LIBFURY_LINE_SHIELD_TIP) },
+    { key = "blocked", label = GetString(SI_LIBFURY_LINE_BLOCKED),
+      tip = GetString(SI_LIBFURY_LINE_BLOCKED_TIP) },
+    { key = "biggest", label = GetString(SI_LIBFURY_LINE_BIGGEST),
+      tip = GetString(SI_LIBFURY_LINE_BIGGEST_TIP) },
     { key = "majorBreach", label = GetString(SI_FURYSTANKTOOLS_MAJOR_BREACH), debuff = true,
-      tip = GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_MAJOR) },
+      tip = GetString(SI_LIBFURY_LINE_MAJOR_BREACH_TIP) },
     { key = "minorBreach", label = GetString(SI_FURYSTANKTOOLS_MINOR_BREACH), debuff = true,
-      tip = GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_MINOR) },
+      tip = GetString(SI_LIBFURY_LINE_MINOR_BREACH_TIP) },
     { key = "minorVuln", label = GetString(SI_FURYSTANKTOOLS_MINOR_VULN), debuff = true,
-      tip = GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_MINOR_2) },
-    { key = "offBalance", label = GetString(SI_FURYSTANKTOOLS_OFF_BALANCE), debuff = true,
-      tip = GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_OFF) },
-    { key = "missed",  label = GetString(SI_FURYSTANKTOOLS_MISSED_BLOCKS), missed = true, tip = function() return TT.MissedTip() end },
+      tip = GetString(SI_LIBFURY_LINE_MINOR_VULN_TIP) },
+    { key = "offBalance", label = GetString(SI_LIBFURY_OFF_BALANCE), debuff = true,
+      tip = GetString(SI_LIBFURY_LINE_OFF_BALANCE_TIP) },
+    { key = "missed",  label = GetString(SI_LIBFURY_LINE_MISSED), missed = true, tip = function() return TT.MissedTip() end },
 }
 
 -- The lines, for the per-line switches in the settings (missed blocks has its own switch).
@@ -289,7 +289,7 @@ function TT.LiveLines(now)
             local lowSeconds = fight.low[key] * TICK / 1000
             local text = string.format("%d%%", zo_round(average * 100))
             if lowSeconds >= 1 then
-                text = zo_strformat(GetString(SI_FURYSTANKTOOLS_PCT_LOW_TIME), text, Duration(lowSeconds * 1000))
+                text = zo_strformat(GetString(SI_LIBFURY_PCT_LOW_TIME), text, Duration(lowSeconds * 1000))
             end
             v[key] = { text, average >= 0.6 and T.GOOD or average >= 0.35 and T.WARN or T.BAD }
         end
@@ -300,14 +300,14 @@ function TT.LiveLines(now)
     local rateFormat = "%s, %s/s"
     if fight.endMs and fight.endMs > fight.startMs then
         local seconds = (fight.endMs - fight.startMs) / 1000
-        takenRate, healedRate, rateFormat = fight.taken / seconds, fight.healed / seconds, GetString(SI_FURYSTANKTOOLS_TOTAL_AVG_PER_SECOND)
+        takenRate, healedRate, rateFormat = fight.taken / seconds, fight.healed / seconds, GetString(SI_LIBFURY_TOTAL_AVG)
     end
     v.taken = { string.format(rateFormat, Short(fight.taken), Short(takenRate)), T.TEXT }
     if fight.base <= 0 then
         v.base = { "-", T.MUTED }
     else
         local saved = 1 - fight.taken / fight.base
-        v.base = { string.format(GetString(SI_FURYSTANKTOOLS_SAVED), Short(fight.base), zo_round(math.max(saved, 0) * 100)), T.TEXT }
+        v.base = { string.format(GetString(SI_LIBFURY_SAVED_PCT), Short(fight.base), zo_round(math.max(saved, 0) * 100)), T.TEXT }
     end
     v.healed = { string.format(rateFormat, Short(fight.healed), Short(healedRate)), T.GOOD }
     v.shield = { Short(fight.shield), T.TEXT }

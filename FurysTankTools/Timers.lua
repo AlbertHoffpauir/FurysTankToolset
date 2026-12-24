@@ -258,7 +258,7 @@ local function BossRows(sv, now, index, y)
         if d then
             local left, total = math.max(d[1], 0), d[2]
             if total <= 0 then
-                ShowRow(index, y, name, GetString(SI_FURYSTANKTOOLS_ON), 1, T.SELECT)
+                ShowRow(index, y, name, GetString(SI_LIBFURY_IS_ON), 1, T.SELECT)
             else
                 ShowRow(index, y, name, Seconds(left), left / total, left <= LOW_AT and T.ORANGE or T.SELECT)
             end
@@ -273,7 +273,7 @@ local function BossRows(sv, now, index, y)
             ShowRow(index, y, OFF_BALANCE, Seconds(left), left / total, T.SELECT)
         elseif immune then
             local left, total = math.max(immune[1], 0), math.max(immune[2], 0.1)
-            ShowRow(index, y, string.format(GetString(SI_FURYSTANKTOOLS_EFFECT_IMMUNE), OFF_BALANCE), Seconds(left), left / total, T.EDGE,
+            ShowRow(index, y, string.format(GetString(SI_LIBFURY_EFFECT_IMMUNE), OFF_BALANCE), Seconds(left), left / total, T.EDGE,
                 T.MUTED)
         end
         index, y = index + 1, y + ROW_H
@@ -310,10 +310,10 @@ local function AreaRow(now, index, y)
     if index > MAX_ROWS then return index, y end
     local ready, wait = TT.AreaReady()
     if ready > 0 then
-        ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_AREA_TAUNT), string.format(GetString(SI_FURYSTANKTOOLS_N_READY), ready),
+        ShowRow(index, y, GetString(SI_LIBFURY_AREA_TAUNT), string.format(GetString(SI_LIBFURY_N_READY), ready),
             1, T.STRIPE, T.GOOD)
     elseif wait then
-        ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_AREA_TAUNT), Seconds(wait), 1 - zo_clamp(wait / 10, 0, 1), T.SELECT)
+        ShowRow(index, y, GetString(SI_LIBFURY_AREA_TAUNT), Seconds(wait), 1 - zo_clamp(wait / 10, 0, 1), T.SELECT)
     else
         return index, y
     end

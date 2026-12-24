@@ -10,7 +10,7 @@ local ADDON = TT.Theme.MENU_NAME
 
 local function Over()
     local list = {}
-    local physical, spell, margin = TT.ResistWaste()
+    local physical, spell, margin = LibFury.Roles.Defense.ResistWaste()
     if physical > margin then
         list[#list + 1] = string.format(GetString(SI_FURYSTANKTOOLS_PHYSICAL_RESIST_IS_OVER_THE_CAP), LibFury.Num(physical))
     end
@@ -59,7 +59,7 @@ local function HasCrusher()
 end
 
 LibFury.Ready:Add("FurysTankTools.taunt", function()
-    if Tanking() and TT.TauntSlotted() == false then return GetString(SI_FURYSTANKTOOLS_READY_NO_TAUNT) end
+    if Tanking() and LibFury.Roles.Taunts.Slotted() == false then return GetString(SI_FURYSTANKTOOLS_READY_NO_TAUNT) end
 end)
 LibFury.Ready:Add("FurysTankTools.weapon", function()
     if Tanking() and not HasCrusher() then return GetString(SI_FURYSTANKTOOLS_READY_NO_CRUSHER) end

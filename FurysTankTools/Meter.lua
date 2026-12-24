@@ -101,7 +101,7 @@ local function RegenRow(key, label, stat, powerType, now)
     local statZero = value <= 0
     local barStopped = TT.SV().meterWatchBar and BarStopped(powerType, now)
     if statZero or barStopped then
-        SetRow(key, GetString(SI_FURYSTANKTOOLS_STOPPED), T.BAD)
+        SetRow(key, GetString(SI_LIBFURY_STOPPED), T.BAD)
     else
         SetRow(key, Fmt(value), T.TEXT)
     end
@@ -155,18 +155,18 @@ end
 
 -- Every line, with the part switch it belongs to, for the per-line switches in the settings.
 TT.METER_LINES = {
-    { key = "physical",   label = GetString(SI_FURYSTANKTOOLS_PHYSICAL_RESIST),   part = "meterResist" },
-    { key = "spell",      label = GetString(SI_FURYSTANKTOOLS_SPELL_RESIST),      part = "meterResist" },
-    { key = "health",     label = GetString(SI_FURYSTANKTOOLS_MAX_HEALTH),        part = "meterExtra" },
-    { key = "critresist", label = GetString(SI_FURYSTANKTOOLS_CRIT_RESISTANCE),   part = "meterExtra" },
-    { key = "mitigation", label = GetString(SI_FURYSTANKTOOLS_BLOCK_MITIGATION),  part = "meterBlock" },
-    { key = "cost",       label = GetString(SI_FURYSTANKTOOLS_BLOCK_COST),        part = "meterBlock" },
-    { key = "physStop",   label = GetString(SI_FURYSTANKTOOLS_PHYSICAL_STOPPED),  part = "meterMitigation" },
-    { key = "spellStop",  label = GetString(SI_FURYSTANKTOOLS_SPELL_STOPPED),     part = "meterMitigation" },
-    { key = "physHit",    label = GetString(SI_FURYSTANKTOOLS_N100K_PHYSICAL_HIT), part = "meterMitigation" },
-    { key = "spellHit",   label = GetString(SI_FURYSTANKTOOLS_N100K_SPELL_HIT),    part = "meterMitigation" },
-    { key = "stamina",    label = GetString(SI_FURYSTANKTOOLS_STAMINA_REGEN),     part = "meterRegen" },
-    { key = "magicka",    label = GetString(SI_FURYSTANKTOOLS_MAGICKA_REGEN),     part = "meterRegen" },
+    { key = "physical",   label = GetString(SI_LIBFURY_PHYSICAL_RESIST),   part = "meterResist" },
+    { key = "spell",      label = GetString(SI_LIBFURY_SPELL_RESIST),      part = "meterResist" },
+    { key = "health",     label = GetString(SI_LIBFURY_MAX_HEALTH),        part = "meterExtra" },
+    { key = "critresist", label = GetString(SI_LIBFURY_CRIT_RESIST),   part = "meterExtra" },
+    { key = "mitigation", label = GetString(SI_LIBFURY_BLOCK_MITIGATION),  part = "meterBlock" },
+    { key = "cost",       label = GetString(SI_LIBFURY_BLOCK_COST),        part = "meterBlock" },
+    { key = "physStop",   label = GetString(SI_LIBFURY_PHYSICAL_STOPPED),  part = "meterMitigation" },
+    { key = "spellStop",  label = GetString(SI_LIBFURY_SPELL_STOPPED),     part = "meterMitigation" },
+    { key = "physHit",    label = GetString(SI_LIBFURY_PHYSICAL_HIT), part = "meterMitigation" },
+    { key = "spellHit",   label = GetString(SI_LIBFURY_SPELL_HIT),    part = "meterMitigation" },
+    { key = "stamina",    label = GetString(SI_LIBFURY_STAMINA_REGEN),     part = "meterRegen" },
+    { key = "magicka",    label = GetString(SI_LIBFURY_MAGICKA_REGEN),     part = "meterRegen" },
 }
 
 local function Row(key, text, tip)
@@ -206,26 +206,26 @@ local function Layout()
         return
     end
     if sv.meterResist then
-        Row("physical", GetString(SI_FURYSTANKTOOLS_PHYSICAL_RESIST), GetString(SI_FURYSTANKTOOLS_YOUR_PHYSICAL_RESISTANCE_THE_CAP_IS))
-        Row("spell", GetString(SI_FURYSTANKTOOLS_SPELL_RESIST), GetString(SI_FURYSTANKTOOLS_YOUR_SPELL_RESISTANCE_THE_CAP_IS))
+        Row("physical", GetString(SI_LIBFURY_PHYSICAL_RESIST), GetString(SI_LIBFURY_PHYSICAL_RESIST_TIP))
+        Row("spell", GetString(SI_LIBFURY_SPELL_RESIST), GetString(SI_LIBFURY_SPELL_RESIST_TIP))
     end
     if sv.meterExtra then
-        Row("health", GetString(SI_FURYSTANKTOOLS_MAX_HEALTH), GetString(SI_FURYSTANKTOOLS_YOUR_MAXIMUM_HEALTH_RIGHT_NOW_WITH))
-        Row("critresist", GetString(SI_FURYSTANKTOOLS_CRIT_RESISTANCE), GetString(SI_FURYSTANKTOOLS_YOUR_CRITICAL_RESISTANCE_IT_LOWERS_THE))
+        Row("health", GetString(SI_LIBFURY_MAX_HEALTH), GetString(SI_LIBFURY_MAX_HEALTH_TIP))
+        Row("critresist", GetString(SI_LIBFURY_CRIT_RESIST), GetString(SI_LIBFURY_CRIT_RESIST_TIP))
     end
     if sv.meterBlock then
-        Row("mitigation", GetString(SI_FURYSTANKTOOLS_BLOCK_MITIGATION), GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_HIT_YOUR))
-        Row("cost", GetString(SI_FURYSTANKTOOLS_BLOCK_COST), GetString(SI_FURYSTANKTOOLS_WHAT_ONE_BLOCKED_HIT_COSTS_YOU))
+        Row("mitigation", GetString(SI_LIBFURY_BLOCK_MITIGATION), GetString(SI_LIBFURY_BLOCK_MITIGATION_TIP))
+        Row("cost", GetString(SI_LIBFURY_BLOCK_COST), GetString(SI_LIBFURY_BLOCK_COST_TIP))
     end
     if sv.meterMitigation then
-        Row("physStop", GetString(SI_FURYSTANKTOOLS_PHYSICAL_STOPPED), GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_PHYSICAL_BLEED))
-        Row("spellStop", GetString(SI_FURYSTANKTOOLS_SPELL_STOPPED), GetString(SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_FLAME_FROST))
-        Row("physHit", GetString(SI_FURYSTANKTOOLS_N100K_PHYSICAL_HIT), GetString(SI_FURYSTANKTOOLS_WHAT_IS_LEFT_OF_A_100))
-        Row("spellHit", GetString(SI_FURYSTANKTOOLS_N100K_SPELL_HIT), GetString(SI_FURYSTANKTOOLS_WHAT_IS_LEFT_OF_A_100_2))
+        Row("physStop", GetString(SI_LIBFURY_PHYSICAL_STOPPED), GetString(SI_LIBFURY_PHYSICAL_STOPPED_TIP))
+        Row("spellStop", GetString(SI_LIBFURY_SPELL_STOPPED), GetString(SI_LIBFURY_SPELL_STOPPED_TIP))
+        Row("physHit", GetString(SI_LIBFURY_PHYSICAL_HIT), GetString(SI_LIBFURY_PHYSICAL_HIT_TIP))
+        Row("spellHit", GetString(SI_LIBFURY_SPELL_HIT), GetString(SI_LIBFURY_SPELL_HIT_TIP))
     end
     if sv.meterRegen then
-        Row("stamina", GetString(SI_FURYSTANKTOOLS_STAMINA_REGEN), GetString(SI_FURYSTANKTOOLS_YOUR_STAMINA_REGEN_IN_COMBAT_RED))
-        Row("magicka", GetString(SI_FURYSTANKTOOLS_MAGICKA_REGEN), GetString(SI_FURYSTANKTOOLS_YOUR_MAGICKA_REGEN_IN_COMBAT_RED))
+        Row("stamina", GetString(SI_LIBFURY_STAMINA_REGEN), GetString(SI_LIBFURY_STAMINA_REGEN_TIP))
+        Row("magicka", GetString(SI_LIBFURY_MAGICKA_REGEN), GetString(SI_LIBFURY_MAGICKA_REGEN_TIP))
     end
     for index, key in ipairs(order) do
         local row = rows[key]

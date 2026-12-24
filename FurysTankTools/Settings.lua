@@ -39,11 +39,11 @@ local METER_PARTS = {
     { "meterBlock", SI_DERIVEDSTATS14, SI_FURYSTANKTOOLS_BLOCK_MITIGATION_HOW_MUCH_OF_A },
     { "meterMitigation", SI_FURYSTANKTOOLS_MITIGATION, SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_PHYSICAL_AND },
     { "meterRegen", SI_FURYSTANKTOOLS_REGEN, SI_FURYSTANKTOOLS_STAMINA_AND_MAGICKA_REGEN_IN_COMBAT },
-    { "meterWatchBar", SI_FURYSTANKTOOLS_ALSO_WATCH_THE_BAR, SI_FURYSTANKTOOLS_REGEN_ALSO_COUNTS_AS_STOPPED_WHEN },
+    { "meterWatchBar", SI_FURYSTANKTOOLS_ALSO_WATCH_THE_BAR, SI_LIBFURY_WATCH_BAR_TIP },
 }
 local function MeterShows()
     local group = { heading = GetString(SI_LIBFURY_WHAT_IT_SHOWS), tip = GetString(SI_FURYSTANKTOOLS_THE_PARTS_OF_THE_METER_EACH),
-        TT.BoxSwitch("meter", SI_FURYSTANKTOOLS_TANK_METER, SI_FURYSTANKTOOLS_TURNS_THE_WHOLE_METER_ON_OR) }
+        TT.BoxSwitch("meter", SI_LIBFURY_METER_TITLE, SI_FURYSTANKTOOLS_TURNS_THE_WHOLE_METER_ON_OR) }
     for _, part in ipairs(METER_PARTS) do
         group[#group + 1] = Switch(part[1], GetString(part[2]), GetString(part[3]), Off("meterOn"))
         Add(group, LineSwitches(TT.METER_LINES, "meterHide",
@@ -76,8 +76,8 @@ end
 
 local function MeterWhen()
     local group = When("meter")
-    table.insert(group, 1, Switch("meterInventory", GetString(SI_FURYSTANKTOOLS_SHOW_IT_IN_THE_INVENTORY_TOO_2),
-        GetString(SI_FURYSTANKTOOLS_THE_METER_ALSO_SHOWS_WHILE_YOUR)))
+    table.insert(group, 1, Switch("meterInventory", GetString(SI_LIBFURY_METER_INVENTORY),
+        GetString(SI_LIBFURY_METER_INVENTORY_TIP)))
     return group
 end
 
@@ -109,18 +109,18 @@ end
 local function WarnSound()
     local names, keys = TT.WarnSoundChoices()
     return Plays("warnSound", Choice("warnSound", GetString(SI_LIBFURY_W_SOUND),
-        GetString(SI_FURYSTANKTOOLS_WHICH_SOUND_PLAYS_WITH_THE_WARNING), names, keys), TT.PlayWarnSound)
+        GetString(SI_LIBFURY_WARN_SOUND_TIP), names, keys), TT.PlayWarnSound)
 end
 
 local function CrossShape()
     local names, keys = {}, {}
     for index, shape in ipairs(TT.CROSS_SHAPES) do names[index], keys[index] = shape.name, shape.key end
-    return Choice("crossShape", GetString(SI_FURYSTANKTOOLS_SHAPE), GetString(SI_FURYSTANKTOOLS_WHAT_THE_WARNING_LOOKS_LIKE), names, keys)
+    return Choice("crossShape", GetString(SI_LIBFURY_SHAPE), GetString(SI_LIBFURY_SHAPE_TIP), names, keys)
 end
 
 local function CrossColor()
     return { type = "colorpicker", name = GetString(SI_GUILD_HERALDRY_COLOR),
-        tooltip = GetString(SI_FURYSTANKTOOLS_THE_COLOR_OF_THE_WARNING_ICON),
+        tooltip = GetString(SI_LIBFURY_ICON_COLOR_TIP),
         default = { r = 1, g = 0.25, b = 0.3, a = 1 },
         getFunc = function() return unpack(TT.SV().crossColor) end,
         setFunc = function(r, g, b, a)
@@ -144,7 +144,7 @@ local function CrosshairBox()
     return Box(GetString(SI_FURYSTANKTOOLS_CROSSHAIR_WARNING), GetString(SI_FURYSTANKTOOLS_AN_ICON_NEAR_THE_CROSSHAIR_WHEN), {
         { heading = GetString(SI_LIBFURY_WHAT_IT_SHOWS), tip = GetString(SI_FURYSTANKTOOLS_TURN_THE_WARNING_ON),
           Switch("crossOn", GetString(SI_FURYSTANKTOOLS_WARN_WHEN_MY_TARGET_ISN_T),
-            GetString(SI_FURYSTANKTOOLS_AN_ICON_SHOWS_NEAR_THE_CROSSHAIR)) },
+            GetString(SI_LIBFURY_ALERT_NOT_TAUNTED_TIP)) },
         { heading = GetString(SI_LIBFURY_TOOL_WHEN), tip = GetString(SI_FURYSTANKTOOLS_LIMITS_ON_WHEN_THE_WARNING_CAN),
           TT.RoleSwitch("cross") },
         { heading = GetString(SI_LIBFURY_W_LOOK), tip = GetString(SI_FURYSTANKTOOLS_SHAPE_SIZE_AND_COLOR_OF_THE),
@@ -155,40 +155,40 @@ local function CrosshairBox()
 end
 
 local function MeterBox()
-    return Box(GetString(SI_FURYSTANKTOOLS_TANK_METER), GetString(SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_YOUR_RESISTANCES), {
+    return Box(GetString(SI_LIBFURY_METER_TITLE), GetString(SI_LIBFURY_METER_TIP), {
         { { type = "description",
             text = GetString(SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_THE_NUMBERS_2) } },
         MeterShows(),
         MeterWhen(),
         { heading = GetString(SI_LIBFURY_W_LOOK), tip = GetString(SI_FURYSTANKTOOLS_BACKGROUND_AND_SIZE_OF_THE_METER),
-          Switch("meterBg", GetString(SI_FURYSTANKTOOLS_DARK_BACKGROUND),
+          Switch("meterBg", GetString(SI_LIBFURY_DARK_BACKGROUND),
             GetString(SI_FURYSTANKTOOLS_A_DARK_BOX_BEHIND_THE_NUMBERS)),
           Slider("meterScale", GetString(SI_LIBFURY_W_SIZE), GetString(SI_FURYSTANKTOOLS_HOW_BIG_THE_METER_IS), 60, 200, 5) },
     }, "meterOn")
 end
 
 local function TauntBox()
-    return Box(GetString(SI_FURYSTANKTOOLS_TAUNT_LIST), GetString(SI_FURYSTANKTOOLS_THE_MOBS_YOU_TAUNTED_WITH_THE), {
+    return Box(GetString(SI_LIBFURY_LIST_TITLE), GetString(SI_FURYSTANKTOOLS_THE_MOBS_YOU_TAUNTED_WITH_THE), {
         { heading = GetString(SI_LIBFURY_WHAT_IT_SHOWS), tip = GetString(SI_FURYSTANKTOOLS_TURN_THE_LIST_ON_AND_PICK),
-          TT.BoxSwitch("list", SI_FURYSTANKTOOLS_TAUNT_LIST, SI_FURYSTANKTOOLS_ONE_ROW_PER_MOB_YOU_TAUNTED),
-          Switch("tauntStolenBlue", GetString(SI_FURYSTANKTOOLS_FLASH_BLUE_WHEN_MY_TAUNT_IS),
-            GetString(SI_FURYSTANKTOOLS_WHEN_ANOTHER_TANK_OR_ANYONE_TAUNTS)),
-          Switch("listAreaReady", GetString(SI_FURYSTANKTOOLS_COUNT_MOBS_READY_FOR_AN_AREA_2),
-            GetString(SI_FURYSTANKTOOLS_UPDATE_52_AREA_TAUNTS_UNSTOPPABLE_AND)),
-          Switch("listOthers", GetString(SI_FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS),
-            GetString(SI_FURYSTANKTOOLS_SHOW_OTHER_TANKS_TAUNTS_TIP)),
-          Slider("listMax", GetString(SI_FURYSTANKTOOLS_MOST_ROWS), GetString(SI_FURYSTANKTOOLS_HOW_MANY_MOBS_THE_LIST_SHOWS),
+          TT.BoxSwitch("list", SI_LIBFURY_LIST_TITLE, SI_LIBFURY_LIST_TIP),
+          Switch("tauntStolenBlue", GetString(SI_LIBFURY_LIST_BLUE),
+            GetString(SI_LIBFURY_LIST_BLUE_TIP)),
+          Switch("listAreaReady", GetString(SI_LIBFURY_LIST_AREA),
+            GetString(SI_LIBFURY_LIST_AREA_TIP)),
+          Switch("listOthers", GetString(SI_LIBFURY_LIST_OTHERS),
+            GetString(SI_LIBFURY_LIST_OTHERS_TIP)),
+          Slider("listMax", GetString(SI_LIBFURY_MOST_ROWS), GetString(SI_LIBFURY_LIST_MAX_TIP),
             1, 12, 1) },
         { heading = GetString(SI_FURYSTANKTOOLS_WHICH_MOBS), tip = GetString(SI_FURYSTANKTOOLS_WHICH_MOBS_THE_LIST_AND_THE),
-          Switch("listPriority", GetString(SI_FURYSTANKTOOLS_ONLY_BOSSES_AND_BIG_ADDS),
-            GetString(SI_FURYSTANKTOOLS_LEAVES_SMALL_TRASH_MOBS_OUT_OF)) },
+          Switch("listPriority", GetString(SI_LIBFURY_LIST_BIG),
+            GetString(SI_LIBFURY_LIST_BIG_TIP)) },
         { heading = GetString(SI_LIBFURY_W_SOUND), tip = GetString(SI_FURYSTANKTOOLS_A_SOUND_BEFORE_ONE_OF_YOUR),
-          Switch("tauntSoundOn", GetString(SI_FURYSTANKTOOLS_SOUND_WHEN_A_TAUNT_HAS_5),
-            GetString(SI_FURYSTANKTOOLS_PLAYS_A_SOUND_ONCE_WHEN_ONE)),
+          Switch("tauntSoundOn", GetString(SI_LIBFURY_TAUNT_SOUND),
+            GetString(SI_LIBFURY_TAUNT_SOUND_TIP)),
           TauntSound(),
           TT.Option("tauntSoundTest", { type = "button", name = GetString(SI_FURYSTANKTOOLS_PLAY_SOUND), width = "half",
             tooltip = GetString(SI_LIBFURY_W_PLAYS_THE_CHOSEN_SOUND_ONCE_SO), func = function() TT.PlayTauntSound() end }),
-          Switch("areaSoundOn", GetString(SI_FURYSTANKTOOLS_AREA_SOUND),
+          Switch("areaSoundOn", GetString(SI_LIBFURY_AREA_SOUND),
             GetString(SI_FURYSTANKTOOLS_AREA_SOUND_TIP)) },
     }, "listOn")
 end
@@ -213,7 +213,7 @@ local function TimersBox()
 end
 
 local function WarningBox()
-    return Box(GetString(SI_FURYSTANKTOOLS_COMBAT_WARNING), GetString(SI_FURYSTANKTOOLS_A_BIG_BLOCK_DODGE_OR_INTERRUPT), {
+    return Box(GetString(SI_LIBFURY_WARN_TITLE), GetString(SI_FURYSTANKTOOLS_A_BIG_BLOCK_DODGE_OR_INTERRUPT), {
         { heading = GetString(SI_LIBFURY_WHAT_IT_SHOWS), tip = GetString(SI_FURYSTANKTOOLS_TURN_THE_WARNING_ON),
           { type = "description",
             text = function()
@@ -221,16 +221,16 @@ local function WarningBox()
                     or SI_FURYSTANKTOOLS_A_BIG_WORD_IN_THE_MIDDLE_TIPS_OFF)
             end },
           Switch("warnOn", GetString(SI_FURYSTANKTOOLS_SHOW_THE_COMBAT_WARNING),
-            GetString(SI_FURYSTANKTOOLS_SHOWS_A_BIG_WORD_WHEN_THE)) },
+            GetString(SI_LIBFURY_WARN_TIPS_TIP)) },
         { heading = GetString(SI_LIBFURY_W_LOOK), tip = GetString(SI_FURYSTANKTOOLS_HOW_BIG_THE_WARNING_IS_AND),
           Slider("warnSize", GetString(SI_LIBFURY_W_SIZE), GetString(SI_FURYSTANKTOOLS_HOW_BIG_THE_WARNING_WORD_IS), 50, 300, 10),
           (TT.PlaceButtons()) },
         { heading = GetString(SI_LIBFURY_W_SOUND), tip = GetString(SI_FURYSTANKTOOLS_THE_SOUND_THAT_PLAYS_WITH_THE),
           WarnSound(),
-          Plays("warnTimes", Slider("warnTimes", GetString(SI_FURYSTANKTOOLS_TIMES_IT_PLAYS_LOUDER),
-            GetString(SI_FURYSTANKTOOLS_ADDONS_CAN_T_SET_THE_VOLUME), 1, 3, 1), TT.PlayWarnSound),
+          Plays("warnTimes", Slider("warnTimes", GetString(SI_LIBFURY_SOUND_TIMES),
+            GetString(SI_LIBFURY_SOUND_TIMES_TIP), 1, 3, 1), TT.PlayWarnSound),
           { type = "button", name = GetString(SI_LIBFURY_W_TEST), width = "half",
-            tooltip = GetString(SI_FURYSTANKTOOLS_CLOSES_THE_SETTINGS_AND_SHOWS_THE_2),
+            tooltip = GetString(SI_LIBFURY_WARN_TEST_TIP),
             func = function() TT.TestWarn() end } },
     }, "warnOn")
 end
@@ -245,7 +245,7 @@ local function BattleBox()
 end
 
 local function MissedBox()
-    return Box(GetString(SI_FURYSTANKTOOLS_MISSED_BLOCKS), GetString(SI_FURYSTANKTOOLS_WHAT_COUNTS_AS_A_BIG_HIT), {
+    return Box(GetString(SI_LIBFURY_LINE_MISSED), GetString(SI_FURYSTANKTOOLS_WHAT_COUNTS_AS_A_BIG_HIT), {
         { { type = "description",
             text = GetString(SI_FURYSTANKTOOLS_THE_GAME_DOESN_T_MARK_WHICH_2) },
           Slider("missPercent", GetString(SI_FURYSTANKTOOLS_BIG_HIT_MORE_THAN_OF_MAX),
@@ -271,7 +271,7 @@ local function FightsBox()
           Switch("autoOn", GetString(SI_FURYSTANKTOOLS_KEEP_MY_LAST_FIGHTS),
             GetString(SI_FURYSTANKTOOLS_ALSO_KEEPS_YOUR_LAST_FEW_FIGHTS)),
           WhichFights(),
-          Slider("autoMax", GetString(SI_FURYSTANKTOOLS_HOW_MANY_FIGHTS), GetString(SI_FURYSTANKTOOLS_HOW_MANY_OF_YOUR_LAST_FIGHTS),
+          Slider("autoMax", GetString(SI_LIBFURY_MOST_FIGHTS), GetString(SI_LIBFURY_MOST_FIGHTS_TIP),
             1, 30, 1),
           Slider("autoMinSeconds", GetString(SI_LIBFURY_MIN_SECONDS),
             GetString(SI_FURYSTANKTOOLS_WITH_ALL_FIGHTS_FIGHTS_SHORTER_THAN), 5, 120, 5),

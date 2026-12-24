@@ -14,8 +14,8 @@ local UPDATE_NAME = "FurysTankTools_Crosshair"
 
 TT.CROSS_SHAPES = {
     { key = "shield",  name = GetString(SI_LIBFURY_W_TANK_SHIELD),  file = "EsoUI/Art/LFG/LFG_tank_up.dds" },
-    { key = "warning", name = GetString(SI_FURYSTANKTOOLS_WARNING_SIGN), file = "EsoUI/Art/Miscellaneous/ESO_Icon_Warning.dds" },
-    { key = "square",  name = GetString(SI_FURYSTANKTOOLS_PLAIN_SQUARE), file = nil },
+    { key = "warning", name = GetString(SI_LIBFURY_WARNING_SIGN), file = "EsoUI/Art/Miscellaneous/ESO_Icon_Warning.dds" },
+    { key = "square",  name = GetString(SI_LIBFURY_PLAIN_SQUARE), file = nil },
 }
 
 local win, icon, grip

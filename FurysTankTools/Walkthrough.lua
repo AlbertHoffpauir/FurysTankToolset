@@ -31,7 +31,7 @@ local function StepCrosshair()
 end
 
 local function StepTaunts()
-    return Part(SI_FURYSTANKTOOLS_TAUNT_LIST, SI_FURYSTANKTOOLS_A_SMALL_LIST_OF_THE_ENEMIES, {
+    return Part(SI_LIBFURY_LIST_TITLE, SI_FURYSTANKTOOLS_A_SMALL_LIST_OF_THE_ENEMIES, {
         O("listOn"),
         O("listPriority"), Text(SI_FURYSTANKTOOLS_ONLY_BOSSES_AND_BIG_ADDS_LEAVES_2),
         O("tauntStolenBlue"), Text(SI_FURYSTANKTOOLS_WITH_FLASH_BLUE_ON_A_ROW),
@@ -46,7 +46,7 @@ local function StepSound()
 end
 
 local function StepMeter()
-    return Part(SI_FURYSTANKTOOLS_TANK_METER, SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_YOUR_OWN, {
+    return Part(SI_LIBFURY_METER_TITLE, SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_YOUR_OWN, {
         O("meterOn"), O("meterTankOnly"),
         { type = "header", name = GetString(SI_FURYSTANKTOOLS_PARTS_OF_THE_METER) },
         O("meterResist"), Text(SI_FURYSTANKTOOLS_RESISTANCES_THE_CAP_IS_33_100),
@@ -63,10 +63,10 @@ end
 
 local WARN_TEST_MS = 3000   -- the warning alone on the screen, then the guide comes back
 local function StepWarning()
-    return Part(SI_FURYSTANKTOOLS_COMBAT_WARNING, SI_FURYSTANKTOOLS_WHEN_THE_GAME_GIVES_A_COMBAT, {
+    return Part(SI_LIBFURY_WARN_TITLE, SI_FURYSTANKTOOLS_WHEN_THE_GAME_GIVES_A_COMBAT, {
         { type = "description", text = function()
-            return GetString(TT.GameTipsOn() and SI_FURYSTANKTOOLS_THE_GAME_S_OWN_COMBAT_TIPS
-                or SI_FURYSTANKTOOLS_THE_GAME_S_OWN_COMBAT_TIPS_2)
+            return GetString(TT.GameTipsOn() and SI_LIBFURY_TIPS_ON
+                or SI_LIBFURY_TIPS_OFF)
         end },
         O("warnOn"),
         W.Away(StepWarning, SI_LIBFURY_W_TEST, SI_FURYSTANKTOOLS_PUTS_THIS_GUIDE_AWAY_FOR_A, function(back)
