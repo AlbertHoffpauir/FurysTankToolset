@@ -38,10 +38,7 @@ end
 d = NewDetails(0)
 d.active = false
 
--- A name is cleaned once and remembered (Effects.lua), not on every hit.
-local function Clean(name)
-    return TT.PlainName(name)
-end
+local Clean = LibFury.Text.Clean
 
 local function Seconds(now)
     return math.floor((now - d.startMs) / 1000)
@@ -231,7 +228,7 @@ local function GivesSynergy(slotNum)
     if not id or id == 0 then return false end
     local known = synergyGiver[id]
     if known == nil then
-        local text = string.gsub(string.gsub(GetAbilityDescription(id, nil, "player"), "|c%x%x%x%x%x%x", ""), "|r", "")
+        local text = LibFury.Text.Plain(GetAbilityDescription(id, nil, "player"))
         known = string.find(string.lower(text), "synergy", 1, true) ~= nil
         synergyGiver[id] = known
     end
@@ -509,10 +506,6 @@ local function HasEffects(unit)
     return TT.EffectsPlain(unit)
 end
 
-local function TargetUnit()
-    return TT.TargetUnit()
-end
-
 local NO_EFFECTS = {}
 local majorMinor = {}          -- effect name -> true when it starts with "Major " or "Minor "
 local function IsMajorMinor(name)
@@ -554,7 +547,7 @@ local function Sample()
     -- Your sets on the target and on you.
     d.setSamples = d.setSamples + 1
     local mine = HasEffects("player")
-    local target = TargetUnit()
+    local target = LibFury.Fight.Target()
     local onTarget = target and HasEffects(target) or NO_EFFECTS
     if target then d.targetSamples = d.targetSamples + 1 end
     for _, set in ipairs(d.sets) do

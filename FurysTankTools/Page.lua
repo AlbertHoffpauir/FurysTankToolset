@@ -140,8 +140,7 @@ end
 -- The number before the last "%" in a text, as a fraction (0.08 for "8%"), or 0.
 local function LastPercent(text)
     -- The game colors the numbers ("|cffffff3|r%"), so the color codes go first.
-    local plain = string.gsub(text or "", "|c%x%x%x%x%x%x", "")
-    plain = LibFury.English(string.gsub(plain, "|r", ""))   -- "3,5 %" reads as 3.5
+    local plain = LibFury.English(LibFury.Text.Plain(text))   -- "3,5 %" reads as 3.5
     plain = string.gsub(plain, "\194\160", " ")             -- the non-breaking space before a French %
     local found
     for number in string.gmatch(plain, "([%d%.]+)%s*%%") do found = number end
@@ -150,8 +149,7 @@ end
 
 -- The value per stage in a star's description ("by 1% per stage"), as a fraction, or 0.
 local function PerStage(text)
-    local plain = string.gsub(text or "", "|c%x%x%x%x%x%x", "")
-    plain = LibFury.English(string.gsub(plain, "|r", ""))
+    local plain = LibFury.English(LibFury.Text.Plain(text))
     plain = string.gsub(plain, "\194\160", " ")
     local number = string.match(plain, "([%d%.]+)%s*%%%s*per stage") or string.match(plain, "([%d%.]+)%s*%%")
     return (tonumber(number or "") or 0) / 100
@@ -869,11 +867,11 @@ local roster, rosterMs = {}, nil
 local function ReadRoster()
     roster = {}
     rosterMs = GetFrameTimeMilliseconds()
-    roster[TT.PlainName(GetUnitName("player"))] = GetUnitDisplayName("player")
+    roster[LibFury.Text.Clean(GetUnitName("player"))] = GetUnitDisplayName("player")
     for index = 1, GetGroupSize() do
         local tag = GetGroupUnitTagByIndex(index)
         if tag and DoesUnitExist(tag) then
-            roster[TT.PlainName(GetUnitName(tag))] = GetUnitDisplayName(tag)
+            roster[LibFury.Text.Clean(GetUnitName(tag))] = GetUnitDisplayName(tag)
         end
     end
     for g = 1, GetNumGuilds() do
@@ -882,14 +880,16 @@ local function ReadRoster()
             local account = GetGuildMemberInfo(guildId, i)
             local hasCharacter, character = GetGuildMemberCharacterInfo(guildId, i)
             if hasCharacter and character and character ~= "" then
-                roster[TT.PlainName(character)] = account
+                roster[LibFury.Text.Clean(character)] = account
             end
         end
     end
     for i = 1, GetNumFriends() do
         local account = GetFriendInfo(i)
         local hasCharacter, character = GetFriendCharacterInfo(i)
-        if hasCharacter and character and character ~= "" then roster[TT.PlainName(character)] = account end
+        if hasCharacter and character and character ~= "" then
+            roster[LibFury.Text.Clean(character)] = account
+        end
     end
 end
 
@@ -1585,11 +1585,6 @@ local function ClearCompare()
 end
 
 -- Last target sampling (only with "Track fights for the page" on, only in combat)
--- The enemy to read debuffs from: the first living boss, or else a hostile enemy under the crosshair.
-local function TargetUnit()
-    return TT.TargetUnit()   -- shared with the fight details (Effects.lua)
-end
-
 local function Count(counts, has)
     for name in pairs(has) do counts[name] = (counts[name] or 0) + 1 end
 end
@@ -1608,13 +1603,13 @@ local function Sample()
     uptime.lastMs = now
     uptime.samples = uptime.samples + 1
     Count(uptime.buffs, EffectNames("player"))
-    local unit = TargetUnit()
+    local unit = LibFury.Fight.Target()
     if not unit then return end
     local has = EffectNames(unit)
     uptime.targetSamples = uptime.targetSamples + 1
     Count(uptime.debuffs, has)
     lastTarget = lastTarget or {}
-    lastTarget.name, lastTarget.ms, lastTarget.has = TT.PlainName(GetUnitName(unit)), now, has
+    lastTarget.name, lastTarget.ms, lastTarget.has = LibFury.Text.Clean(GetUnitName(unit)), now, has
 end
 
 local sampleRunning = false

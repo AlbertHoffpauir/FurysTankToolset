@@ -12,7 +12,7 @@ local T
 local st                          -- the stats being collected (nil when no test runs)
 local lastCast, lastCastAt        -- your last skill press (also before the clock starts)
 
-local function Plain(name) return TT.PlainName(name) end
+local Clean = LibFury.Text.Clean
 
 -- What you wear and slot (read once, when the clock starts)
 local BODY = {
@@ -26,10 +26,10 @@ local BARS = {
 
 local function ItemParts(link)
     local hasSet, setName = GetItemLinkSetInfo(link, false)
-    local set = hasSet and Plain(setName) or zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(link))
+    local set = hasSet and Clean(setName) or zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(link))
     local trait = GetString("SI_ITEMTRAITTYPE", GetItemLinkTraitInfo(link))
     local hasEnchant, header = GetItemLinkEnchantInfo(link)
-    local enchant = hasEnchant and string.gsub(Plain(header), " Enchantment$", "") or "-"
+    local enchant = hasEnchant and string.gsub(Clean(header), " Enchantment$", "") or "-"
     -- Armor weight too ("" for jewelry and weapons)
     local armor = GetItemLinkArmorType(link)
     local weight = ""
@@ -71,7 +71,7 @@ local function ReadGear()
 end
 
 local function SkillName(slot, bar)
-    local name = Plain(GetSlotName(slot, bar))
+    local name = Clean(GetSlotName(slot, bar))
     return name ~= "" and name or nil
 end
 
@@ -130,10 +130,10 @@ local function ReadSetup()
     -- name ("The Lord") is shown when it is found in the boon's name.
     local mundus = {}
     for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
-        local name = Plain(GetUnitBuffInfo("player", index))
+        local name = Clean(GetUnitBuffInfo("player", index))
         local low = zo_strlower(name)
         for _, stone in ipairs(STONES) do
-            local stoneName = Plain(GetString("SI_MUNDUSSTONE", stone))
+            local stoneName = Clean(GetString("SI_MUNDUSSTONE", stone))
             if stoneName ~= "" and zo_plainstrfind(low, zo_strlower(stoneName)) then
                 name = stoneName
                 break
@@ -177,7 +177,7 @@ local function OnHitOnYou(_, result, isError, abilityName, _, _, _, _, _, _, hit
             if result == ACTION_RESULT_BLOCKED_DAMAGE then st.blocked = st.blocked + 1 end
             if hitValue > st.biggest then
                 st.biggest = hitValue
-                st.biggestName = Plain(abilityName)
+                st.biggestName = Clean(abilityName)
                 st.biggestBlocked = result == ACTION_RESULT_BLOCKED_DAMAGE
             end
         end

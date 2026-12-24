@@ -45,12 +45,12 @@ local function OnHit(_, result, isError, abilityName, _, _, sourceName, sourceTy
     -- The name is cleaned once and remembered (Effects.lua), and a small hit is dropped before its
     -- name is looked at.
     if result == ACTION_RESULT_BLOCKED_DAMAGE then
-        blockable[TT.PlainName(abilityName)] = true
+        blockable[LibFury.Text.Clean(abilityName)] = true
         return
     end
     if limit <= 0 then limit = LimitNow() end
     if hitValue < limit then return end
-    local name = TT.PlainName(abilityName)
+    local name = LibFury.Text.Clean(abilityName)
     -- The killing hit often arrives just after the game marks you dead, and block can still read as
     -- held then. You can't block while dead, so that hit is a plain missed block.
     local blocking = IsBlockActive() and not IsUnitDead("player")
@@ -62,7 +62,7 @@ local function OnHit(_, result, isError, abilityName, _, _, sourceName, sourceTy
         elseif blocking then
             note = " (you held block: unblockable, not counted)"
         end
-        TT.Msg(string.format("Big hit: %s %s from %s%s", name, Short(hitValue), TT.PlainName(sourceName), note))
+        TT.Msg(string.format("Big hit: %s %s from %s%s", name, Short(hitValue), LibFury.Text.Clean(sourceName), note))
     end
     if blocking and not late then return end
     -- A hit after the fight has ended is not added to it (the killing blow, which can land after you

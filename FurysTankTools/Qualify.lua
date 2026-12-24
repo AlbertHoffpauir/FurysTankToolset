@@ -70,7 +70,7 @@ local Q = RoleTest.New(TT, {
 TT.Qualify = Q
 
 -- The test
-local function Plain(name) return TT.PlainName(name) end
+local Clean, Plain = LibFury.Text.Clean, LibFury.Text.Plain
 
 local majorMinor = {}
 local function Counts(name, sets)
@@ -89,13 +89,6 @@ local WORN_SLOTS = {
     EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
     EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
 }
-
--- An active set bonus that says "for N seconds ... once every M seconds" limits the effects it names
--- (the set's own name, and any Major/Minor it applies): they can be up at most N/M of the time.
--- Stonehulk Domination: Major Vulnerability 12 s, once every 15 s = 80%.
-local function PlainText(text)
-    return (string.gsub(string.gsub(text or "", "|c%x%x%x%x%x%x", ""), "|r", ""))
-end
 
 -- A skill or set text that reaches the group ("you and your grouped allies", "group members",
 -- "allies") gives a buff that counts on you; a self-only one does not.
@@ -118,14 +111,17 @@ local function SkillGroupBuffs(into)
             local kind, id = GetSlotType(slot, bar), GetSlotBoundId(slot, bar)
             if kind == ACTION_TYPE_CRAFTED_ABILITY then id = GetAbilityIdForCraftedAbilityId(id)
             elseif kind ~= ACTION_TYPE_ABILITY then id = 0 end
-            local text = id and id > 0 and PlainText(GetAbilityDescription(id, nil, "player"))
+            local text = id and id > 0 and Plain(GetAbilityDescription(id, nil, "player"))
             if text and ReachesGroup(text) then AddMajorMinor(text, into) end
         end
     end
 end
 
+-- An active set bonus that says "for N seconds ... once every M seconds" limits the effects it names
+-- (the set's own name, and any Major/Minor it applies): they can be up at most N/M of the time.
+-- Stonehulk Domination: Major Vulnerability 12 s, once every 15 s = 80%.
 local function BonusCooldowns(text, setName, into)
-    text = PlainText(text)
+    text = Plain(text)
     local cd = tonumber(string.match(text, "once every (%d+%.?%d*) second"))
     local dur = tonumber(string.match(text, "for (%d+%.?%d*) second"))
     if not cd or not dur or dur >= cd then return end
@@ -154,10 +150,10 @@ local function CountPiece(sets, found, order, slot, link)
               p = { body = 0, front = 0, back = 0 } }
         found[key] = f; order[#order + 1] = f
     end
-    sets[Plain(setName)] = true
-    if perfected then sets[Plain(GetItemSetName(base))] = true end
-    if not f.name and perfected then f.name = Plain(GetItemSetName(base)) end
-    if not f.name then f.name = Plain(setName) end
+    sets[Clean(setName)] = true
+    if perfected then sets[Clean(GetItemSetName(base))] = true end
+    if not f.name and perfected then f.name = Clean(GetItemSetName(base)) end
+    if not f.name then f.name = Clean(setName) end
     local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
     local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
     f.n[part] = f.n[part] + weight
@@ -178,7 +174,7 @@ local function WornSets()
             local need, text, perfectedBonus = GetItemLinkSetBonusInfo(f.link, true, index)
             local active = text and (perfectedBonus and perf or all) >= need
             if active then BonusCooldowns(text, f.name, limits) end
-            local plain = active and PlainText(text)
+            local plain = active and Plain(text)
             if plain and ReachesGroup(plain) then
                 group[f.name] = true
                 AddMajorMinor(plain, group)
@@ -187,14 +183,6 @@ local function WornSets()
     end
     SkillGroupBuffs(group)
     return sets, limits, group
-end
-
--- The boss tag whose name is `name`, or nil.
-local function BossTag(name)
-    for _, tag in ipairs(TT.BOSS_TAGS) do
-        if DoesUnitExist(tag) and Plain(GetUnitName(tag)) == name then return tag end
-    end
-    return nil
 end
 
 local function HasMyTaunt(tag)
@@ -207,7 +195,7 @@ end
 
 -- The first boss your taunt is on, or nil.
 local function TauntedBoss()
-    for _, tag in ipairs(TT.BOSS_TAGS) do
+    for _, tag in ipairs(LibFury.Fight.BOSSES) do
         if DoesUnitExist(tag) and not IsUnitDead(tag) and HasMyTaunt(tag) then return tag end
     end
     return nil
@@ -222,7 +210,7 @@ local function ReadMine(tag, sets, setsOnly, into)
     for index = 1, GetNumBuffs(tag) do
         local name, started, _, _, _, icon, _, _, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
         if byMe then
-            name = Plain(name)
+            name = Clean(name)
             if (setsOnly and sets[name]) or (not setsOnly and Counts(name, sets)) then
                 into[name] = { icon = icon, start = started }
             end
@@ -237,7 +225,7 @@ local synergyGiver = {}          -- ability id -> true/false, worked out once pe
 local function GivesSynergy(id)
     local known = synergyGiver[id]
     if known == nil then
-        known = string.find(string.lower(PlainText(GetAbilityDescription(id, nil, "player"))), "synergy", 1, true) ~= nil
+        known = string.find(string.lower(Plain(GetAbilityDescription(id, nil, "player"))), "synergy", 1, true) ~= nil
         synergyGiver[id] = known
     end
     return known
@@ -252,7 +240,7 @@ local function OnSlotUsed(_, slot)
     if kind == ACTION_TYPE_CRAFTED_ABILITY then id = GetAbilityIdForCraftedAbilityId(id)
     elseif kind ~= ACTION_TYPE_ABILITY then return end
     if not id or id == 0 or not GivesSynergy(id) then return end
-    local name = Plain(GetAbilityName(id))
+    local name = Clean(GetAbilityName(id))
     run.synergies[name] = { icon = GetAbilityIcon(id), last = GetFrameTimeMilliseconds() }
 end
 
@@ -297,7 +285,7 @@ local function Tick()
         local tag = TauntedBoss()
         if not tag then return end
         run.startMs = now
-        run.boss = Plain(GetUnitName(tag))
+        run.boss = Clean(GetUnitName(tag))
         run.lastSeen = now
         run.sets, run.limits, run.group = WornSets()
         Q.StatsBegin(now)   -- page 2 of the card
@@ -307,7 +295,7 @@ local function Tick()
     end
 
     local at = now - run.startMs
-    local tag = BossTag(run.boss)
+    local tag = LibFury.Fight.BossNamed(run.boss)
     if not tag or IsUnitDead(tag) then
         return Fail(string.format(GetString(SI_FURYSTANKTOOLS_BOSS_LEFT_THE_FIGHT_AT), run.boss, Clock(at)))
     end
@@ -437,7 +425,7 @@ Pass = function(now)
     local card = {
         time = os.time(), tier = tier, permille = math.min(permille, 1000),
         count = tier == 3 and exp or adv, need = tier == 3 and EXP_PCT or ADV_PCT,
-        account = GetDisplayName(), character = Plain(GetUnitName("player")), world = GetWorldName(),
+        account = GetDisplayName(), character = Clean(GetUnitName("player")), world = GetWorldName(),
         boss = r.boss, lengthMs = span, longestMs = r.longest, effects = list,
         version = TT.version, stats = stats,
         synergies = true,   -- synergies you gave were counted (older cards keep their note)

@@ -12,7 +12,6 @@ local SAME_FORMAT = GetString(SI_ABILITY_NAME) == "<<1>>"
 
 -- Names, cleaned once
 local abilityNames = {}        -- as the game sends it -> as an ability name
-local plainNames = {}          -- as the game sends it -> plain ("<<1>>")
 
 function TT.AbilityName(raw)
     if raw == nil then raw = "" end
@@ -20,16 +19,6 @@ function TT.AbilityName(raw)
     if name == nil then
         name = zo_strformat(SI_ABILITY_NAME, raw)
         abilityNames[raw] = name
-    end
-    return name
-end
-
-function TT.PlainName(raw)
-    if raw == nil then raw = "" end
-    local name = plainNames[raw]
-    if name == nil then
-        name = zo_strformat("<<1>>", raw)
-        plainNames[raw] = name
     end
     return name
 end
@@ -102,26 +91,9 @@ function TT.EffectsPlain(unit)
     if not entry.plain then
         local plain = {}
         for index = 1, GetNumBuffs(unit) do
-            plain[TT.PlainName(GetUnitBuffInfo(unit, index))] = true
+            plain[LibFury.Text.Clean(GetUnitBuffInfo(unit, index))] = true
         end
         entry.plain = plain
     end
     return entry.plain
-end
-
--- The enemy to read debuffs from: the first living boss, or else a hostile enemy under the
--- crosshair. (Was written out twice, in Page.lua and FightDetails.lua.)
-local BOSS_TAGS = {}
-for index = 1, MAX_BOSSES do BOSS_TAGS[index] = "boss" .. index end
-TT.BOSS_TAGS = BOSS_TAGS
-
-function TT.TargetUnit()
-    for index = 1, #BOSS_TAGS do
-        local tag = BOSS_TAGS[index]
-        if DoesUnitExist(tag) and not IsUnitDead(tag) then return tag end
-    end
-    local unit = "reticleover"
-    if not DoesUnitExist(unit) or IsUnitPlayer(unit) or IsUnitDead(unit) then return nil end
-    if GetUnitReaction(unit) ~= UNIT_REACTION_HOSTILE then return nil end
-    return unit
 end

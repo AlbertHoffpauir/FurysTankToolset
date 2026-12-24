@@ -242,7 +242,7 @@ local function Sample()
     active = TT.ActiveLeft()
     if fight.startMs > 0 and fight.endMs == nil and IsUnitInCombat("player") and not IsUnitDead("player") then
         if not fight.boss and DoesUnitExist("boss1") then
-            fight.boss = TT.PlainName(GetUnitName("boss1"))
+            fight.boss = LibFury.Text.Clean(GetUnitName("boss1"))
         end
         fight.samples = fight.samples + 1
         if IsBlockActive() then fight.blockSamples = fight.blockSamples + 1 end
@@ -369,8 +369,8 @@ end
 -- of the screen (any of the boss units). sawBoss remembers it for "After a fight".
 local sawBoss = false
 local function BossUp()
-    for index = 1, #TT.BOSS_TAGS do
-        if DoesUnitExist(TT.BOSS_TAGS[index]) then return true end
+    for _, tag in ipairs(LibFury.Fight.BOSSES) do
+        if DoesUnitExist(tag) then return true end
     end
     return false
 end

@@ -164,14 +164,6 @@ local BOSS_HIT_RESULTS = {
 }
 local awayRunning = false
 
-local function BossTag(name)
-    for index = 1, #TT.BOSS_TAGS do
-        local tag = TT.BOSS_TAGS[index]
-        if DoesUnitExist(tag) and TT.PlainName(GetUnitName(tag)) == name then return tag end
-    end
-    return nil
-end
-
 -- A boss that hits you is in the fight. Heard only while the health check runs.
 local function OnBossHit(_, _, isError, _, _, _, _, _, _, _, _, _, _, _, sourceUnitId)
     if isError then return end
@@ -203,7 +195,7 @@ local function BossTaunted(tag)
 end
 
 local function BossAwayTick(entry, now)
-    local tag = BossTag(entry.name)
+    local tag = LibFury.Fight.BossNamed(entry.name)
     local hp = -1   -- off the bar: stands still
     if tag then hp = GetUnitPower(tag, POWERTYPE_HEALTH) end
     if hp ~= entry.hp then
@@ -309,27 +301,12 @@ local function Now()
     return GetFrameTimeMilliseconds()
 end
 
-local function CleanName(name)
-    return TT.PlainName(name)   -- cleaned once and remembered (Effects.lua)
-end
-
-OnBossBar = function(name)
-    for index = 1, #TT.BOSS_TAGS do
-        local tag = TT.BOSS_TAGS[index]
-        if DoesUnitExist(tag) and CleanName(GetUnitName(tag)) == name then return true end
-    end
-    return false
-end
+OnBossBar = function(name) return LibFury.Fight.BossNamed(name) ~= nil end
 
 -- How big a mob is, read while it is under the crosshair or in the boss bar. Unknown is 0.
 local function Difficulty(name)
-    for index = 1, #TT.BOSS_TAGS do
-        local tag = TT.BOSS_TAGS[index]
-        if DoesUnitExist(tag) and CleanName(GetUnitName(tag)) == name then
-            return MONSTER_DIFFICULTY_DEADLY
-        end
-    end
-    if DoesUnitExist("reticleover") and CleanName(GetUnitName("reticleover")) == name then
+    if LibFury.Fight.BossNamed(name) then return MONSTER_DIFFICULTY_DEADLY end
+    if DoesUnitExist("reticleover") and LibFury.Text.Clean(GetUnitName("reticleover")) == name then
         return GetUnitDifficulty("reticleover")
     end
     return 0
@@ -338,7 +315,7 @@ end
 local function Mob(unitId, unitName)
     local mob = mobs[unitId]
     if not mob then
-        mob = { name = CleanName(unitName), stacks = 0, immuneEnd = 0, difficulty = 0, endMs = 0, lenMs = 0 }
+        mob = { name = LibFury.Text.Clean(unitName), stacks = 0, immuneEnd = 0, difficulty = 0, endMs = 0, lenMs = 0 }
         mobs[unitId] = mob
         StartLoop()   -- the list's clock runs only while there is a mob on it
     end
@@ -514,7 +491,7 @@ end
 -- and no taunt follows, the taunt did not land.
 local function OnSlotUsed(_, slotNum)
     if slotNum < 3 then return end   -- 3 to 8: the five skills and the ultimate
-    local name = TT.PlainName(GetSlotName(slotNum))
+    local name = LibFury.Text.Clean(GetSlotName(slotNum))
     if name ~= "" then
         pressed[name] = true
         pressedId[name] = GetSlotBoundId(slotNum)   -- kept once it proves to be a taunt
@@ -523,7 +500,7 @@ end
 
 local function OnMyHit(_, _, isError, abilityName, _, _, _, _, _, _, _, _, _, _, _, targetUnitId)
     if isError then return end
-    local name = TT.PlainName(abilityName)
+    local name = LibFury.Text.Clean(abilityName)
     if not pressed[name] then return end
     local now = Now()
     if (tauntSkill[name] or 0) >= 2 then
@@ -627,13 +604,9 @@ end
 -- Last check before calling a taunt lost: if the mob is under the crosshair or in the boss
 -- bar, ask the game whether it is dead.
 local function MobLooksDead(mob)
-    for index = 1, MAX_BOSSES do
-        local tag = "boss" .. index
-        if DoesUnitExist(tag) and CleanName(GetUnitName(tag)) == mob.name then
-            return IsUnitDead(tag) or GetUnitPower(tag, POWERTYPE_HEALTH) <= 0
-        end
-    end
-    if DoesUnitExist("reticleover") and CleanName(GetUnitName("reticleover")) == mob.name then
+    local tag = LibFury.Fight.BossNamed(mob.name)
+    if tag then return IsUnitDead(tag) or GetUnitPower(tag, POWERTYPE_HEALTH) <= 0 end
+    if DoesUnitExist("reticleover") and LibFury.Text.Clean(GetUnitName("reticleover")) == mob.name then
         return IsUnitDead("reticleover")
     end
     return false
@@ -980,7 +953,8 @@ local function OnFindTaunt(_, changeType, slot, effectName, unitTag, beginTime, 
     TT.SV().tauntIdsLearned[abilityId] = true
     if registered then ListenTaunt(abilityId) end
     if debugOn then
-        TT.Msg(string.format("New taunt effect learned: %s (id %d) on %s", TT.PlainName(effectName), abilityId, TT.PlainName(unitName)))
+        TT.Msg(string.format("New taunt effect learned: %s (id %d) on %s", LibFury.Text.Clean(effectName),
+            abilityId, LibFury.Text.Clean(unitName)))
     end
     OnTaunt(nil, changeType, slot, effectName, unitTag, beginTime, endTime, stackCount, iconName, buffType,
         effectType, abilityType, statusEffectType, unitName, unitId, abilityId, sourceType)

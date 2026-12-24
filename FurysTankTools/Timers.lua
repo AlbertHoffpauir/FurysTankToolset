@@ -42,10 +42,6 @@ local WORN_SLOTS = {
 local FRONT = { [EQUIP_SLOT_MAIN_HAND] = true, [EQUIP_SLOT_OFF_HAND] = true }
 local BACK = { [EQUIP_SLOT_BACKUP_MAIN] = true, [EQUIP_SLOT_BACKUP_OFF] = true }
 
-local function PlainText(text)
-    return (string.gsub(string.gsub(text or "", "|c%x%x%x%x%x%x", ""), "|r", ""))
-end
-
 -- One worn piece, counted under its set (a perfected set under the plain set).
 local function CountPiece(found, order, slot, link)
     local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
@@ -60,7 +56,7 @@ local function CountPiece(found, order, slot, link)
     local f = found[key]
     if not f then
         f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
-              name = TT.PlainName(name) }
+              name = LibFury.Text.Clean(name) }
         found[key] = f
         order[#order + 1] = f
     end
@@ -85,7 +81,7 @@ local function ReadSets()
             local need, text = GetItemLinkSetBonusInfo(f.link, true, index)
             if count >= need then
                 active = true
-                local every = tonumber(string.match(PlainText(text), "once every (%d+%.?%d*) second"))
+                local every = tonumber(string.match(LibFury.Text.Plain(text), "once every (%d+%.?%d*) second"))
                 cd = every or cd
             end
         end
@@ -107,7 +103,7 @@ end
 local MERGE = 1.0                -- seconds: hits of one proc count once
 local function Proc(rawName)
     if setsDirty then ReadSets() end
-    local name = TT.PlainName(rawName)
+    local name = LibFury.Text.Clean(rawName)
     local set = procSets[name]
     if not set then return end
     local now = GetFrameTimeSeconds()
@@ -268,7 +264,7 @@ local function ReadBoss(tag, now)
     local offBalance, immune
     for index = 1, GetNumBuffs(tag) do
         local rawName, started, ending, _, _, _, _, _, _, _, abilityId, _, byMe = GetUnitBuffInfo(tag, index)
-        local name = TT.PlainName(rawName)
+        local name = LibFury.Text.Clean(rawName)
         if abilityId == OFF_BALANCE_IMMUNE_ID or name == OFF_BALANCE_IMMUNE then
             immune = Pair("\1immune", ending - now, ending - started)
         elseif name == OFF_BALANCE then
@@ -285,7 +281,7 @@ local function BySeen(a, b) return seen[a] < seen[b] end
 
 local function BossRows(sv, now, index, y)
     local T = TT.Theme
-    local tag = TT.TargetUnit()
+    local tag = LibFury.Fight.Target()
     PlaceHead(bossHead, y)
     y = y + HEAD_H
     if not tag then
