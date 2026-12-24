@@ -348,6 +348,15 @@ local function TauntFixes(Add, f)
     end
 end
 
+-- Off Balance is left out: the game lets it be up for a third of a fight at most.
+local function DebuffFixes(Add, f)
+    for _, entry in ipairs(f.debuffs or NOTHING) do
+        if entry.mine and entry.up < FAIR_UP and entry.name ~= "Off Balance" then
+            Add("warn", string.format(GetString(SI_LIBFURY_FIX_DOWN), Roles.EffectName(entry.name), Pct(1 - entry.up)))
+        end
+    end
+end
+
 local function DeathFixes(Add, d)
     for _, death in ipairs(d.deaths) do
         Add("bad", string.format(GetString(SI_LIBFURY_TEST_DIED_AT), At(death.t)),
@@ -368,6 +377,7 @@ local function Fix(L, f)
         Add("warn", string.format(GetString(SI_FURYSTANKTOOLS_FIX_MISSED), f.misses or #f.missed, TT.Theme.Num(f.biggestMissed)),
             string.format(GetString(SI_FURYSTANKTOOLS_LAST_MISSED_BLOCKS_LIST), table.concat(f.missed, ", ")))
     end
+    DebuffFixes(Add, f)
     if d and d.cc and d.cc > d.breaks then
         Add("warn", string.format(GetString(SI_FURYSTANKTOOLS_YOU_DIDN_T_BREAK_WAITED_IT), d.cc - d.breaks))
     end

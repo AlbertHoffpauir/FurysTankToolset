@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.24.06
+- **What to fix** on the Fights tab also names the debuffs you put up yourself when they were up for less than 70% of the fight, as Healer and DPS Toolset do. Off Balance is left out, because the game does not let it stay up longer. Fights saved before this version don't know whose debuff it was.
+- Taunts: **Dropped** counts the same drops as the list under it. A short drop could be in the list while the count said 0.
+
 ## 2026.12.24.05
 - **Every box works in every role.** Tank Toolset now has all 13 boxes of the role toolsets: the ones you know, plus Alerts, What you keep up, Group buffs, Resources and horn, and Rhythm. Each box has its own list of lines (**Lines for Tank**), and it can show lines of the other roles, such as your healing or your DPS. New boxes are off until you turn them on. The boxes you use stay on with the lines you had, in the same place and size.
 - **Same names in every role**: the crosshair warning is now **Target warning** and the Tank meter is **Meter**.
