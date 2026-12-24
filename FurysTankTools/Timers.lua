@@ -1,15 +1,5 @@
--- Fury's Tank Toolset - Timers box (2026.12.17.01)
--- A small box of its own with two parts:
---   On the boss  one bar per debuff YOU put on the boss (Major and Minor debuffs, Crusher, and the
---                debuffs of sets you wear), with the time left. A debuff you put up earlier in
---                this fight that has dropped shows red "off". Off Balance (from anyone) and its
---                immunity share one bar: violet while it is up, grey while the boss is immune.
---   Your sets    one row per proc set you wear: "ready" in green, or the seconds until it can
---                proc again. The cooldown comes from the set's own text ("once every N
---                seconds"); a set without that text is listed once two procs showed its gap.
--- The boss is the first boss, or your target when there is no boss (TT.TargetUnit). No lists of
--- mobs or mechanics: only your own effects and your worn sets. Written from scratch; the idea
--- comes from Hyper Tanking Tools by Hyperioxes.
+-- Fury's Tank Toolset - Timers box. A small box of its own: your debuffs on the boss with the time
+-- left, and the timed effects you keep up.
 
 local TT = FurysTankTools
 
@@ -29,7 +19,7 @@ local synergies = {}             -- synergy name -> second it can be taken again
 local synOrder = {}
 local areaAsked = false          -- the taunt list was told the Area taunt row is on
 
--- 2026.12.21.05: called by the fight details when you take a synergy.
+-- Called by the fight details when you take a synergy.
 function TT.SynergyTaken(name)
     if not synergies[name] then synOrder[#synOrder + 1] = name end
     synergies[name] = GetFrameTimeSeconds() + SYNERGY_CD
@@ -43,9 +33,7 @@ local setsDirty = true
 local procSets = {}              -- set name -> { cd = seconds or nil, readyAt = seconds, last = seconds, learned = bool }
 local procOrder = {}
 
-------------------------------------------------------------------------------
 -- Worn sets: which proc sets you wear and their cooldown, read again when your gear changes.
-------------------------------------------------------------------------------
 local WORN_SLOTS = {
     EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
     EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
@@ -146,9 +134,7 @@ local function OnEffect(_, changeType, _, effectName)
     Proc(effectName)
 end
 
-------------------------------------------------------------------------------
 -- Drawing
-------------------------------------------------------------------------------
 local function RowControls(index)
     local row = rowControls[index]
     if row then return row end
@@ -182,9 +168,8 @@ local function PlaceRow(row, y)
     row.info:SetAnchor(RIGHT, box, TOPRIGHT, -PAD, y + BAR_H / 2)
 end
 
--- 2026.12.23.02 (full review C3: every row was placed, written and painted again ten times a
--- second). Each row remembers what it shows; a control is only called when its value changed.
--- Colors are compared as the theme's own color objects, so another theme paints again.
+-- Each row remembers what it shows; a control is only called when its value changed. Colors are
+-- compared as the theme's own color objects, so another theme paints again.
 local function ShowRow(index, y, text, info, fraction, color, infoColor)
     local T = TT.Theme
     local row = RowControls(index)
@@ -265,8 +250,7 @@ end
 
 -- The boss's debuffs this moment: { name = { left, total } }, Off Balance and its immunity.
 local now_debuffs = {}
--- 2026.12.23.02 (full review C3): one kept pair of numbers per name instead of a new table per
--- debuff per tick.
+-- One kept pair of numbers per name instead of a new table per debuff per tick.
 local pairsKept = {}
 local function Pair(name, left, total)
     local p = pairsKept[name]
@@ -369,8 +353,8 @@ local function SetRows(now, index, y)
     return index, y
 end
 
--- 2026.12.21.05: one row for the area taunt: how many of your mobs it would take now, or the
--- seconds until the next one is ready. Nothing to show while you hold no mob.
+-- One row for the area taunt: how many of your mobs it would take now, or the seconds until the next
+-- one is ready. Nothing to show while you hold no mob.
 local function AreaRow(now, index, y)
     local T = TT.Theme
     if index > MAX_ROWS then return index, y end
@@ -386,8 +370,7 @@ local function AreaRow(now, index, y)
     return index + 1, y + ROW_H
 end
 
--- 2026.12.21.05: one row per synergy you took in this fight: ready, or the seconds until you can
--- take it again.
+-- One row per synergy you took in this fight: ready, or the seconds until you can take it again.
 local function SynergyRows(now, index, y)
     local T = TT.Theme
     if #synOrder == 0 then return index, y end

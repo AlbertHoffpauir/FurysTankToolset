@@ -1,14 +1,5 @@
--- Fury's Tank Toolset - Qualification Card page 2: Tank stats (2026.12.10.01, .02)
--- The card says you passed. Page 2 says how: what other tanks need to judge your setup or copy it.
---   Held the boss: damage taken, blocked hits, healing in, shields, taunts cast, biggest hit, stuns
---   Resources: stamina, magicka and ultimate gained and spent per second
---   Defense: your stats, averaged while the clock ran, and the most they reached
---   Kept up by you: taunt uptime per taunt skill, then every buff and debuff of yours the card judged
---   Skills (both bars, casts, time on each bar), gear (set, trait, enchant), slotted champion stars,
---   class, race, attributes, mundus, food and potion
--- Everything is collected only while a test runs (from the clock start to the pass) and stored with
--- the card. Nothing here runs outside a test. The idea comes from Combat Metrics by Solinur; written
--- from scratch.
+-- Fury's Tank Toolset - Qualification Card page 2: Tank stats. The card says you passed. Page 2 says
+-- how: what other tanks need to judge your setup or copy it.
 
 local TT = FurysTankTools
 local Q = TT.Qualify
@@ -23,9 +14,7 @@ local lastCast, lastCastAt        -- your last skill press (also before the cloc
 
 local function Plain(name) return TT.PlainName(name) end
 
-------------------------------------------------------------------------------
 -- What you wear and slot (read once, when the clock starts)
-------------------------------------------------------------------------------
 local BODY = {
     EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
     EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
@@ -41,15 +30,15 @@ local function ItemParts(link)
     local trait = GetString("SI_ITEMTRAITTYPE", GetItemLinkTraitInfo(link))
     local hasEnchant, header = GetItemLinkEnchantInfo(link)
     local enchant = hasEnchant and string.gsub(Plain(header), " Enchantment$", "") or "-"
-    -- 2026.12.10.04 (Albert): armor weight too ("" for jewelry and weapons)
+    -- Armor weight too ("" for jewelry and weapons)
     local armor = GetItemLinkArmorType(link)
     local weight = ""
     if armor ~= ARMORTYPE_NONE then weight = GetString("SI_ARMORTYPE", armor) end
     return set, trait, enchant, weight
 end
 
--- Rows of the gear table. Body pieces with the same set, weight, trait and enchant share one row;
--- each weapon has its own row (2026.12.10.04).
+-- Rows of the gear table. Body pieces with the same set, weight, trait and enchant share one row; each
+-- weapon has its own row.
 local function ReadGear()
     local rows, byKey = {}, {}
     for _, slot in ipairs(BODY) do
@@ -136,8 +125,8 @@ local function ReadSetup()
         magicka = GetAttributeSpentPoints(ATTRIBUTE_MAGICKA),
         stamina = GetAttributeSpentPoints(ATTRIBUTE_STAMINA),
     }
-    -- 2026.12.21.05: the game says which buffs are mundus boons, so this works in every language.
-    -- The stone's own name ("The Lord") is shown when it is found in the boon's name.
+    -- The game says which buffs are mundus boons, so this works in every language. The stone's own
+    -- name ("The Lord") is shown when it is found in the boon's name.
     local mundus = {}
     for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
         local name = Plain(GetUnitBuffInfo("player", index))
@@ -156,9 +145,7 @@ local function ReadSetup()
     return setup
 end
 
-------------------------------------------------------------------------------
 -- Collecting while the clock runs
-------------------------------------------------------------------------------
 local DAMAGE = {
     [ACTION_RESULT_DAMAGE] = true, [ACTION_RESULT_CRITICAL_DAMAGE] = true, [ACTION_RESULT_BLOCKED_DAMAGE] = true,
 }
@@ -167,7 +154,7 @@ local HEAL = {
     [ACTION_RESULT_HEAL] = true, [ACTION_RESULT_CRITICAL_HEAL] = true,
     [ACTION_RESULT_HOT_TICK] = true, [ACTION_RESULT_HOT_TICK_CRITICAL] = true,
 }
--- 2026.12.21.05: hits on you come from LibFury.Fight's "hitOnPlayer" feed (damage and heals only).
+-- Hits on you come from LibFury.Fight's "hitOnPlayer" feed (damage and heals only).
 local POWERS = { POWERTYPE_STAMINA, POWERTYPE_MAGICKA, POWERTYPE_ULTIMATE }
 local POWER_FEEDS = { "stamina", "magicka", "ultimate" }   -- LibFury.Fight feeds, one per power above
 local STATS = { "health", "stamina", "magicka", "physical", "spell", "critResist", "block", "blockCost", "regen", "mitigation" }
@@ -325,9 +312,7 @@ function Q.StatsFinish(spanMs)
     return out
 end
 
-------------------------------------------------------------------------------
 -- Page 2: the window
-------------------------------------------------------------------------------
 local W, H = 1100, 920
 local COL = { 40, 390, 740 }      -- left edges of the three top columns
 local COLW = 320
@@ -422,10 +407,10 @@ end
 local function DrawHeld(card, s, x, y)
     y = Head(x, y, COLW, GetString(SI_FURYSTANKTOOLS_HELD_THE_BOSS), GetString(SI_FURYSTANKTOOLS_TOTAL_PER_SECOND))
     local secs = s.seconds
-    -- 2026.12.10.02 (Albert): the card's taunt uptime here too
+    -- The card's taunt uptime here too
     local taunt = (card.permille or 0) >= 1000 and "100%" or TT.Theme.Fmt("%.1f%%", (card.permille or 0) / 10)
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_TAUNT_UP), { taunt, "" }, { 80, 80 })
-    -- 2026.12.10.03 (Albert): all the taunt lines together here: uptime per taunt skill, then casts
+    -- All the taunt lines together here: uptime per taunt skill, then casts
     for _, t in ipairs(s.taunt) do
         y = Row(x, y, COLW, "  " .. t.name, { Pct(t.pct), "" }, { 80, 80 }, T.SUB)
     end
@@ -525,7 +510,7 @@ local function DrawGear(s, x, y, w)
     end
     y = y + ROW
     for _, row in ipairs(s.gear) do
-        -- 2026.12.10.05: a long slot list ("Chest, Hands, Waist, Legs, Feet") takes two lines
+        -- A long slot list ("Chest, Hands, Waist, Legs, Feet") takes two lines
         local slots, more = row.slots, nil
         if string.len(slots) > 24 then
             local names = {}
@@ -601,13 +586,9 @@ function Q.StatsCenter()
     return win:GetCenter()
 end
 
-------------------------------------------------------------------------------
--- Copy for Discord (2026.12.10.04, Albert): ONE post that sums up the card and page 2, in
--- Discord's own formatting. Discord takes 2,000 characters per message: when a long build goes
--- past LIMIT, the lowest uptimes go first, then the star names. Gear always stays.
--- " · " between items: Discord does not show tabs outside a code block (the one exception to
--- the tabs-in-exports rule).
-------------------------------------------------------------------------------
+-- Copy for Discord: ONE post that sums up the card and page 2, in Discord's own formatting. Discord
+-- takes 2,000 characters per message: when a long build goes past LIMIT, the lowest uptimes go first,
+-- then the star names. Gear always stays.
 local LIMIT = 1950
 
 -- Discord formatting characters in names (an @account with _ would turn italic).

@@ -1,13 +1,8 @@
--- Fury's Tank Toolset - the tank page (/ftank)
--- One window with what your gear gives you right now: how much of each kind of hit you take,
--- blocking and not blocking, what a 100,000 hit becomes, the caps, effective health, how many
--- blocks a full bar holds, your defensive buffs, the debuffs on your last target, a summary of
--- your last fight, and a saved set of numbers to compare gear against. Written from scratch.
---
--- The damage numbers are an estimate from the game's own stats: resistance (as the character
--- screen shows it), block mitigation (advanced stats) and Major/Minor Protection. Champion
--- points, passives and set bonuses that cut damage some other way are not in it, so the real
--- number is usually a little better. Mobs in PvE have 100 penetration, which the formula uses.
+-- Fury's Tank Toolset - the tank page (/ftank). One window with what your gear gives you right now:
+-- how much of each kind of hit you take, blocking and not blocking, what a 100,000 hit becomes, the
+-- caps, effective health, how many blocks a full bar holds, your defensive buffs, the debuffs on your
+-- last target, a summary of your last fight, and a saved set of numbers to compare gear against.
+-- Written from scratch.
 
 local TT = FurysTankTools
 
@@ -56,7 +51,7 @@ local DEBUFFS = {
     { name = "Crusher",             tip = GetString(SI_FURYSTANKTOOLS_LESS_RESISTANCE_ON_THE_TARGET_FROM) },
 }
 
--- 1.0.32: tips by name, and which Battle Box line already shows which debuff.
+-- Tips by name, and which Battle Box line already shows which debuff.
 local DEBUFF_TIP = {}
 for _, entry in ipairs(DEBUFFS) do DEBUFF_TIP[entry.name] = entry.tip end
 local LINE_DEBUFF = { majorBreach = "Major Breach", minorBreach = "Minor Breach",
@@ -67,7 +62,7 @@ local labels = {}
 local used = 0
 local running = false
 local saveButton, clearButton
--- 2026.12.21.07: the window has the same five tabs as every Fury role toolset.
+-- The window has the same five tabs as every Fury role toolset.
 local tabUi = { tab = "overview", tabs = {}, test = {} }
 
 -- The last hostile target seen in combat, sampled for the debuff section.
@@ -88,10 +83,8 @@ local function Pct(fraction)
     return TT.Theme.Fmt("%.1f%%", (fraction or 0) * 100)
 end
 
-------------------------------------------------------------------------------
 -- Numbers
-------------------------------------------------------------------------------
--- 1.0.17: the effects come from the shared reader (Effects.lua), which reads them once for
+-- The effects come from the shared reader (Effects.lua), which reads them once for
 -- every part of the addon and remembers the cleaned names.
 local function EffectNames(unit)
     return TT.Effects(unit)
@@ -102,18 +95,9 @@ local function ResistFraction(resist)
     return zo_clamp((resist - MOB_PEN) / RESIST_PER_PCT, 0, RESIST_MAX_PCT) / 100
 end
 
-------------------------------------------------------------------------------
--- Champion points: the defensive stars you have points in. The value of each comes from the
--- game's own text for that star at your points (the number before the last "%"), never from a
--- table here. A slottable star only counts while it is slotted. A star whose text says it works
--- against players only is not counted (this page is about PvE).
---   kind physical / spell: that damage type only;  hit: every direct single-target hit from a
---   mob, like the 100,000 hit below;  area / overtime: area or damage-over-time attacks only (not
---   in the 100,000 hit);  stat: already inside your resistance or crit resistance numbers.
-------------------------------------------------------------------------------
--- 2026.12.23.03: found by the star's id, which is the same in every game language (ids read from
--- the game with GetChampionSkillId, 2026-12-21). By English name none was found on a German,
--- French, Spanish, Russian, Japanese or Chinese client, so every number left the stars out.
+-- Champion points: the defensive stars you have points in. The value of each comes from the game's own
+-- text for that star at your points (the number before the last "%"), never from a table here. A
+-- slottable star only counts while it is slotted.
 local CP_STARS = {
     { id = 16,  name = "Hardy",            kind = "physical" },
     { id = 15,  name = "Elemental Aegis",  kind = "spell" },
@@ -133,10 +117,9 @@ local CP_FALLBACK = {
     ["Duelist's Rebuff"] = { 0.03, 25 },
     ["Ironclad"]         = { 0.03, 25 },
 }
--- 1.0.17: your champion points are read when they can have changed, not every 2 seconds:
--- when you commit points or change the champion bar, load an Armory build or arrive somewhere,
--- and every 10 seconds out of combat as a safety net. Never during a fight (the game does not
--- let you change them in combat).
+-- Your champion points are read when they can have changed, not every 2 seconds: when you commit
+-- points or change the champion bar, load an Armory build or arrive somewhere, and every 10 seconds
+-- out of combat as a safety net.
 local CP_WAIT = 10000          -- ms between two safety reads out of combat
 local cpCache, cpReadAt = nil, -CP_WAIT
 
@@ -233,8 +216,8 @@ local function ReadChampion()
     return cp
 end
 
--- 1.0.17: one table, filled at most once per frame. The meter, the Battle Box and the page
--- often ask in the same frame, and none of them keeps the table.
+-- One table, filled at most once per frame. The meter, the Battle Box and the page often ask in the
+-- same frame, and none of them keeps the table.
 local readInto, readAt = {}, nil
 local function Read()
     local frame = GetFrameTimeMilliseconds()
@@ -261,7 +244,7 @@ local function Read()
     return s
 end
 
--- 2026.12.10.01: for the Qualification Card's page 2 (QualifyStats.lua). The table is reused: read it, don't keep it.
+-- For the Qualification Card's page 2 (QualifyStats.lua). The table is reused: read it, don't keep it.
 function TT.ReadStats()
     return Read()
 end
@@ -279,7 +262,7 @@ end
 -- What is left of a hit after your active mitigation only (not resistance), per kind: after
 -- damage reduction (Protection and champion stars) and after block. For the Battle Box's
 -- "If base only" line, which divides the damage you took by these to get back to resistance only.
-local activeLeft = { physical = 1, spell = 1, block = 1 }   -- 1.0.17: filled again, not made new
+local activeLeft = { physical = 1, spell = 1, block = 1 }   -- filled again, not made new
 function TT.ActiveLeft()
     local s = Read()
     local base = s.protection + s.cp.hit
@@ -290,7 +273,7 @@ function TT.ActiveLeft()
 end
 
 -- The damage stopped, not blocking and blocking, for the meter's Mitigation part.
-local mitigation = {}          -- 1.0.17: filled again, not made new
+local mitigation = {}          -- filled again, not made new
 function TT.Mitigation()
     local s = Read()
     mitigation.physOpen, mitigation.physBlock = Taken("physical", s, false), Taken("physical", s, true)
@@ -298,15 +281,12 @@ function TT.Mitigation()
     return mitigation
 end
 
-------------------------------------------------------------------------------
 -- Drawing: a pool of labels, placed fresh on every refresh.
-------------------------------------------------------------------------------
 local y = 0
 
--- 1.0.17: the page is drawn again twice a second while it is open, but most of it does not
--- change between two draws. Each label remembers what it was last given (labelState), and only
--- what is different is sent to the game. The hover tip is one handler per label, set when the
--- label is made, that shows whatever tip the label has now.
+-- The page is drawn again twice a second while it is open, but most of it does not change between two
+-- draws. Each label remembers what it was last given (labelState), and only what is different is sent
+-- to the game.
 local labelState = {}
 local labelShown = 0           -- labels showing after the last draw
 
@@ -338,14 +318,14 @@ local function Cell(col, text, font, color, align, tip, oneLine)
     local T = TT.Theme
     local label, state = Label()
     font, align, color, oneLine = font or T.FONT_BODY, align or TEXT_ALIGN_LEFT, color or T.TEXT, oneLine == true
-    -- 1.0.25: a number too wide for its column in the header font steps down a size.
+    -- A number too wide for its column in the header font steps down a size.
     if oneLine and align == TEXT_ALIGN_RIGHT and type(text) == "string" and text ~= "" then
         if not measureLabel then
             measureLabel = WINDOW_MANAGER:CreateControl("FurysTankTools_PageMeasure", child, CT_LABEL)
             measureLabel:SetHidden(true)
         end
         measureLabel:SetFont(TT.Theme.Font(font))
-        -- 2026.12.23.02 (full review E7): GetStringWidth is in pixels, the column in UI units
+        -- GetStringWidth is in pixels, the column in UI units
         if measureLabel:GetStringWidth(text) / GetUIGlobalScale() > col[2] then font = LibFury.FONT_16_THICK end
     end
     if state.font ~= font then
@@ -441,9 +421,7 @@ local function PctPoints(n)
     return TT.Theme.Fmt("%.1f%%", n)
 end
 
-------------------------------------------------------------------------------
 -- Sections
-------------------------------------------------------------------------------
 local function DrawCaps(s)
     local T = TT.Theme
     Section(GetString(SI_FURYSTANKTOOLS_YOUR_NUMBERS_AND_THE_CAPS))
@@ -628,15 +606,13 @@ local function Duration(ms)
     return string.format("%d:%02d", math.floor(seconds / 60), seconds % 60)
 end
 
-------------------------------------------------------------------------------
 -- Fights: the last fight (live) and saved fights. A fight is kept as a "snapshot": plain text
 -- and color names only, so the same drawing works for both and saved fights stay small.
 -- Saving fights is modeled on Combat Metrics by Solinur (idea only, written from scratch).
-------------------------------------------------------------------------------
 local TAUNT_TIP = GetString(SI_FURYSTANKTOOLS_TAUNT_UP_HOW_MUCH_OF_THE)
 local viewIndex = 0            -- 0: the last fight (live); 1..n: FightList()
 local fightDrop, keepButton, nameButton, postButton, deleteButton
-local RefreshNow                -- Refresh, for code above it (2026.12.11.01)
+local RefreshNow                -- Refresh, for code above it
 
 -- The name of a theme color, so a saved fight can keep its colors.
 local function ColorName(color)
@@ -670,7 +646,7 @@ local function Snapshot(now)
             or (#list == 1 and SI_FURYSTANKTOOLS_LONG_N_TAUNTS_CAST_ON_1_MOB or SI_FURYSTANKTOOLS_LONG_N_TAUNTS_CAST_ON_N_MOBS)
         snap.tauntNote = string.format(GetString(format), going and (GetString(SI_FURYSTANKTOOLS_GOING_ON)) or GetString(SI_FURYSTANKTOOLS_OVER),
             Duration(stop - fight.startMs), fight.taunts, #list)
-        -- 1.0.37: taunt skills that hit and did not taunt (immune mob, or the game refused it).
+        -- Taunt skills that hit and did not taunt (immune mob, or the game refused it).
         local misses = fight.misses or 0
         if misses > 0 then
             snap.tauntNote = snap.tauntNote .. string.format(GetString(SI_FURYSTANKTOOLS_MORE_DID_NOT_LAND), misses)
@@ -679,13 +655,13 @@ local function Snapshot(now)
     for index = 1, math.min(#list, 12) do
         local entry = list[index]
         local up = entry.upMs + (entry.since and (now - entry.since) or 0)
-        local span = math.max(TT.TauntSpan(entry, stop), 1)   -- 1.0.32: less the time a boss was away
+        local span = math.max(TT.TauntSpan(entry, stop), 1)   -- less the time a boss was away
         snap.taunts[#snap.taunts + 1] = { name = entry.name, dead = entry.dead, up = zo_clamp(up / span, 0, 1),
             losses = entry.losses, immunes = entry.immunes }
     end
     snap.moreMobs = math.max(#list - 12, 0)
-    -- 1.0.32: every debuff from the page's list that was on your target, with its uptime, so a
-    -- saved fight keeps them all (the Battle Box lines keep only the ones switched on there).
+    -- Every debuff from the page's list that was on your target, with its uptime, so a saved fight
+    -- keeps them all (the Battle Box lines keep only the ones switched on there).
     local counts, total = TT.DebuffUptime()
     if total > 0 then
         snap.debuffs = {}
@@ -710,10 +686,8 @@ local function Snapshot(now)
     return snap
 end
 
-------------------------------------------------------------------------------
 -- Fight details (FightDetails.lua): the deeper tables under Your last fight. Ideas from Combat
 -- Metrics by Solinur; written from scratch.
-------------------------------------------------------------------------------
 local GRAPH_H = 150
 local graphBox, graphBg
 local graphLines, graphBars = {}, {}
@@ -789,8 +763,8 @@ local function GraphBand(x, width, color)
     bar:SetHidden(false)
 end
 
--- 1.0.17: a graph that is already on screen (a saved fight, or a fight that is over) is left as
--- it is instead of being taken down and put up again twice a second.
+-- A graph that is already on screen (a saved fight, or a fight that is over) is left as it is instead
+-- of being taken down and put up again twice a second.
 local graphKept = false        -- this draw wants the graph that is already up
 local graphOf, graphAtY, graphDetails = nil, nil, nil
 local childHeight = nil
@@ -863,12 +837,8 @@ local function DrawGraph(g, seconds, dd)
         Clock(seconds)))
 end
 
--- 1.0.21: a player by @account or by character, as picked in Tank Toolset settings > Tank page and
--- fights > Show players as (1.0.22: Account is the default). A fight keeps the @account of each
--- group member it saw. 1.0.22: when a fight has none (fights saved before 1.0.21, or a healer
--- who left the group before the fight was read), the name is looked up in your group, your
--- guilds and your friends list as they are now. Pets, companions and anyone not found there keep
--- the name they had in the fight.
+-- A player by @account or by character, as picked in Tank Toolset settings > Tank page and fights >
+-- Show players as (Account is the default).
 local ROSTER_MS = 60000        -- the guild and friends lookup is read again at most once a minute
 local roster, rosterMs = {}, nil
 
@@ -1018,7 +988,7 @@ local function DrawDetails(dd)
         end
     end
 
-    -- 1.0.51: stuns, break frees and synergies (saved fights from before 1.0.51 have none).
+    -- Stuns, break frees and synergies (saved fights from before have none).
     if dd.cc ~= nil then
         local function PerMinute(n) return { TT.Theme.Fmt("%.1f", n / (seconds / 60)), T.SUB } end
         Sub(GetString(SI_FURYSTANKTOOLS_STUNS_AND_SYNERGIES), GetString(SI_FURYSTANKTOOLS_HOW_OFTEN_YOU_WERE_STUNNED_OR))
@@ -1038,7 +1008,7 @@ local function DrawDetails(dd)
         for _, entry in ipairs(dd.synergies) do
             Row("    " .. entry.name, { tostring(entry.n), T.TEXT }, PerMinute(entry.n))
         end
-        -- 2026.12.20.02: synergies you gave (saved fights from before have none).
+        -- Synergies you gave (saved fights from before have none).
         if dd.given then
             local gave = 0
             for _, entry in ipairs(dd.given) do gave = gave + entry.n end
@@ -1083,7 +1053,7 @@ local function DrawSnapshot(snap, tips)
     end
     if #snap.missed > 0 then Note(string.format(GetString(SI_FURYSTANKTOOLS_LAST_MISSED_BLOCKS_LIST), table.concat(snap.missed, ", "))) end
     if snap.biggestMissed then Note(string.format(GetString(SI_FURYSTANKTOOLS_BIGGEST_MISSED_BLOCK), Fmt(snap.biggestMissed))) end
-    -- 1.0.32: the debuffs on your target, the ones not already shown as a line above.
+    -- The debuffs on your target, the ones not already shown as a line above.
     if snap.debuffs and #snap.debuffs > 0 then
         local shown = {}
         for _, line in ipairs(snap.lines) do
@@ -1118,7 +1088,7 @@ local function DrawSnapshot(snap, tips)
     if snap.details and snap.details.started then DrawDetails(snap.details) end
 end
 
-local miniTips = nil            -- 1.0.17: the Battle Box tips, fetched once (they never change)
+local miniTips = nil            -- the Battle Box tips, fetched once (they never change)
 
 local MAX_SAVED = 50
 
@@ -1239,9 +1209,9 @@ function TT.DeleteAllFights()
     viewIndex = 0
 end
 
--- 2026.12.11.01 (list standard): the Fight drop-down takes the place of the Older and Newer
--- buttons. The last fight comes first, then the held boss fight, saved fights and recent fights,
--- newest first (by time, not A to Z: these are fights, not names).
+-- The Fight drop-down takes the place of the Older and Newer buttons. The last fight comes first, then
+-- the held boss fight, saved fights and recent fights, newest first (by time, not A to Z: these are
+-- fights, not names).
 local function FightChoices(list)
     local choices = { { id = 0, label = GetString(SI_FURYSTANKTOOLS_LAST_FIGHT_LIVE) } }
     for i, entry in ipairs(list) do
@@ -1296,9 +1266,9 @@ local function PlaceFightButtons(show, entry, canSave)
     y = y + 36
 end
 
--- 1.0.17: once a fight has been over for a few seconds its numbers stand still, so its snapshot
--- is made once and shown until the next fight starts, instead of being worked out (sorted and
--- copied) again twice a second. Only for drawing: Save always takes a fresh one.
+-- Once a fight has been over for a few seconds its numbers stand still, so its snapshot is made once
+-- and shown until the next fight starts, instead of being worked out (sorted and copied) again twice a
+-- second. Only for drawing: Save always takes a fresh one.
 local SETTLE_MS = 6000
 local settled, settledStart, settledEnd = nil, nil, nil
 local function LiveSnapshot(now)
@@ -1395,9 +1365,7 @@ local function DrawCompare(sv, s)
     end
 end
 
-------------------------------------------------------------------------------
 -- Setup check: your gear in general terms. Never a named set.
-------------------------------------------------------------------------------
 local function Para(text, color, font)
     local label = Cell({ 0, WIDTH }, text, font or LibFury.FONT_16, color or TT.Theme.TEXT)
     y = y + math.max(label:GetTextHeight(), 18) + 4
@@ -1432,9 +1400,7 @@ local function DrawGear()
     if not any then Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_GOOD), total), T.GOOD) end
 end
 
-------------------------------------------------------------------------------
 -- Test tab: the Tank test and your cards (the test keeps its own window while it runs).
-------------------------------------------------------------------------------
 local function DrawTest()
     Section(GetString(SI_FURYSTANKTOOLS_TANK_TEST))
     Para(GetString(SI_FURYSTANKTOOLS_TEST_TAB_INTRO))
@@ -1457,9 +1423,7 @@ local function DrawTest()
     end
 end
 
-------------------------------------------------------------------------------
 -- Learn tab: outcomes in our own words, and where the addon shows each. No named skill or set.
-------------------------------------------------------------------------------
 local LEARN_GOALS = {
     SI_FURYSTANKTOOLS_GOAL_1, SI_FURYSTANKTOOLS_GOAL_2, SI_FURYSTANKTOOLS_GOAL_3, SI_FURYSTANKTOOLS_GOAL_4,
     SI_FURYSTANKTOOLS_GOAL_5, SI_FURYSTANKTOOLS_GOAL_6, SI_FURYSTANKTOOLS_GOAL_7, SI_FURYSTANKTOOLS_GOAL_8,
@@ -1496,9 +1460,7 @@ local function DrawLearn()
     end
 end
 
-------------------------------------------------------------------------------
 -- Refresh
-------------------------------------------------------------------------------
 local function Refresh()
     if not win or win:IsHidden() then return end
     local sv = TT.SV()
@@ -1556,12 +1518,10 @@ local function ClearCompare()
     Refresh()
 end
 
-------------------------------------------------------------------------------
 -- Last target sampling (only with "Track fights for the page" on, only in combat)
-------------------------------------------------------------------------------
 -- The enemy to read debuffs from: the first living boss, or else a hostile enemy under the crosshair.
 local function TargetUnit()
-    return TT.TargetUnit()   -- 1.0.17: shared with the fight details (Effects.lua)
+    return TT.TargetUnit()   -- shared with the fight details (Effects.lua)
 end
 
 local function Count(counts, has)
@@ -1632,9 +1592,7 @@ function TT.RefreshPageTracking()
     Refresh()
 end
 
-------------------------------------------------------------------------------
 -- Window
-------------------------------------------------------------------------------
 local function StartLoop()
     if running then return end
     running = true
@@ -1656,10 +1614,6 @@ local pinShown = false     -- the page is open in its pinned form
 -- Two forms, kept fully apart:
 --   Menu (unpinned): the page is its own scene, like the game's menus. The cursor comes on,
 --     and Esc (or the X) goes back to the game.
---   Pinned: the page is not a scene at all. This file shows it on the game screen (with or
---     without the mouse cursor) and hides it in any menu. Pressing "." only switches the cursor.
--- (0.4.2 to 0.4.4 used one window registered as a game "top level" for both, and the game
--- closed or re-opened it on its own when the cursor or Esc changed: the broken pin.)
 local function OnGameScreen()
     local scene = SCENE_MANAGER:GetCurrentScene()
     return scene == HUD_SCENE or scene == HUD_UI_SCENE
@@ -1719,19 +1673,19 @@ local function Setup()
     pinButton:SetHandler("OnClicked", TogglePin)
     T.Tip(pinButton, GetString(SI_FURYSTANKTOOLS_PIN_THE_PAGE_STAYS_ON_SCREEN))
     PinText()
-    -- 2026.12.21.07: the Tank test moved from a title bar button to the Test tab.
+    -- The Tank test moved from a title bar button to the Test tab.
     SCENE_MANAGER:RegisterCallback("SceneStateChanged", OnSceneChanged)
     pageScene = ZO_Scene:New(PAGE_SCENE, SCENE_MANAGER)
     pageScene:AddFragment(ZO_SimpleSceneFragment:New(win))
     win:SetHandler("OnEffectivelyShown", function() ChampionChanged(); StartLoop(); Refresh() end)
-    -- 1.0.17: read the champion points again when they can have changed.
+    -- Read the champion points again when they can have changed.
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_CHAMPION_PURCHASE_RESULT, ChampionChanged)
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_ARMORY_BUILD_RESTORE_RESPONSE, ChampionChanged)
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_PLAYER_ACTIVATED, ChampionChanged)
     win:SetHandler("OnEffectivelyHidden", StopLoop)
     T.TitleIcons(win, pinButton)
-    -- 1.0.26 (Albert, as in the Guild Toolset): drag the top or bottom edge to make the page
-    -- taller, so more of it shows without scrolling. Never shorter than before; remembered.
+    -- Drag the top or bottom edge to make the page taller, so more of it shows without scrolling.
+    -- Never shorter than before; remembered.
     pageResize = T.Resizable(win, {
         minW = 800, minH = 760, sides = "height",
         get = function() return TT.SV().pageSize end,
@@ -1873,13 +1827,12 @@ local function Setup()
             Refresh()
         end)
     end, GetString(SI_FURYSTANKTOOLS_DELETES_THE_FIGHT_SHOWN_HERE_ASKS))
-    -- 2026.12.21.09: with another Fury role toolset installed, a row of role tabs on top.
+    -- With another Fury role toolset installed, a row of role tabs on top.
     LibFury.Roles.Row(T, win, "tank")
 end
 
--- 2026.12.21.04 (ESO Profiler: the page's first open took about 0.3 s, most of it making its
--- labels): the window and about 170 labels are made ahead of time, a few at a time, once you
--- stand idle after login (LibFury.Prebuild). They stay hidden until the page is drawn.
+-- The window and about 170 labels are made ahead of time, a few at a time, once you stand idle after
+-- login (LibFury.Prebuild). They stay hidden until the page is drawn.
 local PREWARM_LABELS = 170
 local function PrewarmLabels(count)
     for _ = 1, count do
@@ -1892,11 +1845,9 @@ local function PrewarmLabels(count)
         label:SetHidden(true)
     end
 end
--- 2026.12.22.02 (ESO Profiler after a /reloadui: 30 labels a step took about 50 ms): 10 a step.
--- 2026.12.23.01 (full review B1, B4): the page and its labels are made ahead only when this
--- character opened the page in the last 7 days (LibFury 2026.12.23.03; an older LibFury makes
--- them ahead every time). They were made after every login, also with every feature off.
--- Two jobs with one key: noteOpen() notes the opening and runs Setup only.
+-- 10 a step.
+-- The page and its labels are made ahead only when this
+-- character opened the page in the last 7 days (an older LibFury makes them ahead every time). They were made after every login, also with every feature off.
 local noteOpen = LibFury.Prebuild({ Setup }, "FurysTankTools.page")
 local prebuild = {}
 for _ = 1, PREWARM_LABELS / 10 do prebuild[#prebuild + 1] = function() PrewarmLabels(10) end end
@@ -1929,7 +1880,7 @@ function TT.ShowPage(key)
     else
         ShowMenu()
     end
-    TT.WalkthroughIfPending()   -- 1.0.40: Start here, the first time on a new install
+    TT.WalkthroughIfPending()   -- Start here, the first time on a new install
 end
 
 function TT.HidePage()
@@ -1954,7 +1905,7 @@ function TT.PageInfo()
         tostring(win ~= nil and not win:IsHidden()), scene and scene:GetName() or "none"))
 end
 
--- 2026.12.21.09: Fury's role toolsets know of each other through LibFury.
+-- Fury's role toolsets know of each other through LibFury.
 LibFury.Roles.Register("tank", {
     fight = SideLines,
     open = OpenFightInWindow,

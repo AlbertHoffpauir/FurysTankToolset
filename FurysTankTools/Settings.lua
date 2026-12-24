@@ -1,5 +1,5 @@
--- Fury's Tank Toolset - settings page (Settings > Addons > Fury's Tank Toolset)
--- 1.0.13: one box per feature; inside each, what it shows, then when it shows, then its look.
+-- Fury's Tank Toolset - settings page (Settings > Addons > Fury's Tank Toolset). One box per feature;
+-- inside each, what it shows, then when it shows, then its look.
 
 local TT = FurysTankTools
 
@@ -18,7 +18,7 @@ local function Switch(field, name, tooltip, refresh, default)
     return option
 end
 
--- 1.0.40: the Start here walkthrough shows the same switches (Walkthrough.lua).
+-- The Start here walkthrough shows the same switches (Walkthrough.lua).
 function TT.WalkSwitch(field) return walkSwitches[field] end
 
 local function Slider(field, name, tooltip, low, high, step, refresh, default)
@@ -31,10 +31,8 @@ local function Slider(field, name, tooltip, low, high, step, refresh, default)
              getFunc = Get, setFunc = Set, default = default }
 end
 
--- One switch per line of a box: on = the line shows. Saved as a list of the lines turned off, so
--- every line shows until you turn it off. Only the lines that pick() keeps (nil: all of them).
--- 1.0.13: the lines sit right under the switch of their part, pushed in, instead of in a box of
--- their own, so all of a box's switches are in one place.
+-- One switch per line of a box: on = the line shows. Saved as a list of the lines turned off, so every
+-- line shows until you turn it off. Only the lines that pick() keeps (nil: all of them).
 local function LineSwitches(lines, field, refresh, partOf, tipOf, pick)
     local controls = {}
     for _, line in ipairs(lines) do
@@ -55,9 +53,9 @@ local function LineSwitches(lines, field, refresh, partOf, tipOf, pick)
     return controls
 end
 
--- 1.0.13: every feature sits in its own box that opens and closes (a LibAddonMenu submenu,
--- closed at first), the same as Fury's Quality of Life. Inside a box the settings come in
--- small groups, each under a sub-heading: what it shows first, then when it shows, then its look.
+-- Every feature sits in its own box that opens and closes (a LibAddonMenu submenu, closed at first),
+-- the same as Fury's Quality of Life. Inside a box the settings come in small groups, each under a
+-- sub-heading: what it shows first, then when it shows, then its look.
 local function Box(name, tip, groups, state)
     local controls = {}
     for _, group in ipairs(groups) do
@@ -68,8 +66,8 @@ local function Box(name, tip, groups, state)
             controls[#controls + 1] = control
         end
     end
-    -- 1.0.18: the boxes are sorted A to Z by the shared file; Characters stays first.
-    -- 1.0.41: state (a saved field) adds "on" or "off" to the name of a box with a main switch.
+    -- The boxes are sorted A to Z by the shared file; Characters stays first. State (a saved field)
+    -- adds "on" or "off" to the name of a box with a main switch.
     return { type = "submenu", name = name, controls = controls, fixed = (name == GetString(SI_LIBFURY_W_CHARACTERS)),
              state = state and function() return TT.SV()[state] == true end or nil,
              tooltip = string.format(GetString(SI_FURYSTANKTOOLS_CLICK_TO_SHOW_OR_HIDE_THE_SETTINGS), name, tip) }
@@ -137,7 +135,7 @@ function TT.InitSettings()
 
     local meterShows = { heading = GetString(SI_FURYSTANKTOOLS_WHAT_IT_SHOWS),
         tip = GetString(SI_FURYSTANKTOOLS_THE_PARTS_OF_THE_METER_EACH) }
-    -- 1.0.29 (Albert): one switch for the whole meter; the parts keep their choices while it is off.
+    -- One switch for the whole meter; the parts keep their choices while it is off.
     Add(meterShows, { Switch("meterOn", GetString(SI_FURYSTANKTOOLS_SHOW_THE_TANK_METER),
         GetString(SI_FURYSTANKTOOLS_TURNS_THE_WHOLE_METER_ON_OR),
         function() TT.RefreshMissed(); TT.RefreshMeter() end) })
@@ -201,7 +199,7 @@ function TT.InitSettings()
               disabled = function() return not TT.IsPerCharacter() end } },
         }),
 
-        -- 1.0.41: two groups. What you watch in real time, then what the fight is measured by.
+        -- Two groups. What you watch in real time, then what the fight is measured by.
         { type = "header", name = GetString(SI_FURYSTANKTOOLS_ON_SCREEN_WHILE_YOU_PLAY), group = true },
 
         Box(GetString(SI_FURYSTANKTOOLS_CROSSHAIR_WARNING), GetString(SI_FURYSTANKTOOLS_AN_ICON_NEAR_THE_CROSSHAIR_WHEN), {
@@ -277,8 +275,8 @@ function TT.InitSettings()
                 GetString(SI_FURYSTANKTOOLS_AREA_SOUND_TIP), TT.RefreshTaunts) },
         }, "listOn"),
 
-        -- 2026.12.17.01: the Timers box (idea from Hyper Tanking Tools) and the combat warning
-        -- (idea from TankHelper).
+        -- The Timers box (idea from Hyper Tanking Tools) and the combat warning (idea from
+        -- TankHelper).
         Box(GetString(SI_FURYSTANKTOOLS_TIMERS), GetString(SI_FURYSTANKTOOLS_TIME_LEFT_ON_YOUR_DEBUFFS_ON), {
             { heading = GetString(SI_FURYSTANKTOOLS_WHAT_IT_SHOWS), tip = GetString(SI_FURYSTANKTOOLS_TURN_THE_BOX_ON_AND_PICK),
               Switch("timersOn", GetString(SI_FURYSTANKTOOLS_SHOW_THE_TIMERS_BOX),
@@ -355,7 +353,7 @@ function TT.InitSettings()
         Box(GetString(SI_FURYSTANKTOOLS_BATTLE_BOX), GetString(SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_LIVE_NUMBERS), {
             miniShows,
             { heading = GetString(SI_FURYSTANKTOOLS_WHEN_IT_SHOWS), tip = GetString(SI_FURYSTANKTOOLS_WHEN_THE_BATTLE_BOX_SHOWS_KEEPING),
-              -- 1.0.41: these three start ticked on a new install (FurysTankTools.lua).
+              -- These three start ticked on a new install (FurysTankTools.lua).
               Switch("miniCombatOnly", GetString(SI_LIBFURY_W_ONLY_IN_COMBAT),
                 GetString(SI_FURYSTANKTOOLS_HIDES_THE_BATTLE_BOX_OUTSIDE_COMBAT), TT.RefreshMini, true),
               { type = "checkbox", name = GetString(SI_FURYSTANKTOOLS_ONLY_IN_BOSS_FIGHTS),
@@ -427,12 +425,12 @@ function TT.InitSettings()
                 func = function() TT.DeleteAllFights() end, width = "half" } },
         }, "fightOn"),
     }
-    for _, o in ipairs(TT.Theme.ChatOptions()) do options[#options + 1] = o end   -- 2026.12.11: Chat messages
-    for _, o in ipairs(TT.Theme.ThemeOptions()) do options[#options + 1] = o end   -- 2026.12.19: Theme (Fury's theme / ESO theme)
-    options = TT.Theme.Boxes(options)   -- 1.0.18: sorts the boxes A to Z
+    for _, o in ipairs(TT.Theme.ChatOptions()) do options[#options + 1] = o end   -- Chat messages
+    for _, o in ipairs(TT.Theme.ThemeOptions()) do options[#options + 1] = o end   -- Theme (Fury's theme / ESO theme)
+    options = TT.Theme.Boxes(options)   -- sorts the boxes A to Z
     TT.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysTankTools_Settings", options)
-    TT.Theme.StylePanel(panel)   -- 1.0.18: glyph and Prose Antique title
+    TT.Theme.StylePanel(panel)   -- glyph and Prose Antique title
 end
 
 function TT.OpenSettings()

@@ -1,14 +1,7 @@
--- Fury's Tank Toolset - crosshair warning
--- An icon shows near the crosshair when the enemy you are looking at is fighting (aggroed on
--- anyone: you, a healer, a pet) but not taunted (by you or by anyone else). Written from scratch.
---
--- How it knows: the game lists the effects on the unit under the crosshair ("reticleover").
--- The Taunt effect is matched by its ability ID and also by its name in the game's own
--- language, so a new taunt skill that puts the same "Taunt" effect on the mob counts too.
--- A mob that is taunt immune right now shows no icon (taunting it would be wasted).
--- The game does not tell addons who a mob is attacking. So "fighting" means: the game says the
--- mob is in combat, or the mob has lost health (someone is hitting it). You do not have to be
--- in combat yourself. The check runs on target changes and every 200 ms while the switch is on.
+-- Fury's Tank Toolset - crosshair warning. An icon shows near the crosshair when the enemy you are
+-- looking at is fighting (aggroed on anyone: you, a healer, a pet) but not taunted (by you or by
+-- anyone else). Written from scratch. How it knows: the game lists the effects on the unit under the
+-- crosshair ("reticleover").
 
 local TT = FurysTankTools
 
@@ -43,7 +36,7 @@ local function TargetTaunt(unit)
     for index = 1, GetNumBuffs(unit) do
         local buffName, _, _, _, _, _, _, _, abilityType, _, abilityId = GetUnitBuffInfo(unit, index)
         if abilityType == ABILITY_TYPE_SETTARGET or TAUNT_IDS[abilityId]
-            or TT.AbilityName(buffName) == TAUNT_NAME then   -- 1.0.17: the name is cleaned once and remembered
+            or TT.AbilityName(buffName) == TAUNT_NAME then   -- the name is cleaned once and remembered
             taunted = true
         end
         if IMMUNE_IDS[abilityId] then immune = true end
@@ -78,16 +71,13 @@ function TT.IsTankRole()
     return IsUnitGrouped("player") and GetGroupMemberSelectedRole("player") == LFG_ROLE_TANK
 end
 
--- True when fights are tracked right now (for the tank page or the Battle Box): one of them is on
--- and, with "Only track fights when my role is Tank" on, your role is Tank.
--- 1.0.17: this is asked on every hit and heal, so the answer is kept for half a second instead
--- of asking the game for your role and the zone each time. A changed setting asks again at once
--- (TT.FightTrackingChanged).
+-- True when fights are tracked right now (for the tank page or the Battle Box): one of them is on and,
+-- with "Only track fights when my role is Tank" on, your role is Tank.
 local TRACK_KEEP = 500
 local trackAt, trackIs = nil, false
--- A part's "only when my group role is Tank" switch lets it run (true when the switch is off).
--- 2026.12.21.09: with "Follow my group role" on (two or more Fury role toolsets installed), every
--- part follows your role, whatever its own switch says.
+-- A part's "only when my group role is Tank" switch lets it run (true when the switch is off). With
+-- "Follow my group role" on (two or more Fury role toolsets installed), every part follows your role,
+-- whatever its own switch says.
 function TT.RoleOk(field)
     if LibFury.Roles.Follow() then return TT.IsTankRole() end
     return not TT.SV()[field] or TT.IsTankRole()
@@ -111,10 +101,8 @@ local function RoleAllows()
     return TT.RoleOk("crossTankOnly")
 end
 
--- /ftank target: a watch for testing. Typing in chat hides the crosshair target, so the command
--- only switches the watch on; then close chat and look at mobs. Every time the unit under the
--- crosshair changes, or what the game says about it changes, one chat line says so (and the
--- effects on it are listed once per mob). Type /ftank target again to stop.
+-- /ftank target: a watch for testing. Typing in chat hides the crosshair target, so the command only
+-- switches the watch on; then close chat and look at mobs.
 local watchOn = false
 local watchLast, watchListed = nil, {}
 
@@ -175,11 +163,8 @@ local function StopLoop()
     EVENT_MANAGER:UnregisterForUpdate(UPDATE_NAME)
 end
 
--- 2026.12.23.06 (full review, Albert: "Do it"): the 200 ms check ran the whole time the warning
--- was switched on, also with nothing under the crosshair. It runs now only while you look at a
--- living enemy that is not a player: that is the only time a taunt can land or run out on what
--- you look at. The game says when the thing under the crosshair changes (the reticle event),
--- and that starts or stops the check.
+-- The 200 ms check ran the whole time the warning was switched on, also with nothing under the
+-- crosshair.
 local function WorthWatching()
     local unit = "reticleover"
     return DoesUnitExist(unit) and not IsUnitDead(unit) and not IsUnitPlayer(unit)
@@ -203,7 +188,7 @@ local Build
 
 function TT.RefreshCrosshair()
     local sv = TT.SV()
-    -- 1.0.27: nothing is made until the warning is turned on (or the boxes are unlocked to move)
+    -- Nothing is made until the warning is turned on (or the boxes are unlocked to move)
     if not win then
         if not (sv.crossOn or sv.moving) then return end
         Build()
@@ -234,7 +219,7 @@ local function OnMoveStop()
     sv.crossX, sv.crossY = zo_round(x - cx), zo_round(y - cy)
 end
 
--- Made the first time the warning is turned on or the boxes are unlocked (1.0.27; before, at load).
+-- Made the first time the warning is turned on or the boxes are unlocked (before, at load).
 Build = function()
     win = WINDOW_MANAGER:CreateTopLevelWindow("FurysTankTools_Crosshair")
     win:SetClampedToScreen(true)

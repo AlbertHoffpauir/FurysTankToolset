@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.07
+- Nothing changes in game. The comments in the code were shortened and tidied; the longer explanations moved to docs/CODE-NOTES.md on GitHub.
+
 ## 2026.12.23.06
 - Crosshair warning: its 200 ms check now runs only while you look at a living enemy. Before it ran the whole time the warning was switched on.
 

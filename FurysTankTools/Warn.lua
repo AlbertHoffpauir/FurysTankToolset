@@ -1,9 +1,7 @@
--- Fury's Tank Toolset - Combat warning (2026.12.17.01)
--- A big word (Block, Dodge, Interrupt...) on screen when the game itself gives that combat tip.
--- The game sends the tip only when its own setting is on (Settings > Combat > Active Combat
--- Tips). While this is on, the game's own small tip is not shown, so you see only this one.
--- Size, place and sound are yours to pick. Written from scratch; the idea comes from TankHelper
--- by Bleifish.
+-- Fury's Tank Toolset - Combat warning. A big word (Block, Dodge, Interrupt...) on screen when the
+-- game itself gives that combat tip. The game sends the tip only when its own setting is on (Settings
+-- > Combat > Active Combat Tips). While this is on, the game's own small tip is not shown, so you see
+-- only this one. Size, place and sound are yours to pick.
 
 local TT = FurysTankTools
 

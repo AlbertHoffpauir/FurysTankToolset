@@ -1,14 +1,7 @@
--- Fury's Tank Toolset - Start here (1.0.40): a first-time walkthrough with the real switches in it
--- (LibFury). It opens with the tank page the first time on a new install; the Start here
--- button on the tank page, the settings page and /ftank start bring it back. The page it replaced
--- is still there, as "What each feature does" (last step, and /ftank guide).
---
--- 1.0.41: every choice is the user's own click. No button turns on several things at once; a few
--- switches carry a (suggested) tag, which is a word and not a color. The Battle Box is not
--- suggested: it is a lot on screen for a first-timer.
--- 2026.12.18.01: rewritten in plain words, one thing per step, and now covers every feature:
--- taunt sound, area taunt count, Timers box, combat warning (with a Test button), the
--- Qualification test and the keys in Controls > Fury's Addons.
+-- Fury's Tank Toolset - Start here: a first-time walkthrough with the real switches in it (LibFury).
+-- It opens with the tank page the first time on a new install; the Start here button on the tank page,
+-- the settings page and /ftank start bring it back. The page it replaced is still there, as "What each
+-- feature does" (last step, and /ftank guide). Every choice is the user's own click.
 
 local TT = FurysTankTools
 
@@ -58,8 +51,8 @@ local function StepWelcome()
         }) }
 end
 
--- 2026.12.21.08: "Where are you as a tank?", the same three steps as Fury's other role toolsets.
--- Picking one turns nothing on: it decides which switches say (suggested) in the steps after it.
+-- "Where are you as a tank?", the same three steps as Fury's other role toolsets. Picking one turns
+-- nothing on: it decides which switches say (suggested) in the steps after it.
 local function StepWhere()
     local controls = {}
     for index, step in ipairs(TT.STEPS) do
@@ -281,7 +274,7 @@ function TT.ShowWalkthrough()
             -- WARN_STEP and MOVE_STEP (top of the file) are the places of StepWarning and StepMove here.
             steps = { StepWelcome(), StepWhere(), StepCrosshair(), StepTaunts(), StepSound(), StepMeter(), StepTimers(),
                 StepWarning(), StepMove(), StepFight(), StepTest(), StepRead(), StepDone() },
-            -- 2026.12.12.01: no onDone any more: the shared move screen always locks the pieces when it ends
+            -- No onDone any more: the shared move screen always locks the pieces when it ends
         })
     end
     walk:Show(1)
