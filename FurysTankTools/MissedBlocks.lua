@@ -150,6 +150,4 @@ function TT.MissedDebug()
     end
 end
 
-function TT.InitMissed()
-    TT.RefreshMissed()
-end
+TT.OnRefresh(TT.RefreshMissed)

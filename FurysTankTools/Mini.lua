@@ -66,7 +66,7 @@ local DEBUFF_NAMES = {
     minorVuln = "Minor Vulnerability", offBalance = "Off Balance",
 }
 
-local win, box, hud, closeX, grip
+local win, box, hud, ShowX, grip
 local rows = {}
 local running = false
 local listening = false
@@ -380,19 +380,19 @@ local function Update()
     end
     local roleOk = TT.RoleOk("miniTankOnly")
     local inCombat = IsUnitInCombat("player")
-    local fightOk = inCombat or TT.BoxesHeld()
+    local fightOk = inCombat or TT.Held("mini")
     if sv.miniCombatOnly and sv.miniBossOnly then
         if inCombat then
             if BossUp() then sawBoss = true end
             fightOk = sawBoss
         else
-            fightOk = sawBoss and TT.BoxesHeld()
+            fightOk = sawBoss and TT.Held("mini")
         end
     end
     local hide = not sv.moving and (not sv.miniOn or not roleOk
         or (sv.miniCombatOnly and not fightOk))
     box:SetHidden(hide)
-    closeX:SetHidden(not (sv.miniOn and roleOk and sv.miniCombatOnly and TT.CloseXShown()))
+    ShowX(not hide)
     -- Safety: if the lines showing don't match what the box was sized for, size it again.
     local visible = 0
     for _, row in pairs(rows) do
@@ -449,7 +449,7 @@ end
 function TT.RefreshMini()
     TT.FightTrackingChanged()
     local sv = TT.SV()
-    TT.WatchAfterFight()
+    TT.WatchHeld()
     Listen(sv.miniOn or sv.fightOn)
     -- The box is made the first time the Battle Box is turned on (or the boxes are unlocked). The
     -- fight bookkeeping above also serves the tank page, so it doesn't need the box.
@@ -479,7 +479,7 @@ function TT.RefreshMini()
     if sv.miniOn and sv.miniCombatOnly then
         TT.Feed(NAME, "combat", OnCombat)
     end
-    local needed = sv.moving or (sv.miniOn and (not sv.miniCombatOnly or IsUnitInCombat("player") or TT.BoxesHeld()))
+    local needed = sv.moving or (sv.miniOn and (not sv.miniCombatOnly or IsUnitInCombat("player") or TT.Held("mini")))
     if needed then StartLoop() else StopLoop() end
     Update()
 end
@@ -515,7 +515,7 @@ Build = function()
             TT.SV().miniScale = size
             TT.RefreshMini()
         end })
-    closeX = TT.AddCloseX(box, NAME .. "Close")
+    ShowX = TT.HeldX("mini", NAME, box)
 
     for _, spec in ipairs(ROWS) do
         local row = {}
@@ -539,6 +539,4 @@ Build = function()
     HUD_UI_SCENE:AddFragment(fragment)
 end
 
-function TT.InitMini()
-    TT.RefreshMini()
-end
+TT.OnRefresh(TT.RefreshMini)

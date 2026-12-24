@@ -58,7 +58,7 @@ end
 local function OnShow(_, tipId)
     local sv = TT.SV()
     if not sv.warnOn then return end
-    if LibFury.Roles.Follow() and not TT.IsTankRole() then return end
+    if LibFury.Roles.Follow() and not TT.IsRole() then return end
     local name, tipText = GetActiveCombatTipInfo(tipId)
     shownId = tipId
     word:SetText(zo_strformat("<<1>>", name))
@@ -186,11 +186,12 @@ function TT.TestWarn()
     HideLater(2500)
 end
 
-function TT.InitWarn()
-    -- One heavy-hit warning: while this one is on, another role toolset's warning for a heavy
-    -- hit on you stays quiet (LibFury.RoleBox).
+-- One heavy-hit warning: while this one is on, another role toolset's warning for a heavy hit on you
+-- stays quiet (LibFury.RoleBox).
+function TT.ClaimWarn()
     LibFury.RoleBox.Claim("heavy", "tank", function()
-        return TT.SV().warnOn == true and not (LibFury.Roles.Follow() and not TT.IsTankRole())
+        return TT.SV().warnOn == true and not (LibFury.Roles.Follow() and not TT.IsRole())
     end)
-    TT.RefreshWarn()
 end
+
+TT.OnRefresh(TT.RefreshWarn)

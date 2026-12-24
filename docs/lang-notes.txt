@@ -25,16 +25,6 @@ SI_FURYSTANKTOOLS_STUN_AND_SYNERGY_DEBUG_ON_BUT	chat line | no limit | stun and 
 SI_FURYSTANKTOOLS_STUN_AND_SYNERGY_DEBUG_OFF	chat line | no limit | stun and synergy debug
 SI_FURYSTANKTOOLS_KILLED	fight result in fight details | ~20 chars | boss fight outcome
 SI_FURYSTANKTOOLS_WIPE_OR_RESET_AT	fight result in fight details | ~20 chars | boss fight outcome (wipe)
-SI_FURYSTANKTOOLS_THIS_CHARACTER_ONLY	confirm dialog title and settings drop-down choice | ~25 chars | per-character settings
-SI_FURYSTANKTOOLS_THIS_CHARACTER_GETS_ITS_OWN_TANK	confirm dialog text | long, wraps | per-character settings
-SI_FURYSTANKTOOLS_SWITCH_AND_RELOAD	confirm dialog button | ~20 chars (guess) | per-character settings
-SI_FURYSTANKTOOLS_ALL_CHARACTERS	confirm dialog title and settings drop-down choice | ~25 chars | per-character settings
-SI_FURYSTANKTOOLS_THIS_CHARACTER_GOES_BACK_TO_THE	confirm dialog text | long, wraps | per-character settings
-SI_FURYSTANKTOOLS_COPY_TO_ALL_CHARACTERS	confirm dialog title and LAM button | ~30 chars, button text gets cut off | per-character settings
-SI_FURYSTANKTOOLS_YOUR_CHARACTERS_THAT_USE_THE_SHARED	confirm dialog text | long, wraps | per-character settings
-SI_FURYSTANKTOOLS_COPIED_YOUR_CHARACTERS_ON_THE_SHARED	chat line | no limit | per-character settings
-SI_FURYSTANKTOOLS_THE_CROSSHAIR_ICON_THE_METER_THE	chat line | no limit | window positions reset
-SI_FURYSTANKTOOLS_PUT_THE_METER_AND_THE_BATTLE	tooltip on small X close button | long, wraps | meter and Battle Box after combat
 SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_EVERYTHING_STARTS_TURNED	intro text at top of Start here window | long, wraps | addon overview
 SI_FURYSTANKTOOLS_N1_TURN_ON_WHAT_YOU_WANT	section title in Start here guide | one line, ~40 chars | first setup and settings
 SI_FURYSTANKTOOLS_CLICK_THE_GEAR_AT_THE_TOP	Start here guide line | long, wraps | first setup and settings
@@ -106,15 +96,10 @@ SI_FURYSTANKTOOLS_UNDER_CONTROLS_FURY_S_ADDONS_FURY	Start here guide line | long
 SI_FURYSTANKTOOLS_SETTINGS_TURN_FEATURES_ON_AND_OFF	tooltip on gear icon in window title bar | long, wraps | settings
 SI_FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE	button tooltip | long, wraps | help video
 SI_FURYSTANKTOOLS_FTANK_OPEN_OR_CLOSE_THE_TANK	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_START_THE_START_HERE_GUIDE	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_GUIDE_OPEN_OR_CLOSE_THE	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_SETTINGS_OPEN_THE_SETTINGS	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_CARD_YOUR_LAST_QUALIFICATION_CARD	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_VERIFY_CODE_ACCOUNT_CHECK_SOMEONE	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_MOVE_PLACE_THE_CROSSHAIR_ICON	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_CLOSE_PUT_THE_METER_AND	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_TARGET_TURN_ON_OR_OFF	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_DEBUG_PRINT_REGEN_CHANGES_TO	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_MISSDEBUG_PRINT_EVERY_BIG_HIT	chat line in /ftank help list | no limit | slash commands
@@ -576,7 +561,6 @@ SI_FURYSTANKTOOLS_VS_THE_MOST_ITS_SET_ALLOWS_VERIFY	Discord post footnote (Markd
 SI_FURYSTANKTOOLS_VERIFY_FTANK_VERIFY_CODE	Discord post footnote (Markdown), %s code, %s @account | no limit | tank qualification, verify command
 SI_FURYSTANKTOOLS_PRESS_CTRL_C_THEN_PASTE_IT	instruction text in the Copy for Discord popup | long, wraps | tank qualification
 SI_FURYSTANKTOOLS_LABEL_LINE	checkbox label, %s line name | ~40 chars | tank meter lines
-SI_FURYSTANKTOOLS_CLICK_TO_SHOW_OR_HIDE_THE_SETTINGS	settings box tooltip, %s box name, %s what the box is for | long, wraps | settings boxes
 SI_FURYSTANKTOOLS_SHOWS_THE_LINE_ON_THE_METER	tooltip, %s line name | long, wraps | tank meter lines
 SI_FURYSTANKTOOLS_SHOWS_THIS_LINE_TIP	settings tooltip, %s the line's own tip | long, wraps | Battle Box lines
 SI_FURYSTANKTOOLS_SHOWS_THIS_LINE_2	settings tooltip | long, wraps | Battle Box lines
@@ -606,10 +590,6 @@ SI_FURYSTANKTOOLS_START_HERE	Start here window title (font 26) and settings butt
 SI_FURYSTANKTOOLS_A_STEP_BY_STEP_GUIDE_THROUGH	tooltip of the Start here button | long, wraps | step-by-step guide
 SI_FURYSTANKTOOLS_OPEN_THE_TANK_PAGE	LAM button, half width | tight, ~16 chars, cut off | tank page
 SI_FURYSTANKTOOLS_OPENS_THE_TANK_PAGE_FTANK_YOUR	tooltip of the Open the tank page button | long, wraps | tank page, mitigation
-SI_FURYSTANKTOOLS_WHETHER_THIS_CHARACTER_SHARES_ITS_SETTINGS	settings box tooltip, joined after the Click to show.. fragments | long, wraps | per-character settings
-SI_FURYSTANKTOOLS_SETTINGS_FOR	settings dropdown label | ~40 chars | per-character settings
-SI_FURYSTANKTOOLS_ALL_CHARACTERS_THIS_CHARACTER_USES_THE	settings dropdown tooltip | long, wraps | per-character settings
-SI_FURYSTANKTOOLS_ONLY_WHEN_THIS_CHARACTER_HAS_ITS	tooltip of the Copy to all characters button | long, wraps | per-character settings
 SI_FURYSTANKTOOLS_ON_SCREEN_WHILE_YOU_PLAY	settings section header | one line, ~40 chars | on-screen displays
 SI_FURYSTANKTOOLS_CROSSHAIR_WARNING	guide step title and settings box name | one line, ~30 chars | untaunted enemy icon
 SI_FURYSTANKTOOLS_AN_ICON_NEAR_THE_CROSSHAIR_WHEN	settings box tooltip, joined after the Click to show.. fragments | long, wraps | crosshair taunt warning
@@ -619,7 +599,6 @@ SI_FURYSTANKTOOLS_AN_ICON_SHOWS_NEAR_THE_CROSSHAIR	settings tooltip | long, wrap
 SI_FURYSTANKTOOLS_WHEN_IT_SHOWS	sub-heading inside a settings box (guess) | one line, ~40 chars | when a display shows
 SI_FURYSTANKTOOLS_LIMITS_ON_WHEN_THE_WARNING_CAN	tooltip of a sub-heading in a settings box (guess) | long, wraps | crosshair taunt warning
 SI_FURYSTANKTOOLS_ONLY_WHEN_MY_GROUP_ROLE_IS	settings checkbox label | ~40-45 chars, wraps | group role filter
-SI_FURYSTANKTOOLS_SHOWS_THE_WARNING_ONLY_WHILE_THE	settings tooltip | long, wraps | group role filter, crosshair warning
 SI_FURYSTANKTOOLS_SHAPE_SIZE_AND_COLOR_OF_THE	tooltip of a sub-heading in a settings box (guess) | long, wraps | crosshair warning icon
 SI_FURYSTANKTOOLS_SHAPE	settings dropdown label | ~40 chars | crosshair warning icon
 SI_FURYSTANKTOOLS_WHAT_THE_WARNING_LOOKS_LIKE	settings dropdown tooltip | long, wraps | crosshair warning icon
@@ -627,22 +606,14 @@ SI_FURYSTANKTOOLS_HOW_BIG_THE_WARNING_ICON_IS	settings slider tooltip | long, wr
 SI_FURYSTANKTOOLS_THE_COLOR_OF_THE_WARNING_ICON	settings color picker tooltip | long, wraps | crosshair warning icon
 SI_FURYSTANKTOOLS_PLACE_ON_SCREEN	settings box (submenu) title | one line, ~40 chars | moving addon windows; also quoted in tooltips
 SI_FURYSTANKTOOLS_MOVE_THE_CROSSHAIR_ICON_THE_METER	settings box tooltip, joined after the Click to show.. fragments | long, wraps | moving addon windows
-SI_FURYSTANKTOOLS_MOVE_MY_WINDOWS	LAM button, half width in settings | tight, ~16 chars, cut off | moving HUD windows
-SI_FURYSTANKTOOLS_CLOSES_THE_SETTINGS_AND_SHOWS_THE	tooltip of the Move my windows button | long, wraps | moving addon windows
-SI_FURYSTANKTOOLS_RESET_PLACES	settings button, half width | tight, ~14 chars, text is cut off | window positions
-SI_FURYSTANKTOOLS_PUTS_THE_CROSSHAIR_ICON_THE_METER	tooltip of the Reset places button | long, wraps | window positions
 SI_FURYSTANKTOOLS_TANK_METER	guide step title and settings box name | one line, ~30 chars | tank stats meter
 SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_YOUR_RESISTANCES	settings box tooltip, joined after the Click to show.. fragments | long, wraps | tank meter
 SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_THE_NUMBERS_2	settings description text | long, wraps | tank meter
-SI_FURYSTANKTOOLS_WHERE_AND_WHEN_THE_METER_SHOWS	tooltip of a sub-heading in a settings box (guess) | long, wraps | tank meter visibility
 SI_FURYSTANKTOOLS_SHOW_IT_IN_THE_INVENTORY_TOO_2	settings checkbox label | ~40-45 chars, wraps | tank meter visibility
 SI_FURYSTANKTOOLS_THE_METER_ALSO_SHOWS_WHILE_YOUR	settings tooltip | long, wraps | tank meter, inventory
-SI_FURYSTANKTOOLS_HIDES_THE_METER_OUTSIDE_COMBAT_STARTS	settings tooltip | long, wraps | tank meter visibility
-SI_FURYSTANKTOOLS_SHOWS_THE_METER_ONLY_WHILE_THE	settings tooltip | long, wraps | group role filter, tank meter
 SI_FURYSTANKTOOLS_BACKGROUND_AND_SIZE_OF_THE_METER	tooltip of a sub-heading in a settings box (guess) | long, wraps | tank meter appearance
 SI_FURYSTANKTOOLS_DARK_BACKGROUND	settings checkbox label | ~40-45 chars, wraps | tank meter appearance
 SI_FURYSTANKTOOLS_A_DARK_BOX_BEHIND_THE_NUMBERS	settings tooltip | long, wraps | tank meter appearance
-SI_FURYSTANKTOOLS_SIZE_2	settings slider label | ~40 chars | display size in percent
 SI_FURYSTANKTOOLS_HOW_BIG_THE_METER_IS	settings slider tooltip | long, wraps | tank meter size
 SI_FURYSTANKTOOLS_TAUNT_LIST	guide step title and settings box name | one line, ~30 chars | taunt timers list
 SI_FURYSTANKTOOLS_THE_MOBS_YOU_TAUNTED_WITH_THE	settings box tooltip, joined after the Click to show.. fragments | long, wraps | taunt list
@@ -672,12 +643,8 @@ SI_FURYSTANKTOOLS_ON_THE_BOSS	settings checkbox label, indented sub-option | ~35
 SI_FURYSTANKTOOLS_ONE_BAR_PER_DEBUFF_YOU_PUT	settings tooltip | long, wraps | Timers box, debuffs on the boss
 SI_FURYSTANKTOOLS_YOUR_SETS_2	settings checkbox label, indented sub-option | ~35 chars | Timers box, proc set cooldowns
 SI_FURYSTANKTOOLS_ONE_ROW_PER_PROC_SET_YOU	settings tooltip | long, wraps | Timers box, proc set cooldowns
-SI_FURYSTANKTOOLS_WHEN_THE_TIMERS_BOX_SHOWS	tooltip of a sub-heading in a settings box (guess) | long, wraps | Timers box visibility
-SI_FURYSTANKTOOLS_HIDES_THE_TIMERS_BOX_OUTSIDE_COMBAT	settings tooltip | long, wraps | Timers box visibility
-SI_FURYSTANKTOOLS_SHOWS_THE_TIMERS_BOX_ONLY_WHILE	settings tooltip | long, wraps | group role filter, Timers box
 SI_FURYSTANKTOOLS_PLACE_AND_SIZE_OF_THE_TIMERS	tooltip of a sub-heading in a settings box (guess) | long, wraps | Timers box appearance
 SI_FURYSTANKTOOLS_HOW_BIG_THE_TIMERS_BOX_IS	settings slider tooltip | long, wraps | Timers box size
-SI_FURYSTANKTOOLS_CLOSES_THE_SETTINGS_AND_UNLOCKS_YOUR	tooltip of the Move my windows button | long, wraps | moving addon windows
 SI_FURYSTANKTOOLS_COMBAT_WARNING	guide step title and settings box name | one line, ~30 chars | block dodge interrupt warning
 SI_FURYSTANKTOOLS_A_BIG_BLOCK_DODGE_OR_INTERRUPT	settings box tooltip, joined after the Click to show.. fragments | long, wraps | combat warning (block, dodge)
 SI_FURYSTANKTOOLS_A_BIG_WORD_IN_THE_MIDDLE_TIPS_OFF	settings description text while the game's Active Combat Tips are Off; last line red | long, wraps | combat warning, game combat tips
@@ -686,30 +653,16 @@ SI_FURYSTANKTOOLS_SHOW_THE_COMBAT_WARNING	settings checkbox label | ~40-45 chars
 SI_FURYSTANKTOOLS_SHOWS_A_BIG_WORD_WHEN_THE	settings tooltip | long, wraps | combat warning
 SI_FURYSTANKTOOLS_HOW_BIG_THE_WARNING_IS_AND	tooltip of a sub-heading in a settings box (guess) | long, wraps | combat warning appearance
 SI_FURYSTANKTOOLS_HOW_BIG_THE_WARNING_WORD_IS	settings slider tooltip | long, wraps | combat warning size
-SI_FURYSTANKTOOLS_CLOSES_THE_SETTINGS_AND_UNLOCKS_YOUR_2	tooltip of the Move my windows button | long, wraps | moving addon windows
 SI_FURYSTANKTOOLS_THE_SOUND_THAT_PLAYS_WITH_THE	tooltip of a sub-heading in a settings box (guess) | long, wraps | combat warning sound
 SI_FURYSTANKTOOLS_WHICH_SOUND_PLAYS_WITH_THE_WARNING	settings dropdown tooltip | long, wraps | combat warning sound
 SI_FURYSTANKTOOLS_TIMES_IT_PLAYS_LOUDER	settings slider label | ~40 chars | combat warning sound repeats
 SI_FURYSTANKTOOLS_ADDONS_CAN_T_SET_THE_VOLUME	settings slider tooltip | long, wraps | combat warning sound volume
 SI_FURYSTANKTOOLS_CLOSES_THE_SETTINGS_AND_SHOWS_THE_2	tooltip of the Test button | long, wraps | combat warning
 SI_FURYSTANKTOOLS_NUMBERS_ABOUT_THE_FIGHT	guide step title and settings header | one line, ~40 chars | fight tracking
-SI_FURYSTANKTOOLS_AFTER_A_FIGHT	settings box (submenu) title | one line, ~40 chars; also quoted in tooltips | displays after a fight
-SI_FURYSTANKTOOLS_KEEP_THE_METER_AND_THE_BATTLE	settings box tooltip, joined after the Click to show.. fragments | long, wraps | displays after a fight
-SI_FURYSTANKTOOLS_FOR_THE_METER_AND_THE_BATTLE	settings description text | long, wraps | displays after a fight
-SI_FURYSTANKTOOLS_AFTER_A_FIGHT_KEEP_THE_BOXES	settings dropdown label | ~40 chars | displays after a fight
-SI_FURYSTANKTOOLS_HIDE_RIGHT_AWAY_THEY_GO_AWAY	settings dropdown tooltip | long, wraps | displays after a fight
-SI_FURYSTANKTOOLS_HIDE_RIGHT_AWAY	settings dropdown choice | ~30 chars | displays after a fight
-SI_FURYSTANKTOOLS_FOR_A_FEW_MINUTES	settings dropdown choice, also quoted in a tooltip | ~30 chars | displays after a fight
-SI_FURYSTANKTOOLS_UNTIL_I_CLOSE_THEM	settings dropdown choice | ~30 chars | displays after a fight
-SI_FURYSTANKTOOLS_MINUTES_TO_KEEP_THEM_UP	settings slider label | ~40 chars | displays after a fight
-SI_FURYSTANKTOOLS_HOW_MANY_MINUTES_THE_BOXES_STAY	settings slider tooltip | long, wraps | displays after a fight
 SI_FURYSTANKTOOLS_BATTLE_BOX	feature name: guide header, list item | ~30 chars | live fight stats box (name kept)
 SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_LIVE_NUMBERS	settings box tooltip, joined after the Click to show.. fragments | long, wraps | Battle Box (live fight numbers)
-SI_FURYSTANKTOOLS_WHEN_THE_BATTLE_BOX_SHOWS_KEEPING	tooltip of a sub-heading in a settings box (guess) | long, wraps | Battle Box visibility
-SI_FURYSTANKTOOLS_HIDES_THE_BATTLE_BOX_OUTSIDE_COMBAT	settings tooltip | long, wraps | Battle Box visibility
 SI_FURYSTANKTOOLS_ONLY_IN_BOSS_FIGHTS	settings checkbox label, indented sub-option | ~35 chars | Battle Box, boss fights
 SI_FURYSTANKTOOLS_WITH_ONLY_IN_COMBAT_ON_THE	settings tooltip | long, wraps | Battle Box, boss fights
-SI_FURYSTANKTOOLS_SHOWS_THE_BATTLE_BOX_ONLY_WHILE	settings tooltip | long, wraps | group role filter, Battle Box
 SI_FURYSTANKTOOLS_SIZE_OF_THE_BATTLE_BOX	tooltip of a sub-heading in a settings box (guess) | long, wraps | Battle Box appearance
 SI_FURYSTANKTOOLS_HOW_BIG_THE_BATTLE_BOX_IS	settings slider tooltip | long, wraps | Battle Box size
 SI_FURYSTANKTOOLS_A_10_MINUTE_SOLO_TANK_TEST	settings box tooltip, joined after the Click to show.. fragments | long, wraps | veteran Asylum Sanctorium tank test
@@ -797,12 +750,6 @@ SI_FURYSTANKTOOLS_WHEN_THE_GAME_GIVES_A_COMBAT	guide (Start here walkthrough) st
 SI_FURYSTANKTOOLS_THE_GAME_S_OWN_COMBAT_TIPS	guide (Start here walkthrough) step text | long, wraps | game combat tips setting
 SI_FURYSTANKTOOLS_THE_GAME_S_OWN_COMBAT_TIPS_2	guide (Start here walkthrough) step text | long, wraps | game combat tips setting (path to the game option)
 SI_FURYSTANKTOOLS_PUTS_THIS_GUIDE_AWAY_FOR_A	button tooltip | long, wraps | combat warning test
-SI_FURYSTANKTOOLS_PLACE_THINGS_ON_SCREEN	guide step title | one line, ~40 chars | moving HUD windows
-SI_FURYSTANKTOOLS_NOW_PUT_EACH_PIECE_WHERE_YOU	guide (Start here walkthrough) step text | long, wraps | moving HUD windows (names the button)
-SI_FURYSTANKTOOLS_PUTS_THIS_GUIDE_AWAY_AND_SHOWS	button tooltip | long, wraps | moving HUD windows
-SI_FURYSTANKTOOLS_N1_DRAG_EACH_PIECE_WITH_THE	guide (Start here walkthrough) step text | long, wraps | moving HUD windows
-SI_FURYSTANKTOOLS_N3_EVERYTHING_LOCKS_IN_PLACE_AND	guide (Start here walkthrough) step text | long, wraps | moving HUD windows
-SI_FURYSTANKTOOLS_MADE_A_MESS_TANK_TOOLSET_SETTINGS	guide (Start here walkthrough) step text | long, wraps | reset window places (settings path)
 SI_FURYSTANKTOOLS_TANK_TOOLSET_CAN_KEEP_THE_NUMBERS	guide (Start here walkthrough) step text | long, wraps | fight tracking
 SI_FURYSTANKTOOLS_HOLD_MY_LAST_BOSS_FIGHT_KEEPS	guide (Start here walkthrough) step text | long, wraps | fight tracking (quotes a checkbox label)
 SI_FURYSTANKTOOLS_THE_BATTLE_BOX_SHOWS_THE_SAME	guide (Start here walkthrough) step text | long, wraps | Battle Box live stats
@@ -830,13 +777,8 @@ SI_FURYSTANKTOOLS_TAUNT_SOUND_2	fragment: list item joined with commas into %s o
 SI_FURYSTANKTOOLS_TANK_METER_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
 SI_FURYSTANKTOOLS_COMBAT_WARNING_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
 SI_FURYSTANKTOOLS_FIGHT_TRACKING_2	fragment: list item joined with commas into %s of main features are on | n/a, list item | feature names
-SI_FURYSTANKTOOLS_YOU_RE_SET	guide step title, last step | one line, ~40 chars | setup done
-SI_FURYSTANKTOOLS_NOTHING_IS_TURNED_ON_YET_SO	guide (Start here walkthrough) step text | long, wraps | setup summary
-SI_FURYSTANKTOOLS_OF_MAIN_FEATURES_ARE_ON_NOTHING	guide (Start here walkthrough) step text | long, wraps | setup summary, %d of %d, %s = feature list
 SI_FURYSTANKTOOLS_OPENS_THE_TANK_PAGE_ALSO_FTANK	button tooltip | long, wraps | tank page
 SI_FURYSTANKTOOLS_OPENS_TANK_TOOLSET_SETTINGS_WHERE_EVERY	button tooltip | long, wraps | addon settings
-SI_FURYSTANKTOOLS_WHAT_EACH_FEATURE_DOES	LAM button, half width | tight, ~22 chars, cut off | feature help page
-SI_FURYSTANKTOOLS_ONE_PAGE_THAT_EXPLAINS_EACH_FEATURE	button tooltip | long, wraps | feature help page
 SI_FURYSTANKTOOLS_TYPE_FTANK_HELP_TO_SEE_EVERY	guide (Start here walkthrough) step text | long, wraps | slash commands
 SI_FURYSTANKTOOLS_FURY_S_TANK_TOOLSET_START_HERE	guide window title | one line, ~45 chars | Start here walkthrough
 SI_FURYSTANKTOOLS_NO_SOUND	dropdown entry: combat warning sound | ~25 chars | warning sounds

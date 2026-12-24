@@ -6,6 +6,10 @@
 - LibFoodDrinkBuff is no longer needed. If no other addon of yours uses it, you can remove it.
 - Effects on you, the boss and your group are read by LibFury, one read for every part of the addon (less work in a fight).
 - Every part of the addon now uses the same fight: it starts when your combat starts (before, some parts started up to half a second later) and ends 3 seconds after you leave combat. A short break no longer splits a fight or cuts it short. Fights you kept before still open.
+- **After a fight** is now a choice in each box instead of one setting for the meter and the Battle Box together, and the Timers box has it too: hide right away, stay up 1 to 10 minutes, or stay until you close it. What you had picked is kept.
+- "Move my windows" is now called **Move my boxes**, as in Healer and DPS Toolset. **Reset places** sits next to it and asks before it puts the boxes back.
+- The window, Start here and the settings page now run on the frame Tank, Healer and DPS Toolset share in LibFury.
+- "This character only": a card you delete stays deleted. Before, it could come back from that character's older copy of the list.
 
 ## 2026.12.24.02
 - Fixed: a Qualification test card opens again and its Keep button works (a lost function stopped the card window from opening since 2026.12.23.05). One unused function removed.

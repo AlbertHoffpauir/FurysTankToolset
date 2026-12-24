@@ -34,7 +34,7 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 2. Gib `/ftank` im Chat ein und drücke Enter. Die Tank-Seite öffnet sich.
 3. Beim ersten Mal öffnet sich auch die Anleitung **Hier starten**. Folge ihr. Jeder Schritt enthält die echten Schalter.
 4. Wähle bei **Wo stehst du als Tank?** **Einstieg**, **Verliese** oder **Prüfungen**. Nichts wird eingeschaltet. In den folgenden Schritten tragen die Schalter deiner Stufe den Hinweis **(empfohlen)**, und du klickst die an, die du willst.
-5. Klicke in der Anleitung auf **Meine Fenster verschieben** und ziehe jedes Teil dorthin, wo du es haben willst. Klicke **Fertig** oder drücke Esc.
+5. Klicke in der Anleitung auf **Meine Boxen verschieben** und ziehe jedes Teil dorthin, wo du es haben willst. Klicke **Fertig** oder drücke Esc.
 6. Zieh etwas. Achte auf deinen Bildschirm.
 
 ## Die Anleitung „Hier starten“
@@ -45,7 +45,7 @@ Hier starten ist eine kurze Tour, Schritt für Schritt. Jeder Schritt erklärt e
 - Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
 - Nichts schaltet sich von selbst ein. Manche Schalter tragen den Hinweis **(empfohlen)** als gute erste Einrichtung, aber jeder bleibt aus, bis du ihn anklickst.
 - Schritt 2, **Wo stehst du als Tank?**, entscheidet, welche Schalter den Hinweis (empfohlen) tragen: Wähle **Einstieg**, **Verliese** oder **Prüfungen**. Eine spätere Stufe enthält alles aus den Stufen davor. Bis du wählst, sind die Schalter von Einstieg empfohlen.
-- Manche Schritte haben Knöpfe zum Ausprobieren: **Ton abspielen** für den Spott-Ton, **Test** für die Kampfwarnung, **Meine Fenster verschieben**, um alles zu platzieren, und **Test öffnen** für den Qualifikationstest.
+- Manche Schritte haben Knöpfe zum Ausprobieren: **Ton abspielen** für den Spott-Ton, **Test** für die Kampfwarnung, **Meine Boxen verschieben**, um alles zu platzieren, und **Test öffnen** für den Qualifikationstest.
 - Der letzte Schritt sagt dir, welche der acht Hauptfunktionen an sind.
 - Willst du sie noch einmal? Klicke auf der Tank-Seite auf **Hier starten**, oder gib `/ftank start` ein.
 
@@ -59,7 +59,7 @@ Die 13 Schritte:
 6. **Tank-Meter**: deine Resistenzen, Block, Schadensminderung und Regeneration.
 7. **Timer-Box**: deine Beeinträchtigungen auf dem Boss und die Abklingzeiten deiner Sets.
 8. **Kampfwarnung**: ein großes Blocken, Ausweichen oder Unterbrechen.
-9. **Dinge auf dem Bildschirm platzieren**: **Meine Fenster verschieben**.
+9. **Dinge auf dem Bildschirm platzieren**: **Meine Boxen verschieben** und **Positionen zurücksetzen**.
 10. **Zahlen zum Kampf**: die Kampfaufzeichnung für die Tank-Seite und die Battle Box.
 11. **Qualifikationstest**: was er ist, mit Knöpfen für den Test und **Meine Karten**.
 12. **Was dir dein Bildschirm sagt**: die Liste weiter unten.
@@ -90,7 +90,7 @@ Drücke Esc, klicke auf **Einstellungen**, klicke auf **Erweiterungen**, dann au
 Jede Funktion hat ihr eigenes Feld. Klicke auf den Namen des Feldes, um es zu öffnen. Die Felder sind in zwei Gruppen:
 
 - **Auf dem Bildschirm beim Spielen**: Fadenkreuz-Warnung, Auf dem Bildschirm platzieren, Tank-Meter, Spottliste, Timer, Kampfwarnung.
-- **Zahlen zum Kampf**: Nach einem Kampf, Battle Box, Qualifikationstest, Verpasste Blocks, Tank-Seite und Kämpfe.
+- **Zahlen zum Kampf**: Battle Box, Qualifikationstest, Verpasste Blocks, Tank-Seite und Kämpfe.
 
 Ganz oben kannst du unter **Charaktere** einem Charakter eigene Einstellungen geben. Ganz unten stehen **Chatnachrichten** und **Design** (Fury-Design oder das Aussehen des Spiels).
 
@@ -235,11 +235,11 @@ Du legst fest, was als groß zählt, als % deines maximalen Lebens. Es gibt kein
 
 ## Nach einem Kampf
 
-Wenn das Meter oder die Battle Box nur im Kampf erscheinen, können sie nach dem Kampf offen bleiben, damit du die Zahlen lesen kannst. Wähle **Sofort ausblenden**, **Für ein paar Minuten** (1 bis 10) oder **Bis ich sie schließe**. Schließe sie mit dem kleinen X über jeder Box, mit `/ftank close` oder mit einer Taste. Ein neuer Kampf bringt sie immer zurück.
+Jede Box, die nur im Kampf erscheint, hat ihre eigene Wahl für die Zeit nach dem Kampf: das Meter, die Battle Box und die Timer-Box. Wähle unter **Nach einem Kampf** in den Einstellungen der Box **Sofort ausblenden**, 1 bis 10 Minuten **offen lassen** oder **Bis ich sie schließe**. Räume die Boxen mit dem kleinen X über ihnen, mit `/ftank close` oder mit einer Taste weg. Ein neuer Kampf bringt sie immer zurück.
 
 ## Auf dem Bildschirm platzieren
 
-Klicke auf **Meine Fenster verschieben** (in der Anleitung oder unter Tank Toolset-Einstellungen > Auf dem Bildschirm platzieren), oder gib `/ftank move` ein.
+Klicke auf **Meine Boxen verschieben** (in der Anleitung oder unter Tank Toolset-Einstellungen > Auf dem Bildschirm platzieren), oder gib `/ftank move` ein.
 
 1. Alles, was du eingeschaltet hast, erscheint entsperrt. Die Fenster deiner anderen Fury-Addons werden mit entsperrt, sodass du sie aneinander ausrichten kannst.
 2. Ziehe jedes Teil mit der Maus.
@@ -285,7 +285,7 @@ Alle deine Charaktere teilen dieselben Einstellungen. Soll ein Charakter eigene 
 - `/ftank fights` öffnet den Reiter Kämpfe. `/ftank overview`, `/ftank setup` und `/ftank learn` öffnen die anderen Reiter.
 - `/ftank settings` öffnet die Einstellungen. `/ftank options` macht dasselbe.
 - `/ftank move` lässt dich die Teile auf dem Bildschirm platzieren.
-- `/ftank close` räumt das Meter und die Battle Box nach einem Kampf weg.
+- `/ftank close` räumt die Boxen weg, die nach einem Kampf offen bleiben.
 - `/ftank test` öffnet den Qualifikationstest. `/ftank card` zeigt deine letzte Karte. `/ftank cards` listet deine Karten auf.
 - `/ftank verify CODE @account` prüft die Karte von jemandem.
 - `/ftank help` listet jeden Befehl auf.

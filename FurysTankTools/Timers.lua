@@ -13,7 +13,7 @@ local OFF_BALANCE_IMMUNE_ID = 134599   -- Off Balance Immunity (also matched by 
 local OFF_BALANCE_IMMUNE = "Off Balance Immunity"
 local MAX_ROWS = 14
 
-local win, box, hud, title, bossHead, setsHead, synHead, grip
+local win, box, hud, title, bossHead, setsHead, synHead, grip, ShowX
 local SYNERGY_CD = 20            -- seconds: a player can take the same synergy once every 20 seconds
 local synergies = {}             -- synergy name -> second it can be taken again
 local synOrder = {}
@@ -357,13 +357,10 @@ local shownHeight = 0
 
 local function Update()
     local sv = TT.SV()
-    local inCombat = IsUnitInCombat("player")
-    local show = sv.moving or (sv.timersOn and (inCombat or not sv.timersCombatOnly)
-        and TT.RoleOk("timersTankOnly"))
-    if not show then
-        box:SetHidden(true)
-        return
-    end
+    local show = sv.moving or (sv.timersOn and TT.WhenOk("timers"))
+    box:SetHidden(not show)
+    ShowX(show)
+    if not show then return end
     local now = GetFrameTimeSeconds()
     local index, y = 1, PAD + 22
     if sv.moving then
@@ -382,7 +379,6 @@ local function Update()
         box:SetHeight(height)
         win:SetHeight(height * sv.timersScale / 100)
     end
-    box:SetHidden(false)
 end
 
 local function StartLoop()
@@ -458,6 +454,7 @@ local function Build()
             TT.SV().timersScale = size
             TT.RefreshTimers()
         end })
+    ShowX = TT.HeldX("timers", NAME, box)
     title = WINDOW_MANAGER:CreateControl(NAME .. "Title", box, CT_LABEL)
     title:SetFont(T.FONT_HEADER)
     T.Paint(title, T.VIOLET)
@@ -492,6 +489,7 @@ function TT.RefreshTimers()
         areaAsked = wantArea
         TT.RefreshTaunts()
     end
+    TT.WatchHeld()
     if not win then
         if not (sv.timersOn or sv.moving) then return end
         Build()
@@ -506,7 +504,7 @@ function TT.RefreshTimers()
     win:SetMovable(sv.moving)
     grip:SetHidden(not sv.moving)
     hud.Set(sv.meterBg, sv.moving)
-    local needed = sv.moving or (sv.timersOn and (not sv.timersCombatOnly or IsUnitInCombat("player")))
+    local needed = sv.moving or (sv.timersOn and (not sv.timersCombatOnly or IsUnitInCombat("player") or TT.Held("timers")))
     if needed then StartLoop() else StopLoop() end
     Update()
 end
@@ -515,12 +513,12 @@ end
 -- debuffs or Set timers box stays away while this one shows the same thing).
 local function Showing(part)
     local sv = TT.SV()
-    return sv.timersOn == true and sv[part] == true and (IsUnitInCombat("player") or not sv.timersCombatOnly)
-        and TT.RoleOk("timersTankOnly")
+    return sv.timersOn == true and sv[part] == true and TT.WhenOk("timers")
 end
 
-function TT.InitTimers()
+function TT.ClaimTimers()
     LibFury.RoleBox.Claim("debuffs", "tank", function() return Showing("timersBoss") end)
     LibFury.RoleBox.Claim("sets", "tank", function() return Showing("timersSets") end)
-    TT.RefreshTimers()
 end
+
+TT.OnRefresh(TT.RefreshTimers)

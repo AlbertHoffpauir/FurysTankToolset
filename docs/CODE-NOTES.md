@@ -136,15 +136,6 @@ Features so far:
   Warn.lua       a big Block / Dodge / Interrupt word when the game gives that combat tip
 ```
 
-Above `local NOT_COPIED = { charSettings = true, version = true, dataVersion = true, moving = true }`:
-
-```text
-All characters or this character only. The choice is made per character. A change reloads the
-UI (after a confirm pop-up), so every part of the addon picks up the other settings.
-Keys that are not settings: the per-character copies themselves, the saved-file version, and
-"moving" (never saved on purpose).
-```
-
 Above `function TT.ShareCards()`:
 
 ```text
@@ -155,14 +146,8 @@ counter are the shared ones for every character.
 ShareCards: after a card is made, the shared settings hold the same list and counter.
 ```
 
-Above `function TT.SetMoving(on)`:
-
-```text
-Moving the crosshair icon, the meter, the Battle Box and the taunt list. While moving, all show
-all the time so you can drag them; nothing is saved about it, so a reload always starts locked.
-One shared "Move my windows" screen for every Fury addon (LibFury), so these
-unlock together with the windows of your other Fury addons. Done or Esc locks them.
-```
+What the three role toolsets do the same way (saved settings, role, when a box shows, moving, Start here,
+the settings page, the slash command) is LibFury's Toolset.lua: see docs/CODE-NOTES.md of LibFury.
 
 ## Meter.lua
 
@@ -519,7 +504,7 @@ A small box of its own with two parts:
   Your sets    one row per proc set you wear: "ready" in green, or the seconds until it can
                proc again. The cooldown comes from the set's own text ("once every N
                seconds"); a set without that text is listed once two procs showed its gap.
-The boss is the first boss, or your target when there is no boss (TT.TargetUnit). No lists of
+The boss is the first boss, or your target when there is no boss (LibFury.Fight.Target). No lists of
 mobs or mechanics: only your own effects and your worn sets. Written from scratch; the idea
 comes from Hyper Tanking Tools by Hyperioxes.
 ```

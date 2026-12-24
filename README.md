@@ -32,7 +32,7 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 2. Type `/ftank` in chat and press Enter. The tank page opens.
 3. The first time, the **Start here** guide opens too. Follow it. Each step has the real switches in it.
 4. On **Where are you as a tank?**, pick **Starting out**, **Dungeons** or **Trials**. Nothing turns on. In the steps after it, the switches for your step say **(suggested)**, and you click the ones you want.
-5. In the guide, click **Move my windows** and drag each piece where you like it. Click **Done** or press Esc.
+5. In the guide, click **Move my boxes** and drag each piece where you like it. Click **Done** or press Esc.
 6. Go pull something. Watch your screen.
 
 ## The Start here guide
@@ -43,7 +43,7 @@ Start here is a short tour, one step at a time. Each step explains one part of t
 - You can go **Back**, **Next** or **Skip** at any time.
 - Nothing turns on by itself. Some switches are tagged **(suggested)** as a good first setup, but each one stays off until you click it.
 - Step 2, **Where are you as a tank?**, decides which switches say (suggested): pick **Starting out**, **Dungeons** or **Trials**. A later step has everything in the steps before it. Until you pick, the Starting out switches are suggested.
-- Some steps have buttons to try things: **Play sound** for the taunt sound, **Test** for the combat warning, **Move my windows** to place everything, and **Open the test** for the Qualification test.
+- Some steps have buttons to try things: **Play sound** for the taunt sound, **Test** for the combat warning, **Move my boxes** to place everything, and **Open the test** for the Qualification test.
 - The last step tells you which of the eight main features are on.
 - Want it again? Click **Start here** on the tank page, or type `/ftank start`.
 
@@ -57,7 +57,7 @@ The 13 steps:
 6. **Tank meter**: your resistances, block, mitigation and regen.
 7. **Timers box**: your debuffs on the boss and your sets' cooldowns.
 8. **Combat warning**: a big Block, Dodge or Interrupt.
-9. **Place things on screen**: **Move my windows**.
+9. **Place your boxes**: **Move my boxes** and **Reset places**.
 10. **Numbers about the fight**: fight tracking for the tank page, and the Battle Box.
 11. **Qualification test**: what it is, with buttons for the test and **My cards**.
 12. **What your screen is telling you**: the list below.
@@ -88,7 +88,7 @@ Press Esc, click **Settings**, click **Addons**, then click **Fury's Tank Toolse
 Each feature has its own box. Click the box name to open it. The boxes are in two groups:
 
 - **On screen while you play**: Crosshair warning, Place on screen, Tank meter, Taunt list, Timers, Combat warning.
-- **Numbers about the fight**: After a fight, Battle Box, Qualification test, Missed blocks, Tank page and fights.
+- **Numbers about the fight**: Battle Box, Qualification test, Missed blocks, Tank page and fights.
 
 At the very top, **Characters** lets one character have its own settings. At the bottom are **Chat messages** and **Theme** (Fury's look or the game's own look).
 
@@ -233,11 +233,11 @@ You pick what counts as big, as a % of your max health. There is no list of boss
 
 ## After a fight
 
-When the meter or the Battle Box shows only in combat, they can stay up after the fight so you can read the numbers. Pick **Hide right away**, **For a few minutes** (1 to 10), or **Until I close them**. Close them with the small X above each box, `/ftank close`, or a key. A new fight always brings them back.
+Every box that shows only in combat has its own choice for what happens after the fight: the meter, the Battle Box and the Timers box. Under **After a fight** in the box's settings, pick **Hide right away**, **Stay up** for 1 to 10 minutes, or **Until I close it**. Put the boxes away with the small X above them, `/ftank close`, or a key. A new fight always brings them back.
 
 ## Place on screen
 
-Click **Move my windows** (in the guide, or Tank Toolset settings > Place on screen), or type `/ftank move`.
+Click **Move my boxes** (in the guide, or Tank Toolset settings > Place on screen), or type `/ftank move`.
 
 1. Everything you turned on shows up, unlocked. Windows of your other Fury addons unlock too, so you can line them up.
 2. Drag each piece with the mouse.
@@ -283,7 +283,7 @@ All your characters share the same settings. Want one character to have its own?
 - `/ftank fights` opens the Fights tab. `/ftank overview`, `/ftank setup` and `/ftank learn` open the other tabs.
 - `/ftank settings` opens the settings. `/ftank options` does the same.
 - `/ftank move` lets you place the pieces on screen.
-- `/ftank close` puts the meter and the Battle Box away after a fight.
+- `/ftank close` puts away the boxes that stay up after a fight.
 - `/ftank test` opens the Qualification test. `/ftank card` shows your last card. `/ftank cards` lists your cards.
 - `/ftank verify CODE @account` checks someone's card.
 - `/ftank help` lists every command.

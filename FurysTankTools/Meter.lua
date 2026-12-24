@@ -18,7 +18,7 @@ local UPDATE_NAME = "FurysTankTools_Meter"
 local ROW_H, WIDTH, PAD = 22, 290, 8
 local BLOCK_CAP = 90             -- block mitigation cap, percent
 
-local win, box, hud, closeX, grip
+local win, box, hud, ShowX, grip
 local rows = {}          -- key -> { name = label, value = label }
 local order = {}         -- keys of the rows in use, top to bottom
 local running = false
@@ -116,7 +116,7 @@ local function Update()
     local now = GetFrameTimeMilliseconds()
     if not sv.meterOn and not sv.moving then
         box:SetHidden(true)
-        closeX:SetHidden(true)
+        ShowX(false)
         return
     end
     if sv.meterResist then
@@ -149,9 +149,9 @@ local function Update()
     end
     local roleOk = TT.RoleOk("meterTankOnly")
     local hide = not sv.moving and (not roleOk
-        or (sv.meterCombatOnly and not IsUnitInCombat("player") and not TT.BoxesHeld()))
+        or (sv.meterCombatOnly and not IsUnitInCombat("player") and not TT.Held("meter")))
     box:SetHidden(hide or #order == 0)
-    closeX:SetHidden(not (roleOk and sv.meterCombatOnly and TT.CloseXShown()))
+    ShowX(not hide)
 end
 
 -- Every line, with the part switch it belongs to, for the per-line switches in the settings.
@@ -273,7 +273,7 @@ end
 
 function TT.RefreshMeter()
     local sv = TT.SV()
-    TT.WatchAfterFight()
+    TT.WatchHeld()
     -- Nothing is made until a part of the meter is turned on (or the boxes are unlocked)
     if not win then
         if not (sv.moving or TT.MeterPartsOn()) then return end
@@ -312,7 +312,7 @@ function TT.RefreshMeter()
     if anyOn and sv.meterCombatOnly then
         TT.Feed(UPDATE_NAME, "combat", OnCombat)
     end
-    local needed = anyOn and (sv.moving or not sv.meterCombatOnly or IsUnitInCombat("player") or TT.BoxesHeld())
+    local needed = anyOn and (sv.moving or not sv.meterCombatOnly or IsUnitInCombat("player") or TT.Held("meter"))
     if needed then StartLoop() else StopLoop() end
     Update()
 end
@@ -355,7 +355,7 @@ Build = function()
             TT.SV().meterScale = size
             TT.RefreshMeter()
         end })
-    closeX = TT.AddCloseX(box, "FurysTankTools_MeterClose")
+    ShowX = TT.HeldX("meter", "FurysTankTools_Meter", box)
 
     -- Only on the game screen (with or without the mouse cursor), never in menus.
     local fragment = ZO_HUDFadeSceneFragment:New(win)
@@ -364,6 +364,4 @@ Build = function()
     meterFragment = fragment
 end
 
-function TT.InitMeter()
-    TT.RefreshMeter()
-end
+TT.OnRefresh(TT.RefreshMeter)

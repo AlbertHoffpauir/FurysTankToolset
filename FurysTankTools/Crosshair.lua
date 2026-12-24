@@ -59,25 +59,10 @@ local function TargetNeedsTaunt()
     return not taunted and not immune
 end
 
--- True when your role is Tank. The role picked in the group finder is there solo too; the
--- group's role is checked as well, for when you are grouped and the group shows you as Tank.
--- Also used by "Track fights for the page" (Taunts.lua, Page.lua).
-function TT.IsTankRole()
-    if GetSelectedLFGRole() == LFG_ROLE_TANK then return true end
-    return IsUnitGrouped("player") and GetGroupMemberSelectedRole("player") == LFG_ROLE_TANK
-end
-
 -- True when fights are tracked right now (for the tank page or the Battle Box): one of them is on and,
 -- with "Only track fights when my role is Tank" on, your role is Tank.
 local TRACK_KEEP = 500
 local trackAt, trackIs = nil, false
--- A part's "only when my group role is Tank" switch lets it run (true when the switch is off). With
--- "Follow my group role" on (two or more Fury role toolsets installed), every part follows your role,
--- whatever its own switch says.
-function TT.RoleOk(field)
-    if LibFury.Roles.Follow() then return TT.IsTankRole() end
-    return not TT.SV()[field] or TT.IsTankRole()
-end
 
 function TT.FightTracking()
     local now = GetFrameTimeMilliseconds()
@@ -236,6 +221,4 @@ Build = function()
     HUD_UI_SCENE:AddFragment(fragment)
 end
 
-function TT.InitCrosshair()
-    TT.RefreshCrosshair()
-end
+TT.OnRefresh(TT.RefreshCrosshair)

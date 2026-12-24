@@ -32,9 +32,9 @@ function TT.FeedPlayerDeath(owner, handler)
 end
 
 -- Everything a new install starts with. Every feature is off.
-local defaults = {
+TT.defaults = {
     welcomed = false,          -- the one-time welcome line was shown
-    moving = false,            -- the crosshair icon and the meter can be dragged (not saved on purpose: see OnAddOnLoaded)
+    moving = false,            -- the crosshair icon and the boxes can be dragged (off again at every load)
 
     -- Crosshair warning
     crossOn = false,           -- show the warning when your target isn't taunted
@@ -45,6 +45,7 @@ local defaults = {
     crossX = 0, crossY = -70,  -- offset from the middle of the screen
 
     -- Meter
+    meterOn = false,           -- the meter itself; its parts keep their choices while it is off
     meterResist = false,       -- physical and spell resistance, colored against the cap
     meterExtra = false,        -- max health and critical resistance
     meterInventory = false,    -- also show the meter on the inventory screen
@@ -54,6 +55,7 @@ local defaults = {
     meterWatchBar = false,     -- also call regen stopped when the bar isn't filling
     meterHide = {},            -- lines turned off one by one (key = true), inside the parts that are on
     meterCombatOnly = false,   -- hide the meter outside combat
+    meterStay = false,         -- after a fight: false = hide, a number = stay up that many minutes, true = until closed
     meterTankOnly = false,     -- show the meter only while your group role is Tank
     meterBg = true,            -- dark background behind the meter
     meterScale = 100,
@@ -78,6 +80,7 @@ local defaults = {
     miniHide = {},             -- Battle Box lines turned off one by one (key = true)
     miniDebuffs = false,       -- debuff uptimes on your target in the Battle Box
     miniCombatOnly = false,    -- hide it outside combat
+    miniStay = false,          -- after a fight, as meterStay
     miniBossOnly = false,      -- with miniCombatOnly: only in boss fights
     miniTankOnly = false,      -- show it only while your group role is Tank
     miniMissed = false,        -- the missed-blocks line in the Battle Box
@@ -89,6 +92,7 @@ local defaults = {
     timersArea = false,        -- part: area taunt (how many mobs are ready, or when the next is)
     timersSynergies = false,   -- part: when each synergy you took can be taken again
     timersCombatOnly = true,   -- only in combat
+    timersStay = false,        -- after a fight, as meterStay
     timersTankOnly = false,    -- only while your group role is Tank
     timersScale = 100,
     timersX = -560, timersY = 140,   -- top left corner, from the middle of the screen
@@ -99,10 +103,6 @@ local defaults = {
     warnSound = "ACTIVE_COMBAT_TIP_SHOWN",   -- a key of the game's SOUNDS list, or "none"
     warnTimes = 1,             -- how many times the sound plays (1-3)
     warnX = 0, warnY = 120,    -- middle, from the middle of the screen
-
-    -- After a fight (for the meter and the Battle Box when they show only in combat)
-    afterFight = "hide",       -- "hide" right away, "minutes" for afterMinutes, "click" until closed
-    afterMinutes = 3,
 
     -- Missed blocks
     missPercent = 30,          -- a hit counts as big above this % of max health (set at fight start)
@@ -128,263 +128,80 @@ local defaults = {
     -- compare: the numbers saved with "Save for compare" (nil until saved)
 }
 
-local sv
--- The saved file's main table: the settings every character shares. A character that picked
--- "This character only" has its own copy in shared.charSettings[character id], and sv is that
--- copy; otherwise sv is this table.
+-- The settings every character shares. A character on "This character only" has its own copy, and then
+-- TT.SV() is that copy.
 local shared
 
-function TT.SV()
-    return sv
-end
-
--- All characters or this character only. The choice is made per character. A change reloads the UI
--- (after a confirm pop-up), so every part of the addon picks up the other settings.
-local NOT_COPIED = { charSettings = true, version = true, dataVersion = true, moving = true }
-
-local function DeepCopy(value)
-    if type(value) ~= "table" then return value end
-    local copy = {}
-    for key, inner in pairs(value) do copy[key] = DeepCopy(inner) end
-    return copy
-end
-
-local sharedRaw   -- the real table behind `shared` (set when the settings load)
-
--- A copy of every setting in `source` (places, switches, saved fights, everything).
-local function CopySettings(source)
-    local copy = {}
-    for key, value in pairs(source) do
-        if not NOT_COPIED[key] then copy[key] = DeepCopy(value) end
-    end
-    return copy
-end
-
-function TT.IsPerCharacter()
-    return sv ~= shared
-end
-
--- Qualification cards belong to the account, not to one character's settings. With "This character
--- only" a new card went into that character's copy alone, other characters never listed it, and going
--- back to "All characters" deleted it.
+-- The cards and their count belong to the account: a new one goes into the shared settings too.
 function TT.ShareCards()
-    if sv == shared then return end
-    shared.qualifyCards = sv.qualifyCards
-    shared.qualifyCount = sv.qualifyCount
+    shared.qualifyCards, shared.qualifyCount = TT.SV().qualifyCards, TT.SV().qualifyCount
 end
 
--- At load, for a character on its own settings: cards its copy holds that the shared list lacks
--- are added to the shared list (newest first), and the copy then uses the shared list itself.
+-- Once for a character on its own settings: cards that only its copy has go into the shared list,
+-- newest first. The shared list is the one that counts from then on.
 local function JoinCards(own)
+    if own.cardsJoined then return end
+    own.cardsJoined = true
+    local function Key(card) return card.code or (tostring(card.time) .. ":" .. tostring(card.number)) end
     local list = shared.qualifyCards or {}
-    local seen = {}
-    for _, card in ipairs(list) do seen[card.code or (tostring(card.time) .. ":" .. tostring(card.number))] = true end
-    local added = false
+    local seen, before = {}, #list
+    for _, card in ipairs(list) do seen[Key(card)] = true end
     for _, card in ipairs(own.qualifyCards or {}) do
-        local key = card.code or (tostring(card.time) .. ":" .. tostring(card.number))
-        if not seen[key] then
-            seen[key] = true
-            list[#list + 1] = card
-            added = true
-        end
+        if not seen[Key(card)] then list[#list + 1] = card end
     end
-    if added then table.sort(list, function(a, b) return (a.time or 0) > (b.time or 0) end) end
-    local count = math.max(shared.qualifyCount or 0, own.qualifyCount or 0)
-    if #list > 0 then
-        shared.qualifyCards, own.qualifyCards = list, list
-    end
-    if count > 0 then shared.qualifyCount, own.qualifyCount = count, count end
+    if #list > before then table.sort(list, function(a, b) return (a.time or 0) > (b.time or 0) end) end
+    shared.qualifyCards = list
 end
 
-local function RefreshSettingsPanel()
-    CALLBACK_MANAGER:FireCallbacks("LAM-RefreshPanel", TT.settingsPanel)
+local function Prepare(saved, newInstall)
+    shared = saved
+    -- The Battle Box is a lot on screen: on a new install it starts set to show only in combat, only in
+    -- boss fights and only while your group role is Tank. It is still off until you turn it on.
+    if newInstall then
+        saved.miniCombatOnly, saved.miniBossOnly, saved.miniTankOnly = true, true, true
+    end
+    local own = saved.charSettings and saved.charSettings[GetCurrentCharacterId()]
+    if not own then return end
+    JoinCards(own)
+    local count = math.max(saved.qualifyCount or 0, own.qualifyCount or 0)
+    saved.qualifyCount, own.qualifyCount = count, count
 end
 
--- perChar true: this character gets its own copy, starting from the shared settings.
--- perChar false: this character goes back to the shared settings; its own copy is removed.
-function TT.SetPerCharacter(perChar)
-    if perChar == nil or perChar == TT.IsPerCharacter() then
-        RefreshSettingsPanel()
-        return
+-- Settings of older versions, brought to today's fields.
+local function Upgrade(sv)
+    -- "Which fights" once saved its label instead of off: a saved text means All fights was picked.
+    if type(sv.autoBossOnly) == "string" then sv.autoBossOnly = false end
+    -- One switch for the whole meter: on when any part of it was on.
+    if sv.meterOn == nil then
+        sv.meterOn = (sv.meterResist or sv.meterExtra or sv.meterBlock or sv.meterMitigation
+            or sv.meterRegen or sv.meterMissed) == true
     end
-    local id = GetCurrentCharacterId()
-    if perChar then
-        TT.Theme.Confirm(GetString(SI_FURYSTANKTOOLS_THIS_CHARACTER_ONLY),
-            GetString(SI_FURYSTANKTOOLS_THIS_CHARACTER_GETS_ITS_OWN_TANK),
-            GetString(SI_FURYSTANKTOOLS_SWITCH_AND_RELOAD),
-            function()
-                shared.charSettings = shared.charSettings or {}
-                shared.charSettings[id] = CopySettings(sharedRaw)
-                ReloadUI("ingame")
-            end,
-            RefreshSettingsPanel)
-    else
-        TT.Theme.Confirm(GetString(SI_FURYSTANKTOOLS_ALL_CHARACTERS),
-            GetString(SI_FURYSTANKTOOLS_THIS_CHARACTER_GOES_BACK_TO_THE),
-            GetString(SI_FURYSTANKTOOLS_SWITCH_AND_RELOAD),
-            function()
-                if shared.charSettings then
-                    shared.charSettings[id] = nil
-                    if next(shared.charSettings) == nil then shared.charSettings = nil end
-                end
-                ReloadUI("ingame")
-            end,
-            RefreshSettingsPanel)
+    -- Missed blocks went from the meter to the Battle Box.
+    if sv.meterMissed then sv.miniMissed = true end
+    sv.meterMissed = nil
+    -- One "After a fight" for the meter and the Battle Box became a choice in each box.
+    if sv.afterFight then
+        local stay = sv.afterFight == "click"
+        if sv.afterFight == "minutes" then stay = sv.afterMinutes or 3 end
+        sv.meterStay, sv.miniStay = stay, stay
+        sv.afterFight, sv.afterMinutes = nil, nil
     end
 end
 
--- This character's own settings become the shared settings too. Characters on the shared
--- settings get them at their next login or reload; characters with their own keep theirs.
-function TT.CopyToAllCharacters()
-    if not TT.IsPerCharacter() then return end
-    TT.Theme.Confirm(GetString(SI_FURYSTANKTOOLS_COPY_TO_ALL_CHARACTERS),
-        GetString(SI_FURYSTANKTOOLS_YOUR_CHARACTERS_THAT_USE_THE_SHARED),
-        GetString(SI_UI_ERROR_COPY),
-        function()
-            local gone = {}
-            for key in pairs(sharedRaw) do
-                if not NOT_COPIED[key] and sv[key] == nil then gone[#gone + 1] = key end
-            end
-            for _, key in ipairs(gone) do shared[key] = nil
-            end
-            for key, value in pairs(CopySettings(sv)) do shared[key] = value end
-            TT.Msg(GetString(SI_FURYSTANKTOOLS_COPIED_YOUR_CHARACTERS_ON_THE_SHARED))
-        end)
-end
-
-function TT.Msg(text)
-    TT.Theme.Chat(text)
-end
-local Say = TT.Msg
-
--- Moving the crosshair icon, the meter, the Battle Box and the taunt list. While moving, all show all
--- the time so you can drag them; nothing is saved about it, so a reload always starts locked.
-function TT.SetMoving(on)
-    sv.moving = on
-    TT.RefreshCrosshair()
-    TT.RefreshMeter()
-    TT.RefreshTaunts()
-    TT.RefreshMini()
-    TT.RefreshTimers()
-    TT.RefreshWarn()
-end
-
--- back: what runs after Done or Esc (the settings button reopens the settings)
-function TT.StartMoving(back)
-    TT.Theme.StartMoving(back)
-end
-
--- /ftank move and the key: start the move screen, or end it (as Done does)
-function TT.ToggleMove()
-    if TT.Theme.IsMoving() then
-        TT.Theme.StopMoving()
-    else
-        TT.StartMoving()
-    end
-end
-
-function TT.ResetPlaces()
-    sv.crossX, sv.crossY = defaults.crossX, defaults.crossY
-    sv.meterX, sv.meterY = defaults.meterX, defaults.meterY
-    sv.listX, sv.listY = defaults.listX, defaults.listY
-    TT.RefreshCrosshair()
-    TT.RefreshMeter()
-    sv.miniX, sv.miniY = defaults.miniX, defaults.miniY
-    sv.timersX, sv.timersY = defaults.timersX, defaults.timersY
-    sv.warnX, sv.warnY = defaults.warnX, defaults.warnY
-    TT.RefreshTaunts()
-    TT.RefreshMini()
-    TT.RefreshTimers()
-    TT.RefreshWarn()
-    Say(GetString(SI_FURYSTANKTOOLS_THE_CROSSHAIR_ICON_THE_METER_THE))
-end
-
--- After a fight: the meter and the Battle Box (when set to show only in combat) can stay up for a
--- few minutes after the fight, or until you close them. A new fight always brings them back.
-local held = false        -- the boxes stay up although the fight is over
-local holdToken = 0       -- makes an older timer do nothing
-
-function TT.BoxesHeld()
-    return held
-end
-
-local function RefreshBoxes()
-    TT.RefreshMeter()
-    TT.RefreshMini()
-end
-
-function TT.CloseBoxes()
-    if not held then return end
-    held = false
-    holdToken = holdToken + 1
-    RefreshBoxes()
-end
-
-local function OnBoxesCombat(_, inCombat)
-    holdToken = holdToken + 1
-    if inCombat or sv.afterFight == "hide" then
-        held = false
-    else
-        held = true
-        if sv.afterFight == "minutes" then
-            local token = holdToken
-            zo_callLater(function()
-                if token == holdToken and held then
-                    held = false
-                    RefreshBoxes()
-                end
-            end, sv.afterMinutes * 60000)
-        end
-    end
-    RefreshBoxes()
-end
-
--- This only listens while it can matter: the meter or the Battle Box is on and set to show only in
--- combat. Before, it listened at every fight start and end with everything off.
-local afterFightOn = false
-function TT.WatchAfterFight()
-    local want = (TT.MeterPartsOn() and sv.meterCombatOnly) or (sv.miniOn and sv.miniCombatOnly)
-    want = want == true
-    if want == afterFightOn then return end
-    afterFightOn = want
-    if want then
-        TT.Feed(TT.name .. "AfterFight", "combat", OnBoxesCombat)
-    else
-        TT.FeedOff(TT.name .. "AfterFight", "combat")
-        held = false
-        holdToken = holdToken + 1
-    end
-end
-
--- A small X just above a box's top right corner. It shows only while the box is staying up after
--- a fight. Clicking it puts the meter and the Battle Box away until the next fight.
-function TT.AddCloseX(box, name)
-    local x = WINDOW_MANAGER:CreateControl(name, box, CT_LABEL)
-    x:SetFont(TT.Theme.Font(LibFury.FONT_16))
-    x:SetText("X")
-    x:SetColor(TT.Theme.VIOLET:UnpackRGBA())
-    x:SetAnchor(BOTTOMRIGHT, box, TOPRIGHT, -2, -1)
-    x:SetMouseEnabled(true)
-    x:SetHidden(true)
-    x:SetHandler("OnMouseUp", function(_, button, upInside)
-        if upInside and button == MOUSE_BUTTON_INDEX_LEFT then TT.CloseBoxes() end
-    end)
-    TT.Theme.Tip(x, GetString(SI_FURYSTANKTOOLS_PUT_THE_METER_AND_THE_BATTLE))
-    return x
-end
-
--- Whether that X shows now.
-function TT.CloseXShown()
-    return held and not sv.moving and not IsUnitInCombat("player")
-end
-
--- Start here: the one window of this addon. Its title carries the version and its gear opens
--- the settings.
-local START_INTRO = GetString(SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_EVERYTHING_STARTS_TURNED)
-
--- The intro video, opened from the Video tutorial button in this page's title row.
+-- "What each part does" (/ftank guide). The Video tutorial button sits right after the title.
 local VIDEO_URL = "https://youtube.com/live/JoKIYP2f_t8"
-TT.videoUrl = VIDEO_URL   -- the Start here walkthrough has the button too
+function TT.OpenVideo() RequestOpenUnsafeURL(VIDEO_URL) end
+
+local function VideoButton(win)
+    local T = TT.Theme
+    local video = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual("FurysTankTools_StartHereVideo", win, "ZO_DefaultButton"))
+    video:SetDimensions(170, 28)
+    video:SetAnchor(LEFT, win:GetNamedChild("Title"), RIGHT, T.StartOffset(win), 0)
+    video:SetText(GetString(SI_LIBFURY_W_VIDEO_TUTORIAL))
+    video:SetHandler("OnClicked", TT.OpenVideo)
+    T.Tip(video, GetString(SI_FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE))
+    return video
+end
 
 local START_SECTIONS = {
     { title = GetString(SI_FURYSTANKTOOLS_N1_TURN_ON_WHAT_YOU_WANT),
@@ -477,45 +294,8 @@ local START_SECTIONS = {
       } },
 }
 
-local startReady = false
-
-function TT.ShowStart()
-    local win = FurysTankTools_StartHere
-    local T = TT.Theme
-    T.StartPage(win, START_INTRO, START_SECTIONS)
-    if not startReady then
-        startReady = true
-        T.SetTitle(win, TT.title, TT.version)
-        local gear = T.Gear(win, win:GetNamedChild("Close"), TT.OpenSettings, GetString(SI_FURYSTANKTOOLS_SETTINGS_TURN_FEATURES_ON_AND_OFF))
-        -- Video tutorial, right after the title and its version (where Start here sits in other
-        -- windows), so the title bar icons start past it.
-        local video = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual("FurysTankTools_StartHereVideo", win, "ZO_DefaultButton"))
-        video:SetDimensions(170, 28)
-        video:SetAnchor(LEFT, win:GetNamedChild("Title"), RIGHT, T.StartOffset(win), 0)
-        video:SetText(GetString(SI_LIBFURY_W_VIDEO_TUTORIAL))
-        video:SetHandler("OnClicked", function() RequestOpenUnsafeURL(VIDEO_URL) end)
-        T.Tip(video, GetString(SI_FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE))
-        -- The other Fury addons, one click each, in the title bar (LibFury).
-        T.TitleIcons(win, gear, video)
-    end
-end
-
-function TT.HideStart()
-    SCENE_MANAGER:HideTopLevel(FurysTankTools_StartHere)
-end
-
-function TT.ToggleStart()
-    if FurysTankTools_StartHere:IsHidden() then
-        TT.ShowStart()
-    else
-        TT.HideStart()
-    end
-end
-
--- Where are you as a tank? Three steps, picked in Start here, the same as Fury's other role toolsets.
--- A step turns nothing on: its switches say (suggested) in Start here, and a later step has everything
--- in the steps before it.
-TT.STEPS = {
+-- "Where are you as a tank?"
+local STEPS = {
     { key = "start",   name = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT), text = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT),
       on = { "crossOn", "crossTankOnly", "listOn", "tauntSoundOn", "meterOn", "meterTankOnly", "meterResist",
              "timersTankOnly", "fightOn", "fightTankOnly", "miniTankOnly" } },
@@ -525,192 +305,61 @@ TT.STEPS = {
       on = { "warnOn", "listPriority", "holdBoss", "autoOn" } },
 }
 
-function TT.PickStep(index)
-    local step = TT.STEPS[index]
-    if not step then return end
-    TT.SV().step = step.key
-    Say(string.format(GetString(SI_FURYSTANKTOOLS_STEP_DONE), step.name))
+local function Tab(key)
+    return function() TT.ShowPage(key) end
 end
 
--- A step's switches as a set, made the first time it is asked for.
-local function Suggests(step, field)
-    if not step.onSet then
-        step.onSet = {}
-        for _, key in ipairs(step.on) do step.onSet[key] = true end
-    end
-    return step.onSet[field] == true
-end
-
--- True when the step you picked (or an earlier one) suggests this switch. Before you pick, the
--- first step's switches are the suggested ones.
-function TT.StepSuggests(field)
-    local picked = TT.SV().step
-    for _, step in ipairs(TT.STEPS) do
-        if Suggests(step, field) then return true end
-        if step.key == picked or not picked then return false end
-    end
-    return false
-end
-
--- True when any step suggests this switch.
-function TT.InAStep(field)
-    for _, step in ipairs(TT.STEPS) do
-        if Suggests(step, field) then return true end
-    end
-    return false
-end
-
--- Slash commands
-local function Help()
-    Say(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), TT.title, TT.version))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_OPEN_OR_CLOSE_THE_TANK))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_START_THE_START_HERE_GUIDE))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_GUIDE_OPEN_OR_CLOSE_THE))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_SETTINGS_OPEN_THE_SETTINGS))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_CARD_YOUR_LAST_QUALIFICATION_CARD))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_FIGHTS))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_VERIFY_CODE_ACCOUNT_CHECK_SOMEONE))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_MOVE_PLACE_THE_CROSSHAIR_ICON))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_CLOSE_PUT_THE_METER_AND))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_TARGET_TURN_ON_OR_OFF))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_DEBUG_PRINT_REGEN_CHANGES_TO))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_MISSDEBUG_PRINT_EVERY_BIG_HIT))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_CPINFO_PRINT_THE_DEFENSIVE_CHAMPION))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_CCDEBUG_PRINT_A_LINE_FOR))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_TAUNTDEBUG_PRINT_A_LINE_EACH))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_PAGEINFO_PRINT_WHAT_THE_TANK))
-    Say(GetString(SI_FURYSTANKTOOLS_FTANK_HELP_THIS_LIST))
-end
-
-local function Slash(args)
-    local cmd = zo_strlower(args or "")
-    cmd = string.gsub(cmd, "^%s+", "")
-    cmd = string.gsub(cmd, "%s+$", "")
-    -- /ftank verify CODE @account keeps the rest of the line as typed.
-    local first, rest = string.match(args or "", "^%s*(%S+)%s*(.-)%s*$")
-    if first and zo_strlower(first) == "verify" then
-        TT.Qualify.Verify(rest)
-        return
-    end
-    if cmd == "" or cmd == "page" then
-        TT.TogglePage()
-    elseif cmd == "fights" or cmd == "overview" or cmd == "setup" or cmd == "learn" then
-        TT.ShowPage(cmd)
-    elseif cmd == "start" then
-        TT.ShowWalkthrough()
-    elseif cmd == "guide" then
-        TT.ToggleStart()
-    elseif cmd == "settings" then
-        TT.OpenSettings()
-    elseif cmd == "test" then
-        TT.Qualify.ShowTest()
-    elseif cmd == "card" then
-        TT.Qualify.ShowLastCard()
-    elseif cmd == "cards" then
-        TT.Qualify.ShowCards()
-    elseif cmd == "move" then
-        TT.ToggleMove()
-    elseif cmd == "close" then
-        TT.CloseBoxes()
-    elseif cmd == "debug" then
-        TT.MeterDebug()
-    elseif cmd == "ccdebug" then
-        TT.CcDebug()
-    elseif cmd == "tauntdebug" then
-        TT.TauntDebug()
-    elseif cmd == "missdebug" then
-        TT.MissedDebug()
-    elseif cmd == "cpinfo" then
-        TT.ChampionInfo()
-    elseif cmd == "pageinfo" then
-        TT.PageInfo()
-    elseif cmd == "target" then
-        TT.TargetDebug()
-    elseif TT.Theme.SlashWord(cmd) then
-        return
-    else
-        Help()
-    end
-end
-
--- Start-up
-local function OnPlayerActivated()
-    EVENT_MANAGER:UnregisterForEvent(TT.name, EVENT_PLAYER_ACTIVATED)
-    -- On a new install the Start here walkthrough opens with the tank page the first time.
-    if TT.Theme.Welcome(sv, "welcomed", GetString(SI_FURYSTANKTOOLS_WELCOME_EVERYTHING_STARTS_TURNED_OFF_TYPE)) then
-        sv.walkthroughPending = true
-    end
-end
-
-local initTask
-function TT.InitInSteps(list)
-    initTask = initTask or LibAsync:Create(TT.name .. "FirstRefresh")
-    local i = 0
-    initTask:Call(function()
-        i = i + 1
-        local fn = list[i]
-        if not fn then return false end
-        fn()
-        return true
-    end)
-end
-
-local function OnAddOnLoaded(_, name)
-    if name ~= TT.name then return end
-    EVENT_MANAGER:UnregisterForEvent(TT.name, EVENT_ADD_ON_LOADED)
-
-    local newInstall
-    shared, newInstall = TT.Theme.SavedVars("FurysTankTools_SV")
-    sv = shared
-    -- The saved-settings object is a doorway to the real table: pairs() over it finds nothing.
-    -- Copies ("This character only", "Copy to all characters") walk the real table.
-    local meta = getmetatable(shared)
-    sharedRaw = meta and type(meta.__index) == "table" and meta.__index or shared
-    -- The Battle Box is a lot on screen, so on a brand-new install it starts set to show only in
-    -- combat, only in boss fights and only while your group role is Tank. It is still off until you
-    -- turn it on. Settings that exist already are never changed.
-    if newInstall then
-        shared.miniCombatOnly, shared.miniBossOnly, shared.miniTankOnly = true, true, true
-    end
-    -- A character that picked "This character only" uses its own copy. Nobody has one until
-    -- they pick it, so existing settings stay exactly as they were.
-    local own = shared.charSettings and shared.charSettings[GetCurrentCharacterId()]
-    if own then
-        sv = own
-        JoinCards(own)   -- Qualification cards stay shared
-    end
-    -- "Which fights" once saved its label instead of off: a saved text means All fights was picked
-    if type(sv.autoBossOnly) == "string" then sv.autoBossOnly = false end
-    -- One switch for the whole Tank meter. It is not in the defaults: a new install starts with it
-    -- off, and settings made before it keep the meter as it was (on when any part of it was on).
-    if sv.meterOn == nil then
-        sv.meterOn = (sv.meterResist or sv.meterExtra or sv.meterBlock or sv.meterMitigation
-            or sv.meterRegen or sv.meterMissed) == true
-    end
-    -- Missed blocks left the Tank meter (it shows only your own stats). Had it on the meter: the
-    -- Battle Box line takes over, once.
-    if sv.meterMissed then sv.miniMissed = true end
-    sv.meterMissed = nil
-    for key, value in pairs(defaults) do
-        if sv[key] == nil then sv[key] = value end
-    end
-    sv.moving = false
-    TT.Theme.AddMover(TT.SetMoving)   -- joins the shared Move my windows screen
-
-
-    -- The boxes are made one per step right after the load instead of all in the load itself. The
-    -- timers and the heavy-hit warning stay here: they claim their boxes from the other role toolsets.
-    TT.InitTimers()
-    TT.InitWarn()
-    TT.InitSettings()
-    TT.InitInSteps({ TT.InitCrosshair, TT.InitMeter, TT.InitTaunts, TT.InitPage, TT.InitMini,
-        TT.InitMissed, TT.InitDetails })
-    TT.WatchAfterFight()
-
-    TT.Theme.Slash(Slash, "/furytank", "/ftank")   -- /ftank only when it is free
-    EVENT_MANAGER:RegisterForEvent(TT.name, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
-end
-
-EVENT_MANAGER:RegisterForEvent(TT.name, EVENT_ADD_ON_LOADED, OnAddOnLoaded)
+-- Boxes, windows, moving, when a box shows, steps, Start here, slash command, settings page and load are
+-- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to TT.
+LibFury.Roles.Toolset(TT, {
+    key = "tank", role = LFG_ROLE_TANK, short = "Tank Toolset",
+    slash = "/ftank", longSlash = "/furytank", saved = "FurysTankTools_SV", cards = "qualifyCards",
+    welcome = SI_FURYSTANKTOOLS_WELCOME_EVERYTHING_STARTS_TURNED_OFF_TYPE,
+    only = "TankOnly", onlyText = SI_FURYSTANKTOOLS_ONLY_WHEN_MY_GROUP_ROLE_IS, onlyTip = SI_FURYSTANKTOOLS_ONLY_TANK_ROLE_TIP,
+    boxes = { "meter", "mini", "timers" },
+    places = { "cross", "meter", "list", "mini", "timers", "warn" },
+    steps = STEPS,
+    guide = { intro = GetString(SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_EVERYTHING_STARTS_TURNED), sections = START_SECTIONS,
+        extra = VideoButton },
+    heldChanged = function()
+        TT.RefreshMeter()
+        TT.RefreshMini()
+        TT.RefreshTimers()
+    end,
+    prepare = Prepare, upgrade = Upgrade,
+    -- What the timers and the combat warning show stays away in the other role toolsets.
+    loaded = function()
+        TT.ClaimTimers()
+        TT.ClaimWarn()
+    end,
+    -- On a new install Start here opens with the tank page the first time.
+    activated = function(first)
+        if first then TT.SV().walkthroughPending = true end
+    end,
+    fight = function(from, to) return TT.FightSide(from, to) end,
+    open = function(from, to) return TT.OpenFight(from, to) end,
+    check = function(code, account) return TT.Qualify.CheckText(code, account) end,
+    help = { SI_FURYSTANKTOOLS_FTANK_OPEN_OR_CLOSE_THE_TANK, SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS,
+        SI_FURYSTANKTOOLS_FTANK_CARD_YOUR_LAST_QUALIFICATION_CARD, SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR,
+        SI_FURYSTANKTOOLS_FTANK_FIGHTS, SI_FURYSTANKTOOLS_FTANK_VERIFY_CODE_ACCOUNT_CHECK_SOMEONE,
+        SI_FURYSTANKTOOLS_FTANK_TARGET_TURN_ON_OR_OFF, SI_FURYSTANKTOOLS_FTANK_DEBUG_PRINT_REGEN_CHANGES_TO,
+        SI_FURYSTANKTOOLS_FTANK_MISSDEBUG_PRINT_EVERY_BIG_HIT, SI_FURYSTANKTOOLS_FTANK_CPINFO_PRINT_THE_DEFENSIVE_CHAMPION,
+        SI_FURYSTANKTOOLS_FTANK_CCDEBUG_PRINT_A_LINE_FOR, SI_FURYSTANKTOOLS_FTANK_TAUNTDEBUG_PRINT_A_LINE_EACH,
+        SI_FURYSTANKTOOLS_FTANK_PAGEINFO_PRINT_WHAT_THE_TANK, SI_FURYSTANKTOOLS_FTANK_HELP_THIS_LIST },
+    commands = {
+        [""] = function() TT.TogglePage() end,
+        page = function() TT.TogglePage() end,
+        fights = Tab("fights"), overview = Tab("overview"), setup = Tab("setup"), learn = Tab("learn"),
+        test = function() TT.Qualify.ShowTest() end,
+        card = function() TT.Qualify.ShowLastCard() end,
+        cards = function() TT.Qualify.ShowCards() end,
+        verify = function(rest) TT.Qualify.Verify(rest) end,
+        debug = function() TT.MeterDebug() end,
+        ccdebug = function() TT.CcDebug() end,
+        tauntdebug = function() TT.TauntDebug() end,
+        missdebug = function() TT.MissedDebug() end,
+        cpinfo = function() TT.ChampionInfo() end,
+        pageinfo = function() TT.PageInfo() end,
+        target = function() TT.TargetDebug() end,
+    },
+})

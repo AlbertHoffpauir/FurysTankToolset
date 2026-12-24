@@ -39,7 +39,7 @@ Lost a taunt and didn't notice until the healer died? This addon puts the things
 [*]Install the addon and the four libraries, then start the game.
 [*]Type [FONT="Courier New"][B]/ftank[/B][/FONT] in chat and press Enter. The tank page opens, and the first time the [B]Start here[/B] guide opens too.
 [*]On [B]Where are you as a tank?[/B], pick Starting out, Dungeons or Trials. Nothing turns on: the switches for your step say (suggested), and you click the ones you want.
-[*]In the guide, click [B]Move my windows[/B] and drag each piece where you like it. Click [B]Done[/B] or press Esc.
+[*]In the guide, click [B]Move my boxes[/B] and drag each piece where you like it. Click [B]Done[/B] or press Esc.
 [*]Go pull something. Watch your screen.
 [/LIST]
 
@@ -56,7 +56,7 @@ Lost a taunt and didn't notice until the healer died? This addon puts the things
 [*][B]Tank meter:[/B] your resistances, block, mitigation and regen.
 [*][B]Timers box:[/B] your debuffs on the boss and your sets' cooldowns.
 [*][B]Combat warning:[/B] a big Block, Dodge or Interrupt. [B]Test[/B] shows it.
-[*][B]Place things on screen:[/B] Move my windows.
+[*][B]Place your boxes:[/B] Move my boxes and Reset places.
 [*][B]Numbers about the fight:[/B] fight tracking for the tank page, and the Battle Box.
 [*][B]Qualification test:[/B] what it is, with buttons for the test and My cards.
 [*][B]What your screen is telling you:[/B] what to do when you see each thing.
@@ -190,10 +190,10 @@ A Battle Box line that counts the big hits you took without blocking. It shows t
 You pick what counts as big, as a % of your max health. There is no list of boss attacks to keep up to date. A hit that lands for full damage while you hold block, on an attack you have blocked before, counts as a late block.
 
 [COLOR="#A08CFF"][B]After a fight[/B][/COLOR]
-When the meter or the Battle Box shows only in combat, they can stay up after the fight so you can read the numbers. Pick [B]Hide right away[/B], [B]For a few minutes[/B] (1 to 10), or [B]Until I close them[/B]. Close them with the small X above each box, [FONT="Courier New"][B]/ftank close[/B][/FONT], or a key. A new fight always brings them back.
+Every box that shows only in combat has its own choice for what happens after the fight: the meter, the Battle Box and the Timers box. Under [B]After a fight[/B] in the box's settings, pick [B]Hide right away[/B], [B]Stay up[/B] for 1 to 10 minutes, or [B]Until I close it[/B]. Put the boxes away with the small X above them, [FONT="Courier New"][B]/ftank close[/B][/FONT], or a key. A new fight always brings them back.
 
 [COLOR="#A08CFF"][B]Place on screen[/B][/COLOR]
-Click [B]Move my windows[/B] (in the guide, or Tank Toolset settings > Place on screen), or type [FONT="Courier New"][B]/ftank move[/B][/FONT].
+Click [B]Move my boxes[/B] (in the guide, or Tank Toolset settings > Place on screen), or type [FONT="Courier New"][B]/ftank move[/B][/FONT].
 [LIST=1]
 [*]Everything you turned on shows up, unlocked. Windows of your other Fury addons unlock too, so you can line them up.
 [*]Drag each piece with the mouse.
@@ -231,7 +231,7 @@ Press Esc, click [B]Settings[/B], click [B]Addons[/B], then click [B]Fury's Tank
 Each feature has its own box. Click the box name to open it. The boxes are in two groups:
 [LIST]
 [*][B]On screen while you play[/B]: Crosshair warning, Place on screen, Tank meter, Taunt list, Timers, Combat warning.
-[*][B]Numbers about the fight[/B]: After a fight, Battle Box, Qualification test, Missed blocks, Tank page and fights.
+[*][B]Numbers about the fight[/B]: Battle Box, Qualification test, Missed blocks, Tank page and fights.
 [/LIST]
 At the very top, [B]Characters[/B] lets one character have its own settings. At the bottom are [B]Chat messages[/B] and [B]Theme[/B] (Fury's look or the game's own look).
 
@@ -248,7 +248,7 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 [*][FONT="Courier New"][B]/ftank fights[/B][/FONT] opens the Fights tab. [FONT="Courier New"][B]/ftank overview[/B][/FONT], [FONT="Courier New"][B]/ftank setup[/B][/FONT] and [FONT="Courier New"][B]/ftank learn[/B][/FONT] open the other tabs.
 [*][FONT="Courier New"][B]/ftank settings[/B][/FONT] opens the settings. [FONT="Courier New"][B]/ftank options[/B][/FONT] does the same.
 [*][FONT="Courier New"][B]/ftank move[/B][/FONT] lets you place the pieces on screen.
-[*][FONT="Courier New"][B]/ftank close[/B][/FONT] puts the meter and the Battle Box away after a fight.
+[*][FONT="Courier New"][B]/ftank close[/B][/FONT] puts away the boxes that stay up after a fight.
 [*][FONT="Courier New"][B]/ftank test[/B][/FONT] opens the Qualification test. [FONT="Courier New"][B]/ftank card[/B][/FONT] shows your last card. [FONT="Courier New"][B]/ftank cards[/B][/FONT] lists your cards.
 [*][FONT="Courier New"][B]/ftank verify CODE @account[/B][/FONT] checks someone's card.
 [*][FONT="Courier New"][B]/ftank help[/B][/FONT] lists every command.

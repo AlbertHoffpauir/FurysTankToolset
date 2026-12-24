@@ -5,7 +5,7 @@
                 <Down>FurysTankTools.TogglePage()</Down>
             </Action>
             <Action name="FURYSTANKTOOLS_GUIDE">
-                <Down>FurysTankTools.ToggleStart()</Down>
+                <Down>FurysTankTools.ToggleGuide()</Down>
             </Action>
             <Action name="FURYSTANKTOOLS_MOVE">
                 <Down>FurysTankTools.ToggleMove()</Down>

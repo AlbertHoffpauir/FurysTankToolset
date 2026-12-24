@@ -34,7 +34,7 @@ L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé po
 2. Tapez `/ftank` dans la discussion et appuyez sur Entrée. La page du tank s'ouvre.
 3. La première fois, le guide **Commencer ici** s'ouvre aussi. Suivez-le. Chaque étape contient les vrais interrupteurs.
 4. À **Où en êtes-vous comme tank ?**, choisissez **Débuts**, **Donjons** ou **Épreuves**. Rien ne s'active. Dans les étapes suivantes, les interrupteurs de votre palier portent la mention **(conseillé)**, et vous cliquez sur ceux que vous voulez.
-5. Dans le guide, cliquez sur **Déplacer mes fenêtres** et faites glisser chaque élément où vous voulez. Cliquez sur **Terminé** ou appuyez sur Échap.
+5. Dans le guide, cliquez sur **Déplacer mes cadres** et faites glisser chaque élément où vous voulez. Cliquez sur **Terminé** ou appuyez sur Échap.
 6. Allez attirer un ennemi. Regardez votre écran.
 
 ## Le guide « Commencer ici »
@@ -45,7 +45,7 @@ Commencer ici est une courte visite, une étape à la fois. Chaque étape expliq
 - Vous pouvez faire **Précédent**, **Suivant** ou **Passer** à tout moment.
 - Rien ne s'active tout seul. Certains interrupteurs portent la mention **(suggéré)** comme bonne première configuration, mais chacun reste désactivé jusqu'à ce que vous cliquiez dessus.
 - L'étape 2, **Où en êtes-vous comme tank ?**, décide quels interrupteurs portent la mention (conseillé) : choisissez **Débuts**, **Donjons** ou **Épreuves**. Un palier plus avancé contient tout ce qui est dans les paliers précédents. Tant que vous n'avez pas choisi, les interrupteurs de Débuts sont conseillés.
-- Certaines étapes ont des boutons pour essayer : **Jouer le son** pour le son de provocation, **Tester** pour l'alerte de combat, **Déplacer mes fenêtres** pour tout placer, et **Ouvrir le test** pour le test de qualification.
+- Certaines étapes ont des boutons pour essayer : **Jouer le son** pour le son de provocation, **Tester** pour l'alerte de combat, **Déplacer mes cadres** pour tout placer, et **Ouvrir le test** pour le test de qualification.
 - La dernière étape vous dit lesquelles des huit fonctions principales sont activées.
 - Le revoir ? Cliquez sur **Commencer ici** sur la page du tank, ou tapez `/ftank start`.
 
@@ -59,7 +59,7 @@ Les 13 étapes :
 6. **Compteur de tank** : vos résistances, le blocage, l'atténuation et la régénération.
 7. **Cadre Minuteurs** : vos malus sur le boss et les temps de recharge de vos ensembles.
 8. **Alerte de combat** : un grand Bloquer, Esquiver ou Interrompre.
-9. **Placer les éléments à l'écran** : **Déplacer mes fenêtres**.
+9. **Placer les éléments à l'écran** : **Déplacer mes cadres** et **Réinit. positions**.
 10. **Chiffres du combat** : le suivi des combats pour la page du tank, et la Battle Box.
 11. **Test de qualification** : ce que c'est, avec des boutons pour le test et **Mes cartes**.
 12. **Ce que votre écran vous dit** : la liste plus bas.
@@ -90,7 +90,7 @@ Appuyez sur Échap, cliquez sur **Réglages**, cliquez sur **Extensions**, puis 
 Chaque fonction a son propre cadre. Cliquez sur le nom du cadre pour l'ouvrir. Les cadres sont en deux groupes :
 
 - **À l'écran pendant que vous jouez** : Alerte du réticule, Placement à l'écran, Compteur de tank, Liste des provocations, Minuteurs, Alerte de combat.
-- **Chiffres du combat** : Après un combat, Battle Box, Test de qualification, Blocages manqués, Page du tank et combats.
+- **Chiffres du combat** : Battle Box, Test de qualification, Blocages manqués, Page du tank et combats.
 
 Tout en haut, **Personnages** permet à un personnage d'avoir ses propres paramètres. Tout en bas se trouvent **Messages du chat** et **Thème** (le thème Fury ou l'apparence du jeu).
 
@@ -235,11 +235,11 @@ Vous choisissez ce qui compte comme gros, en % de votre santé max. Il n'y a pas
 
 ## Après un combat
 
-Quand le compteur ou la Battle Box ne s'affichent qu'en combat, ils peuvent rester affichés après le combat pour que vous puissiez lire les chiffres. Choisissez **Masquer aussitôt**, **Quelques minutes** (1 à 10), ou **Jusqu'à ce que je les ferme**. Fermez-les avec le petit X au-dessus de chaque cadre, `/ftank close`, ou une touche. Un nouveau combat les ramène toujours.
+Chaque cadre qui ne s'affiche qu'en combat a son propre choix pour l'après-combat : le compteur, la Battle Box et le cadre Minuteurs. Sous **Après un combat** dans les paramètres du cadre, choisissez **Masquer aussitôt**, **Laisser affiché** de 1 à 10 minutes, ou **Jusqu'à ce que je le ferme**. Rangez les cadres avec le petit X au-dessus d'eux, `/ftank close`, ou une touche. Un nouveau combat les ramène toujours.
 
 ## Placement à l'écran
 
-Cliquez sur **Déplacer mes fenêtres** (dans le guide, ou paramètres de Tank Toolset > Placement à l'écran), ou tapez `/ftank move`.
+Cliquez sur **Déplacer mes cadres** (dans le guide, ou paramètres de Tank Toolset > Placement à l'écran), ou tapez `/ftank move`.
 
 1. Tout ce que vous avez activé s'affiche, déverrouillé. Les fenêtres de vos autres addons de Fury se déverrouillent aussi, pour que vous puissiez les aligner.
 2. Faites glisser chaque élément avec la souris.
@@ -285,7 +285,7 @@ Tous vos personnages partagent les mêmes paramètres. Vous voulez qu'un personn
 - `/ftank fights` ouvre l'onglet Combats. `/ftank overview`, `/ftank setup` et `/ftank learn` ouvrent les autres onglets.
 - `/ftank settings` ouvre les paramètres. `/ftank options` fait la même chose.
 - `/ftank move` vous permet de placer les éléments à l'écran.
-- `/ftank close` range le compteur et la Battle Box après un combat.
+- `/ftank close` range les cadres qui restent affichés après un combat.
 - `/ftank test` ouvre le test de qualification. `/ftank card` montre votre dernière carte. `/ftank cards` liste vos cartes.
 - `/ftank verify CODE @account` vérifie la carte de quelqu'un.
 - `/ftank help` liste toutes les commandes.

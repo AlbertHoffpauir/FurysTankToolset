@@ -34,7 +34,7 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 2. Escribe `/ftank` en el chat y pulsa Intro. Se abre la página de tanque.
 3. La primera vez se abre también la guía **Empieza aquí**. Síguela. Cada paso tiene los interruptores reales.
 4. En **¿Dónde estás como tanque?**, elige **Primeros pasos**, **Mazmorras** o **Pruebas**. No se activa nada. En los pasos siguientes, los interruptores de tu nivel llevan la marca **(recomendado)**, y tú haces clic en los que quieras.
-5. En la guía, haz clic en **Mover mis ventanas** y arrastra cada pieza adonde quieras. Haz clic en **Hecho** o pulsa Esc.
+5. En la guía, haz clic en **Mover mis cuadros** y arrastra cada pieza adonde quieras. Haz clic en **Hecho** o pulsa Esc.
 6. Ve a atraer a algún enemigo. Mira tu pantalla.
 
 ## La guía «Empieza aquí»
@@ -45,7 +45,7 @@ Empieza aquí es un recorrido corto, paso a paso. Cada paso explica una parte de
 - Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
 - Nada se activa solo. Algunos interruptores llevan la marca **(sugerido)** como una buena primera configuración, pero cada uno sigue desactivado hasta que haces clic en él.
 - El paso 2, **¿Dónde estás como tanque?**, decide qué interruptores llevan la marca (recomendado): elige **Primeros pasos**, **Mazmorras** o **Pruebas**. Un nivel posterior incluye todo lo de los niveles anteriores. Hasta que elijas, se recomiendan los interruptores de Primeros pasos.
-- Algunos pasos tienen botones para probar cosas: **Reproducir sonido** para el sonido de provocación, **Probar** para el aviso de combate, **Mover mis ventanas** para colocarlo todo y **Abrir el examen** para el Examen de cualificación.
+- Algunos pasos tienen botones para probar cosas: **Reproducir sonido** para el sonido de provocación, **Probar** para el aviso de combate, **Mover mis cuadros** para colocarlo todo y **Abrir el examen** para el Examen de cualificación.
 - El último paso te dice cuáles de las ocho funciones principales están activadas.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la página de tanque, o escribe `/ftank start`.
 
@@ -59,7 +59,7 @@ Los 13 pasos:
 6. **Medidor de tanque**: tus resistencias, bloqueo, mitigación y regeneración.
 7. **Cuadro de Temporizadores**: tus desventajas sobre el jefe y los tiempos de recarga de tus conjuntos.
 8. **Aviso de combate**: un gran Bloquear, Esquivar o Interrumpir.
-9. **Colocar cosas en pantalla**: **Mover mis ventanas**.
+9. **Colocar cosas en pantalla**: **Mover mis cuadros** y **Restablecer posiciones**.
 10. **Números del combate**: el registro de combates para la página de tanque, y la Battle Box.
 11. **Examen de cualificación**: qué es, con botones para el examen y **Mis tarjetas**.
 12. **Lo que te dice tu pantalla**: la lista de más abajo.
@@ -90,7 +90,7 @@ Pulsa Esc, haz clic en **Ajustes**, haz clic en **Complementos** y luego en **Fu
 Cada función tiene su propio cuadro. Haz clic en el nombre del cuadro para abrirlo. Los cuadros están en dos grupos:
 
 - **En pantalla mientras juegas**: Aviso de la retícula, Colocar en pantalla, Medidor de tanque, Lista de provocaciones, Temporizadores, Aviso de combate.
-- **Números del combate**: Después de un combate, Caja de combate, Examen de cualificación, Bloqueos fallados, Página de tanque y combates.
+- **Números del combate**: Caja de combate, Examen de cualificación, Bloqueos fallados, Página de tanque y combates.
 
 Arriba del todo, **Personajes** permite que un personaje tenga sus propios ajustes. Abajo del todo están **Mensajes del chat** y **Tema** (el tema de Fury o el aspecto del juego).
 
@@ -235,11 +235,11 @@ Tú eliges qué cuenta como grande, como % de tu salud máxima. No hay ninguna l
 
 ## Después de un combate
 
-Cuando el medidor o la Caja de combate se muestran solo en combate, pueden quedarse visibles después del combate para que leas los números. Elige **Ocultar enseguida**, **Unos minutos** (de 1 a 10) o **Hasta que los cierre**. Ciérralos con la pequeña X encima de cada caja, con `/ftank close` o con una tecla. Un combate nuevo siempre los vuelve a mostrar.
+Cada cuadro que se muestra solo en combate tiene su propia opción para después del combate: el medidor, la Caja de combate y el Cuadro de Temporizadores. En **Después de un combate**, en los ajustes del cuadro, elige **Ocultar enseguida**, **Dejar visible** de 1 a 10 minutos o **Hasta que lo cierre**. Guarda los cuadros con la pequeña X encima de ellos, con `/ftank close` o con una tecla. Un combate nuevo siempre los vuelve a mostrar.
 
 ## Colocar en pantalla
 
-Haz clic en **Mover mis ventanas** (en la guía, o en Ajustes de Tank Toolset > Colocar en pantalla), o escribe `/ftank move`.
+Haz clic en **Mover mis cuadros** (en la guía, o en Ajustes de Tank Toolset > Colocar en pantalla), o escribe `/ftank move`.
 
 1. Aparece todo lo que has activado, desbloqueado. Las ventanas de tus otros addons de Fury también se desbloquean, para que puedas alinearlas.
 2. Arrastra cada pieza con el ratón.
@@ -285,7 +285,7 @@ Todos tus personajes comparten los mismos ajustes. ¿Quieres que un personaje te
 - `/ftank fights` abre la pestaña Combates. `/ftank overview`, `/ftank setup` y `/ftank learn` abren las otras pestañas.
 - `/ftank settings` abre los ajustes. `/ftank options` hace lo mismo.
 - `/ftank move` te deja colocar las piezas en pantalla.
-- `/ftank close` aparta el medidor y la Caja de combate después de un combate.
+- `/ftank close` guarda los cuadros que se quedan visibles tras un combate.
 - `/ftank test` abre el Examen de cualificación. `/ftank card` muestra tu última tarjeta. `/ftank cards` lista tus tarjetas.
 - `/ftank verify CODE @account` comprueba la tarjeta de alguien.
 - `/ftank help` lista todos los comandos.

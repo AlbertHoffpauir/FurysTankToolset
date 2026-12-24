@@ -722,6 +722,4 @@ function TT.RefreshDetails()
     end
 end
 
-function TT.InitDetails()
-    TT.RefreshDetails()
-end
+TT.OnRefresh(TT.RefreshDetails)

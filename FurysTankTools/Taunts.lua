@@ -838,7 +838,7 @@ local function Update()
     -- starts it again. Before, it ran ten times a second all the time, in town too.
     if next(mobs) == nil then StopLoop() end
     -- With "Follow my group role" on, the list only shows while you are the tank.
-    if not sv.listOn or (LibFury.Roles.Follow() and not TT.IsTankRole() and not sv.moving) then
+    if not sv.listOn or (LibFury.Roles.Follow() and not TT.IsRole() and not sv.moving) then
         -- Only the fight summary is on: keep the bookkeeping, draw nothing (the list may not even be
         -- made yet).
         if box then box:SetHidden(true) end
@@ -1063,6 +1063,4 @@ Build = function()
     HUD_UI_SCENE:AddFragment(fragment)
 end
 
-function TT.InitTaunts()
-    TT.RefreshTaunts()
-end
+TT.OnRefresh(TT.RefreshTaunts)

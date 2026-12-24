@@ -1892,7 +1892,7 @@ function TT.ShowPage(key)
     noteOpen()
     Setup()
     if type(key) == "string" then TT.PageTab(key) end
-    TT.HideStart()
+    TT.HideGuide()
     PinText()
     if TT.SV().pagePinned then
         pinShown = true
@@ -1925,33 +1925,7 @@ function TT.PageInfo()
         tostring(win ~= nil and not win:IsHidden()), scene and scene:GetName() or "none"))
 end
 
--- Fury's role toolsets know of each other through LibFury.
-LibFury.Roles.Register("tank", {
-    fight = SideLines,
-    open = OpenFightInWindow,
-    -- The newest card of the account that is logged in, for "Your cards in every role".
-    card = function()
-        local me = GetDisplayName()
-        for _, card in ipairs(TT.SV().qualifyCards or {}) do
-            if card.account == me then
-                return { tier = card.tier, time = card.time, code = card.code, verify = "/ftank verify" }
-            end
-        end
-    end,
-    check = function(code, account) return TT.Qualify.CheckText(code, account) end,
-    show = function() TT.ShowPage() end,
-    hide = function() TT.HidePage() end,
-    refresh = function()
-        TT.FightTrackingChanged()
-        TT.RefreshCrosshair()
-        TT.RefreshMeter()
-        TT.RefreshMini()
-        TT.RefreshTimers()
-        TT.RefreshMissed()
-        TT.RefreshPageTracking()
-    end,
-})
+-- One fight in every role: this toolset's lines about it, and opening it here.
+TT.FightSide, TT.OpenFight = SideLines, OpenFightInWindow
 
-function TT.InitPage()
-    TT.RefreshPageTracking()
-end
+TT.OnRefresh(TT.RefreshPageTracking)
