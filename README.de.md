@@ -26,7 +26,7 @@ Du brauchst vier kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das
 - [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.04 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
-Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet. Ein paar Dinge lesen englische Namen und brauchen deshalb den englischen Spielclient: die Zeilen zu Major- und Minor-Verbesserungen in den Kampfdetails sowie die Set-Abklingzeiten in der Timer-Box und im Qualifikationstest.
+Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet. Ein paar Dinge lesen englische Namen und brauchen deshalb den englischen Spielclient: die Zeilen zu Major- und Minor-Verbesserungen in den Kampfdetails sowie die Set-Abklingzeiten in der Timer-Box und im Tank-Test.
 
 ## Deine ersten fünf Minuten
 
@@ -45,7 +45,7 @@ Hier starten ist eine kurze Tour, Schritt für Schritt. Jeder Schritt erklärt e
 - Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
 - Nichts schaltet sich von selbst ein. Manche Schalter tragen den Hinweis **(empfohlen)** als gute erste Einrichtung, aber jeder bleibt aus, bis du ihn anklickst.
 - Schritt 2, **Wo stehst du als Tank?**, entscheidet, welche Schalter den Hinweis (empfohlen) tragen: Wähle **Einstieg**, **Verliese** oder **Prüfungen**. Eine spätere Stufe enthält alles aus den Stufen davor. Bis du wählst, sind die Schalter von Einstieg empfohlen.
-- Manche Schritte haben Knöpfe zum Ausprobieren: **Ton abspielen** für den Spott-Ton, **Test** für die Kampfwarnung, **Meine Boxen verschieben**, um alles zu platzieren, und **Test öffnen** für den Qualifikationstest.
+- Manche Schritte haben Knöpfe zum Ausprobieren: **Ton abspielen** für den Spott-Ton, **Test** für die Kampfwarnung, **Meine Boxen verschieben**, um alles zu platzieren, und **Test öffnen** für den Tank-Test.
 - Der letzte Schritt sagt dir, welche der acht Hauptfunktionen an sind.
 - Willst du sie noch einmal? Klicke auf der Tank-Seite auf **Hier starten**, oder gib `/ftank start` ein.
 
@@ -61,7 +61,7 @@ Die 13 Schritte:
 8. **Kampfwarnung**: ein großes Blocken, Ausweichen oder Unterbrechen.
 9. **Dinge auf dem Bildschirm platzieren**: **Meine Boxen verschieben** und **Positionen zurücksetzen**.
 10. **Zahlen zum Kampf**: die Kampfaufzeichnung für die Tank-Seite und die Battle Box.
-11. **Qualifikationstest**: was er ist, mit Knöpfen für den Test und **Meine Karten**.
+11. **Tank-Test**: was er ist, mit Knöpfen für den Test und **Meine Karten**.
 12. **Was dir dein Bildschirm sagt**: die Liste weiter unten.
 13. **Fertig eingerichtet**: was an ist, mit Knöpfen für die Tank-Seite, die Einstellungen und das Video.
 
@@ -89,8 +89,8 @@ Drücke Esc, klicke auf **Einstellungen**, klicke auf **Erweiterungen**, dann au
 
 Jede Funktion hat ihr eigenes Feld. Klicke auf den Namen des Feldes, um es zu öffnen. Die Felder sind in zwei Gruppen:
 
-- **Auf dem Bildschirm beim Spielen**: Fadenkreuz-Warnung, Auf dem Bildschirm platzieren, Tank-Meter, Spottliste, Timer, Kampfwarnung.
-- **Zahlen zum Kampf**: Battle Box, Qualifikationstest, Verpasste Blocks, Tank-Seite und Kämpfe.
+- **Auf dem Bildschirm beim Spielen**: Fadenkreuz-Warnung, Positionen, Tank-Meter, Spottliste, Timer, Kampfwarnung.
+- **Zahlen zum Kampf**: Battle Box, Tank-Test, Verpasste Blocks, Kämpfe.
 
 Ganz oben kannst du unter **Charaktere** einem Charakter eigene Einstellungen geben. Ganz unten stehen **Chatnachrichten** und **Design** (Fury-Design oder das Aussehen des Spiels).
 
@@ -138,7 +138,7 @@ Ergebnisse, keine Rezepte. Wie du dorthin kommst, entscheidest du. Nichts darauf
 
 ## Dein letzter Kampf und gespeicherte Kämpfe
 
-Schalte **Kämpfe für die Seite aufzeichnen** ein (Tank Toolset-Einstellungen > Tank-Seite und Kämpfe). Dann zeigt der Reiter **Kämpfe** deinen letzten Kampf unter **Dein letzter Kampf**. `/ftank fights` öffnet ihn.
+Schalte **Kämpfe für die Seite aufzeichnen** ein (Tank Toolset-Einstellungen > Kämpfe). Dann zeigt der Reiter **Kämpfe** deinen letzten Kampf unter **Dein letzter Kampf**. `/ftank fights` öffnet ihn.
 
 Was du siehst:
 
@@ -237,9 +237,9 @@ Du legst fest, was als groß zählt, als % deines maximalen Lebens. Es gibt kein
 
 Jede Box, die nur im Kampf erscheint, hat ihre eigene Wahl für die Zeit nach dem Kampf: das Meter, die Battle Box und die Timer-Box. Wähle unter **Nach einem Kampf** in den Einstellungen der Box **Sofort ausblenden**, 1 bis 10 Minuten **offen lassen** oder **Bis ich sie schließe**. Räume die Boxen mit dem kleinen X über ihnen, mit `/ftank close` oder mit einer Taste weg. Ein neuer Kampf bringt sie immer zurück.
 
-## Auf dem Bildschirm platzieren
+## Positionen
 
-Klicke auf **Meine Boxen verschieben** (in der Anleitung oder unter Tank Toolset-Einstellungen > Auf dem Bildschirm platzieren), oder gib `/ftank move` ein.
+Klicke auf **Meine Boxen verschieben** (in der Anleitung oder unter Tank Toolset-Einstellungen > Positionen), oder gib `/ftank move` ein.
 
 1. Alles, was du eingeschaltet hast, erscheint entsperrt. Die Fenster deiner anderen Fury-Addons werden mit entsperrt, sodass du sie aneinander ausrichten kannst.
 2. Ziehe jedes Teil mit der Maus.
@@ -247,13 +247,13 @@ Klicke auf **Meine Boxen verschieben** (in der Anleitung oder unter Tank Toolset
 
 **Positionen zurücksetzen** bringt alle Teile dorthin zurück, wo sie anfangs waren.
 
-## Qualifikationstest
+## Tank-Test
 
 Zeige einer Gruppe, dass du tanken kannst.
 
 1. Geh allein in die Anstalt Sanctorium (Veteran) (keine Gruppe, kein Gefährte draußen). Das Begegnungsprotokoll muss an sein.
 2. Öffne auf der Tank-Seite den Reiter **Test** und klicke auf **Tank-Test**, oder gib `/ftank test` ein. Der Test öffnet sich in einem eigenen kleinen Fenster, das stehen bleibt, während du kämpfst.
-3. Klicke auf **Qualifikationstest starten**. Vorher läuft nichts.
+3. Klicke auf **Test starten**. Vorher läuft nichts.
 4. Halte den Boss 10 Minuten lang. Halte deinen Spott die ganze Zeit aktiv und stirb nicht.
 5. Bestehst du, bekommst du eine **Qualifikationskarte**. Mach einen Screenshot und poste ihn in Discord.
 
@@ -277,6 +277,20 @@ Nur Effekte, die du aufträgst, zählen: Beeinträchtigungen auf dem Boss und Ve
 
 Alle deine Charaktere teilen dieselben Einstellungen. Soll ein Charakter eigene haben? Öffne die Tank Toolset-Einstellungen und wähle **Nur dieser Charakter** unter **Charaktere**. Seine eigenen Einstellungen beginnen als Kopie der geteilten. **Auf alle Charaktere kopieren** gibt sie an die geteilten Einstellungen zurück. Das Umschalten fragt vorher nach und lädt dann die UI neu.
 
+## In jeder Rolle gleich
+
+Fury's Tank, Healer und DPS Toolset haben dasselbe Fenster, dieselben Reiter, dieselben Namen und dieselben Einstellungen. So weißt du immer, wo du nachsehen musst, egal was du spielst.
+
+- **Battle Box**: deine Zahlen für den laufenden Kampf. Tank: Spott- und Block-Zeit, erlittener Schaden, erhaltene Heilung. Heiler: Heilung pro Sekunde und Überheilung. DPS: Schaden pro Sekunde und Boss-Schaden.
+- **Deine Tracker**: Wähle im Reiter **Tracker** Effekte aus deinem letzten Kampf: auf dir, auf der Gruppe oder auf dem Gegner. Jeder bekommt eine Zeile in einer eigenen Box mit den Restsekunden, und wie lange er aktiv war, steht im Reiter **Kämpfe**. Bis zu 12 pro Rolle. Du kannst die Liste einer anderen Rolle kopieren.
+
+Wenn zwei oder mehr der drei installiert sind:
+
+- Jedes Toolset zeigt seine Boxen nur, solange du seine Rolle spielst. **Meiner Gruppenrolle folgen** schaltet das ab.
+- `/frole` öffnet das Toolset der Rolle, die du gewählt hast. Die anderen Wörter gehen auch: `/frole fights`, `/frole setup` und so weiter.
+- **Alle Rollen-Toolsets** ist die erste Box auf der Einstellungsseite. Jede gemeinsame Box und jeder gemeinsame Schalter hat dort eine Liste: Hake Tank, Heiler oder DPS an.
+- **Gleiche Positionen in diesen Rollen**: Die Boxen, die jede Rolle hat, stehen in den angehakten Rollen am selben Platz. Verschiebst du eine, verschiebt sie sich auch in den anderen.
+
 ## Befehle und Tasten
 
 - `/ftank` öffnet oder schließt die Tank-Seite.
@@ -286,7 +300,7 @@ Alle deine Charaktere teilen dieselben Einstellungen. Soll ein Charakter eigene 
 - `/ftank settings` öffnet die Einstellungen. `/ftank options` macht dasselbe.
 - `/ftank move` lässt dich die Teile auf dem Bildschirm platzieren.
 - `/ftank close` räumt die Boxen weg, die nach einem Kampf offen bleiben.
-- `/ftank test` öffnet den Qualifikationstest. `/ftank card` zeigt deine letzte Karte. `/ftank cards` listet deine Karten auf.
+- `/ftank test` öffnet den Tank-Test. `/ftank card` zeigt deine letzte Karte. `/ftank cards` listet deine Karten auf.
 - `/ftank verify CODE @account` prüft die Karte von jemandem.
 - `/ftank help` listet jeden Befehl auf.
 - `/furytank` macht dasselbe, falls ein anderes Addon `/ftank` benutzt.

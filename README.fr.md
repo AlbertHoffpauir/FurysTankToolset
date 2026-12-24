@@ -61,7 +61,7 @@ Les 13 étapes :
 8. **Alerte de combat** : un grand Bloquer, Esquiver ou Interrompre.
 9. **Placer les éléments à l'écran** : **Déplacer mes cadres** et **Réinit. positions**.
 10. **Chiffres du combat** : le suivi des combats pour la page du tank, et la Battle Box.
-11. **Test de qualification** : ce que c'est, avec des boutons pour le test et **Mes cartes**.
+11. **Test de tank** : ce que c'est, avec des boutons pour le test et **Mes cartes**.
 12. **Ce que votre écran vous dit** : la liste plus bas.
 13. **Vous êtes prêt** : ce qui est activé, avec des boutons pour la page du tank, les paramètres et la vidéo.
 
@@ -89,8 +89,8 @@ Appuyez sur Échap, cliquez sur **Réglages**, cliquez sur **Extensions**, puis 
 
 Chaque fonction a son propre cadre. Cliquez sur le nom du cadre pour l'ouvrir. Les cadres sont en deux groupes :
 
-- **À l'écran pendant que vous jouez** : Alerte du réticule, Placement à l'écran, Compteur de tank, Liste des provocations, Minuteurs, Alerte de combat.
-- **Chiffres du combat** : Battle Box, Test de qualification, Blocages manqués, Page du tank et combats.
+- **À l'écran pendant que vous jouez** : Alerte du réticule, Positions, Compteur de tank, Liste des provocations, Minuteurs, Alerte de combat.
+- **Chiffres du combat** : Battle Box, Test de tank, Blocages manqués, Combats.
 
 Tout en haut, **Personnages** permet à un personnage d'avoir ses propres paramètres. Tout en bas se trouvent **Messages du chat** et **Thème** (le thème Fury ou l'apparence du jeu).
 
@@ -138,7 +138,7 @@ Des résultats, pas des recettes. La façon d'y arriver vous appartient. Rien n'
 
 ## Votre dernier combat et les combats enregistrés
 
-Activez **Suivre les combats pour la page** (paramètres de Tank Toolset > Page du tank et combats). L'onglet **Combats** montre alors votre dernier combat sous **Votre dernier combat**. `/ftank fights` l'ouvre.
+Activez **Suivre les combats pour la page** (paramètres de Tank Toolset > Combats). L'onglet **Combats** montre alors votre dernier combat sous **Votre dernier combat**. `/ftank fights` l'ouvre.
 
 Ce que vous voyez :
 
@@ -237,9 +237,9 @@ Vous choisissez ce qui compte comme gros, en % de votre santé max. Il n'y a pas
 
 Chaque cadre qui ne s'affiche qu'en combat a son propre choix pour l'après-combat : le compteur, la Battle Box et le cadre Minuteurs. Sous **Après un combat** dans les paramètres du cadre, choisissez **Masquer aussitôt**, **Laisser affiché** de 1 à 10 minutes, ou **Jusqu'à ce que je le ferme**. Rangez les cadres avec le petit X au-dessus d'eux, `/ftank close`, ou une touche. Un nouveau combat les ramène toujours.
 
-## Placement à l'écran
+## Positions
 
-Cliquez sur **Déplacer mes cadres** (dans le guide, ou paramètres de Tank Toolset > Placement à l'écran), ou tapez `/ftank move`.
+Cliquez sur **Déplacer mes cadres** (dans le guide, ou paramètres de Tank Toolset > Positions), ou tapez `/ftank move`.
 
 1. Tout ce que vous avez activé s'affiche, déverrouillé. Les fenêtres de vos autres addons de Fury se déverrouillent aussi, pour que vous puissiez les aligner.
 2. Faites glisser chaque élément avec la souris.
@@ -247,13 +247,13 @@ Cliquez sur **Déplacer mes cadres** (dans le guide, ou paramètres de Tank Tool
 
 **Réinit. positions** remet tous les éléments là où ils étaient au départ.
 
-## Test de qualification
+## Test de tank
 
 Montrez à un groupe que vous savez tanker.
 
 1. Allez à l'Asile sanctuaire vétéran, seul (pas de groupe, pas de compagnon sorti). Le registre des rencontres doit être activé.
 2. Ouvrez l'onglet **Test** de la page du tank et cliquez sur **Test de tank**, ou tapez `/ftank test`. Le test s'ouvre dans sa propre petite fenêtre, qui reste affichée pendant que vous combattez.
-3. Cliquez sur **Démarrer le test de qualification**. Rien ne se lance avant cela.
+3. Cliquez sur **Lancer le test**. Rien ne se lance avant cela.
 4. Tenez le boss pendant 10 minutes. Gardez votre provocation active tout le temps, et ne mourez pas.
 5. Réussissez et vous obtenez une **Carte de qualification**. Faites une capture d'écran et publiez-la sur Discord.
 
@@ -276,6 +276,20 @@ Seuls les effets que vous mettez en place comptent : les malus sur le boss, et l
 ## Tous les personnages ou un seul
 
 Tous vos personnages partagent les mêmes paramètres. Vous voulez qu'un personnage ait les siens ? Ouvrez les paramètres de Tank Toolset et choisissez **Ce personnage uniquement** sous **Personnages**. Ses propres paramètres commencent comme une copie des paramètres partagés. **Copier vers tous les personnages** les rend aux paramètres partagés. Le changement demande d'abord, puis recharge l'interface.
+
+## Pareil dans chaque rôle
+
+Fury's Tank, Healer et DPS Toolset ont la même fenêtre, les mêmes onglets, les mêmes noms et les mêmes réglages : vous savez où regarder, quel que soit votre rôle.
+
+- **Battle Box** : vos chiffres pour le combat en cours. Tank : temps de provocation et de blocage, dégâts subis, soins reçus. Soigneur : soins par seconde et excès de soins. DPS : dégâts par seconde et dégâts sur le boss.
+- **Vos suivis** : choisissez des effets de votre dernier combat dans l'onglet **Suivis** : sur vous, sur le groupe ou sur l'ennemi. Chacun a sa ligne dans un cadre à part avec les secondes restantes, et son temps d'activité est dans l'onglet **Combats**. Jusqu'à 12 par rôle. Vous pouvez copier la liste d'un autre rôle.
+
+Si deux ou trois d'entre eux sont installés :
+
+- Chaque toolset n'affiche ses cadres que lorsque vous jouez son rôle. **Suivre mon rôle de groupe** permet de désactiver cela.
+- `/frole` ouvre le toolset du rôle que vous avez choisi. Les autres mots marchent aussi : `/frole fights`, `/frole setup`, etc.
+- **Tous les toolsets de rôle** est la première section des réglages. Chaque cadre et chaque option en commun y a une liste : cochez Tank, Soigneur ou DPS.
+- **Mêmes positions dans ces rôles** : les cadres que tous les rôles ont sont au même endroit dans les rôles cochés. Déplacez-en un et il se déplace aussi dans les autres.
 
 ## Commandes et touches
 
