@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.24.01
+- The copy text window can be resized by dragging an edge; the size is remembered.
+
 ## 2026.12.23.11
 - README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
 

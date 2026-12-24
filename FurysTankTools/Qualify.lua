@@ -1288,6 +1288,7 @@ local function BuildText()
     end, GetString(SI_LIBFURY_W_SELECTS_ALL_THE_TEXT_THEN_PRESS))
     select:SetDimensions(140, 30)
     select:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -20, -18)
+    T.KeepSize(win)
     textWin = { win = win, title = title, hint = hint, box = box, select = select }
 end
 
