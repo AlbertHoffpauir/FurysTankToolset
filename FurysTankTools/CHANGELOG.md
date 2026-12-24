@@ -1,5 +1,16 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.24.04
+- **Your trackers**, as in Healer Toolset: pick effects from your last fight on the new **Trackers** tab (on you, on the group, on the enemy), and each gets a row in its own box with the seconds left. Up to 12, each with its own options and a trigger skill if you want one. Their uptime shows on the Fights tab. Off until you turn it on.
+- **Same words in every role.** The box, tab, settings and test names now match Healer and DPS Toolset: Tank test (was Qualification test), Fights (was Tank page and fights), Places (was Place on screen), Enemy debuffs, What you kept up, Your numbers, Start the test. Nothing you set is lost.
+- **All role toolsets**: with two or more role toolsets installed, a first settings box sets things for all of them at once. Shared boxes have a list with Tank, Healer and DPS to tick.
+- **Same places in these roles**: the Battle Box, the Timers box and Your trackers can share their place and size with the other roles.
+- **Reset places** now puts the Battle Box, the Timers box and Your trackers in the spot the same boxes have in Healer and DPS Toolset, and the taunt list on the right. Boxes you placed stay where they are.
+- With Healer or DPS Toolset installed too, the boxes now show only while you play the tank, unless you turn off **Follow my group role**. If you turned that off yourself, it stays off.
+- `/frole` opens the toolset of the role you have selected. `/ftank` is always this one.
+- Settings: a **Where are you as a tank?** box. Learn: a growth path in three steps.
+- Size: Your trackers is a new box with its own tab.
+
 ## 2026.12.24.03
 - The Qualification cards and their codes now run on the code Tank, Healer and DPS Toolset share in LibFury. Your cards and codes stay valid. The small box of a running test hides over the map, inventory and settings.
 - Your gear, bars and champion stars are read by LibFury, once for all three role toolsets. The fight details count a set the way the other lists do: body and jewelry plus the better bar.

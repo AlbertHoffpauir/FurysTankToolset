@@ -26,7 +26,7 @@ Necesitas cuatro bibliotecas pequeñas. Son gratis, y el addon no carga sin ella
 - [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.04 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 
-El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando. Algunas cosas leen nombres en inglés, así que necesitan el cliente del juego en inglés: las líneas de ventajas Major y Minor en los detalles del combate, y los tiempos de recarga de los conjuntos en el Cuadro de Temporizadores y en el Examen de cualificación.
+El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando. Algunas cosas leen nombres en inglés, así que necesitan el cliente del juego en inglés: las líneas de ventajas Major y Minor en los detalles del combate, y los tiempos de recarga de los conjuntos en el Cuadro de Temporizadores y en el Examen de tanque.
 
 ## Tus primeros cinco minutos
 
@@ -45,7 +45,7 @@ Empieza aquí es un recorrido corto, paso a paso. Cada paso explica una parte de
 - Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
 - Nada se activa solo. Algunos interruptores llevan la marca **(sugerido)** como una buena primera configuración, pero cada uno sigue desactivado hasta que haces clic en él.
 - El paso 2, **¿Dónde estás como tanque?**, decide qué interruptores llevan la marca (recomendado): elige **Primeros pasos**, **Mazmorras** o **Pruebas**. Un nivel posterior incluye todo lo de los niveles anteriores. Hasta que elijas, se recomiendan los interruptores de Primeros pasos.
-- Algunos pasos tienen botones para probar cosas: **Reproducir sonido** para el sonido de provocación, **Probar** para el aviso de combate, **Mover mis cuadros** para colocarlo todo y **Abrir el examen** para el Examen de cualificación.
+- Algunos pasos tienen botones para probar cosas: **Reproducir sonido** para el sonido de provocación, **Probar** para el aviso de combate, **Mover mis cuadros** para colocarlo todo y **Abrir el examen** para el Examen de tanque.
 - El último paso te dice cuáles de las ocho funciones principales están activadas.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la página de tanque, o escribe `/ftank start`.
 
@@ -61,7 +61,7 @@ Los 13 pasos:
 8. **Aviso de combate**: un gran Bloquear, Esquivar o Interrumpir.
 9. **Colocar cosas en pantalla**: **Mover mis cuadros** y **Restablecer posiciones**.
 10. **Números del combate**: el registro de combates para la página de tanque, y la Battle Box.
-11. **Examen de cualificación**: qué es, con botones para el examen y **Mis tarjetas**.
+11. **Examen de tanque**: qué es, con botones para el examen y **Mis tarjetas**.
 12. **Lo que te dice tu pantalla**: la lista de más abajo.
 13. **Todo listo**: lo que está activado, con botones para la página de tanque, los ajustes y el vídeo.
 
@@ -89,8 +89,8 @@ Pulsa Esc, haz clic en **Ajustes**, haz clic en **Complementos** y luego en **Fu
 
 Cada función tiene su propio cuadro. Haz clic en el nombre del cuadro para abrirlo. Los cuadros están en dos grupos:
 
-- **En pantalla mientras juegas**: Aviso de la retícula, Colocar en pantalla, Medidor de tanque, Lista de provocaciones, Temporizadores, Aviso de combate.
-- **Números del combate**: Caja de combate, Examen de cualificación, Bloqueos fallados, Página de tanque y combates.
+- **En pantalla mientras juegas**: Aviso de la retícula, Posiciones, Medidor de tanque, Lista de provocaciones, Temporizadores, Aviso de combate.
+- **Números del combate**: Caja de combate, Examen de tanque, Bloqueos fallados, Combates.
 
 Arriba del todo, **Personajes** permite que un personaje tenga sus propios ajustes. Abajo del todo están **Mensajes del chat** y **Tema** (el tema de Fury o el aspecto del juego).
 
@@ -138,7 +138,7 @@ Resultados, no recetas. Cómo llegas es decisión tuya. Nada en ella nombra una 
 
 ## Tu último combate y combates guardados
 
-Activa **Registrar combates para la página** (Ajustes de Tank Toolset > Página de tanque y combates). Entonces la pestaña **Combates** muestra tu último combate en **Tu último combate**. `/ftank fights` la abre.
+Activa **Registrar combates para la página** (Ajustes de Tank Toolset > Combates). Entonces la pestaña **Combates** muestra tu último combate en **Tu último combate**. `/ftank fights` la abre.
 
 Lo que ves:
 
@@ -237,9 +237,9 @@ Tú eliges qué cuenta como grande, como % de tu salud máxima. No hay ninguna l
 
 Cada cuadro que se muestra solo en combate tiene su propia opción para después del combate: el medidor, la Caja de combate y el Cuadro de Temporizadores. En **Después de un combate**, en los ajustes del cuadro, elige **Ocultar enseguida**, **Dejar visible** de 1 a 10 minutos o **Hasta que lo cierre**. Guarda los cuadros con la pequeña X encima de ellos, con `/ftank close` o con una tecla. Un combate nuevo siempre los vuelve a mostrar.
 
-## Colocar en pantalla
+## Posiciones
 
-Haz clic en **Mover mis cuadros** (en la guía, o en Ajustes de Tank Toolset > Colocar en pantalla), o escribe `/ftank move`.
+Haz clic en **Mover mis cuadros** (en la guía, o en Ajustes de Tank Toolset > Posiciones), o escribe `/ftank move`.
 
 1. Aparece todo lo que has activado, desbloqueado. Las ventanas de tus otros addons de Fury también se desbloquean, para que puedas alinearlas.
 2. Arrastra cada pieza con el ratón.
@@ -247,13 +247,13 @@ Haz clic en **Mover mis cuadros** (en la guía, o en Ajustes de Tank Toolset > C
 
 **Restablecer posiciones** devuelve todas las piezas a donde empezaron.
 
-## Examen de cualificación
+## Examen de tanque
 
 Demuestra a un grupo que sabes tanquear.
 
 1. Ve al Santuario del Amparo veterano, solo (sin grupo y sin compañero fuera). El registro de encuentros tiene que estar activado.
 2. Abre la pestaña **Examen** de la página de tanque y haz clic en **Examen de tanque**, o escribe `/ftank test`. El examen se abre en su propia ventana pequeña, que se queda a la vista mientras luchas.
-3. Haz clic en **Empezar examen de cualificación**. No empieza nada antes de eso.
+3. Haz clic en **Empezar el examen**. No empieza nada antes de eso.
 4. Aguanta al jefe durante 10 minutos. Mantén tu provocación activa todo el tiempo y no mueras.
 5. Si apruebas, recibes una **Tarjeta de Cualificación**. Haz una captura de pantalla y publícala en Discord.
 
@@ -277,6 +277,20 @@ Solo cuentan los efectos que pones tú: desventajas en el jefe y ventajas que tu
 
 Todos tus personajes comparten los mismos ajustes. ¿Quieres que un personaje tenga los suyos propios? Abre los Ajustes de Tank Toolset y elige **Solo este personaje** en **Personajes**. Sus propios ajustes empiezan como una copia de los compartidos. **Copiar a todos los personajes** los devuelve a los ajustes compartidos. Al cambiar te pregunta antes y luego recarga la interfaz.
 
+## Igual en todos los roles
+
+Fury's Tank, Healer y DPS Toolset tienen la misma ventana, las mismas pestañas, los mismos nombres y los mismos ajustes, así que sabes dónde mirar juegues lo que juegues.
+
+- **Caja de combate**: tus números del combate en curso. Tanque: tiempo de provocación y de bloqueo, daño recibido, curación recibida. Sanador: curación por segundo y sobrecuración. DPS: daño por segundo y daño al jefe.
+- **Tus rastreadores**: elige efectos de tu último combate en la pestaña **Rastreadores**: en ti, en el grupo o en el enemigo. Cada uno tiene su línea en un cuadro propio con los segundos que quedan, y su tiempo activo sale en la pestaña **Combates**. Hasta 12 por rol. Puedes copiar la lista de otro rol.
+
+Con dos o más de los tres instalados:
+
+- Cada toolset muestra sus cuadros solo mientras juegas su rol. **Seguir mi rol de grupo** lo desactiva.
+- `/frole` abre el toolset del rol que tienes elegido. Las demás palabras también valen: `/frole fights`, `/frole setup`, etc.
+- **Todos los toolsets de rol** es la primera sección de los ajustes. Cada cuadro e interruptor compartido tiene ahí una lista: marca Tanque, Sanador o DPS.
+- **Mismas posiciones en estos roles**: los cuadros que tienen todos los roles están en el mismo sitio en los roles marcados. Mueve uno y se mueve también en los demás.
+
 ## Comandos y teclas
 
 - `/ftank` abre o cierra la página de tanque.
@@ -286,7 +300,7 @@ Todos tus personajes comparten los mismos ajustes. ¿Quieres que un personaje te
 - `/ftank settings` abre los ajustes. `/ftank options` hace lo mismo.
 - `/ftank move` te deja colocar las piezas en pantalla.
 - `/ftank close` guarda los cuadros que se quedan visibles tras un combate.
-- `/ftank test` abre el Examen de cualificación. `/ftank card` muestra tu última tarjeta. `/ftank cards` lista tus tarjetas.
+- `/ftank test` abre el Examen de tanque. `/ftank card` muestra tu última tarjeta. `/ftank cards` lista tus tarjetas.
 - `/ftank verify CODE @account` comprueba la tarjeta de alguien.
 - `/ftank help` lista todos los comandos.
 - `/furytank` hace lo mismo, por si otro addon usa `/ftank`.

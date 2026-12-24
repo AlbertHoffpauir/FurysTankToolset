@@ -407,7 +407,7 @@ local function DrawHeld(card, s, x, y)
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_HITS_BLOCKED),
         { s.hits > 0 and Pct(s.blocked / s.hits) or "-", string.format("%d of %d", s.blocked, s.hits) }, { 80, 80 })
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_HEALING_IN), { Short(s.heal), Num(s.heal / secs) }, { 80, 80 })
-    y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_SHIELDED), { Short(s.shield), Num(s.shield / secs) }, { 80, 80 })
+    y = Row(x, y, COLW, GetString(SI_LIBFURY_SHIELDED), { Short(s.shield), Num(s.shield / secs) }, { 80, 80 })
     if s.biggest > 0 then
         y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_BIGGEST_HIT),
             { Num(s.biggest), s.biggestBlocked and (GetString(SI_FURYSTANKTOOLS_BLOCKED_2)) or GetString(SI_FURYSTANKTOOLS_NOT_BLOCKED) },
@@ -465,7 +465,7 @@ local function KeptColor(pct)
 end
 
 local function DrawKept(card, s, x, y)
-    y = Head(x, y, COLW, GetString(SI_FURYSTANKTOOLS_KEPT_UP_BY_YOU), GetString(SI_FURYSTANKTOOLS_UPTIME))
+    y = Head(x, y, COLW, GetString(SI_LIBFURY_KEPT_UP), GetString(SI_LIBFURY_TRK_H_UP))
     local anySet, shown = false, 0
     for _, e in ipairs(card.effects or {}) do
         shown = shown + 1

@@ -7,7 +7,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.24.03"
+TT.version = "2026.12.24.04"
 
 -- The fight is read through LibFury's shared reader (LibFury.Fight): Fury's role toolsets ask the
 -- game once between them. A handler keeps the game event's own shape (event code first). `keep`
@@ -73,7 +73,7 @@ TT.defaults = {
     tauntSkillIds = {},        -- ability ids of your skills that proved to taunt
     tauntSoundOn = false,      -- a sound when one of your taunts has 5 seconds left
     tauntSound = "DUEL_BOUNDARY_WARNING",   -- which game sound (a key of the game's SOUNDS list)
-    listX = -560, listY = -60, -- top left corner, from the middle of the screen
+    listX = 610, listY = -340, -- top left corner, from the middle of the screen
 
     -- Battle Box
     miniOn = false,            -- the small box with live fight numbers
@@ -95,7 +95,6 @@ TT.defaults = {
     timersStay = false,        -- after a fight, as meterStay
     timersTankOnly = false,    -- only while your group role is Tank
     timersScale = 100,
-    timersX = -560, timersY = 140,   -- top left corner, from the middle of the screen
 
     -- Combat warning
     warnOn = false,            -- a big word when the game gives a combat tip
@@ -107,7 +106,6 @@ TT.defaults = {
     -- Missed blocks
     missPercent = 30,          -- a hit counts as big above this % of max health (set at fight start)
     miniScale = 100,
-    miniX = 300, miniY = 200,  -- offset from the middle of the screen
 
     -- Tank page
     pagePinned = false,        -- the page stays on the game screen instead of opening like a menu
@@ -296,28 +294,29 @@ local START_SECTIONS = {
 
 -- "Where are you as a tank?"
 local STEPS = {
-    { key = "start",   name = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT), text = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT),
+    { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT), text = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT),
       on = { "crossOn", "crossTankOnly", "listOn", "tauntSoundOn", "meterOn", "meterTankOnly", "meterResist",
              "timersTankOnly", "fightOn", "fightTankOnly", "miniTankOnly" } },
-    { key = "dungeon", name = GetString(SI_FURYSTANKTOOLS_STEP_DUNGEONS), text = GetString(SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT),
+    { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS), text = GetString(SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT),
       on = { "timersOn", "meterBlock", "listAreaReady", "miniOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS), text = GetString(SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT),
-      on = { "warnOn", "listPriority", "holdBoss", "autoOn" } },
+      on = { "warnOn", "listPriority", "holdBoss", "autoOn", "trkOn" } },
 }
-
-local function Tab(key)
-    return function() TT.ShowPage(key) end
-end
 
 -- Boxes, windows, moving, when a box shows, steps, Start here, slash command, settings page and load are
 -- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to TT.
 LibFury.Roles.Toolset(TT, {
     key = "tank", role = LFG_ROLE_TANK, short = "Tank Toolset",
     slash = "/ftank", longSlash = "/furytank", saved = "FurysTankTools_SV", cards = "qualifyCards",
-    welcome = SI_FURYSTANKTOOLS_WELCOME_EVERYTHING_STARTS_TURNED_OFF_TYPE,
-    only = "TankOnly", onlyText = SI_FURYSTANKTOOLS_ONLY_WHEN_MY_GROUP_ROLE_IS, onlyTip = SI_FURYSTANKTOOLS_ONLY_TANK_ROLE_TIP,
-    boxes = { "meter", "mini", "timers" },
-    places = { "cross", "meter", "list", "mini", "timers", "warn" },
+    only = "TankOnly", test = SI_FURYSTANKTOOLS_TANK_TEST, testTip = SI_FURYSTANKTOOLS_OPENS_THE_QUALIFICATION_TEST_HOLD_THE,
+    fightsTip = SI_FURYSTANKTOOLS_FIGHT_NUMBERS_ON_THE_TANK_PAGE, stepPicked = function() TT.RefreshPage() end,
+    boxes = { "meter", "mini", "timers", "trk" },
+    places = { "cross", "meter", "list", "mini", "timers", "trk", "warn" },
+    -- The places that the other role toolsets have too: the Battle Box, and Timers as their Enemy debuffs.
+    spots = { mini = { name = "live", low = 60, high = 200 }, timers = { name = "deb", corner = true, low = 60, high = 250 } },
+    fields = { live = { "miniOn" }, deb = { "timersOn", "timersBoss" }, sets = { "timersOn", "timersSets" },
+        fights = { "fightOn", "autoOn" }, bossOnly = { "autoBossOnly" } },
+    trkSound = function() TT.PlayTauntSound() end,
     steps = STEPS,
     guide = { intro = GetString(SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_EVERYTHING_STARTS_TURNED), sections = START_SECTIONS,
         extra = VideoButton },
@@ -339,17 +338,13 @@ LibFury.Roles.Toolset(TT, {
     fight = function(from, to) return TT.FightSide(from, to) end,
     open = function(from, to) return TT.OpenFight(from, to) end,
     check = function(code, account) return TT.Qualify.CheckText(code, account) end,
-    help = { SI_FURYSTANKTOOLS_FTANK_OPEN_OR_CLOSE_THE_TANK, SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS,
-        SI_FURYSTANKTOOLS_FTANK_CARD_YOUR_LAST_QUALIFICATION_CARD, SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR,
-        SI_FURYSTANKTOOLS_FTANK_FIGHTS, SI_FURYSTANKTOOLS_FTANK_VERIFY_CODE_ACCOUNT_CHECK_SOMEONE,
+    help = { SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS,
+        SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR,
         SI_FURYSTANKTOOLS_FTANK_TARGET_TURN_ON_OR_OFF, SI_FURYSTANKTOOLS_FTANK_DEBUG_PRINT_REGEN_CHANGES_TO,
         SI_FURYSTANKTOOLS_FTANK_MISSDEBUG_PRINT_EVERY_BIG_HIT, SI_FURYSTANKTOOLS_FTANK_CPINFO_PRINT_THE_DEFENSIVE_CHAMPION,
         SI_FURYSTANKTOOLS_FTANK_CCDEBUG_PRINT_A_LINE_FOR, SI_FURYSTANKTOOLS_FTANK_TAUNTDEBUG_PRINT_A_LINE_EACH,
-        SI_FURYSTANKTOOLS_FTANK_PAGEINFO_PRINT_WHAT_THE_TANK, SI_FURYSTANKTOOLS_FTANK_HELP_THIS_LIST },
+        SI_FURYSTANKTOOLS_FTANK_PAGEINFO_PRINT_WHAT_THE_TANK },
     commands = {
-        [""] = function() TT.TogglePage() end,
-        page = function() TT.TogglePage() end,
-        fights = Tab("fights"), overview = Tab("overview"), setup = Tab("setup"), learn = Tab("learn"),
         test = function() TT.Qualify.ShowTest() end,
         card = function() TT.Qualify.ShowLastCard() end,
         cards = function() TT.Qualify.ShowCards() end,

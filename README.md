@@ -24,7 +24,7 @@ You need four small libraries. They are free, and the addon won't load without t
 - [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.04 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
-The addon is made for keyboard and mouse. It is not built or tested for gamepad mode. A few things read English names, so they need the English game client: the Major and Minor buff lines in the fight details, and the set cooldowns in the Timers box and the Qualification test.
+The addon is made for keyboard and mouse. It is not built or tested for gamepad mode. A few things read English names, so they need the English game client: the Major and Minor buff lines in the fight details, and the set cooldowns in the Timers box and the Tank test.
 
 ## Your first five minutes
 
@@ -43,7 +43,7 @@ Start here is a short tour, one step at a time. Each step explains one part of t
 - You can go **Back**, **Next** or **Skip** at any time.
 - Nothing turns on by itself. Some switches are tagged **(suggested)** as a good first setup, but each one stays off until you click it.
 - Step 2, **Where are you as a tank?**, decides which switches say (suggested): pick **Starting out**, **Dungeons** or **Trials**. A later step has everything in the steps before it. Until you pick, the Starting out switches are suggested.
-- Some steps have buttons to try things: **Play sound** for the taunt sound, **Test** for the combat warning, **Move my boxes** to place everything, and **Open the test** for the Qualification test.
+- Some steps have buttons to try things: **Play sound** for the taunt sound, **Test** for the combat warning, **Move my boxes** to place everything, and **Open the test** for the Tank test.
 - The last step tells you which of the eight main features are on.
 - Want it again? Click **Start here** on the tank page, or type `/ftank start`.
 
@@ -59,7 +59,7 @@ The 13 steps:
 8. **Combat warning**: a big Block, Dodge or Interrupt.
 9. **Place your boxes**: **Move my boxes** and **Reset places**.
 10. **Numbers about the fight**: fight tracking for the tank page, and the Battle Box.
-11. **Qualification test**: what it is, with buttons for the test and **My cards**.
+11. **Tank test**: what it is, with buttons for the test and **My cards**.
 12. **What your screen is telling you**: the list below.
 13. **You're set**: what is on, with buttons for the tank page, the settings and the video.
 
@@ -85,16 +85,13 @@ Once things are on, this is what to do when you see them:
 
 Press Esc, click **Settings**, click **Addons**, then click **Fury's Tank Toolset**. Or type `/ftank settings`.
 
-Each feature has its own box. Click the box name to open it. The boxes are in two groups:
+Each feature has its own box. Click the box name to open it. They run from A to Z: Battle Box, Combat warning, Crosshair warning, Fights, Missed blocks, Places, Tank meter, Taunt list, Timers and Your trackers.
 
-- **On screen while you play**: Crosshair warning, Place on screen, Tank meter, Taunt list, Timers, Combat warning.
-- **Numbers about the fight**: Battle Box, Qualification test, Missed blocks, Tank page and fights.
-
-At the very top, **Characters** lets one character have its own settings. At the bottom are **Chat messages** and **Theme** (Fury's look or the game's own look).
+**Where are you as a tank?** marks the switches that fit your step. **Characters** lets one character have its own settings. **Chat messages** and **Theme** (Fury's look or the game's own look) are there too.
 
 ## The tank page
 
-Type `/ftank`. This works right away, with nothing turned on. The page has five tabs: **Overview**, **Setup check**, **Fights**, **Test** and **Learn**.
+Type `/ftank`. This works right away, with nothing turned on. The page has six tabs: **Overview**, **Setup check**, **Fights**, **Test**, **Trackers** and **Learn**.
 
 **Overview**
 
@@ -136,7 +133,7 @@ Outcomes, not recipes. How you get there is your choice. Nothing on it names a s
 
 ## Your last fight and saved fights
 
-Turn on **Track fights for the page** (Tank Toolset settings > Tank page and fights). Then the **Fights** tab shows your last fight under **Your last fight**. `/ftank fights` opens it.
+Turn on **Track fights for the page** (Tank Toolset settings > Fights). Then the **Fights** tab shows your last fight under **Your last fight**. `/ftank fights` opens it.
 
 What you see:
 
@@ -235,9 +232,9 @@ You pick what counts as big, as a % of your max health. There is no list of boss
 
 Every box that shows only in combat has its own choice for what happens after the fight: the meter, the Battle Box and the Timers box. Under **After a fight** in the box's settings, pick **Hide right away**, **Stay up** for 1 to 10 minutes, or **Until I close it**. Put the boxes away with the small X above them, `/ftank close`, or a key. A new fight always brings them back.
 
-## Place on screen
+## Places
 
-Click **Move my boxes** (in the guide, or Tank Toolset settings > Place on screen), or type `/ftank move`.
+Click **Move my boxes** (in the guide, or Tank Toolset settings > Places), or type `/ftank move`.
 
 1. Everything you turned on shows up, unlocked. Windows of your other Fury addons unlock too, so you can line them up.
 2. Drag each piece with the mouse.
@@ -245,13 +242,13 @@ Click **Move my boxes** (in the guide, or Tank Toolset settings > Place on scree
 
 **Reset places** puts all the pieces back where they started.
 
-## Qualification test
+## Tank test
 
 Show a group you can tank.
 
 1. Go to veteran Asylum Sanctorium, alone (no group, no companion out). The encounter log must be on.
 2. Open the **Test** tab of the tank page and click **Tank test**, or type `/ftank test`. The test opens in its own small window that stays up while you fight.
-3. Click **Start qualification test**. Nothing runs before that.
+3. Click **Start the test**. Nothing runs before that.
 4. Hold the boss for 10 minutes. Keep your taunt up the whole time, and don't die.
 5. Pass and you get a **Qualification Card**. Take a screenshot and post it in Discord.
 
@@ -275,16 +272,31 @@ Only effects you put up count: debuffs on the boss, and buffs your skills or set
 
 All your characters share the same settings. Want one character to have its own? Open Tank Toolset settings and pick **This character only** under **Characters**. Its own settings start as a copy of the shared ones. **Copy to all characters** hands them back to the shared settings. Switching asks first, then reloads the UI.
 
+## The same in every role
+
+Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same names and the same settings, so you know where to look whatever you play.
+
+- **Battle Box**: your numbers for the fight you are in. Tank: taunt and block uptime, damage taken, healing in. Healer: healing per second and overheal. DPS: damage per second and boss damage.
+- **Your trackers**: pick effects from your last fight on the **Trackers** tab: on you, on the group or on the enemy. Each gets a row in its own box with the seconds left, and its uptime shows on the **Fights** tab. Up to 12 per role. You can copy the list of another role.
+
+With two or more of the three installed:
+
+- Each toolset shows its boxes only while you play its role. **Follow my group role** turns that off.
+- `/frole` opens the toolset of the role you have selected. The other words work too: `/frole fights`, `/frole setup` and so on.
+- **All role toolsets** is the first box on the settings page. Each shared box and switch has a list there: tick Tank, Healer or DPS.
+- **Same places in these roles**: the boxes that every role has sit in the same place in the roles you tick. Move one and it moves in the others.
+
 ## Commands and keys
 
 - `/ftank` opens or closes the tank page.
 - `/ftank start` opens the Start here guide.
 - `/ftank guide` opens the page on what each feature does.
-- `/ftank fights` opens the Fights tab. `/ftank overview`, `/ftank setup` and `/ftank learn` open the other tabs.
+- `/ftank fights` opens the Fights tab. `/ftank overview`, `/ftank setup`, `/ftank trackers` and `/ftank learn` open the other tabs.
+- `/frole` opens the toolset of the role you have selected (with Healer or DPS Toolset installed too).
 - `/ftank settings` opens the settings. `/ftank options` does the same.
 - `/ftank move` lets you place the pieces on screen.
 - `/ftank close` puts away the boxes that stay up after a fight.
-- `/ftank test` opens the Qualification test. `/ftank card` shows your last card. `/ftank cards` lists your cards.
+- `/ftank test` opens the Tank test. `/ftank card` shows your last card. `/ftank cards` lists your cards.
 - `/ftank verify CODE @account` checks someone's card.
 - `/ftank help` lists every command.
 - `/furytank` does the same, in case another addon uses `/ftank`.
