@@ -84,12 +84,6 @@ local function Pct(fraction)
 end
 
 -- Numbers
--- The effects come from the shared reader (Effects.lua), which reads them once for
--- every part of the addon and remembers the cleaned names.
-local function EffectNames(unit)
-    return TT.Effects(unit)
-end
-
 -- Resistance as a fraction of damage stopped, after the mob's 100 penetration, capped at 50%.
 local function ResistFraction(resist)
     return zo_clamp((resist - MOB_PEN) / RESIST_PER_PCT, 0, RESIST_MAX_PCT) / 100
@@ -229,7 +223,7 @@ local function Read()
     local _, stamina = GetUnitPower("player", POWERTYPE_STAMINA)
     local _, magicka = GetUnitPower("player", POWERTYPE_MAGICKA)
     s.health, s.stamina, s.magicka = health, stamina, magicka
-    s.buffs = EffectNames("player")
+    s.buffs = LibFury.Fight.Names("player")
     local protection = 0
     if s.buffs["Major Protection"] then protection = protection + MAJOR_PROTECTION end
     if s.buffs["Minor Protection"] then protection = protection + MINOR_PROTECTION end
@@ -1579,10 +1573,10 @@ local function Sample()
     end
     uptime.lastMs = now
     uptime.samples = uptime.samples + 1
-    Count(uptime.buffs, EffectNames("player"))
+    Count(uptime.buffs, LibFury.Fight.Names("player"))
     local unit = LibFury.Fight.Target()
     if not unit then return end
-    local has = EffectNames(unit)
+    local has = LibFury.Fight.Names(unit)
     uptime.targetSamples = uptime.targetSamples + 1
     Count(uptime.debuffs, has)
     lastTarget = lastTarget or {}
@@ -1598,7 +1592,6 @@ local function SampleGate(_, inCombat)
     elseif not inCombat and sampleRunning then
         sampleRunning = false
         EVENT_MANAGER:UnregisterForUpdate(NAME .. "Sample")
-        TT.EffectsRest()
         -- The fight counts as over once you stay out of combat past the gap (same rule as before).
         zo_callLater(function()
             if not sampleRunning then Sample() end

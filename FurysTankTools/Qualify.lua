@@ -134,18 +134,11 @@ local function WornSets()
     return sets, limits, group
 end
 
-local function HasMyTaunt(tag)
-    for index = 1, GetNumBuffs(tag) do
-        local _, _, _, _, _, _, _, _, _, _, abilityId, _, byMe = GetUnitBuffInfo(tag, index)
-        if byMe and TAUNT[abilityId] then return true end
-    end
-    return false
-end
-
 -- The first boss your taunt is on, or nil.
 local function TauntedBoss()
     for _, tag in ipairs(LibFury.Fight.BOSSES) do
-        if DoesUnitExist(tag) and not IsUnitDead(tag) and HasMyTaunt(tag) then return tag end
+        local alive = DoesUnitExist(tag) and not IsUnitDead(tag)
+        if alive and LibFury.Fight.Find(tag, TAUNT, true) then return tag end
     end
     return nil
 end
@@ -153,17 +146,12 @@ end
 local Stop, Pass, Fail, RefreshTest, ShowCard, Show, Hide
 local test                       -- the test window (built at first /ftank test)
 
--- Your counted effects on a unit: name -> icon.
 -- Your counted effects on a unit: name -> { icon, start } (start: when this one began, seconds).
 local function ReadMine(tag, sets, setsOnly, into)
-    for index = 1, GetNumBuffs(tag) do
-        local name, started, _, _, _, icon, _, _, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
-        if byMe then
-            name = Clean(name)
-            if (setsOnly and sets[name]) or (not setsOnly and Counts(name, sets)) then
-                into[name] = { icon = icon, start = started }
-            end
-        end
+    for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
+        local name = e.byMe and Clean(e.raw)
+        local counts = name and (setsOnly and sets[name] or not setsOnly and Counts(name, sets))
+        if counts then into[name] = { icon = e.icon, start = e.started } end
     end
 end
 
@@ -245,7 +233,7 @@ local function Tick()
     if not tag or IsUnitDead(tag) then
         return Fail(string.format(GetString(SI_FURYSTANKTOOLS_BOSS_LEFT_THE_FIGHT_AT), run.boss, Clock(at)))
     end
-    if HasMyTaunt(tag) then
+    if LibFury.Fight.Find(tag, TAUNT, true) then
         if run.downAt then
             local gap = now - run.downAt
             run.downMs = run.downMs + gap

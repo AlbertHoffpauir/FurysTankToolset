@@ -214,16 +214,6 @@ function Q.StatsBegin(now)
     TT.Feed(NAME, "stunned", OnStunned)
 end
 
--- When your taunt on the boss began, or nil when it is down. A new start time is a new taunt.
-local function MyTauntStart(tag, taunt)
-    local latest
-    for index = 1, GetNumBuffs(tag) do
-        local _, started, _, _, _, _, _, _, _, _, abilityId, _, byMe = GetUnitBuffInfo(tag, index)
-        if byMe and taunt[abilityId] and (not latest or started > latest) then latest = started end
-    end
-    return latest
-end
-
 -- Every check (a tenth of a second): bar time and taunt time per skill.
 function Q.StatsTick(now, tag, taunt)
     if not st then return end
@@ -235,8 +225,10 @@ function Q.StatsTick(now, tag, taunt)
     else
         st.barMs[1] = st.barMs[1] + dt
     end
-    local started = MyTauntStart(tag, taunt)
-    if not started then return end
+    -- your taunt on the boss: a new start time is a new taunt
+    local held = LibFury.Fight.Find(tag, taunt, true)
+    if not held then return end
+    local started = held.started
     if started ~= st.tauntStart then
         st.tauntStart = started
         st.taunts = st.taunts + 1

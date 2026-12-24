@@ -214,15 +214,15 @@ end
 local function ReadBoss(tag, now)
     for key in pairs(now_debuffs) do now_debuffs[key] = nil end
     local offBalance, immune
-    for index = 1, GetNumBuffs(tag) do
-        local rawName, started, ending, _, _, _, _, _, _, _, abilityId, _, byMe = GetUnitBuffInfo(tag, index)
-        local name = LibFury.Text.Clean(rawName)
-        if abilityId == OFF_BALANCE_IMMUNE_ID or name == OFF_BALANCE_IMMUNE then
-            immune = Pair("\1immune", ending - now, ending - started)
+    for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
+        local name = LibFury.Text.Clean(e.raw)
+        local left, total = e.ending - now, e.ending - e.started
+        if e.id == OFF_BALANCE_IMMUNE_ID or name == OFF_BALANCE_IMMUNE then
+            immune = Pair("\1immune", left, total)
         elseif name == OFF_BALANCE then
-            offBalance = Pair("\1off", ending - now, ending - started)
-        elseif byMe and Counts(name) then
-            now_debuffs[name] = Pair(name, ending - now, ending - started)
+            offBalance = Pair("\1off", left, total)
+        elseif e.byMe and Counts(name) then
+            now_debuffs[name] = Pair(name, left, total)
         end
     end
     return offBalance, immune

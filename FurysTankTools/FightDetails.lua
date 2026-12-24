@@ -475,13 +475,7 @@ local function OnDeath(_, unitTag, isDead)
     GraphPoint(0)
 end
 
--- Samples once a second: sets, group Major/Minor, boss health, the graph Both come from the shared
--- reader (Effects.lua), so the boss and you are read once for every part of the addon, and the names
--- are not cleaned again each second.
-local function HasEffects(unit)
-    return TT.EffectsPlain(unit)
-end
-
+-- Samples once a second: sets, group Major/Minor, boss health, the graph.
 local NO_EFFECTS = {}
 local majorMinor = {}          -- effect name -> true when it starts with "Major " or "Minor "
 local function IsMajorMinor(name)
@@ -498,7 +492,7 @@ local function SampleMember(tag)
     local member = Clean(GetUnitName(tag))
     d.members[member] = (d.members[member] or 0) + 1
     if d.accounts[member] == nil then d.accounts[member] = GetUnitDisplayName(tag) end
-    local has = HasEffects(tag)
+    local has = LibFury.Fight.Names(tag, true)
     for name in pairs(has) do
         if IsMajorMinor(name) then
             d.group[name] = d.group[name] or {}
@@ -522,9 +516,9 @@ local function Sample()
     end
     -- Your sets on the target and on you.
     d.setSamples = d.setSamples + 1
-    local mine = HasEffects("player")
+    local mine = LibFury.Fight.Names("player", true)
     local target = LibFury.Fight.Target()
-    local onTarget = target and HasEffects(target) or NO_EFFECTS
+    local onTarget = target and LibFury.Fight.Names(target, true) or NO_EFFECTS
     if target then d.targetSamples = d.targetSamples + 1 end
     for _, set in ipairs(d.sets) do
         if mine[set.name] then set.onYou = set.onYou + 1 end

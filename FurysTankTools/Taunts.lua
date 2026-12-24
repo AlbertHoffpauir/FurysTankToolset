@@ -186,13 +186,7 @@ end
 
 -- Is anyone's taunt on this boss? Read from the boss bar while your own taunt is down, so a taunt
 -- found there is another tank's.
-local function BossTaunted(tag)
-    for index = 1, GetNumBuffs(tag) do
-        local _, _, _, _, _, _, _, _, _, _, abilityId = GetUnitBuffInfo(tag, index)
-        if knownTaunt[abilityId] then return true end
-    end
-    return false
-end
+local function BossTaunted(tag) return LibFury.Fight.Find(tag, knownTaunt) ~= nil end
 
 local function BossAwayTick(entry, now)
     local tag = LibFury.Fight.BossNamed(entry.name)

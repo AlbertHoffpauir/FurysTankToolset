@@ -33,13 +33,9 @@ end
 -- Taunt effect by ID or by its name in the game's language.
 local function TargetTaunt(unit)
     local taunted, immune = false, false
-    for index = 1, GetNumBuffs(unit) do
-        local buffName, _, _, _, _, _, _, _, abilityType, _, abilityId = GetUnitBuffInfo(unit, index)
-        if abilityType == ABILITY_TYPE_SETTARGET or TAUNT_IDS[abilityId]
-            or TT.AbilityName(buffName) == TAUNT_NAME then   -- the name is cleaned once and remembered
-            taunted = true
-        end
-        if IMMUNE_IDS[abilityId] then immune = true end
+    for _, e in ipairs(LibFury.Fight.Buffs(unit)) do
+        taunted = taunted or e.abilityType == ABILITY_TYPE_SETTARGET or TAUNT_IDS[e.id] or e.name == TAUNT_NAME
+        immune = immune or IMMUNE_IDS[e.id] or false
     end
     return taunted, immune
 end
@@ -126,13 +122,12 @@ local function WatchTick()
     if line == watchLast then return end
     watchLast = line
     TT.Msg(line)
-    local count = GetNumBuffs(unit)
-    if watchListed[name] ~= count then
-        watchListed[name] = count
-        for index = 1, count do
-            local buffName, _, _, _, stack, _, _, _, abilityType, _, abilityId, _, mine = GetUnitBuffInfo(unit, index)
-            TT.Msg(string.format("  %s (id %d, type %d, stacks %d%s)", zo_strformat(SI_ABILITY_NAME, buffName),
-                abilityId, abilityType, stack, mine and ", yours" or ""))
+    local list = LibFury.Fight.Buffs(unit)
+    if watchListed[name] ~= #list then
+        watchListed[name] = #list
+        for _, e in ipairs(list) do
+            TT.Msg(string.format("  %s (id %d, type %d, stacks %d%s)", e.name, e.id, e.abilityType, e.stacks,
+                e.byMe and ", yours" or ""))
         end
     end
 end

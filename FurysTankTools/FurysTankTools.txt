@@ -12,7 +12,6 @@ lang/strings.lua
 lang/$(language).lua
 FurysTankTools.lua
 Fury.lua
-Effects.lua
 StartHere.xml
 Crosshair.lua
 Meter.lua

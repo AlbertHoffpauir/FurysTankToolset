@@ -61,24 +61,6 @@ you look at. The game says when the thing under the crosshair changes (the retic
 and that starts or stops the check.
 ```
 
-## Effects.lua
-
-Above `local TT = FurysTankTools`:
-
-```text
-Fury's Tank Toolset - one reader for buffs and debuffs
-The meter, the Battle Box, the tank page, the fight details and the crosshair warning all need
-to know which effects are on you, on the boss and on your group. Before, each of them read the
-game's lists on its own, several times a second, and cleaned every name again each time. Now
-they all ask here:
-  a name is cleaned once and remembered;
-  your own effects are read again only when the game says one of them changed (and once a
-  second anyway, as a safety net);
-  a boss's or a group member's effects are read at most once every 200 ms, however many parts
-  ask; the enemy under the crosshair once per frame.
-The lists handed out are never changed afterwards, so a part may keep one.
-```
-
 ## FightDetails.lua
 
 Above `local TT = FurysTankTools`:

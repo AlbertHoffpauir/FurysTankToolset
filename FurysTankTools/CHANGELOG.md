@@ -4,6 +4,7 @@
 - The Qualification cards and their codes now run on the code Tank, Healer and DPS Toolset share in LibFury. Your cards and codes stay valid. The small box of a running test hides over the map, inventory and settings.
 - Your gear, bars and champion stars are read by LibFury, once for all three role toolsets. The fight details count a set the way the other lists do: body and jewelry plus the better bar.
 - LibFoodDrinkBuff is no longer needed. If no other addon of yours uses it, you can remove it.
+- Effects on you, the boss and your group are read by LibFury, one read for every part of the addon (less work in a fight).
 
 ## 2026.12.24.02
 - Fixed: a Qualification test card opens again and its Keep button works (a lost function stopped the card window from opening since 2026.12.23.05). One unused function removed.
