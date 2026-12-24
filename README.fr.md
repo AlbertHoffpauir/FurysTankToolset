@@ -23,9 +23,8 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut quatre petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.04 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
-- [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html), par Scootworks et Baertram. Elle donne le nom de votre nourriture sur la page 2 de la Carte de qualification.
 
 L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette. Quelques éléments lisent des noms anglais et ont donc besoin du client de jeu anglais : les lignes des bonus Major et Minor dans les détails du combat, et les temps de recharge des ensembles dans le cadre Minuteurs et le test de qualification.
 

@@ -34,63 +34,15 @@ local procSets = {}              -- set name -> { cd = seconds or nil, readyAt =
 local procOrder = {}
 
 -- Worn sets: which proc sets you wear and their cooldown, read again when your gear changes.
-local WORN_SLOTS = {
-    EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
-    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
-    EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
-}
-local FRONT = { [EQUIP_SLOT_MAIN_HAND] = true, [EQUIP_SLOT_OFF_HAND] = true }
-local BACK = { [EQUIP_SLOT_BACKUP_MAIN] = true, [EQUIP_SLOT_BACKUP_OFF] = true }
-
--- One worn piece, counted under its set (a perfected set under the plain set).
-local function CountPiece(found, order, slot, link)
-    local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
-    if not hasSet then return end
-    local base = GetItemSetUnperfectedSetId(setId)
-    local key = setId
-    local name = setName
-    if base > 0 then
-        key = base
-        name = GetItemSetName(base)
-    end
-    local f = found[key]
-    if not f then
-        f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
-              name = LibFury.Text.Clean(name) }
-        found[key] = f
-        order[#order + 1] = f
-    end
-    local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
-    local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
-    f.n[part] = f.n[part] + weight
-end
-
 local function ReadSets()
     setsDirty = false
-    local found, order = {}, {}
-    for _, slot in ipairs(WORN_SLOTS) do
-        local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then CountPiece(found, order, slot, link) end
-    end
     local old = procSets
     procSets, procOrder = {}, {}
-    for _, f in ipairs(order) do
-        local count = f.n.body + math.max(f.n.front, f.n.back)
-        local cd, active = nil, false
-        for index = 1, f.bonuses do
-            local need, text = GetItemLinkSetBonusInfo(f.link, true, index)
-            if count >= need then
-                active = true
-                local every = tonumber(string.match(LibFury.Text.Plain(text), "once every (%d+%.?%d*) second"))
-                cd = every or cd
-            end
-        end
-        if active then
-            local was = old[f.name]
-            local set = { cd = cd, readyAt = was and was.readyAt or 0, last = was and was.last or nil,
-                          gap = was and was.gap or nil }
-            procSets[f.name] = set
-            procOrder[#procOrder + 1] = f.name
+    for _, set in ipairs(LibFury.Loadout.Sets()) do
+        if set.active then
+            local was = old[set.name] or { readyAt = 0 }
+            procSets[set.name] = { cd = set.cd, readyAt = was.readyAt, last = was.last, gap = was.gap }
+            procOrder[#procOrder + 1] = set.name
         end
     end
 end

@@ -46,18 +46,14 @@ LibFury.Ready:Tile(CC, ADDON)
 -- Two tank lines on the same tile, only while your group role is Tank. "No taunt": none of the taunt
 -- skills you used before is on your bars (says nothing until the taunt list has seen a taunt skill of
 -- yours land twice).
-local WEAPONS = { EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
-
 local function Tanking()
     return GetSelectedLFGRole() == LFG_ROLE_TANK
 end
 
 local function HasCrusher()
-    for _, slot in ipairs(WEAPONS) do
-        local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" and GetEnchantSearchCategoryType(GetItemLinkFinalEnchantId(link)) == ENCHANTMENT_SEARCH_CATEGORY_REDUCE_ARMOR then
-            return true
-        end
+    for _, weapon in ipairs(LibFury.Loadout.Weapons()) do
+        local kind = GetEnchantSearchCategoryType(GetItemLinkFinalEnchantId(weapon.link))
+        if kind == ENCHANTMENT_SEARCH_CATEGORY_REDUCE_ARMOR then return true end
     end
     return false
 end

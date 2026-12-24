@@ -45,32 +45,11 @@ local function Seconds(now)
 end
 
 -- Your sets: read from the gear you wear when the fight starts.
-local WORN_SLOTS = {
-    EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
-    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
-    EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
-}
-
 local function ReadSets()
-    local found, list = {}, {}
-    for _, slot in ipairs(WORN_SLOTS) do
-        local link = GetItemLink(BAG_WORN, slot)
-        local hasSet, setName, _, numNormal, maxEquipped, setId, numPerfected
-        if link ~= "" then
-            hasSet, setName, _, numNormal, maxEquipped, setId, numPerfected = GetItemLinkSetInfo(link, true)
-        end
-        if hasSet then
-            -- perfected pieces count too, under the plain set's name (its effects carry that name)
-            local numEquipped = math.min(numNormal + numPerfected, maxEquipped)
-            local base = GetItemSetUnperfectedSetId(setId)
-            if base > 0 then setName = GetItemSetName(base) end
-            local name = Clean(setName)
-            if not found[name] then
-                found[name] = true
-                list[#list + 1] = { name = name, worn = numEquipped, max = maxEquipped,
-                                    onTarget = 0, onYou = 0, onGroup = 0, groupSamples = 0 }
-            end
-        end
+    local list = {}
+    for _, set in ipairs(LibFury.Loadout.Sets()) do
+        list[#list + 1] = { name = set.name, worn = math.min(set.worn, set.max), max = set.max,
+                            onTarget = 0, onYou = 0, onGroup = 0, groupSamples = 0 }
     end
     return list
 end
@@ -221,11 +200,8 @@ local openerName, openerAt
 -- is not reported to addons). English text only.
 local synergyGiver = {}   -- ability id -> true/false, worked out once per id
 local function GivesSynergy(slotNum)
-    local bar = GetActiveHotbarCategory()
-    local kind, id = GetSlotType(slotNum, bar), GetSlotBoundId(slotNum, bar)
-    if kind == ACTION_TYPE_CRAFTED_ABILITY then id = GetAbilityIdForCraftedAbilityId(id)
-    elseif kind ~= ACTION_TYPE_ABILITY then return false end
-    if not id or id == 0 then return false end
+    local id = LibFury.Loadout.Slot(slotNum, GetActiveHotbarCategory())
+    if id == 0 then return false end
     local known = synergyGiver[id]
     if known == nil then
         local text = LibFury.Text.Plain(GetAbilityDescription(id, nil, "player"))

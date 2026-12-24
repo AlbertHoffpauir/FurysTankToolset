@@ -129,11 +129,7 @@ end
 
 local function SlottedStars()
     local slotted = {}
-    local first, last = GetAssignableChampionBarStartAndEndSlots()
-    for slot = first, last do
-        local id = GetSlotBoundId(slot, HOTBAR_CATEGORY_CHAMPION)
-        if id and id ~= 0 then slotted[id] = true end
-    end
+    for _, star in ipairs(LibFury.Loadout.Stars()) do slotted[star.id] = true end
     return slotted
 end
 
@@ -1425,43 +1421,24 @@ local function Para(text, color, font)
     y = y + math.max(label:GetTextHeight(), 18) + 4
 end
 
-local GEAR_SLOTS = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
-    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
-    EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
-
 local function DrawGear()
     local T = TT.Theme
     Section(GetString(SI_FURYSTANKTOOLS_SETUP_GEAR))
-    local cap = GetChampionPointsPlayerProgressionCap()
-    local capped = GetPlayerChampionPointsEarned() >= cap
-    local total, notGold, under, noEnchant, noTrait = 0, 0, 0, 0, 0
-    for _, slot in ipairs(GEAR_SLOTS) do
-        local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then
-            total = total + 1
-            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then
-                notGold = notGold + 1
-            end
-            if capped and GetItemLinkRequiredChampionPoints(link) < cap then under = under + 1 end
-            local _, header = GetItemLinkEnchantInfo(link)
-            if header == "" then noEnchant = noEnchant + 1 end
-            if GetItemLinkTraitInfo(link) == ITEM_TRAIT_TYPE_NONE then noTrait = noTrait + 1 end
-        end
-    end
+    local n = LibFury.Loadout.GearCounts()
     local any = false
-    if notGold > 0 then
-        any = true Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_NOT_GOLD), notGold, total), T.WARN)
+    if n.notGold > 0 then
+        any = true Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_NOT_GOLD), n.notGold, n.total), T.WARN)
     end
-    if under > 0 then
-        any = true Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_UNDER_LEVEL), under, total), T.WARN)
+    if n.under > 0 then
+        any = true Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_UNDER_LEVEL), n.under, n.total), T.WARN)
     end
-    if noEnchant > 0 then
-        any = true Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_NO_ENCHANT), noEnchant, total), T.WARN)
+    if n.noEnchant > 0 then
+        any = true Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_NO_ENCHANT), n.noEnchant, n.total), T.WARN)
     end
-    if noTrait > 0 then
-        any = true Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_NO_TRAIT), noTrait, total), T.WARN)
+    if n.noTrait > 0 then
+        any = true Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_NO_TRAIT), n.noTrait, n.total), T.WARN)
     end
-    if not any then Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_GOOD), total), T.GOOD) end
+    if not any then Para(string.format(GetString(SI_FURYSTANKTOOLS_GEAR_GOOD), n.total), T.GOOD) end
 end
 
 -- Test tab: the Tank test and your cards (the test keeps its own window while it runs).

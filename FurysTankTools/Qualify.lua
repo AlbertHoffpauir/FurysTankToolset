@@ -84,12 +84,6 @@ local function Counts(name, sets)
     return known
 end
 
-local WORN_SLOTS = {
-    EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
-    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
-    EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
-}
-
 -- A skill or set text that reaches the group ("you and your grouped allies", "group members",
 -- "allies") gives a buff that counts on you; a self-only one does not.
 local function ReachesGroup(text)
@@ -106,78 +100,33 @@ end
 
 -- The Major and Minor buffs your slotted skills (both bars) give the group.
 local function SkillGroupBuffs(into)
-    for _, bar in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
-        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
-            local kind, id = GetSlotType(slot, bar), GetSlotBoundId(slot, bar)
-            if kind == ACTION_TYPE_CRAFTED_ABILITY then id = GetAbilityIdForCraftedAbilityId(id)
-            elseif kind ~= ACTION_TYPE_ABILITY then id = 0 end
-            local text = id and id > 0 and Plain(GetAbilityDescription(id, nil, "player"))
-            if text and ReachesGroup(text) then AddMajorMinor(text, into) end
-        end
-    end
+    LibFury.Loadout.EachSkill(function(id)
+        local text = Plain(GetAbilityDescription(id, nil, "player"))
+        if ReachesGroup(text) then AddMajorMinor(text, into) end
+    end)
 end
 
 -- An active set bonus that says "for N seconds ... once every M seconds" limits the effects it names
 -- (the set's own name, and any Major/Minor it applies): they can be up at most N/M of the time.
 -- Stonehulk Domination: Major Vulnerability 12 s, once every 15 s = 80%.
-local function BonusCooldowns(text, setName, into)
-    text = Plain(text)
-    local cd = tonumber(string.match(text, "once every (%d+%.?%d*) second"))
-    local dur = tonumber(string.match(text, "for (%d+%.?%d*) second"))
+local function BonusCooldowns(bonus, setName, into)
+    local cd, dur = bonus.every, bonus.lasts
     if not cd or not dur or dur >= cd then return end
     into[setName] = { dur = dur, cd = cd }
     for _, kind in ipairs({ "Major %u%a+", "Minor %u%a+" }) do
-        for name in string.gmatch(text, kind) do into[name] = { dur = dur, cd = cd } end
+        for name in string.gmatch(bonus.text, kind) do into[name] = { dur = dur, cd = cd } end
     end
-end
-
--- Pieces are counted per set over both bars (body and jewelry + the better bar's weapons, a two-handed
--- weapon = 2), so a set finished by a back bar weapon counts its bonuses even when the clock starts on
--- the front bar. Perfected and normal pieces of a set are counted together.
-local FRONT = { [EQUIP_SLOT_MAIN_HAND] = true, [EQUIP_SLOT_OFF_HAND] = true }
-local BACK = { [EQUIP_SLOT_BACKUP_MAIN] = true, [EQUIP_SLOT_BACKUP_OFF] = true }
-
--- One worn piece, counted under its set; perfected pieces are counted a second time in f.p.
-local function CountPiece(sets, found, order, slot, link)
-    local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
-    if not hasSet then return end
-    local base = GetItemSetUnperfectedSetId(setId)
-    local perfected = base > 0
-    local key = perfected and base or setId
-    local f = found[key]
-    if not f then
-        f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
-              p = { body = 0, front = 0, back = 0 } }
-        found[key] = f; order[#order + 1] = f
-    end
-    sets[Clean(setName)] = true
-    if perfected then sets[Clean(GetItemSetName(base))] = true end
-    if not f.name and perfected then f.name = Clean(GetItemSetName(base)) end
-    if not f.name then f.name = Clean(setName) end
-    local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
-    local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
-    f.n[part] = f.n[part] + weight
-    if perfected then f.p[part] = f.p[part] + weight end
 end
 
 local function WornSets()
     local sets, limits, group = {}, {}, {}
-    local found, order = {}, {}
-    for _, slot in ipairs(WORN_SLOTS) do
-        local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then CountPiece(sets, found, order, slot, link) end
-    end
-    for _, f in ipairs(order) do
-        local all = f.n.body + math.max(f.n.front, f.n.back)
-        local perf = f.p.body + math.max(f.p.front, f.p.back)
-        for index = 1, f.bonuses do
-            local need, text, perfectedBonus = GetItemLinkSetBonusInfo(f.link, true, index)
-            local active = text and (perfectedBonus and perf or all) >= need
-            if active then BonusCooldowns(text, f.name, limits) end
-            local plain = active and Plain(text)
-            if plain and ReachesGroup(plain) then
-                group[f.name] = true
-                AddMajorMinor(plain, group)
+    for _, set in ipairs(LibFury.Loadout.Sets()) do
+        for name in pairs(set.names) do sets[name] = true end
+        for _, bonus in ipairs(set.bonuses) do
+            if bonus.active then BonusCooldowns(bonus, set.name, limits) end
+            if bonus.active and ReachesGroup(bonus.text) then
+                group[set.name] = true
+                AddMajorMinor(bonus.text, group)
             end
         end
     end
@@ -235,11 +184,8 @@ local function OnSlotUsed(_, slot)
     if not run or not run.startMs or slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then
         return
     end
-    local bar = GetActiveHotbarCategory()
-    local kind, id = GetSlotType(slot, bar), GetSlotBoundId(slot, bar)
-    if kind == ACTION_TYPE_CRAFTED_ABILITY then id = GetAbilityIdForCraftedAbilityId(id)
-    elseif kind ~= ACTION_TYPE_ABILITY then return end
-    if not id or id == 0 or not GivesSynergy(id) then return end
+    local id = LibFury.Loadout.Slot(slot, GetActiveHotbarCategory())
+    if id == 0 or not GivesSynergy(id) then return end
     local name = Clean(GetAbilityName(id))
     run.synergies[name] = { icon = GetAbilityIcon(id), last = GetFrameTimeMilliseconds() }
 end

@@ -6,7 +6,6 @@ local Q = TT.Qualify
 
 local NAME = "FurysTankTools_QStats"
 local CAST_TO_TAUNT_MS = 2000    -- a taunt that lands this soon after a skill press came from that skill
-local LFDB = LibFoodDrinkBuff
 
 local T
 local st                          -- the stats being collected (nil when no test runs)
@@ -87,27 +86,14 @@ end
 
 -- Your 12 slotted champion stars, by tree, in the game's order.
 local function ReadStars()
-    local trees, byName = {}, {}
-    local first, last = GetAssignableChampionBarStartAndEndSlots()
-    for slot = first, last do
-        local id = GetSlotBoundId(slot, HOTBAR_CATEGORY_CHAMPION)
-        local discipline = GetRequiredChampionDisciplineIdForSlot(slot, HOTBAR_CATEGORY_CHAMPION)
-        local treeName = discipline and zo_strformat(SI_CHAMPION_CONSTELLATION_NAME_FORMAT, GetChampionDisciplineName(discipline)) or "?"
-        local tree = byName[treeName]
-        if not tree then
-            -- world = the Craft tree (riding, gathering): left out of the Discord post
-            tree = { name = treeName, stars = {}, world = discipline ~= nil
-                and GetChampionDisciplineType(discipline) == CHAMPION_DISCIPLINE_TYPE_WORLD }
-            byName[treeName] = tree
-            trees[#trees + 1] = tree
-        end
-        if id and id ~= 0 then
-            tree.stars[#tree.stars + 1] = zo_strformat(SI_CHAMPION_STAR_NAME, GetChampionSkillName(id))
-        else
-            tree.stars[#tree.stars + 1] = "-"
-        end
+    local list = {}
+    local _, trees = LibFury.Loadout.Stars()
+    for index, tree in ipairs(trees) do
+        -- world = the Craft tree (riding, gathering): left out of the Discord post
+        list[index] = { name = tree.name, stars = {}, world = tree.world }
+        for at, star in ipairs(tree.stars) do list[index].stars[at] = star.name or "-" end
     end
-    return trees
+    return list
 end
 
 local STONES = {
@@ -116,7 +102,6 @@ local STONES = {
     MUNDUS_STONE_THIEF, MUNDUS_STONE_TOWER, MUNDUS_STONE_WARRIOR,
 }
 
--- Mundus from the game's mundus buff indices (any language); food by LibFoodDrinkBuff.
 local function ReadSetup()
     local setup = {
         class = zo_strformat(SI_CLASS_NAME, GetUnitClass("player")),
@@ -129,8 +114,7 @@ local function ReadSetup()
     -- The game says which buffs are mundus boons, so this works in every language. The stone's own
     -- name ("The Lord") is shown when it is found in the boon's name.
     local mundus = {}
-    for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
-        local name = Clean(GetUnitBuffInfo("player", index))
+    for _, name in ipairs((LibFury.Loadout.Mundus())) do
         local low = zo_strlower(name)
         for _, stone in ipairs(STONES) do
             local stoneName = Clean(GetString("SI_MUNDUSSTONE", stone))
@@ -142,8 +126,8 @@ local function ReadSetup()
         if name ~= "" then mundus[#mundus + 1] = name end
     end
     setup.mundus = #mundus > 0 and table.concat(mundus, ", ") or GetString(SI_FURYSTANKTOOLS_NONE)
-    local _, _, _, foodName = LFDB:GetFoodBuffInfos("player")
-    setup.food = (foodName and foodName ~= "") and foodName or GetString(SI_FURYSTANKTOOLS_NONE)
+    local _, foodName = LibFury.Ready.Food()
+    setup.food = foodName or GetString(SI_FURYSTANKTOOLS_NONE)
     local potion = GetSlotItemLink(GetCurrentQuickslot(), HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
     setup.potion = (potion and potion ~= "") and zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(potion))
         or GetString(SI_FURYSTANKTOOLS_NONE)

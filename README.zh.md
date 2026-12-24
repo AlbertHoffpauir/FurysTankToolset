@@ -23,9 +23,8 @@
 你需要四个小型库。它们是免费的，没有它们插件无法加载。请在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。它用来生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.22 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.24.04 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新），作者 votan、Sharlikran 和 Dack。LibFury 需要它。
-- [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)，作者 Scootworks 和 Baertram。它在资格卡第 2 页上显示你的食物名称。
 
 本插件是为键盘和鼠标设计的，没有为手柄模式制作或测试。有几项内容读取的是英文名称，所以需要英文游戏客户端：战斗详情中的 Major 和 Minor 增益行，以及计时器框和资格测试中的套装冷却。
 
