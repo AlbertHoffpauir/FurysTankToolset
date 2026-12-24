@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.24.03
+- The Qualification cards and their codes now run on the code Tank, Healer and DPS Toolset share in LibFury. Your cards and codes stay valid. The small box of a running test hides over the map, inventory and settings.
+
 ## 2026.12.24.02
 - Fixed: a Qualification test card opens again and its Keep button works (a lost function stopped the card window from opening since 2026.12.23.05). One unused function removed.
 

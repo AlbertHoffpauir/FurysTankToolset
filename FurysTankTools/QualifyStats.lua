@@ -574,7 +574,7 @@ function Q.ShowStats(card, left, top)
     local s = card.stats
     local who = T.Account(card.account) .. (card.character and card.character ~= "" and ("  ·  " .. card.character) or "")
     Text(40, 70, W - 80, string.format(GetString(SI_FURYSTANKTOOLS_CARD_NO_VETERAN_ASYLUM_SANCTORIUM_HELD),
-        who, card.number, (Q.TierName(card.tier)), card.boss or "", Q.ClockText(card.lengthMs)), T.SUB, TEXT_ALIGN_CENTER)
+        who, card.number, LibFury.RoleTest.TIERS[card.tier], card.boss or "", LibFury.Clock(card.lengthMs)), T.SUB, TEXT_ALIGN_CENTER)
     local top1 = 104
     local yA = DrawHeld(card, s, COL[1], top1)
     local yB = DrawSetup(s, COL[2], DrawDefense(s, COL[2], top1))
@@ -646,14 +646,14 @@ local function Post(card, keepEffects, withStars)
     local u = s and s.setup
     local L = {}
     local function add(line) L[#L + 1] = line end
-    add(string.format(GetString(SI_FURYSTANKTOOLS_FURY_S_TANK_TOOLSET_QUALIFICATION_CARD), zo_strupper(Q.TierName(card.tier))))
+    add(string.format(GetString(SI_FURYSTANKTOOLS_FURY_S_TANK_TOOLSET_QUALIFICATION_CARD), zo_strupper(LibFury.RoleTest.TIERS[card.tier])))
     local who = string.format(GetString(SI_FURYSTANKTOOLS_CARD_NO_2), card.number, Md(card.account))
     if card.character and card.character ~= "" then who = who .. " · " .. Md(card.character) end
     if u then
         who = string.format(GetString(SI_FURYSTANKTOOLS_WHO_CLASS_RACE_CP), who, u.class, u.race, Num(u.cp))
     end
     add("-# " .. who)
-    add(string.format(GetString(SI_FURYSTANKTOOLS_VAS_SOLO_HELD_DEATHS_0), Md(card.boss), Q.ClockText(card.lengthMs)))
+    add(string.format(GetString(SI_FURYSTANKTOOLS_VAS_SOLO_HELD_DEATHS_0), Md(card.boss), LibFury.Clock(card.lengthMs)))
     local taunt = string.format(GetString(SI_FURYSTANKTOOLS_TAUNT_PCT), TauntText(card))
     if s then
         local skills = ""
