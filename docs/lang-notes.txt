@@ -331,7 +331,6 @@ SI_FURYSTANKTOOLS_TAUNTS_CAST	row label on the Tank Stats page of the card | ~25
 SI_FURYSTANKTOOLS_BLOCKED_2	value cell next to Biggest hit | 100 px, ~14 chars | blocking
 SI_FURYSTANKTOOLS_NOT_BLOCKED	value cell next to Biggest hit | 100 px, ~14 chars | blocking
 SI_FURYSTANKTOOLS_STUNNED	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats, crowd control
-SI_FURYSTANKTOOLS_DEATHS_2	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats
 SI_FURYSTANKTOOLS_GAINED_SPENT_PER_SECOND	column header on the Tank Stats page | tight, ~12 chars | tank stats (two columns, joined by a dot)
 SI_FURYSTANKTOOLS_DEFENSE	section header on the Tank Stats page | one line, ~30 chars | tank stats
 SI_FURYSTANKTOOLS_IN_FIGHT_MOST	column header on the Tank Stats page | tight, ~12 chars | tank stats (average in fight, highest value)

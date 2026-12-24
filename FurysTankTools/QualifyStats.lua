@@ -415,7 +415,7 @@ local function DrawHeld(card, s, x, y)
         y = Row(x, y, COLW, "  " .. (s.biggestName or ""), {}, {}, T.SUB)
     end
     y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_STUNNED), { tostring(s.stuns) }, { 80 })
-    y = Row(x, y, COLW, GetString(SI_FURYSTANKTOOLS_DEATHS_2), { "0" }, { 80 })
+    y = Row(x, y, COLW, GetString(SI_LIBFURY_DEATHS), { "0" }, { 80 })
     y = Head(x, y + 10, COLW, GetString(SI_LIBFURY_W_RESOURCES), GetString(SI_FURYSTANKTOOLS_GAINED_SPENT_PER_SECOND))
     local names = { [POWERTYPE_STAMINA] = GetString(SI_ATTRIBUTES3), [POWERTYPE_MAGICKA] = GetString(SI_ATTRIBUTES2),
         [POWERTYPE_ULTIMATE] = GetString(SI_COMBATMECHANICFLAGS8) }
