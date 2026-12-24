@@ -131,10 +131,8 @@ local function SkillGroupBuffs(into)
             local kind, id = GetSlotType(slot, bar), GetSlotBoundId(slot, bar)
             if kind == ACTION_TYPE_CRAFTED_ABILITY then id = GetAbilityIdForCraftedAbilityId(id)
             elseif kind ~= ACTION_TYPE_ABILITY then id = 0 end
-            if id and id > 0 then
-                local text = PlainText(GetAbilityDescription(id, nil, "player"))
-                if ReachesGroup(text) then AddMajorMinor(text, into) end
-            end
+            local text = id and id > 0 and PlainText(GetAbilityDescription(id, nil, "player"))
+            if text and ReachesGroup(text) then AddMajorMinor(text, into) end
         end
     end
 end
@@ -156,47 +154,47 @@ end
 local FRONT = { [EQUIP_SLOT_MAIN_HAND] = true, [EQUIP_SLOT_OFF_HAND] = true }
 local BACK = { [EQUIP_SLOT_BACKUP_MAIN] = true, [EQUIP_SLOT_BACKUP_OFF] = true }
 
+-- One worn piece, counted under its set; perfected pieces are counted a second time in f.p.
+local function CountPiece(sets, found, order, slot, link)
+    local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
+    if not hasSet then return end
+    local base = GetItemSetUnperfectedSetId(setId)
+    local perfected = base > 0
+    local key = perfected and base or setId
+    local f = found[key]
+    if not f then
+        f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
+              p = { body = 0, front = 0, back = 0 } }
+        found[key] = f; order[#order + 1] = f
+    end
+    sets[Plain(setName)] = true
+    if perfected then sets[Plain(GetItemSetName(base))] = true end
+    if not f.name and perfected then f.name = Plain(GetItemSetName(base)) end
+    if not f.name then f.name = Plain(setName) end
+    local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
+    local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
+    f.n[part] = f.n[part] + weight
+    if perfected then f.p[part] = f.p[part] + weight end
+end
+
 local function WornSets()
     local sets, limits, group = {}, {}, {}
     local found, order = {}, {}
     for _, slot in ipairs(WORN_SLOTS) do
         local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then
-            local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
-            if hasSet then
-                local base = GetItemSetUnperfectedSetId(setId)
-                local perfected = base > 0
-                local key = perfected and base or setId
-                local f = found[key]
-                if not f then
-                    f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
-                          p = { body = 0, front = 0, back = 0 } }
-                    found[key] = f; order[#order + 1] = f
-                end
-                sets[Plain(setName)] = true
-                if perfected then sets[Plain(GetItemSetName(base))] = true end
-                if not f.name then
-                    if perfected then f.name = Plain(GetItemSetName(base)) else f.name = Plain(setName) end
-                end
-                local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
-                local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
-                f.n[part] = f.n[part] + weight
-                if perfected then f.p[part] = f.p[part] + weight end
-            end
-        end
+        if link ~= "" then CountPiece(sets, found, order, slot, link) end
     end
     for _, f in ipairs(order) do
         local all = f.n.body + math.max(f.n.front, f.n.back)
         local perf = f.p.body + math.max(f.p.front, f.p.back)
         for index = 1, f.bonuses do
             local need, text, perfectedBonus = GetItemLinkSetBonusInfo(f.link, true, index)
-            if text and (perfectedBonus and perf or all) >= need then
-                BonusCooldowns(text, f.name, limits)
-                local plain = PlainText(text)
-                if ReachesGroup(plain) then
-                    group[f.name] = true
-                    AddMajorMinor(plain, group)
-                end
+            local active = text and (perfectedBonus and perf or all) >= need
+            if active then BonusCooldowns(text, f.name, limits) end
+            local plain = active and PlainText(text)
+            if plain and ReachesGroup(plain) then
+                group[f.name] = true
+                AddMajorMinor(plain, group)
             end
         end
     end

@@ -601,6 +601,27 @@ local function TauntText(card)
     return p >= 1000 and "100%" or TT.Theme.Fmt("%.1f%%", p / 10)
 end
 
+local function BarLine(label, bar)
+    local names, ult = {}, nil
+    for slot, skill in ipairs(bar.skills) do
+        if slot == 6 then ult = skill.name else names[#names + 1] = Md(skill.name) end
+    end
+    return string.format("**%s** %s · *%s*", label, table.concat(names, ", "), Md(ult))
+end
+
+-- The slotted stars of each tree as one text per tree; the world tree is left out.
+local function StarTrees(s)
+    local trees = {}
+    for _, tree in ipairs(s.stars) do
+        local stars = {}
+        for _, star in ipairs(not tree.world and tree.stars or {}) do
+            if star ~= "-" then stars[#stars + 1] = Md(star) end
+        end
+        if #stars > 0 then trees[#trees + 1] = table.concat(stars, ", ") end
+    end
+    return trees
+end
+
 local function Post(card, keepEffects, withStars)
     local s = card.stats
     local u = s and s.setup
@@ -655,22 +676,10 @@ local function Post(card, keepEffects, withStars)
         end
         add(GetString(SI_FURYSTANKTOOLS_SKILLS_AND_STARS))
         for index, label in ipairs({ GetString(SI_FURYSTANKTOOLS_FRONT), GetString(SI_FURYSTANKTOOLS_BACK) }) do
-            local names, ult = {}, nil
-            for slot, skill in ipairs(s.bars[index].skills) do
-                if slot == 6 then ult = skill.name else names[#names + 1] = Md(skill.name) end
-            end
-            add(string.format("**%s** %s · *%s*", label, table.concat(names, ", "), Md(ult)))
+            add(BarLine(label, s.bars[index]))
         end
-        if withStars then
-            local trees = {}
-            for _, tree in ipairs(s.stars) do
-                local stars = {}
-                if tree.world then stars = nil end
-                for _, star in ipairs(stars and tree.stars or {}) do if star ~= "-" then stars[#stars + 1] = Md(star) end end
-                if stars and #stars > 0 then trees[#trees + 1] = table.concat(stars, ", ") end
-            end
-            if #trees > 0 then add(string.format(GetString(SI_FURYSTANKTOOLS_STARS_LIST), table.concat(trees, " · "))) end
-        end
+        local trees = withStars and StarTrees(s) or {}
+        if #trees > 0 then add(string.format(GetString(SI_FURYSTANKTOOLS_STARS_LIST), table.concat(trees, " · "))) end
         add(string.format(GetString(SI_FURYSTANKTOOLS_MUNDUS_FOOD_ATTRIBUTES), Md(u.mundus), Md(u.food), u.health, u.magicka, u.stamina))
     end
     add("-# " .. string.format(GetString(anySet and SI_FURYSTANKTOOLS_VS_THE_MOST_ITS_SET_ALLOWS_VERIFY or SI_FURYSTANKTOOLS_VERIFY_FTANK_VERIFY_CODE), card.code, card.account))

@@ -167,51 +167,51 @@ local function Stages(id, points)
     return stages, table.concat(jumps, ",")
 end
 
+-- One star: its value read three ways (game bonus text, description x stages, built-in table).
+local function ReadStar(cp, star, slotted)
+    local id = star.id
+    local name = zo_strformat(SI_ABILITY_NAME, GetChampionSkillName(id))
+    local points = GetNumPointsSpentOnChampionSkill(id)
+    if points <= 0 then return end
+    -- The second number is the points to show the bonus for: your points (0 gives "0%").
+    local text = GetChampionSkillCurrentBonusText(id, points)
+    local description = GetChampionSkillDescription(id)
+    local slottable = CanChampionSkillTypeBeSlotted(GetChampionSkillType(id))
+    local entry = { name = name, kind = star.kind, points = points, text = text, description = description,
+                    slottable = slottable, slotted = slotted[id] == true, value = LastPercent(text), source = "game bonus text",
+                    bonusRaw = text or "" }
+    -- Way 2: value per stage from the description, times the stages your points reached.
+    local stages, jumps = Stages(id, points)
+    entry.stages, entry.jumps = stages, jumps
+    if entry.value <= 0 then
+        local per = PerStage(description)
+        if per > 0 and stages > 0 then entry.value, entry.source = per * stages, "description x stages" end
+    end
+    -- Way 3: the numbers kept here.
+    local fallback = CP_FALLBACK[star.name]
+    if entry.value <= 0 and fallback then
+        entry.value = fallback[1] * math.floor(points / fallback[2])
+        entry.source = "built-in table"
+    end
+    if entry.value <= 0 then entry.source = "not read" end
+    if entry.text == "" then entry.text = description end
+    local lower = zo_strlower((text or "") .. " " .. description)
+    entry.pvpOnly = string.find(lower, "player", 1, true) ~= nil and string.find(lower, "non-player", 1, true) == nil
+    entry.active = (not slottable or entry.slotted) and not entry.pvpOnly
+    -- A star whose value could not be read is listed, but not counted as 0%.
+    entry.unread = entry.value <= 0
+    entry.counted = entry.active and not entry.unread and (star.kind == "physical" or star.kind == "spell" or star.kind == "hit")
+    if entry.counted then cp[star.kind] = cp[star.kind] + entry.value end
+    cp.stars[#cp.stars + 1] = entry
+end
+
 local function ReadChampion()
     local now = GetFrameTimeMilliseconds()
     if cpCache and (now - cpReadAt < CP_WAIT or IsUnitInCombat("player")) then return cpCache end
     cpReadAt = now
     local slotted = SlottedStars()
     local cp = { stars = {}, physical = 0, spell = 0, hit = 0 }
-    do
-        for _, star in ipairs(CP_STARS) do
-            local id = star.id
-            local name = zo_strformat(SI_ABILITY_NAME, GetChampionSkillName(id))
-            local points = GetNumPointsSpentOnChampionSkill(id)
-            if points > 0 then
-                -- The second number is the points to show the bonus for: your points (0 gives "0%").
-                local text = GetChampionSkillCurrentBonusText(id, points)
-                local description = GetChampionSkillDescription(id)
-                local slottable = CanChampionSkillTypeBeSlotted(GetChampionSkillType(id))
-                local entry = { name = name, kind = star.kind, points = points, text = text, description = description,
-                                slottable = slottable, slotted = slotted[id] == true, value = LastPercent(text), source = "game bonus text",
-                                bonusRaw = text or "" }
-                -- Way 2: value per stage from the description, times the stages your points reached.
-                local stages, jumps = Stages(id, points)
-                entry.stages, entry.jumps = stages, jumps
-                if entry.value <= 0 then
-                    local per = PerStage(description)
-                    if per > 0 and stages > 0 then entry.value, entry.source = per * stages, "description x stages" end
-                end
-                -- Way 3: the numbers kept here.
-                local fallback = CP_FALLBACK[star.name]
-                if entry.value <= 0 and fallback then
-                    entry.value = fallback[1] * math.floor(points / fallback[2])
-                    entry.source = "built-in table"
-                end
-                if entry.value <= 0 then entry.source = "not read" end
-                if entry.text == "" then entry.text = description end
-                local lower = zo_strlower((text or "") .. " " .. description)
-                entry.pvpOnly = string.find(lower, "player", 1, true) ~= nil and string.find(lower, "non-player", 1, true) == nil
-                entry.active = (not slottable or entry.slotted) and not entry.pvpOnly
-                -- A star whose value could not be read is listed, but not counted as 0%.
-                entry.unread = entry.value <= 0
-                entry.counted = entry.active and not entry.unread and (star.kind == "physical" or star.kind == "spell" or star.kind == "hit")
-                if entry.counted then cp[star.kind] = cp[star.kind] + entry.value end
-                cp.stars[#cp.stars + 1] = entry
-            end
-        end
-    end
+    for _, star in ipairs(CP_STARS) do ReadStar(cp, star, slotted) end
     cpCache = cp
     return cp
 end
@@ -547,22 +547,24 @@ end
 
 -- Two names per line. The name is bright while the effect is up now. The number is its uptime
 -- in the fight (counts[name] / total) when there is one, otherwise just Up or -.
-local function Grid(list, has, counts, total)
+-- One name and its value: the uptime share when counts are given, else "Up" or "-".
+local function GridCell(entry, x, has, counts, total)
     local T = TT.Theme
+    local up = has and has[entry.name]
+    Cell({ x, 230 }, entry.name, T.FONT_BODY, up and T.TEXT or T.MUTED, nil, entry.tip, true)
+    if counts and total and total > 0 then
+        local fraction = (counts[entry.name] or 0) / total
+        Cell({ x + 230, 110 }, string.format("%d%%", zo_round(fraction * 100)), LibFury.FONT_18_THICK, UptimeColor(fraction), TEXT_ALIGN_RIGHT, nil, true)
+    else
+        Cell({ x + 230, 110 }, up and (GetString(SI_FURYSTANKTOOLS_UP)) or "-", LibFury.FONT_18_THICK, up and T.GOOD or T.MUTED, TEXT_ALIGN_RIGHT, nil, true)
+    end
+end
+
+local function Grid(list, has, counts, total)
     for index = 1, #list, 2 do
         for offset = 0, 1 do
             local entry = list[index + offset]
-            if entry then
-                local up = has and has[entry.name]
-                local x = offset * 370
-                Cell({ x, 230 }, entry.name, T.FONT_BODY, up and T.TEXT or T.MUTED, nil, entry.tip, true)
-                if counts and total and total > 0 then
-                    local fraction = (counts[entry.name] or 0) / total
-                    Cell({ x + 230, 110 }, string.format("%d%%", zo_round(fraction * 100)), LibFury.FONT_18_THICK, UptimeColor(fraction), TEXT_ALIGN_RIGHT, nil, true)
-                else
-                    Cell({ x + 230, 110 }, up and (GetString(SI_FURYSTANKTOOLS_UP)) or "-", LibFury.FONT_18_THICK, up and T.GOOD or T.MUTED, TEXT_ALIGN_RIGHT, nil, true)
-                end
-            end
+            if entry then GridCell(entry, offset * 370, has, counts, total) end
         end
         y = y + LINE_H
     end
@@ -1054,21 +1056,19 @@ local function DrawSnapshot(snap, tips)
     if #snap.missed > 0 then Note(string.format(GetString(SI_FURYSTANKTOOLS_LAST_MISSED_BLOCKS_LIST), table.concat(snap.missed, ", "))) end
     if snap.biggestMissed then Note(string.format(GetString(SI_FURYSTANKTOOLS_BIGGEST_MISSED_BLOCK), Fmt(snap.biggestMissed))) end
     -- The debuffs on your target, the ones not already shown as a line above.
-    if snap.debuffs and #snap.debuffs > 0 then
-        local shown = {}
-        for _, line in ipairs(snap.lines) do
-            if LINE_DEBUFF[line.key] then shown[LINE_DEBUFF[line.key]] = true end
-        end
-        local first = true
-        for _, entry in ipairs(snap.debuffs) do
-            if not shown[entry.name] then
-                if first then
-                    y = y + 8
-                    Note(GetString(SI_FURYSTANKTOOLS_DEBUFFS_ON_YOUR_TARGET_UPTIME_IN))
-                    first = false
-                end
-                Row(entry.name, nil, nil, { Pct(entry.up), UptimeColor(entry.up) }, DEBUFF_TIP[entry.name])
+    local shown = {}
+    for _, line in ipairs(snap.lines) do
+        if LINE_DEBUFF[line.key] then shown[LINE_DEBUFF[line.key]] = true end
+    end
+    local first = true
+    for _, entry in ipairs(snap.debuffs or {}) do
+        if not shown[entry.name] then
+            if first then
+                y = y + 8
+                Note(GetString(SI_FURYSTANKTOOLS_DEBUFFS_ON_YOUR_TARGET_UPTIME_IN))
+                first = false
             end
+            Row(entry.name, nil, nil, { Pct(entry.up), UptimeColor(entry.up) }, DEBUFF_TIP[entry.name])
         end
     end
     y = y + 8

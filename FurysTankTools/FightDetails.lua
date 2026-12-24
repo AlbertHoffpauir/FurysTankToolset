@@ -58,19 +58,20 @@ local function ReadSets()
     local found, list = {}, {}
     for _, slot in ipairs(WORN_SLOTS) do
         local link = GetItemLink(BAG_WORN, slot)
+        local hasSet, setName, _, numNormal, maxEquipped, setId, numPerfected
         if link ~= "" then
-            local hasSet, setName, _, numNormal, maxEquipped, setId, numPerfected = GetItemLinkSetInfo(link, true)
-            if hasSet then
-                -- perfected pieces count too, under the plain set's name (its effects carry that name)
-                local numEquipped = math.min(numNormal + numPerfected, maxEquipped)
-                local base = GetItemSetUnperfectedSetId(setId)
-                if base > 0 then setName = GetItemSetName(base) end
-                local name = Clean(setName)
-                if not found[name] then
-                    found[name] = true
-                    list[#list + 1] = { name = name, worn = numEquipped, max = maxEquipped,
-                                        onTarget = 0, onYou = 0, onGroup = 0, groupSamples = 0 }
-                end
+            hasSet, setName, _, numNormal, maxEquipped, setId, numPerfected = GetItemLinkSetInfo(link, true)
+        end
+        if hasSet then
+            -- perfected pieces count too, under the plain set's name (its effects carry that name)
+            local numEquipped = math.min(numNormal + numPerfected, maxEquipped)
+            local base = GetItemSetUnperfectedSetId(setId)
+            if base > 0 then setName = GetItemSetName(base) end
+            local name = Clean(setName)
+            if not found[name] then
+                found[name] = true
+                list[#list + 1] = { name = name, worn = numEquipped, max = maxEquipped,
+                                    onTarget = 0, onYou = 0, onGroup = 0, groupSamples = 0 }
             end
         end
     end
@@ -522,6 +523,25 @@ local function IsMajorMinor(name)
     return known
 end
 
+-- One living group member: Major and Minor buffs on them, and your sets' buffs on them.
+local function SampleMember(tag)
+    local member = Clean(GetUnitName(tag))
+    d.members[member] = (d.members[member] or 0) + 1
+    if d.accounts[member] == nil then d.accounts[member] = GetUnitDisplayName(tag) end
+    local has = HasEffects(tag)
+    for name in pairs(has) do
+        if IsMajorMinor(name) then
+            d.group[name] = d.group[name] or {}
+            local byMember = d.group[name]
+            byMember[member] = (byMember[member] or 0) + 1
+        end
+    end
+    for _, set in ipairs(d.sets) do
+        set.groupSamples = set.groupSamples + 1
+        if has[set.name] then set.onGroup = set.onGroup + 1 end
+    end
+end
+
 local function Sample()
     if not d.active or not TT.FightTracking() or not IsUnitInCombat("player") then return end
     sampleCount = sampleCount + 1
@@ -545,26 +565,7 @@ local function Sample()
         d.groupSamples = d.groupSamples + 1
         for index = 1, GetGroupSize() do
             local tag = GetGroupUnitTagByIndex(index)
-            if tag and DoesUnitExist(tag) and IsUnitOnline(tag) and not IsUnitDead(tag) then
-                local member = Clean(GetUnitName(tag))
-                d.members[member] = (d.members[member] or 0) + 1
-                if d.accounts[member] == nil then d.accounts[member] = GetUnitDisplayName(tag) end
-                local has = HasEffects(tag)
-                for name in pairs(has) do
-                    if IsMajorMinor(name) then
-                        local byMember = d.group[name]
-                        if not byMember then
-                            byMember = {}
-                            d.group[name] = byMember
-                        end
-                        byMember[member] = (byMember[member] or 0) + 1
-                    end
-                end
-                for _, set in ipairs(d.sets) do
-                    set.groupSamples = set.groupSamples + 1
-                    if has[set.name] then set.onGroup = set.onGroup + 1 end
-                end
-            end
+            if tag and DoesUnitExist(tag) and IsUnitOnline(tag) and not IsUnitDead(tag) then SampleMember(tag) end
         end
     end
     -- The graph: a point every 2 seconds.

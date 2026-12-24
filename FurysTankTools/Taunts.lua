@@ -52,6 +52,13 @@ local hitSkill, hitAt = {}, {}   -- unitId -> the last pressed skill that hit it
 local OnBossBar   -- set below, once CleanName exists: is a mob with this name on the boss bar?
 local StartAway   -- set below: starts the once-a-second check of a taunted boss's health
 
+local function BossListed(name)
+    for _, other in pairs(fight.mobs) do
+        if other.boss and other.name == name then return true end
+    end
+    return false
+end
+
 local function FightMob(unitId, name)
     local entry = fight.mobs[unitId]
     if not entry then
@@ -59,11 +66,7 @@ local function FightMob(unitId, name)
         -- which does not count as taunt time missed.
         local now = GetFrameTimeMilliseconds()
         local boss = OnBossBar(name)
-        if boss then
-            for _, other in pairs(fight.mobs) do
-                if other.boss and other.name == name then boss = false break end
-            end
-        end
+        if boss and BossListed(name) then boss = false end
         entry = { name = name, firstMs = now, upMs = 0, since = nil, losses = 0, immunes = 0,
                   drops = {}, downAt = nil, boss = boss, awayMs = 0, awayAt = nil, hp = nil, hpAt = now, why = {},
                   misses = 0 }
@@ -199,37 +202,38 @@ local function BossTaunted(tag)
     return false
 end
 
+local function BossAwayTick(entry, now)
+    local tag = BossTag(entry.name)
+    local hp = -1   -- off the bar: stands still
+    if tag then hp = GetUnitPower(tag, POWERTYPE_HEALTH) end
+    if hp ~= entry.hp then
+        entry.hp, entry.hpAt = hp, now
+        if entry.why.away then
+            entry.why.away = nil
+            Recalc(entry, now)
+        end
+    elseif not entry.why.away and not entry.since and now - entry.hpAt >= AWAY_AFTER_MS
+        and not (entry.hitAt and entry.hitAt > entry.hpAt) then
+        entry.why.away = true
+        Recalc(entry, now, entry.hpAt, AWAY_GRACE_MS)
+    end
+    -- Another tank holds it while their taunt is on it; when theirs ends it is down again.
+    if not tag or entry.since then return end
+    local taunted = BossTaunted(tag)
+    if taunted and not entry.why.held then
+        entry.why.held = true
+        Recalc(entry, now)
+    elseif not taunted and entry.why.held then
+        entry.why.held = nil
+        Recalc(entry, now)
+    end
+end
+
 local function AwayTick()
     if fightOver then StopAway() return end
     local now = GetFrameTimeMilliseconds()
     for _, entry in pairs(fight.mobs) do
-        if entry.boss and not entry.dead then
-            local tag = BossTag(entry.name)
-            local hp = -1   -- off the bar: stands still
-            if tag then hp = GetUnitPower(tag, POWERTYPE_HEALTH) end
-            if hp ~= entry.hp then
-                entry.hp, entry.hpAt = hp, now
-                if entry.why.away then
-                    entry.why.away = nil
-                    Recalc(entry, now)
-                end
-            elseif not entry.why.away and not entry.since and now - entry.hpAt >= AWAY_AFTER_MS
-                and not (entry.hitAt and entry.hitAt > entry.hpAt) then
-                entry.why.away = true
-                Recalc(entry, now, entry.hpAt, AWAY_GRACE_MS)
-            end
-            -- Another tank holds it while their taunt is on it; when theirs ends it is down again.
-            if tag and not entry.since then
-                local taunted = BossTaunted(tag)
-                if taunted and not entry.why.held then
-                    entry.why.held = true
-                    Recalc(entry, now)
-                elseif not taunted and entry.why.held then
-                    entry.why.held = nil
-                    Recalc(entry, now)
-                end
-            end
-        end
+        if entry.boss and not entry.dead then BossAwayTick(entry, now) end
     end
 end
 
@@ -347,15 +351,14 @@ local function OnTaunt(_, changeType, _, _, _, beginTime, endTime, _, _, _, _, _
     local now = Now()
     if changeType == EFFECT_RESULT_FADED then
         local mob = mobs[unitId]
-        if mob and not mob.lostAt and not mob.fadedAt then
-            if IsUnitInCombat("player") then
-                mob.fadedAt = now
-            else
-                -- Out of combat the fight is over (a trial dummy resets and loses its effects):
-                -- nothing was lost, the row just goes.
-                if debugOn then TT.Msg("Taunt ended on " .. mob.name .. " after the fight -> removed") end
-                mobs[unitId] = nil
-            end
+        local live = mob and not mob.lostAt and not mob.fadedAt
+        if live and IsUnitInCombat("player") then
+            mob.fadedAt = now
+        elseif live then
+            -- Out of combat the fight is over (a trial dummy resets and loses its effects):
+            -- nothing was lost, the row just goes.
+            if debugOn then TT.Msg("Taunt ended on " .. mob.name .. " after the fight -> removed") end
+            mobs[unitId] = nil
         end
         FightDown(unitId, now)
         return
@@ -648,91 +651,105 @@ local function ByLostThenEnd(a, b)
     return a.endMs < b.endMs
 end
 
+-- A taunt that ended counts as lost only when the mob did not die right after.
+local function ResolveFaded(unitId, mob, now)
+    if not (mob.fadedAt and now - mob.fadedAt > DEATH_WAIT) then return end
+    -- Dead: the game says so (boss bar or crosshair), or its taunt counter ended together
+    -- with the taunt.
+    local counterGone = mob.counterFadedAt and math.abs(mob.counterFadedAt - mob.fadedAt) <= DEATH_WAIT
+    local looksDead = MobLooksDead(mob)
+    -- A taunt on an ordinary mob (not a boss) that ended well before it would run out, and was
+    -- not taken by another tank: the mob is gone. Some mobs vanish with no death event, and
+    -- their counter may have run out earlier.
+    local entryNow = fight.mobs[unitId]
+    -- Taken is also known from the other tank's taunt itself, and a mob that went taunt immune
+    -- lost its taunt for that reason: it is neither dead nor a drop.
+    local byEvent = mob.otherAt ~= nil and math.abs(mob.otherAt - mob.fadedAt) <= DEATH_WAIT
+    local byCounter = mob.counterUpAt ~= nil and math.abs(mob.counterUpAt - mob.fadedAt) <= DEATH_WAIT
+    local taken = byEvent or byCounter
+    local immune = mob.immuneEnd > now
+    local gone = entryNow ~= nil and not entryNow.boss and not taken and mob.endMs - mob.fadedAt > DEATH_WAIT
+    local dead = looksDead or (not immune and (counterGone or gone))
+    Debug(mob, now, dead and "died, removed" or "Lost")
+    local fadedAt = mob.fadedAt
+    mob.fadedAt = nil
+    if dead then
+        mobs[unitId] = nil
+        -- For a boss, the fight summary marks it died only when the game says so (boss bar or
+        -- crosshair here, or the death event). The counter guess alone also fires when a boss
+        -- leaves for a phase or the group wipes.
+        local entry = fight.mobs[unitId]
+        if entry and (looksDead or not entry.boss) then entry.dead = true; entry.deadMs = entry.deadMs or fadedAt or now end
+    else
+        mob.lostAt = now
+        -- Taken by another taunt: the counter went up close to when yours ended.
+        mob.stolen = taken
+        -- A taken mob is not a drop of yours: its clock pauses instead. Seen from their taunt,
+        -- the pause is already running (OnOtherTaunt); the counter rule stays for a taunt the
+        -- game did not send us.
+        if byEvent or immune then
+            -- not a drop
+        elseif not (byCounter and FightTaken(unitId, now, math.max(mob.counterUpAt, fadedAt))) then
+            local entry = fight.mobs[unitId]
+            if entry then entry.losses = entry.losses + 1 end
+        end
+    end
+end
+
+-- A taunt skill of yours hit it a moment ago: did your taunt follow?
+local function CheckLanded(unitId, mob, now)
+    if not (mobs[unitId] and mob.tryAt and now - mob.tryAt > LAND_WAIT) then return end
+    if not (mob.tauntAt and mob.tauntAt >= mob.tryAt - LEARN_MS) then
+        mob.noTauntAt = now
+        if not fightOver and fight.mobs[unitId] then
+            fight.mobs[unitId].misses = fight.mobs[unitId].misses + 1
+            fight.misses = fight.misses + 1
+        end
+    end
+    mob.tryAt = nil
+end
+
+local function Wanted(sv, mob)
+    local big = mob.difficulty >= MONSTER_DIFFICULTY_HARD
+    return not sv.listPriority or big
+end
+
+-- True when the mob's row is listed this pass. A row with nothing left to say is removed.
+local function KeepRow(unitId, mob, now, sv)
+    local noTaunt = mob.noTauntAt ~= nil and now - mob.noTauntAt <= LOST_SHOW
+    if not mobs[unitId] then return false end
+    local theirs = sv.listOthers and mob.otherEnd and mob.otherEnd > now
+    if mob.lostAt and now - mob.lostAt > LOST_SHOW and mob.immuneEnd <= now and not noTaunt then
+        if not theirs then
+            mobs[unitId] = nil
+            return false
+        end
+        -- Another tank holds it now: the row stays as theirs.
+        mob.mine, mob.lostAt, mob.stolen, mob.notice = nil, nil, nil, nil
+        return true
+    end
+    if not mob.mine then
+        -- A mob only another tank taunted: its row lasts as long as their taunt.
+        if theirs then return Wanted(sv, mob) end
+        if mob.immuneEnd <= now and not noTaunt and not mob.tryAt then mobs[unitId] = nil end
+        return false
+    end
+    if mob.notice and mob.immuneEnd <= now and not noTaunt and not mob.tryAt then
+        -- a row that was only here for "Immune" or "No taunt"
+        mobs[unitId] = nil
+        return false
+    end
+    return Wanted(sv, mob)
+end
+
 local function Sorted(now)
     local sv = TT.SV()
     local list = sortedList
     for index = sortedCount, 1, -1 do list[index] = nil end
     for unitId, mob in pairs(mobs) do
-        -- A taunt that ended counts as lost only when the mob did not die right after.
-        if mob.fadedAt and now - mob.fadedAt > DEATH_WAIT then
-            -- Dead: the game says so (boss bar or crosshair), or its taunt counter ended together
-            -- with the taunt.
-            local counterGone = mob.counterFadedAt and math.abs(mob.counterFadedAt - mob.fadedAt) <= DEATH_WAIT
-            local looksDead = MobLooksDead(mob)
-            -- A taunt on an ordinary mob (not a boss) that ended well before it would run out, and was
-            -- not taken by another tank: the mob is gone. Some mobs vanish with no death event, and
-            -- their counter may have run out earlier.
-            local entryNow = fight.mobs[unitId]
-            -- Taken is also known from the other tank's taunt itself, and a mob that went taunt immune
-            -- lost its taunt for that reason: it is neither dead nor a drop.
-            local byEvent = mob.otherAt ~= nil and math.abs(mob.otherAt - mob.fadedAt) <= DEATH_WAIT
-            local byCounter = mob.counterUpAt ~= nil and math.abs(mob.counterUpAt - mob.fadedAt) <= DEATH_WAIT
-            local taken = byEvent or byCounter
-            local immune = mob.immuneEnd > now
-            local gone = entryNow ~= nil and not entryNow.boss and not taken and mob.endMs - mob.fadedAt > DEATH_WAIT
-            local dead = looksDead or (not immune and (counterGone or gone))
-            Debug(mob, now, dead and "died, removed" or "Lost")
-            local fadedAt = mob.fadedAt
-            mob.fadedAt = nil
-            if dead then
-                mobs[unitId] = nil
-                -- For a boss, the fight summary marks it died only when the game says so (boss bar or
-                -- crosshair here, or the death event). The counter guess alone also fires when a boss
-                -- leaves for a phase or the group wipes.
-                local entry = fight.mobs[unitId]
-                if entry and (looksDead or not entry.boss) then entry.dead = true; entry.deadMs = entry.deadMs or fadedAt or now end
-            else
-                mob.lostAt = now
-                -- Taken by another taunt: the counter went up close to when yours ended.
-                mob.stolen = taken
-                -- A taken mob is not a drop of yours: its clock pauses instead. Seen from their taunt,
-                -- the pause is already running (OnOtherTaunt); the counter rule stays for a taunt the
-                -- game did not send us.
-                if byEvent or immune then
-                    -- not a drop
-                elseif not (byCounter and FightTaken(unitId, now, math.max(mob.counterUpAt, fadedAt))) then
-                    local entry = fight.mobs[unitId]
-                    if entry then entry.losses = entry.losses + 1 end
-                end
-            end
-        end
-        -- A taunt skill of yours hit it a moment ago: did your taunt follow?
-        if mobs[unitId] and mob.tryAt and now - mob.tryAt > LAND_WAIT then
-            if not (mob.tauntAt and mob.tauntAt >= mob.tryAt - LEARN_MS) then
-                mob.noTauntAt = now
-                if not fightOver and fight.mobs[unitId] then
-                    fight.mobs[unitId].misses = fight.mobs[unitId].misses + 1
-                    fight.misses = fight.misses + 1
-                end
-            end
-            mob.tryAt = nil
-        end
-        local noTaunt = mob.noTauntAt ~= nil and now - mob.noTauntAt <= LOST_SHOW
-        if not mobs[unitId] then
-            -- removed just above
-        elseif mob.lostAt and now - mob.lostAt > LOST_SHOW and mob.immuneEnd <= now and not noTaunt then
-            if sv.listOthers and mob.otherEnd and mob.otherEnd > now then
-                -- Another tank holds it now: the row stays as theirs.
-                mob.mine, mob.lostAt, mob.stolen, mob.notice = nil, nil, nil, nil
-                list[#list + 1] = mob
-            else
-                mobs[unitId] = nil
-            end
-        elseif not mob.mine then
-            -- A mob only another tank taunted: its row lasts as long as their taunt.
-            if sv.listOthers and mob.otherEnd and mob.otherEnd > now then
-                local big = mob.difficulty >= MONSTER_DIFFICULTY_HARD
-                if not sv.listPriority or big then list[#list + 1] = mob end
-            elseif mob.immuneEnd <= now and not noTaunt and not mob.tryAt then
-                mobs[unitId] = nil
-            end
-        elseif mob.notice and mob.immuneEnd <= now and not noTaunt and not mob.tryAt then
-            -- a row that was only here for "Immune" or "No taunt"
-            mobs[unitId] = nil
-        elseif mob.mine then
-            local big = mob.difficulty >= MONSTER_DIFFICULTY_HARD
-            if not sv.listPriority or big then list[#list + 1] = mob end
-        end
+        ResolveFaded(unitId, mob, now)
+        CheckLanded(unitId, mob, now)
+        if KeepRow(unitId, mob, now, sv) then list[#list + 1] = mob end
     end
     sortedCount = #list
     if sortedCount > 1 then table.sort(list, ByLostThenEnd) end
@@ -809,12 +826,10 @@ function TT.AreaReady(now)
     local ready, nextMs = 0, nil
     for _, mob in pairs(mobs) do
         if mob.mine and mob.immuneEnd <= now then
-            if mob.lostAt or mob.fadedAt or mob.endMs - now <= WARN_AT then
-                ready = ready + 1
-            else
-                local wait = mob.endMs - now - WARN_AT
-                if not nextMs or wait < nextMs then nextMs = wait end
-            end
+            local due = mob.lostAt or mob.fadedAt or mob.endMs - now <= WARN_AT
+            local wait = not due and mob.endMs - now - WARN_AT
+            if due then ready = ready + 1 end
+            if wait and (not nextMs or wait < nextMs) then nextMs = wait end
         end
     end
     return ready, nextMs and nextMs / 1000 or nil

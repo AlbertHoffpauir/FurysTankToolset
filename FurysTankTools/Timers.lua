@@ -46,33 +46,35 @@ local function PlainText(text)
     return (string.gsub(string.gsub(text or "", "|c%x%x%x%x%x%x", ""), "|r", ""))
 end
 
+-- One worn piece, counted under its set (a perfected set under the plain set).
+local function CountPiece(found, order, slot, link)
+    local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
+    if not hasSet then return end
+    local base = GetItemSetUnperfectedSetId(setId)
+    local key = setId
+    local name = setName
+    if base > 0 then
+        key = base
+        name = GetItemSetName(base)
+    end
+    local f = found[key]
+    if not f then
+        f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
+              name = TT.PlainName(name) }
+        found[key] = f
+        order[#order + 1] = f
+    end
+    local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
+    local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
+    f.n[part] = f.n[part] + weight
+end
+
 local function ReadSets()
     setsDirty = false
     local found, order = {}, {}
     for _, slot in ipairs(WORN_SLOTS) do
         local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then
-            local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
-            if hasSet then
-                local base = GetItemSetUnperfectedSetId(setId)
-                local key = setId
-                local name = setName
-                if base > 0 then
-                    key = base
-                    name = GetItemSetName(base)
-                end
-                local f = found[key]
-                if not f then
-                    f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
-                          name = TT.PlainName(name) }
-                    found[key] = f
-                    order[#order + 1] = f
-                end
-                local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
-                local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
-                f.n[part] = f.n[part] + weight
-            end
-        end
+        if link ~= "" then CountPiece(found, order, slot, link) end
     end
     local old = procSets
     procSets, procOrder = {}, {}
@@ -84,7 +86,7 @@ local function ReadSets()
             if count >= need then
                 active = true
                 local every = tonumber(string.match(PlainText(text), "once every (%d+%.?%d*) second"))
-                if every then cd = every end
+                cd = every or cd
             end
         end
         if active then

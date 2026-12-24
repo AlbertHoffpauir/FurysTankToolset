@@ -7,7 +7,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.23.07"
+TT.version = "2026.12.23.08"
 
 -- The fight is read through LibFury's shared reader (LibFury.Fight): Fury's role toolsets ask the
 -- game once between them. A handler keeps the game event's own shape (event code first). `keep`
@@ -532,14 +532,21 @@ function TT.PickStep(index)
     Say(string.format(GetString(SI_FURYSTANKTOOLS_STEP_DONE), step.name))
 end
 
+-- A step's switches as a set, made the first time it is asked for.
+local function Suggests(step, field)
+    if not step.onSet then
+        step.onSet = {}
+        for _, key in ipairs(step.on) do step.onSet[key] = true end
+    end
+    return step.onSet[field] == true
+end
+
 -- True when the step you picked (or an earlier one) suggests this switch. Before you pick, the
 -- first step's switches are the suggested ones.
 function TT.StepSuggests(field)
     local picked = TT.SV().step
     for _, step in ipairs(TT.STEPS) do
-        for _, key in ipairs(step.on) do
-            if key == field then return true end
-        end
+        if Suggests(step, field) then return true end
         if step.key == picked or not picked then return false end
     end
     return false
@@ -548,9 +555,7 @@ end
 -- True when any step suggests this switch.
 function TT.InAStep(field)
     for _, step in ipairs(TT.STEPS) do
-        for _, key in ipairs(step.on) do
-            if key == field then return true end
-        end
+        if Suggests(step, field) then return true end
     end
     return false
 end
