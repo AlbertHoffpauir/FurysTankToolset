@@ -27,7 +27,9 @@ local function Details(f) return f.details and f.details.started and f.details e
 
 -- A player by @account or by character, as picked in Tank Toolset settings > Fights > Show players as.
 local function Who(name, account)
-    if TT.SV().namesAs == "account" and account and account ~= "" then return ZO_FormatUserFacingDisplayName(account) end
+    if TT.SV().namesAs == "account" and account and account ~= "" then
+        return ZO_FormatUserFacingDisplayName(account)
+    end
     return name or ""
 end
 
@@ -84,7 +86,9 @@ end
 local function TauntDrops(L, d)
     Head(L, SI_FURYSTANKTOOLS_TAUNT_DROPS, SI_FURYSTANKTOOLS_EVERY_TIME_YOUR_TAUNT_FELL_OFF)
     local drops, down = d.tauntDrops or NOTHING, 0
-    if #drops == 0 then return L.Add(GetString(SI_FURYSTANKTOOLS_YOUR_TAUNT_NEVER_DROPPED_THIS_FIGHT), "good") end
+    if #drops == 0 then
+        return L.Add(GetString(SI_FURYSTANKTOOLS_YOUR_TAUNT_NEVER_DROPPED_THIS_FIGHT), "good")
+    end
     Heads(L, SI_FURYSTANKTOOLS_DROPPED_AT, SI_FURYSTANKTOOLS_DOWN_FOR)
     for _, drop in ipairs(drops) do
         down = down + drop.len
@@ -168,8 +172,9 @@ local function Graph(L, f)
             { color = T.SUB, align = "center", font = LibFury.FONT_14 })
     end
     L.Control(chart.control, 8)
-    L.Add(string.format(GetString(SI_FURYSTANKTOOLS_RED_YOUR_HEALTH_GREEN_STAMINA_BLUE), T.Short(most),
-        d.tauntFirst and GetString(SI_FURYSTANKTOOLS_STRIP_BELOW_YOUR_TAUNT_GREEN_WHILE) or "", At(d.seconds)), "sub")
+    local strip = ""
+    if d.tauntFirst then strip = GetString(SI_FURYSTANKTOOLS_STRIP_BELOW_YOUR_TAUNT_GREEN_WHILE) end
+    L.Add(string.format(GetString(SI_FURYSTANKTOOLS_RED_YOUR_HEALTH_GREEN_STAMINA_BLUE), T.Short(most), strip, At(d.seconds)), "sub")
 end
 
 -- Damage on you
@@ -298,9 +303,13 @@ local function Stuns(L, f)
         GetString(SI_FURYSTANKTOOLS_STUNS_KNOCKBACKS_AND_KNOCKDOWNS_FEARS_LEVITATES))
     L.Row(GetString(SI_FURYSTANKTOOLS_BROKE_FREE), { tostring(d.breaks), PerMinute(d.breaks, d) },
         GetString(SI_FURYSTANKTOOLS_YOUR_BREAK_FREE_PRESSES_ALSO_THE))
-    if d.cc > d.breaks then L.Add(string.format(GetString(SI_FURYSTANKTOOLS_YOU_DIDN_T_BREAK_WAITED_IT), d.cc - d.breaks), "sub") end
+    if d.cc > d.breaks then
+        L.Add(string.format(GetString(SI_FURYSTANKTOOLS_YOU_DIDN_T_BREAK_WAITED_IT), d.cc - d.breaks), "sub")
+    end
     CountRows(L, d, SI_LIBFURY_SYNERGIES_YOU_TOOK, SI_FURYSTANKTOOLS_SYNERGIES_YOU_TOOK_BY_THE_GAME, d.synergies)
-    if d.given then CountRows(L, d, SI_LIBFURY_SYNERGIES_YOU_GAVE, SI_FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP, d.given) end
+    if d.given then
+        CountRows(L, d, SI_LIBFURY_SYNERGIES_YOU_GAVE, SI_FURYSTANKTOOLS_SYNERGIES_YOU_GAVE_TIP, d.given)
+    end
 end
 
 local function Sets(L, f)
@@ -351,7 +360,9 @@ local function Fix(L, f)
     local fixes, d = {}, Details(f)
     local function Add(level, title, detail) fixes[#fixes + 1] = { level = level, title = title, detail = detail } end
     if d then DeathFixes(Add, d) end
-    if d and d.lowest and d.lowest <= DRY then Add("bad", GetString(SI_LIBFURY_FIX_DRY), GetString(SI_LIBFURY_FIX_DRY_DETAIL)) end
+    if d and d.lowest and d.lowest <= DRY then
+        Add("bad", GetString(SI_LIBFURY_FIX_DRY), GetString(SI_LIBFURY_FIX_DRY_DETAIL))
+    end
     TauntFixes(Add, f)
     if f.biggestMissed then
         Add("warn", string.format(GetString(SI_FURYSTANKTOOLS_FIX_MISSED), f.misses or #f.missed, TT.Theme.Num(f.biggestMissed)),

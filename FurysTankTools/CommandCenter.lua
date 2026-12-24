@@ -59,7 +59,9 @@ local function HasCrusher()
 end
 
 LibFury.Ready:Add("FurysTankTools.taunt", function()
-    if Tanking() and LibFury.Roles.Taunts.Slotted() == false then return GetString(SI_FURYSTANKTOOLS_READY_NO_TAUNT) end
+    if Tanking() and LibFury.Roles.Taunts.Slotted() == false then
+        return GetString(SI_FURYSTANKTOOLS_READY_NO_TAUNT)
+    end
 end)
 LibFury.Ready:Add("FurysTankTools.weapon", function()
     if Tanking() and not HasCrusher() then return GetString(SI_FURYSTANKTOOLS_READY_NO_CRUSHER) end

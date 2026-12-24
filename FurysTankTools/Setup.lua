@@ -161,15 +161,21 @@ local BUILT_IN = "built-in table"     -- Defense.lua's word for a value that the
 
 local function InNumbers(star)
     if star.pvpOnly then return { GetString(SI_FURYSTANKTOOLS_PVP_ONLY), "muted" } end
-    if star.slottable and not star.slotted then return { GetString(SI_FURYSTANKTOOLS_NO_NOT_SLOTTED), "muted" } end
-    if star.unread and VALUE_KINDS[star.kind] then return { GetString(SI_FURYSTANKTOOLS_VALUE_NOT_READ), "warn" } end
+    if star.slottable and not star.slotted then
+        return { GetString(SI_FURYSTANKTOOLS_NO_NOT_SLOTTED), "muted" }
+    end
+    if star.unread and VALUE_KINDS[star.kind] then
+        return { GetString(SI_FURYSTANKTOOLS_VALUE_NOT_READ), "warn" }
+    end
     if not star.counted then return { GetString(STATUS[star.kind] or SI_FURYSTANKTOOLS_NO), "sub" } end
     return { string.format(GetString(SI_FURYSTANKTOOLS_YES_PCT), Pct(star.value)), star.source == BUILT_IN and "warn" or "good" }
 end
 
 local function DrawChampion(L, s)
     Title(L, SI_FURYSTANKTOOLS_CHAMPION_POINTS_DEFENSE, SI_FURYSTANKTOOLS_YOUR_DEFENSIVE_CHAMPION_STARS_WITH_POINTS)
-    if #s.cp.stars == 0 then return L.Add(GetString(SI_FURYSTANKTOOLS_NO_POINTS_IN_HARDY_ELEMENTAL_AEGIS), "sub") end
+    if #s.cp.stars == 0 then
+        return L.Add(GetString(SI_FURYSTANKTOOLS_NO_POINTS_IN_HARDY_ELEMENTAL_AEGIS), "sub")
+    end
     L.Heads(GetString(SI_FURYSTANKTOOLS_POINTS), GetString(SI_FURYSTANKTOOLS_SLOT), GetString(SI_FURYSTANKTOOLS_IN_THE_NUMBERS))
     for _, star in ipairs(s.cp.stars) do
         local slot = star.slottable and (star.slotted and SI_FURYSTANKTOOLS_SLOTTED or SI_FURYSTANKTOOLS_NOT_SLOTTED)

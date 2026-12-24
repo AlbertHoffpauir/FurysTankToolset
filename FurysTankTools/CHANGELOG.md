@@ -1,5 +1,20 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.24.05
+- **Every box works in every role.** Tank Toolset now has all 13 boxes of the role toolsets: the ones you know, plus Alerts, What you keep up, Group buffs, Resources and horn, and Rhythm. Each box has its own list of lines (**Lines for Tank**), and it can show lines of the other roles, such as your healing or your DPS. New boxes are off until you turn them on. The boxes you use stay on with the lines you had, in the same place and size.
+- **Same names in every role**: the crosshair warning is now **Target warning** and the Tank meter is **Meter**.
+- **The Timers box became two boxes**: Enemy debuffs and Set timers. The area taunt line moved to the Taunt list, the synergy line to What you keep up. If you had them on, they are on there.
+- **One window**: `/ftank` opens the same window as `/fheal` and `/fdps`: Overview, Setup check, Fights, Test, Trackers and Learn. Your numbers, the caps, effective health, block sustain, champion stars and Compare gear are on the Setup check.
+- **Fights tab**: What to fix comes first, then your numbers, enemy debuffs, taunts, the graph, hits on you, deaths, healers, resources, skills, stuns, your sets and group buffs. Turn parts off, or add the parts of the other roles. The fights you saved, your last boss fight and your last few fights are all still there. Up to 50 stay for good with **Keep**.
+- New switches as in the other roles: open the fight when it ends, and the encounter log in dungeons and trials.
+- The Tank test is a tab in the window. Start turns the encounter log on for you and asks you to leave combat first. Your cards and codes stay valid.
+- Compare gear is saved for each character. A resistance past the cap no longer counts as better.
+- Major and Minor Protection now count in every game language, and so do the Major and Minor buffs on your group. Before, that worked only in the English game.
+- An outline in your role's color around the boxes (All role toolsets or Places in the settings). Off until you turn it on.
+- Keys for the window, the guide, Move my boxes, the test, and putting boxes away are the same five in all three toolsets.
+- `/ftank debug`, `/ftank missdebug` and `/ftank pageinfo` are gone. They were for testing.
+- Needs one full game restart.
+
 ## 2026.12.24.04
 - **Your trackers**, as in Healer Toolset: pick effects from your last fight on the new **Trackers** tab (on you, on the group, on the enemy), and each gets a row in its own box with the seconds left. Up to 12, each with its own options and a trigger skill if you want one. Their uptime shows on the Fights tab. Off until you turn it on.
 - **Same words in every role.** The box, tab, settings and test names now match Healer and DPS Toolset: Tank test (was Qualification test), Fights (was Tank page and fights), Places (was Place on screen), Enemy debuffs, What you kept up, Your numbers, Start the test. Nothing you set is lost.

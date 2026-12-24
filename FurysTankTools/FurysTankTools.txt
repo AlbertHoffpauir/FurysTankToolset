@@ -1,11 +1,11 @@
-## Title: |cA08CFFFury's Tank Toolset|r |c8A86B0v2026.12.24.04|r
-## Description: Tools for tanks: a warning when your target is not taunted, a taunt list, a Battle Box and a meter with your own numbers, enemy debuffs and set timers, a big combat warning, a setup check with your mitigation and the caps, fight reports, and a Tank Qualification test. Everything starts turned off.
+## Title: |cA08CFFFury's Tank Toolset|r |c8A86B0v2026.12.24.05|r
+## Description: Tools for tanks: a warning when your target is not taunted, a taunt list, alerts, a Battle Box with your live numbers, enemy debuffs, set timers, a setup check with your mitigation and the caps, fight reports and a Tank test. Everything starts turned off.
 ## Author: Furyous
-## Version: 2026.12.24.04
-## AddOnVersion: 2026122404
+## Version: 2026.12.24.05
+## AddOnVersion: 2026122405
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysTankTools_SV
-## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122405
+## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122406
 ## OptionalDependsOn: FurysCommandCenter
 
 lang/strings.lua

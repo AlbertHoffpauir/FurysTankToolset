@@ -240,7 +240,9 @@ local function Tick(run)
         Sample(run, tag, now)
         Q.StatsSample()
     end
-    if run.ticks % 10 == 0 then Q.ShowBox(string.format(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_10_00), Clock(at))) end
+    if run.ticks % 10 == 0 then
+        Q.ShowBox(string.format(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_10_00), Clock(at)))
+    end
     if at >= NEED_MS then Pass(run, now) end
 end
 
@@ -748,6 +750,10 @@ end
 -- The card at a place in the list, 1 = the newest.
 function Q.ShowCard(index)
     local card = Q.Cards()[index or 1]
-    if card then ShowCard(card) else TT.Msg(GetString(SI_FURYSTANKTOOLS_NO_QUALIFICATION_CARD_YET_FTANK_TEST)) end
+    if card then
+        ShowCard(card)
+    else
+        TT.Msg(GetString(SI_FURYSTANKTOOLS_NO_QUALIFICATION_CARD_YET_FTANK_TEST))
+    end
 end
 function Q.ShowLastCard() Q.ShowCard(1) end

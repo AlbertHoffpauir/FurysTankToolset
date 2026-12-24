@@ -69,9 +69,11 @@ end
 -- The @account of a group member, or of you. Pets, companions and people outside your group have none.
 local function FindAccount(name)
     if Clean(GetUnitName("player")) == name then return GetUnitDisplayName("player") end
-    for index = 1, IsUnitGrouped("player") and GetGroupSize() or 0 do
+    for index = 1, GetGroupSize() do
         local tag = GetGroupUnitTagByIndex(index)
-        if tag and DoesUnitExist(tag) and Clean(GetUnitName(tag)) == name then return GetUnitDisplayName(tag) end
+        if tag and DoesUnitExist(tag) and Clean(GetUnitName(tag)) == name then
+            return GetUnitDisplayName(tag)
+        end
     end
 end
 
@@ -122,7 +124,9 @@ local function OnHitOnYou(result, isError, abilityName, _, _, sourceName, source
     -- The last hit on you, for what killed you: one record, filled again each time.
     d.lastHit = d.lastHit or {}
     d.lastHit.name, d.lastHit.from, d.lastHit.value = ability, from, value
-    if sourceType ~= COMBAT_UNIT_TYPE_PLAYER and sourceType ~= COMBAT_UNIT_TYPE_PLAYER_PET then OnEnemyHit(ability, from, kind, value) end
+    if sourceType ~= COMBAT_UNIT_TYPE_PLAYER and sourceType ~= COMBAT_UNIT_TYPE_PLAYER_PET then
+        OnEnemyHit(ability, from, kind, value)
+    end
 end
 
 -- Stuns and break free
@@ -190,7 +194,9 @@ local function OnStaminaDrop(drop)
     if IsRollDodge(drop) then return Count(d.casts, GetString(SI_FURYSTANKTOOLS_ROLL_DODGE)) end
     if not stunned and GetFrameTimeMilliseconds() - stunEndedAt > BREAK_AFTER_MS then return end
     local _, maxStamina = GetUnitPower("player", POWERTYPE_STAMINA)
-    if maxStamina > 0 and drop >= maxStamina * BREAK_MIN_SHARE then CountBreak("Stamina drop while stunned") end
+    if maxStamina > 0 and drop >= maxStamina * BREAK_MIN_SHARE then
+        CountBreak("Stamina drop while stunned")
+    end
 end
 
 local function OnPower(unitTag, _, powerType, value)
@@ -244,7 +250,9 @@ local LANDED = { [ACTION_RESULT_DAMAGE] = true, [ACTION_RESULT_CRITICAL_DAMAGE] 
 local BASH_NAME = Clean(GetAbilityName(21970))
 local attackLabel = {}         -- ability name -> its line, or false
 local function LabelOf(name, slotType)
-    if slotType == ACTION_SLOT_TYPE_LIGHT_ATTACK or string.find(name, "^Light Attack") then return GetString(SI_LIBFURY_LIGHT_ATTACKS) end
+    if slotType == ACTION_SLOT_TYPE_LIGHT_ATTACK or string.find(name, "^Light Attack") then
+        return GetString(SI_LIBFURY_LIGHT_ATTACKS)
+    end
     if slotType == ACTION_SLOT_TYPE_HEAVY_ATTACK or string.find(name, "^Heavy Attack") then
         return GetString(SI_FURYSTANKTOOLS_HEAVY_ATTACKS_LANDED)
     end
@@ -336,7 +344,9 @@ local function SampleLowest()
     local magicka, magickaMax = GetUnitPower("player", POWERTYPE_MAGICKA)
     local stamina, staminaMax = GetUnitPower("player", POWERTYPE_STAMINA)
     if magickaMax > staminaMax then stamina, staminaMax = magicka, magickaMax end
-    if staminaMax > 0 and not IsUnitDead("player") then d.lowest = math.min(d.lowest, stamina / staminaMax) end
+    if staminaMax > 0 and not IsUnitDead("player") then
+        d.lowest = math.min(d.lowest, stamina / staminaMax)
+    end
 end
 
 local function Sample()
@@ -351,7 +361,7 @@ local function Sample()
         d.targetLooks, d.targetName = d.targetLooks + 1, Clean(GetUnitName(target))
         SampleEffects(target, FI.DEBUFFS, d.debuffs, "onTarget")
     end
-    for index = 1, IsUnitGrouped("player") and GetGroupSize() or 0 do
+    for index = 1, GetGroupSize() do
         local tag = GetGroupUnitTagByIndex(index)
         if tag and DoesUnitExist(tag) and IsUnitOnline(tag) and not IsUnitDead(tag) then SampleMember(tag) end
     end
