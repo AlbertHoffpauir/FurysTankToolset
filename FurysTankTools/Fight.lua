@@ -36,7 +36,7 @@ local function NewDetails(now)
         big = {}, deaths = {}, lastHit = nil,
         power = { [POWERTYPE_STAMINA] = { spent = 0, gained = 0 }, [POWERTYPE_MAGICKA] = { spent = 0, gained = 0 } },
         lowest = 1,                                  -- of the bigger of your two pools, as a share
-        sets = {}, buffs = {}, debuffs = {}, looks = 0, targetLooks = 0,
+        sets = {}, buffs = {}, debuffs = {}, mine = {}, looks = 0, targetLooks = 0,
         group = {}, members = {}, accounts = {},     -- group: [buff] = { [member] = looks }
         graph = { h = {}, s = {}, m = {}, dmg = {}, boss = {} }, graphDamage = 0,
         bossLast = nil, bossName = nil, result = nil, cc = 0, breaks = 0,
@@ -324,6 +324,13 @@ local function SampleMember(tag)
     end
 end
 
+-- Which debuffs on the enemy were yours at least once: What to fix names only these.
+local function SampleMine(tag)
+    for _, e in ipairs(FR.Buffs(tag)) do
+        if e.byMe then d.mine[e.name] = true end
+    end
+end
+
 local function SampleEffects(tag, list, into, field)
     local names, plain = FR.Names(tag), FR.Names(tag, true)
     for _, name in ipairs(list) do
@@ -360,6 +367,7 @@ local function Sample()
     if target then
         d.targetLooks, d.targetName = d.targetLooks + 1, Clean(GetUnitName(target))
         SampleEffects(target, FI.DEBUFFS, d.debuffs, "onTarget")
+        SampleMine(target)
     end
     for index = 1, GetGroupSize() do
         local tag = GetGroupUnitTagByIndex(index)
@@ -418,11 +426,14 @@ local function SetUptimes()
     return list
 end
 
-local function Uptimes(names, counts, looks)
+-- mine = the names of effects that were yours, or nil.
+local function Uptimes(names, counts, looks, mine)
     if looks == 0 then return nil end
     local list = {}
     for _, name in ipairs(names) do
-        if counts[name] then list[#list + 1] = { name = name, up = counts[name] / looks } end
+        if counts[name] then
+            list[#list + 1] = { name = name, up = counts[name] / looks, mine = mine and mine[Roles.EffectName(name)] }
+        end
     end
     return list
 end
@@ -462,7 +473,7 @@ local function AddTaunts(snap, now)
         local mob = mobs[i]
         local up = mob.upMs + (mob.since and now - mob.since or 0)
         snap.taunts[i] = { name = mob.name, dead = mob.dead, up = zo_clamp(up / math.max(Ta.Span(mob, stop), 1), 0, 1),
-            losses = mob.losses, immunes = mob.immunes }
+            losses = #Ta.Drops({ mobs = { mob }, endMs = fight.endMs }, now), immunes = mob.immunes }
     end
     local first = Ta.First(fight)
     local details = snap.details
@@ -501,7 +512,7 @@ local function Snapshot(now)
     for i, miss in ipairs(c.miss.recent) do missed[i] = string.format("%s %s", miss.name, LibFury.Num(miss.value)) end
     local snap = { ms = ms, zone = c.zone, boss = c.boss, lines = Lines(c, now), missed = missed, misses = c.miss.count,
         biggestMissed = c.miss.count > 0 and c.miss.biggest or nil, details = Details(c, ms),
-        buffs = Uptimes(FI.BUFFS, d.buffs, d.looks), debuffs = Uptimes(FI.DEBUFFS, d.debuffs, d.targetLooks) }
+        buffs = Uptimes(FI.BUFFS, d.buffs, d.looks), debuffs = Uptimes(FI.DEBUFFS, d.debuffs, d.targetLooks, d.mine) }
     AddTaunts(snap, now)
     return snap
 end
