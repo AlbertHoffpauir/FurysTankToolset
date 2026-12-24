@@ -224,9 +224,11 @@ function TT.SettingsPage()
                 GetString(SI_FURYSTANKTOOLS_TIMERS_SYNERGIES_TIP)) },
             When("timers"),
             { heading = GetString(SI_LIBFURY_W_LOOK), tip = GetString(SI_FURYSTANKTOOLS_PLACE_AND_SIZE_OF_THE_TIMERS),
-              Slider("timersScale", GetString(SI_LIBFURY_W_SIZE), GetString(SI_FURYSTANKTOOLS_HOW_BIG_THE_TIMERS_BOX_IS), 60, 250, 5),
+              TT.SizeSlider("timers", GetString(SI_LIBFURY_TOOL_SIZE_TIP)),
               (TT.PlaceButtons()) },
         }, "timersOn"),
+
+        TT.Trk.Settings(),
 
         Box(GetString(SI_FURYSTANKTOOLS_COMBAT_WARNING), GetString(SI_FURYSTANKTOOLS_A_BIG_BLOCK_DODGE_OR_INTERRUPT), {
             { heading = GetString(SI_FURYSTANKTOOLS_WHAT_IT_SHOWS), tip = GetString(SI_FURYSTANKTOOLS_TURN_THE_WARNING_ON),
@@ -255,7 +257,7 @@ function TT.SettingsPage()
             MiniShows(),
             MiniWhen(),
             { heading = GetString(SI_LIBFURY_W_LOOK), tip = GetString(SI_FURYSTANKTOOLS_SIZE_OF_THE_BATTLE_BOX),
-              Slider("miniScale", GetString(SI_LIBFURY_W_SIZE), GetString(SI_FURYSTANKTOOLS_HOW_BIG_THE_BATTLE_BOX_IS), 60, 200, 5) },
+              TT.SizeSlider("mini", GetString(SI_LIBFURY_TOOL_SIZE_TIP)) },
         }, "miniOn"),
 
         Box(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST), GetString(SI_FURYSTANKTOOLS_A_10_MINUTE_SOLO_TANK_TEST), {

@@ -95,7 +95,6 @@ SI_FURYSTANKTOOLS_FTANK_OPENS_THE_TANK_PAGE_FTANK	Start here guide line | long, 
 SI_FURYSTANKTOOLS_UNDER_CONTROLS_FURY_S_ADDONS_FURY	Start here guide line | long, wraps | slash commands and keybinds
 SI_FURYSTANKTOOLS_SETTINGS_TURN_FEATURES_ON_AND_OFF	tooltip on gear icon in window title bar | long, wraps | settings
 SI_FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE	button tooltip | long, wraps | help video
-SI_FURYSTANKTOOLS_FTANK_OPEN_OR_CLOSE_THE_TANK	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_CARD_YOUR_LAST_QUALIFICATION_CARD	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR	chat line in /ftank help list | no limit | slash commands
@@ -107,7 +106,6 @@ SI_FURYSTANKTOOLS_FTANK_CPINFO_PRINT_THE_DEFENSIVE_CHAMPION	chat line in /ftank 
 SI_FURYSTANKTOOLS_FTANK_CCDEBUG_PRINT_A_LINE_FOR	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_TAUNTDEBUG_PRINT_A_LINE_EACH	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_PAGEINFO_PRINT_WHAT_THE_TANK	chat line in /ftank help list | no limit | slash commands
-SI_FURYSTANKTOOLS_FTANK_HELP_THIS_LIST	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_WELCOME_EVERYTHING_STARTS_TURNED_OFF_TYPE	welcome message on first login | long, wraps | addon intro
 SI_FURYSTANKTOOLS_STOPPED	value text in a tank meter row (in place of the number) | tight, ~10 chars | resource regen
 SI_FURYSTANKTOOLS_PHYSICAL_RESIST	row label on Tank Stats and line label in the meter and its settings | ~25 chars (guess) | resistance
@@ -644,7 +642,6 @@ SI_FURYSTANKTOOLS_ONE_BAR_PER_DEBUFF_YOU_PUT	settings tooltip | long, wraps | Ti
 SI_FURYSTANKTOOLS_YOUR_SETS_2	settings checkbox label, indented sub-option | ~35 chars | Timers box, proc set cooldowns
 SI_FURYSTANKTOOLS_ONE_ROW_PER_PROC_SET_YOU	settings tooltip | long, wraps | Timers box, proc set cooldowns
 SI_FURYSTANKTOOLS_PLACE_AND_SIZE_OF_THE_TIMERS	tooltip of a sub-heading in a settings box (guess) | long, wraps | Timers box appearance
-SI_FURYSTANKTOOLS_HOW_BIG_THE_TIMERS_BOX_IS	settings slider tooltip | long, wraps | Timers box size
 SI_FURYSTANKTOOLS_COMBAT_WARNING	guide step title and settings box name | one line, ~30 chars | block dodge interrupt warning
 SI_FURYSTANKTOOLS_A_BIG_BLOCK_DODGE_OR_INTERRUPT	settings box tooltip, joined after the Click to show.. fragments | long, wraps | combat warning (block, dodge)
 SI_FURYSTANKTOOLS_A_BIG_WORD_IN_THE_MIDDLE_TIPS_OFF	settings description text while the game's Active Combat Tips are Off; last line red | long, wraps | combat warning, game combat tips
@@ -664,7 +661,6 @@ SI_FURYSTANKTOOLS_A_SMALL_BOX_WITH_LIVE_NUMBERS	settings box tooltip, joined aft
 SI_FURYSTANKTOOLS_ONLY_IN_BOSS_FIGHTS	settings checkbox label, indented sub-option | ~35 chars | Battle Box, boss fights
 SI_FURYSTANKTOOLS_WITH_ONLY_IN_COMBAT_ON_THE	settings tooltip | long, wraps | Battle Box, boss fights
 SI_FURYSTANKTOOLS_SIZE_OF_THE_BATTLE_BOX	tooltip of a sub-heading in a settings box (guess) | long, wraps | Battle Box appearance
-SI_FURYSTANKTOOLS_HOW_BIG_THE_BATTLE_BOX_IS	settings slider tooltip | long, wraps | Battle Box size
 SI_FURYSTANKTOOLS_A_10_MINUTE_SOLO_TANK_TEST	settings box tooltip, joined after the Click to show.. fragments | long, wraps | veteran Asylum Sanctorium tank test
 SI_FURYSTANKTOOLS_HOLD_THE_BOSS_IN_VETERAN_ASYLUM_2	settings description text | long, wraps | tank qualification test and cards
 SI_FURYSTANKTOOLS_OPEN_THE_TEST	LAM button, half width | tight, ~14 chars, cut off | tank qualification test

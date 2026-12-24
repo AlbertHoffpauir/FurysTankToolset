@@ -356,7 +356,7 @@ local shownHeight = 0
 
 local function Update()
     local sv = TT.SV()
-    local show = sv.moving or (sv.timersOn and TT.WhenOk("timers"))
+    local show = not TT.PlaceOf("timers").Yields() and (sv.moving or (sv.timersOn and TT.WhenOk("timers")))
     box:SetHidden(not show)
     ShowX(show)
     if not show then return end
@@ -376,7 +376,7 @@ local function Update()
     if height ~= shownHeight then
         shownHeight = height
         box:SetHeight(height)
-        win:SetHeight(height * sv.timersScale / 100)
+        win:SetHeight(height * TT.PlaceOf("timers").Size() / 100)
     end
 end
 
@@ -419,28 +419,22 @@ local function Listen(want)
     end
 end
 
-local function OnMoveStop()
-    local sv = TT.SV()
-    local cx, cy = GuiRoot:GetCenter()
-    sv.timersX, sv.timersY = zo_round(win:GetLeft() - cx), zo_round(win:GetTop() - cy)
-end
-
 local function Build()
     local T = TT.Theme
     win = WINDOW_MANAGER:CreateTopLevelWindow(NAME)
     win:SetClampedToScreen(true)
     win:SetWidth(WIDTH)
     win:SetHeight(100)
-    win:SetHandler("OnMoveStop", OnMoveStop)
+    local place = TT.PlaceOf("timers")
+    win:SetHandler("OnMoveStop", place.Save)
     -- The window itself is never scaled (so its place on screen stays put); the box inside it is.
     box = WINDOW_MANAGER:CreateControl(NAME .. "Box", win, CT_CONTROL)
     box:SetAnchor(TOPLEFT, win, TOPLEFT, 0, 0)
     box:SetDimensions(WIDTH, 100)
     hud = T.Hud(NAME, box)
-    grip = LibFury.RoleBox.SizeGrip(T, win, { low = 60, high = 250, step = 5, topLeft = true,
-        get = function() return TT.SV().timersScale end,
+    grip = LibFury.RoleBox.SizeGrip(T, win, { low = place.low, high = place.high, step = 5, topLeft = true, get = place.Size,
         set = function(size)
-            TT.SV().timersScale = size
+            place.SetSize(size)
             TT.RefreshTimers()
         end })
     ShowX = TT.HeldX("timers", NAME, box)
@@ -483,12 +477,12 @@ function TT.RefreshTimers()
         if not (sv.timersOn or sv.moving) then return end
         Build()
     end
-    local scale = sv.timersScale / 100
+    local place = TT.PlaceOf("timers")
+    local scale = place.Size() / 100
     box:SetScale(scale)
     win:SetWidth(WIDTH * scale)
     shownHeight = 0
-    win:ClearAnchors()
-    win:SetAnchor(TOPLEFT, GuiRoot, CENTER, sv.timersX, sv.timersY)
+    place.Anchor(win)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
     grip:SetHidden(not sv.moving)
@@ -502,7 +496,7 @@ end
 -- debuffs or Set timers box stays away while this one shows the same thing).
 local function Showing(part)
     local sv = TT.SV()
-    return sv.timersOn == true and sv[part] == true and TT.WhenOk("timers")
+    return sv.timersOn == true and sv[part] == true and TT.WhenOk("timers") and not TT.PlaceOf("timers").Yields()
 end
 
 function TT.ClaimTimers()

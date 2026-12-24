@@ -61,7 +61,7 @@ local win, child
 local labels = {}
 local used = 0
 local saveButton, clearButton
--- The window has the same five tabs as every Fury role toolset.
+-- The window has the same tabs as every Fury role toolset.
 local tabUi = { tab = "overview", tabs = {}, test = {} }
 
 -- The last hostile target seen in combat, sampled for the debuff section.
@@ -633,7 +633,7 @@ end
 
 -- The last fight as a snapshot. nil while there is nothing yet.
 local function Snapshot(now)
-    local snap = { lines = {}, missed = {}, taunts = {} }
+    local snap = { lines = {}, missed = {}, taunts = {}, trk = TT.Trk.Report() }
     for _, line in ipairs(TT.LiveLines(now)) do
         snap.lines[#snap.lines + 1] = { key = line.key, label = line.label, text = line.text, color = ColorName(line.color) }
     end
@@ -1116,6 +1116,9 @@ local function DrawSnapshot(snap, tips)
             Note(string.format(GetString(SI_FURYSTANKTOOLS_AND_MORE), snap.moreMobs))
         end
     end
+    TT.Trk.AddReport(snap.trk, function(text, kind)
+        if kind == "title" then Section(text) elseif kind == "sub" then Note(text) else Plain(text) end
+    end)
     if snap.details and snap.details.started then DrawDetails(snap.details) end
 end
 
@@ -1505,6 +1508,7 @@ local function Refresh()
     saveButton:SetHidden(tab ~= "setup")
     clearButton:SetHidden(tab ~= "setup")
     for _, button in pairs(tabUi.test) do button:SetHidden(tab ~= "test") end
+    tabUi.trackers.Show(tab == "trackers")
     if tab == "setup" then
         DrawChampion(s)
         DrawGear()
@@ -1513,6 +1517,9 @@ local function Refresh()
         DrawFight(sv, now)
     elseif tab == "test" then
         DrawTest()
+    elseif tab == "trackers" then
+        y = tabUi.trackers.Draw()
+        tabUi.TrkBoxText()
     elseif tab == "learn" then
         DrawLearn()
     else
@@ -1611,7 +1618,10 @@ function TT.RefreshPageTracking()
 end
 
 -- Window
-local Loop = LibFury.Fight.Every(TICK, Refresh)
+-- The Trackers tab has drop-downs and a search box: it is drawn when something on it changes.
+local Loop = LibFury.Fight.Every(TICK, function()
+    if tabUi.tab ~= "trackers" then Refresh() end
+end)
 
 local ready = false
 local pinButton
@@ -1703,7 +1713,7 @@ local function Setup()
     -- Tabs under the title bar; the page scrolls below them.
     local TABS = { { "overview", SI_FURYSTANKTOOLS_TAB_OVERVIEW }, { "setup", SI_FURYSTANKTOOLS_TAB_SETUP },
         { "fights", SI_FURYSTANKTOOLS_TAB_FIGHTS }, { "test", SI_FURYSTANKTOOLS_TAB_TEST },
-        { "learn", SI_FURYSTANKTOOLS_TAB_LEARN } }
+        { "trackers", SI_LIBFURY_TAB_TRACKERS }, { "learn", SI_FURYSTANKTOOLS_TAB_LEARN } }
     local previous
     for _, t in ipairs(TABS) do
         local key = t[1]
@@ -1722,11 +1732,19 @@ local function Setup()
     T.TabLine(NAME .. "TabLine", tabUi.tabs.overview)
     T.TabActive(tabUi.tabs[tabUi.tab], true)
     local body = win:GetNamedChild("Body")
-    body:ClearAnchors()
-    body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 98)
-    body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -20)
+    -- Only the Trackers tab has buttons under the page.
+    function tabUi.Bottom()
+        local trackers = tabUi.tab == "trackers"
+        for _, button in ipairs(tabUi.trackerButtons) do button:SetHidden(not trackers) end
+        body:ClearAnchors()
+        body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 98)
+        body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, trackers and -64 or -20)
+    end
     child = body:GetNamedChild("ScrollChild")
     child:SetWidth(WIDTH)
+    tabUi.trackers = TT.Trk.View(child, WIDTH)
+    tabUi.trackerButtons, tabUi.TrkBoxText = TT.Trk.Buttons(win)
+    tabUi.Bottom()
 
     local function TestButton(suffix, text, width, onClick, tip)
         local button = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual(NAME .. suffix, child, "ZO_DefaultButton"))
@@ -1866,17 +1884,23 @@ local function IsOpen()
     return win and (pinShown or SCENE_MANAGER:IsShowing(PAGE_SCENE))
 end
 
--- Switch the window to a tab: overview, setup, fights, test or learn.
+-- Draws the window again when it is open on the tab you name.
+function TT.RefreshPage(key)
+    if key == tabUi.tab and IsOpen() then Refresh() end
+end
+
+-- Switch the window to a tab: overview, setup, fights, test, trackers or learn.
 function TT.PageTab(key)
     Setup()
     if not tabUi.tabs[key] then key = "overview" end
     tabUi.tab = key
     for k, button in pairs(tabUi.tabs) do TT.Theme.TabActive(button, k == key) end
+    tabUi.Bottom()
     Refresh()
     ZO_Scroll_ResetToTop(win:GetNamedChild("Body"))
 end
 
--- Opens the page, on the tab you name (overview, setup, fights, test, learn) or the one you were on.
+-- Opens the page, on the tab you name (overview, setup, fights, test, trackers, learn) or the one you were on.
 function TT.ShowPage(key)
     noteOpen()
     Setup()

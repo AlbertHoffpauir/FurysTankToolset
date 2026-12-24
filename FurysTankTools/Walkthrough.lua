@@ -124,7 +124,8 @@ local function StepDone()
                 { "crossOn", GetString(SI_FURYSTANKTOOLS_CROSSHAIR_WARNING_2) }, { "listOn", GetString(SI_FURYSTANKTOOLS_TAUNT_LIST_2) },
                 { "tauntSoundOn", GetString(SI_FURYSTANKTOOLS_TAUNT_SOUND_2) }, { "meterOn", GetString(SI_FURYSTANKTOOLS_TANK_METER_2) },
                 { "timersOn", GetString(SI_FURYSTANKTOOLS_TIMERS_BOX) }, { "warnOn", GetString(SI_FURYSTANKTOOLS_COMBAT_WARNING_2) },
-                { "fightOn", GetString(SI_FURYSTANKTOOLS_FIGHT_TRACKING_2) }, { "miniOn", GetString(SI_FURYSTANKTOOLS_BATTLE_BOX) },
+                { "fightOn", GetString(SI_FURYSTANKTOOLS_FIGHT_TRACKING_2) }, { "miniOn", GetString(SI_LIBFURY_LIVE_TITLE) },
+                { "trkOn", GetString(SI_LIBFURY_TRK_TITLE) },
             }),
             W.Leave(SI_FURYSTANKTOOLS_OPEN_THE_TANK_PAGE, SI_FURYSTANKTOOLS_OPENS_THE_TANK_PAGE_ALSO_FTANK, function() TT.ShowPage() end),
             W.Leave(SI_LIBFURY_W_OPEN_SETTINGS, SI_FURYSTANKTOOLS_OPENS_TANK_TOOLSET_SETTINGS_WHERE_EVERY, TT.OpenSettings),
@@ -136,7 +137,7 @@ end
 
 TT.WALK = {
     title = GetString(SI_FURYSTANKTOOLS_FURY_S_TANK_TOOLSET_START_HERE), where = SI_FURYSTANKTOOLS_WHERE_ARE_YOU,
-    steps = { StepWelcome, W.Where, StepCrosshair, StepTaunts, StepSound, StepMeter, StepTimers, StepWarning, W.Move, StepFight,
+    steps = { StepWelcome, W.Where, StepCrosshair, StepTaunts, StepSound, StepMeter, StepTimers, TT.Trk.Step, StepWarning, W.Move, StepFight,
         StepTest, StepRead, StepDone },
 }
 

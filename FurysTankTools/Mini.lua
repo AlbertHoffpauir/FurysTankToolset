@@ -388,7 +388,7 @@ local function Update()
             fightOk = sawBoss and TT.Held("mini")
         end
     end
-    local hide = not sv.moving and (not sv.miniOn or not roleOk
+    local hide = TT.PlaceOf("mini").Yields() or not sv.moving and (not sv.miniOn or not roleOk
         or (sv.miniCombatOnly and not fightOk))
     box:SetHidden(hide)
     ShowX(not hide)
@@ -447,16 +447,14 @@ function TT.RefreshMini()
         Build()
     end
     Layout(sv)
-    local scale = sv.miniScale / 100
+    local place = TT.PlaceOf("mini")
+    local scale = place.Size() / 100
     win:SetScale(scale)
-    local halfW = WIDTH * scale / 2
-    local halfH = win:GetHeight() * scale / 2
-    local maxX = GuiRoot:GetWidth() / 2 - halfW
-    local maxY = GuiRoot:GetHeight() / 2 - halfH
+    local maxX = GuiRoot:GetWidth() / 2 - WIDTH * scale / 2
+    local maxY = GuiRoot:GetHeight() / 2 - win:GetHeight() * scale / 2
     sv.miniX = zo_clamp(sv.miniX, -maxX, maxX)
     sv.miniY = zo_clamp(sv.miniY, -maxY, maxY)
-    win:ClearAnchors()
-    win:SetAnchor(CENTER, GuiRoot, CENTER, sv.miniX, sv.miniY)
+    place.Anchor(win)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
     grip:SetHidden(not sv.moving)
@@ -481,27 +479,20 @@ function TT.RefreshMiniAll()
     TT.RefreshMissed()   -- the missed-block reader follows the Battle Box switch too
 end
 
-local function OnMoveStop()
-    local sv = TT.SV()
-    local x, y = win:GetCenter()
-    local cx, cy = GuiRoot:GetCenter()
-    sv.miniX, sv.miniY = zo_round(x - cx), zo_round(y - cy)
-end
-
 -- Made the first time the Battle Box is turned on or the boxes are unlocked (before, at load).
 Build = function()
     local T = TT.Theme
     win = WINDOW_MANAGER:CreateTopLevelWindow(NAME)
     win:SetClampedToScreen(true)
-    win:SetHandler("OnMoveStop", OnMoveStop)
+    local place = TT.PlaceOf("mini")
+    win:SetHandler("OnMoveStop", place.Save)
     win:SetDimensions(WIDTH, PAD * 2 + #ROWS * ROW_H)
     box = WINDOW_MANAGER:CreateControl(NAME .. "Box", win, CT_CONTROL)
     box:SetAnchorFill(win)
     hud = T.Hud(NAME, box)
-    grip = LibFury.RoleBox.SizeGrip(T, win, { low = 60, high = 200, step = 5,
-        get = function() return TT.SV().miniScale end,
+    grip = LibFury.RoleBox.SizeGrip(T, win, { low = place.low, high = place.high, step = 5, topLeft = place.Corner, get = place.Size,
         set = function(size)
-            TT.SV().miniScale = size
+            place.SetSize(size)
             TT.RefreshMini()
         end })
     ShowX = TT.HeldX("mini", NAME, box)
