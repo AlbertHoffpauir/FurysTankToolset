@@ -5,6 +5,7 @@
 - Your gear, bars and champion stars are read by LibFury, once for all three role toolsets. The fight details count a set the way the other lists do: body and jewelry plus the better bar.
 - LibFoodDrinkBuff is no longer needed. If no other addon of yours uses it, you can remove it.
 - Effects on you, the boss and your group are read by LibFury, one read for every part of the addon (less work in a fight).
+- Every part of the addon now uses the same fight: it starts when your combat starts (before, some parts started up to half a second later) and ends 3 seconds after you leave combat. A short break no longer splits a fight or cuts it short. Fights you kept before still open.
 
 ## 2026.12.24.02
 - Fixed: a Qualification test card opens again and its Keep button works (a lost function stopped the card window from opening since 2026.12.23.05). One unused function removed.

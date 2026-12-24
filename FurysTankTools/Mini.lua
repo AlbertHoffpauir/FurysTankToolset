@@ -9,7 +9,6 @@ local NAME = "FurysTankTools_Mini"
 -- 236 wide (was 210) for the wider digits of the header font.
 local ROW_H, WIDTH, PAD = 18, 236, 6
 local WINDOW_MS = 5000     -- "per second" is over the last 5 seconds
-local NEW_FIGHT_GAP = 3000 -- ms out of combat before the next fight starts new numbers
 local LOW = 0.25           -- a resource under this share of max counts as low
 local RESOURCES = {
     { key = "health",  power = POWERTYPE_HEALTH },
@@ -71,7 +70,6 @@ local win, box, hud, closeX, grip
 local rows = {}
 local running = false
 local listening = false
-local sampling = false
 local shownCount = 0       -- lines the box was last sized for
 local Layout               -- defined below Update
 local Build                -- makes the box, the first time it is wanted
@@ -106,13 +104,13 @@ local function NewFight(now)
              level = { health = 0, stamina = 0, magicka = 0 }, low = { health = 0, stamina = 0, magicka = 0 } }
 end
 local fight = NewFight(0)
+fight.over = true
 local active = { physical = 1, spell = 1, block = 1 }   -- TT.ActiveLeft(), read every half second
 
 local PHYSICAL = {
     [DAMAGE_TYPE_PHYSICAL] = true, [DAMAGE_TYPE_BLEED] = true,
     [DAMAGE_TYPE_POISON] = true, [DAMAGE_TYPE_DISEASE] = true,
 }
-local outSince = 0         -- when combat last ended (0: in combat or never)
 
 local function Short(n)
     if n >= 1000000 then return TT.Theme.Fmt("%.2fm", n / 1000000) end
@@ -180,45 +178,26 @@ local function OnCombatEvent(_, result, isError, _, _, _, _, sourceType, _, _, h
     end
 end
 
-local function OnFightState(_, inCombat)
-    local now = GetFrameTimeMilliseconds()
-    if inCombat then
+-- A fight's start, and its end once you were out of combat for 3 seconds (Page.lua keeps it then).
+local function OnFight(_, what, startMs)
+    local wasOver = fight.over
+    fight.over = true   -- without tracking, the last fight stays on the box and never goes on
+    if what == "start" then
         if not TT.FightTracking() then return end
-        if outSince == 0 and fight.startMs > 0 and fight.endMs == nil then return end
-        if fight.startMs == 0 or now - outSince > NEW_FIGHT_GAP then
-            fight = NewFight(now)
-            TT.DetailsNewFight(now)
-        else
-            fight.endMs = nil   -- a short break: the same fight goes on
-            TT.DetailsResume()
-        end
-        outSince = 0
-    elseif fight.startMs > 0 and fight.endMs == nil then
-        outSince = now
-        fight.endMs = now
-        TT.DetailsFightEnded()
-        -- Saved fights (Page.lua): once it is clear the fight is over (no new fight started
-        -- within the gap), save it once.
-        local ended = fight
-        zo_callLater(function()
-            if ended ~= fight or not ended.endMs or ended.saved or IsUnitInCombat("player") then return end
-            ended.saved = true
-            TT.FightEnded({ boss = ended.boss, zone = ended.zone, durationMs = ended.endMs - ended.startMs })
-        end, NEW_FIGHT_GAP + 500)
+        fight = NewFight(startMs)
+        TT.DetailsNewFight(startMs)
+    elseif not wasOver then
+        -- one frame later: the taunt list ends its part of the fight first
+        local info = TT.LiveFightInfo()
+        zo_callLater(function() TT.FightEnded(info) end, 0)
     end
 end
 
-local function Listen(want)
-    if want == listening then return end
-    listening = want
-    if want then
-        TT.Feed(NAME .. "Combat", "hitOnPlayer", OnCombatEvent)
-        TT.Feed(NAME .. "Fight", "combat", OnFightState)
-        if IsUnitInCombat("player") then OnFightState(nil, true) end
-    else
-        TT.FeedOff(NAME .. "Combat", "hitOnPlayer")
-        TT.FeedOff(NAME .. "Fight", "combat")
-    end
+-- Out of combat the numbers stand still; back within the 3 seconds the same fight goes on.
+local function OnBreak(_, out, now)
+    if fight.over then return end
+    fight.endMs = out and now or nil
+    if out then TT.DetailsFightEnded() else TT.DetailsResume() end
 end
 
 -- Only what changed since the last half second is sent to the game.
@@ -241,9 +220,7 @@ local function Sample()
     if not TT.FightTracking() then return end
     active = TT.ActiveLeft()
     if fight.startMs > 0 and fight.endMs == nil and IsUnitInCombat("player") and not IsUnitDead("player") then
-        if not fight.boss and DoesUnitExist("boss1") then
-            fight.boss = LibFury.Text.Clean(GetUnitName("boss1"))
-        end
+        fight.boss = fight.boss or LibFury.Fight.BossName()
         fight.samples = fight.samples + 1
         if IsBlockActive() then fight.blockSamples = fight.blockSamples + 1 end
         for _, resource in ipairs(RESOURCES) do
@@ -255,15 +232,29 @@ local function Sample()
     end
 end
 
-local sampleRunning = false
+local SampleLoop = LibFury.Fight.Every(TICK, Sample)
 local function SampleGate(_, inCombat)
-    if inCombat and not sampleRunning then
-        sampleRunning = true
-        active = TT.ActiveLeft()
-        EVENT_MANAGER:RegisterForUpdate(NAME .. "Sample", TICK, Sample)
-    elseif not inCombat and sampleRunning then
-        sampleRunning = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Sample")
+    if inCombat then active = TT.ActiveLeft() end
+    SampleLoop(inCombat)
+end
+
+local function Listen(want)
+    if want == listening then return end
+    listening = want
+    if want then
+        TT.Feed(NAME .. "Combat", "hitOnPlayer", OnCombatEvent)
+        TT.Feed(NAME .. "Fight", "fightBreak", OnBreak)
+        TT.Feed(NAME .. "Fight", "fight", OnFight)
+        TT.Feed(NAME .. "Sample", "combat", SampleGate)
+        SampleGate(nil, IsUnitInCombat("player"))
+    else
+        TT.FeedOff(NAME .. "Combat", "hitOnPlayer")
+        TT.FeedOff(NAME .. "Fight", "fightBreak")
+        TT.FeedOff(NAME .. "Fight", "fight")
+        TT.FeedOff(NAME .. "Sample", "combat")
+        SampleGate(nil, false)
+        fight.over = true
+        fight.endMs = fight.endMs or GetFrameTimeMilliseconds()
     end
 end
 
@@ -343,12 +334,12 @@ function TT.LiveLines(now)
     return lines
 end
 
--- What the current (or last) fight was, for saving it: boss, zone, durationMs. nil before the
+-- What the current (or last) fight was, for saving it: boss, zone, ms. nil before the
 -- first fight.
 function TT.LiveFightInfo()
     if fight.startMs == 0 then return nil end
     return { boss = fight.boss, zone = fight.zone,
-             durationMs = (fight.endMs or GetFrameTimeMilliseconds()) - fight.startMs }
+             ms = (fight.endMs or GetFrameTimeMilliseconds()) - fight.startMs }
 end
 
 -- When the current (or last) fight started and ended (ms); the end is nil while it goes on, and both
@@ -459,19 +450,7 @@ function TT.RefreshMini()
     TT.FightTrackingChanged()
     local sv = TT.SV()
     TT.WatchAfterFight()
-    local tracking = sv.miniOn or sv.fightOn
-    Listen(tracking)
-    -- 1.0.28 (ESOUI best practice): the half-second sample runs only while you are in a fight.
-    -- Out of combat a small combat listener waits and starts it when a fight begins.
-    if tracking and not sampling then
-        sampling = true
-        TT.Feed(NAME .. "SampleGate", "combat", SampleGate)
-        SampleGate(nil, IsUnitInCombat("player"))
-    elseif not tracking and sampling then
-        sampling = false
-        TT.FeedOff(NAME .. "SampleGate", "combat")
-        SampleGate(nil, false)
-    end
+    Listen(sv.miniOn or sv.fightOn)
     -- The box is made the first time the Battle Box is turned on (or the boxes are unlocked). The
     -- fight bookkeeping above also serves the tank page, so it doesn't need the box.
     if not win then

@@ -675,16 +675,8 @@ function TT.DetailsSnapshot(now)
     return snap
 end
 
-local sampleRunning = false
-local function SampleGate(_, inCombat)
-    if inCombat and not sampleRunning then
-        sampleRunning = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, SAMPLE_MS, Sample)
-    elseif not inCombat and sampleRunning then
-        sampleRunning = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-end
+local SampleLoop = LibFury.Fight.Every(SAMPLE_MS, Sample)
+local function SampleGate(_, inCombat) SampleLoop(inCombat) end
 
 -- Stuns, break free and synergies are watched while fights are tracked. Also while the Timers box
 -- shows synergies (nothing is counted then: see Counting()).
@@ -716,7 +708,6 @@ function TT.RefreshDetails()
         TT.Feed(NAME, "slotUsed", OnSlotUsed)
         TT.FeedPlayerDeath(NAME, OnDeath)
         TT.Feed(NAME .. "Out", "playerDamage", OnYourHit, OUT_RESULTS)
-        -- 1.0.28 (ESOUI best practice): the once-a-second read runs only while you are in combat.
         TT.Feed(NAME .. "SampleGate", "combat", SampleGate)
         SampleGate(nil, IsUnitInCombat("player"))
     else

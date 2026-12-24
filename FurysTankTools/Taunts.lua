@@ -33,11 +33,11 @@ local debugOn = false     -- /ftank tauntdebug
 local fight = { startMs = 0, endMs = nil, taunts = 0, misses = 0, mobs = {} }
 local fightOver = true
 
--- Starts a new summary when the last fight is over. Called when combat starts, and when you
+-- Starts a new summary when the last fight is over. Called when a fight starts, and when you
 -- taunt (the taunt can reach us a moment before the game says you are in combat).
 local function NewFightIfOver()
     if not fightOver then return end
-    fight = { startMs = GetFrameTimeMilliseconds(), endMs = nil, taunts = 0, misses = 0, mobs = {} }
+    fight = { startMs = LibFury.Fight.StartMs() or GetFrameTimeMilliseconds(), endMs = nil, taunts = 0, misses = 0, mobs = {} }
     fightOver = false
 end
 
@@ -519,26 +519,20 @@ local function OnDied(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, targetUnitId)
     if entry then entry.dead = true; entry.deadMs = entry.deadMs or Now() end
 end
 
-local function OnCombat(_, inCombat)
-    if inCombat then
-        -- A new fight starts a new summary; a short break inside one fight keeps it.
+-- A new fight starts a new summary. When it is over the list empties, and the summary ends when you
+-- left combat (the seconds after it would count as taunt down).
+local function OnFight(_, what, _, leftAt)
+    if what == "start" then
         if TT.FightTracking() then NewFightIfOver() end
         return
     end
-    -- Out of combat for two seconds: the fight is over, empty the list. The fight ends when
-    -- combat ended, not two seconds later (those seconds would count as taunt down).
-    local leftAt = Now()
-    zo_callLater(function()
-        if IsUnitInCombat("player") then return end
-        mobs = {}
-        hitSkill, hitAt = {}, {}
-        if not fightOver then
-            for unitId in pairs(fight.mobs) do FightDown(unitId, leftAt) end
-            fight.endMs = leftAt
-            fightOver = true
-            StopAway()
-        end
-    end, 3000)   -- the same gap the Battle Box and fight details use
+    mobs = {}
+    hitSkill, hitAt = {}, {}
+    if fightOver then return end
+    for unitId in pairs(fight.mobs) do FightDown(unitId, leftAt) end
+    fight.endMs = leftAt
+    fightOver = true
+    StopAway()
 end
 
 -- Drawing
@@ -972,7 +966,7 @@ local function Unregister()
     EVENT_MANAGER:UnregisterForEvent(NAME .. "Died", EVENT_COMBAT_EVENT)
     EVENT_MANAGER:UnregisterForEvent(NAME .. "DiedXP", EVENT_COMBAT_EVENT)
     EVENT_MANAGER:UnregisterForEvent(NAME .. "Killed", EVENT_COMBAT_EVENT)
-    TT.FeedOff(NAME .. "Combat", "combat")
+    TT.FeedOff(NAME .. "Fight", "fight")
     StopAway()
     TT.FeedOff(NAME .. "PlayerDeath", "death")
 end
@@ -1008,7 +1002,7 @@ local function Register()
     EVENT_MANAGER:AddFilterForEvent(NAME .. "DiedXP", EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, ACTION_RESULT_DIED_XP)
     EVENT_MANAGER:RegisterForEvent(NAME .. "Killed", EVENT_COMBAT_EVENT, OnDied)
     EVENT_MANAGER:AddFilterForEvent(NAME .. "Killed", EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, ACTION_RESULT_KILLING_BLOW)
-    TT.Feed(NAME .. "Combat", "combat", OnCombat)
+    TT.Feed(NAME .. "Fight", "fight", OnFight)
     TT.FeedPlayerDeath(NAME .. "PlayerDeath", OnPlayerDeath)
     playerDead = IsUnitDead("player")
 end

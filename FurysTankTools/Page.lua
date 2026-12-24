@@ -71,9 +71,7 @@ local lastTarget = nil         -- { name, ms, has = { [name] = true } }
 -- Uptime in the current (or last) fight, from the same half-second samples: how many samples
 -- had you in combat, how many of those had each buff on you, how many had an enemy to read
 -- (the boss, or else the enemy under your crosshair) and how many of those had each debuff.
-local FIGHT_GAP = 3000         -- ms out of combat that ends a fight
 local uptime = { over = true, samples = 0, buffs = {}, targetSamples = 0, debuffs = {}, startMs = 0, lastMs = 0 }
-local sampling = false
 
 local function Fmt(n)
     return LibFury.Num(zo_round(n or 0))
@@ -1128,17 +1126,15 @@ local MAX_SAVED = 50
 
 -- Adds what the fight was (boss, zone, date, length) to a snapshot.
 local function Stamp(snap, info)
-    snap.when = GetTimeStamp()
+    LibFury.Fight.Record(snap, info.ms, info.zone, info.boss)
+    snap.when = snap.ended
     snap.whenText = GetDateStringFromTimestamp(snap.when) .. " " .. GetTimeString()
-    snap.zone = info.zone
-    snap.boss = info.boss
-    snap.duration = Duration(info.durationMs)
-    snap.seconds = zo_round((info.durationMs or 0) / 1000)
-    snap.build = LibFury.Roles.Build()   -- the Armory Toolset build that was loaded, if any
+    snap.duration = Duration(snap.ms)
+    snap.seconds = zo_round(snap.ms / 1000)
     return snap
 end
 
--- Called by the Battle Box code once a fight is over (Mini.lua). info: boss, zone, durationMs.
+-- Called by the Battle Box code once a fight is over (Mini.lua). info: TT.LiveFightInfo().
 -- Holds the last boss fight, and keeps the last fights when that is on. Saving for good is
 -- only by hand (the Save button).
 function TT.FightEnded(info)
@@ -1149,10 +1145,9 @@ function TT.FightEnded(info)
         snap = Stamp(Snapshot(GetFrameTimeMilliseconds()), info)
         sv.lastBoss = snap
     end
-    if sv.autoOn and (info.boss or not sv.autoBossOnly) and info.durationMs >= sv.autoMinSeconds * 1000 then
+    if sv.autoOn and (info.boss or not sv.autoBossOnly) and info.ms >= sv.autoMinSeconds * 1000 then
         snap = snap or Stamp(Snapshot(GetFrameTimeMilliseconds()), info)
-        table.insert(sv.autoFights, 1, snap)
-        while #sv.autoFights > sv.autoMax do table.remove(sv.autoFights) end
+        LibFury.Fight.Keep(sv.autoFights, snap, sv.autoMax)
     end
 end
 
@@ -1561,15 +1556,12 @@ local function Count(counts, has)
 end
 
 local function Sample()
-    local now = GetFrameTimeMilliseconds()
-    if not IsUnitInCombat("player") then
-        if not uptime.over and now - uptime.lastMs > FIGHT_GAP then uptime.over = true end
-        return
-    end
     -- "Only when my group role is Tank": no samples while you play another role.
     if not TT.FightTracking() then return end
+    local now = GetFrameTimeMilliseconds()
     if uptime.over then
-        uptime = { over = false, samples = 0, buffs = {}, targetSamples = 0, debuffs = {}, startMs = now, lastMs = now }
+        uptime = { over = false, samples = 0, buffs = {}, targetSamples = 0, debuffs = {},
+            startMs = LibFury.Fight.StartMs() or now }
     end
     uptime.lastMs = now
     uptime.samples = uptime.samples + 1
@@ -1583,20 +1575,16 @@ local function Sample()
     lastTarget.name, lastTarget.ms, lastTarget.has = LibFury.Text.Clean(GetUnitName(unit)), now, has
 end
 
-local sampleRunning = false
-local function SampleGate(_, inCombat)
-    if inCombat and not sampleRunning then
-        sampleRunning = true
-        EVENT_MANAGER:RegisterForUpdate(NAME .. "Sample", TICK, Sample)
-        Sample()
-    elseif not inCombat and sampleRunning then
-        sampleRunning = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Sample")
-        -- The fight counts as over once you stay out of combat past the gap (same rule as before).
-        zo_callLater(function()
-            if not sampleRunning then Sample() end
-        end, FIGHT_GAP + 100)
-    end
+local SampleLoop = LibFury.Fight.Every(TICK, Sample)
+
+local function OnBreak(_, out)
+    SampleLoop(not out)
+    if not out then Sample() end
+end
+
+local function OnFight(_, what)
+    uptime.over = true
+    OnBreak(nil, what ~= "start")
 end
 
 -- Debuff counts on your target in the current (or last) fight and how many reads there were.
@@ -1605,19 +1593,19 @@ function TT.DebuffUptime()
     return uptime.debuffs, uptime.targetSamples
 end
 
+local tracking = false
 function TT.RefreshPageTracking()
     TT.FightTrackingChanged()
     local on = TT.SV().fightOn or TT.SV().miniOn
-    -- 1.0.28 (ESOUI best practice): the target sample runs only in combat. A combat listener
-    -- starts it when a fight begins and stops it when the fight ends.
-    if on and not sampling then
-        sampling = true
-        TT.Feed(NAME .. "SampleGate", "combat", SampleGate)
-        SampleGate(nil, IsUnitInCombat("player"))
-    elseif not on and sampling then
-        sampling = false
-        TT.FeedOff(NAME .. "SampleGate", "combat")
-        SampleGate(nil, false)
+    if on == tracking then return Refresh() end
+    tracking = on
+    if on then
+        TT.Feed(NAME .. "Sample", "fightBreak", OnBreak)
+        TT.Feed(NAME .. "Sample", "fight", OnFight)
+    else
+        TT.FeedOff(NAME .. "Sample", "fightBreak")
+        TT.FeedOff(NAME .. "Sample", "fight")
+        SampleLoop(false)
         lastTarget = nil
     end
     Refresh()
