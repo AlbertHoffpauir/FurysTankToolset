@@ -85,12 +85,13 @@ Once things are on, this is what to do when you see them:
 [SPOILER]Short version. The full text is in the [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md"]guide on GitHub[/URL].
 
 [COLOR="#A08CFF"][B]The tank page[/B][/COLOR]
-Type [FONT="Courier New"][B]/ftank[/B][/FONT]. This works right away, with nothing turned on. The page has five tabs.
+Type [FONT="Courier New"][B]/ftank[/B][/FONT]. This works right away, with nothing turned on. The page has six tabs.
 [LIST]
 [*][B]Overview[/B]: your mitigation with the gear you wear right now, against the caps: 33,100 resistance and 90% block. Anything past a cap is marked wasted. How much physical and spell damage you stop, not blocking and blocking, and what a 100,000 hit becomes. Your effective health and block sustain. Your defensive buffs (Resolve, Protection, Evasion) and the debuffs on your target, with their uptime in the last fight.
 [*][B]Setup check[/B]: your defensive champion stars (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff and more), counted in the numbers. [B]Your gear[/B], in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no trait or enchant. It never names a set. [B]Compare gear[/B]: click [B]Save for compare[/B], change gear, and the page shows what got better (green) or worse (red).
 [*][B]Fights[/B]: your last fight and your saved fights.
 [*][B]Test[/B]: the Tank test and your cards. The test opens in its own small window that stays up while you fight.
+[*][B]Trackers[/B]: your own trackers, picked from the effects the game showed in your last fight (on you, on the group, on the enemy). No ids to type. Up to 12, each with Only when missing, Only mine, Sound when it drops and Only in combat, and each with its own trigger: a skill on your bars, or an effect of yours for a passive. They show in the [B]Your trackers[/B] box, and the Fights tab lists each one's time up.
 [*][B]Learn[/B]: outcomes, not recipes. 8 outcomes tanking guides agree on, in our own words, each with where the addon shows it, and 5 short Why notes (the cap, blocking, the taunt clock, your debuffs, running dry). It never names a skill, a set or a champion star.
 [/LIST]
 [B]With more than one role toolset:[/B] if you use two or more of Fury's Tank, Healer and DPS Toolsets, a row of role tabs (Tank, Healer, DPS) sits above the window and switches between them. Next to it, [B]Follow my group role[/B] makes every "only when I am a ..." switch follow the role you picked for your group.
