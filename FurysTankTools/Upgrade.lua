@@ -104,6 +104,12 @@ local function Timers(sv)
 end
 
 -- Fights: the ones you saved are marked with Keep; the last boss fight and the last few join them, newest first.
+-- How long an old fight went, in milliseconds: some kept only the text ("3:31").
+local function Length(fight)
+    local minutes, seconds = string.match(fight.duration or "", "(%d+):(%d+)")
+    return fight.ms or (fight.seconds or (tonumber(minutes) or 0) * 60 + (tonumber(seconds) or 0)) * 1000
+end
+
 local FIGHTS = { fightOn = "fightsOn", fightTankOnly = "fightsTankOnly", autoMinSeconds = "fightsMinSeconds", autoMax = "fightsMax" }
 local function Fights(sv)
     if sv.fightOn == nil then return end
@@ -112,7 +118,7 @@ local function Fights(sv)
         fight.ended = fight.ended or fight.when or 0
         if seen[fight.ended] then return end
         seen[fight.ended], fight.kept = true, kept
-        fight.ms = fight.ms or (fight.seconds or 0) * 1000
+        fight.ms = Length(fight)
         fight.lines, fight.taunts, fight.missed, fight.moreMobs = fight.lines or {}, fight.taunts or {}, fight.missed or {},
             fight.moreMobs or 0
         list[#list + 1] = fight
@@ -137,6 +143,7 @@ function TT.Upgrade(sv)
     Fights(sv)
     if sv.crossSize then sv.crossScale, sv.crossSize = zo_round(sv.crossSize / CROSS_SIZE * 100), nil end
     if sv.warnSize then sv.warnScale, sv.warnSize = sv.warnSize, nil end
+    sv.qualifyBoxPos = nil      -- where the test's own window was: the test is a tab now
     -- Compare gear is kept for each character now.
     if sv.compare and sv.compare.physical then sv.compare = { [GetCurrentCharacterId()] = sv.compare } end
 end
