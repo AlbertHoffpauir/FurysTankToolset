@@ -296,10 +296,10 @@ local START_SECTIONS = {
 
 -- "Where are you as a tank?"
 local STEPS = {
-    { key = "start",   name = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT), text = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT),
+    { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT), text = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT),
       on = { "crossOn", "crossTankOnly", "listOn", "tauntSoundOn", "meterOn", "meterTankOnly", "meterResist",
              "timersTankOnly", "fightOn", "fightTankOnly", "miniTankOnly" } },
-    { key = "dungeon", name = GetString(SI_FURYSTANKTOOLS_STEP_DUNGEONS), text = GetString(SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT),
+    { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS), text = GetString(SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT),
       on = { "timersOn", "meterBlock", "listAreaReady", "miniOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS), text = GetString(SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT),
       on = { "warnOn", "listPriority", "holdBoss", "autoOn", "trkOn" } },
@@ -310,8 +310,8 @@ local STEPS = {
 LibFury.Roles.Toolset(TT, {
     key = "tank", role = LFG_ROLE_TANK, short = "Tank Toolset",
     slash = "/ftank", longSlash = "/furytank", saved = "FurysTankTools_SV", cards = "qualifyCards",
-    welcome = SI_FURYSTANKTOOLS_WELCOME_EVERYTHING_STARTS_TURNED_OFF_TYPE,
-    only = "TankOnly", onlyText = SI_FURYSTANKTOOLS_ONLY_WHEN_MY_GROUP_ROLE_IS, onlyTip = SI_FURYSTANKTOOLS_ONLY_TANK_ROLE_TIP,
+    only = "TankOnly", test = SI_FURYSTANKTOOLS_TANK_TEST, testTip = SI_FURYSTANKTOOLS_OPENS_THE_QUALIFICATION_TEST_HOLD_THE,
+    fightsTip = SI_FURYSTANKTOOLS_FIGHT_NUMBERS_ON_THE_TANK_PAGE, stepPicked = function() TT.RefreshPage() end,
     boxes = { "meter", "mini", "timers", "trk" },
     places = { "cross", "meter", "list", "mini", "timers", "trk", "warn" },
     -- The places that the other role toolsets have too: the Battle Box, and Timers as their Enemy debuffs.
@@ -341,8 +341,7 @@ LibFury.Roles.Toolset(TT, {
     open = function(from, to) return TT.OpenFight(from, to) end,
     check = function(code, account) return TT.Qualify.CheckText(code, account) end,
     help = { SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS,
-        SI_FURYSTANKTOOLS_FTANK_CARD_YOUR_LAST_QUALIFICATION_CARD, SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR,
-        SI_FURYSTANKTOOLS_FTANK_VERIFY_CODE_ACCOUNT_CHECK_SOMEONE,
+        SI_FURYSTANKTOOLS_FTANK_CARDS_THE_LIST_OF_YOUR,
         SI_FURYSTANKTOOLS_FTANK_TARGET_TURN_ON_OR_OFF, SI_FURYSTANKTOOLS_FTANK_DEBUG_PRINT_REGEN_CHANGES_TO,
         SI_FURYSTANKTOOLS_FTANK_MISSDEBUG_PRINT_EVERY_BIG_HIT, SI_FURYSTANKTOOLS_FTANK_CPINFO_PRINT_THE_DEFENSIVE_CHAMPION,
         SI_FURYSTANKTOOLS_FTANK_CCDEBUG_PRINT_A_LINE_FOR, SI_FURYSTANKTOOLS_FTANK_TAUNTDEBUG_PRINT_A_LINE_EACH,

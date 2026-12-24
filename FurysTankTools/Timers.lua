@@ -263,7 +263,7 @@ local function BossRows(sv, now, index, y)
                 ShowRow(index, y, name, Seconds(left), left / total, left <= LOW_AT and T.ORANGE or T.SELECT)
             end
         else
-            ShowRow(index, y, name, GetString(SI_FURYSTANKTOOLS_OFF), 0, T.STRIPE, T.BAD)
+            ShowRow(index, y, name, GetString(SI_LIBFURY_OFF), 0, T.STRIPE, T.BAD)
         end
         index, y = index + 1, y + ROW_H
     end
@@ -293,7 +293,7 @@ local function SetRows(now, index, y)
         if cd then
             local left = set.readyAt - now
             if left <= 0 then
-                ShowRow(index, y, name, GetString(SI_FURYSTANKTOOLS_READY_2), 1, T.STRIPE, T.GOOD)
+                ShowRow(index, y, name, GetString(SI_LIBFURY_BOX_SET_READY), 1, T.STRIPE, T.GOOD)
             else
                 ShowRow(index, y, name, Seconds(left), 1 - left / cd, T.SELECT)
             end
@@ -330,7 +330,7 @@ local function SynergyRows(now, index, y)
         if index > MAX_ROWS then break end
         local left = synergies[name] - now
         if left <= 0 then
-            ShowRow(index, y, name, GetString(SI_FURYSTANKTOOLS_READY_2), 1, T.STRIPE, T.GOOD)
+            ShowRow(index, y, name, GetString(SI_LIBFURY_BOX_SET_READY), 1, T.STRIPE, T.GOOD)
         else
             ShowRow(index, y, name, Seconds(left), 1 - left / SYNERGY_CD, T.SELECT)
         end
@@ -347,7 +347,7 @@ local function Example(index, y)
     ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_OFF_BALANCE_IMMUNE), "6.0", 0.4, T.EDGE, T.MUTED); index, y = index + 1, y + ROW_H
     PlaceHead(setsHead, y)
     y = y + HEAD_H
-    ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_EXAMPLE_SET), GetString(SI_FURYSTANKTOOLS_READY_2), 1, T.STRIPE, T.GOOD); index,
+    ShowRow(index, y, GetString(SI_FURYSTANKTOOLS_EXAMPLE_SET), GetString(SI_LIBFURY_BOX_SET_READY), 1, T.STRIPE, T.GOOD); index,
         y = index + 1, y + ROW_H
     return index, y
 end
@@ -454,7 +454,7 @@ local function Build()
     synHead = WINDOW_MANAGER:CreateControl(NAME .. "SynHead", box, CT_LABEL)
     synHead:SetFont(TT.Theme.Font(LibFury.FONT_14))
     T.Paint(synHead, T.MUTED)
-    synHead:SetText(GetString(SI_FURYSTANKTOOLS_SYNERGIES))
+    synHead:SetText(GetString(SI_LIBFURY_SYNERGIES))
     box:SetHidden(true)
     local fragment = ZO_HUDFadeSceneFragment:New(win)
     HUD_SCENE:AddFragment(fragment)

@@ -238,7 +238,7 @@ local function OnYourHit(_, result, isError, abilityName, _, slotType)
     if label == nil then
         label = false
         if slotType == ACTION_SLOT_TYPE_LIGHT_ATTACK or string.find(name, "^Light Attack") then
-            label = GetString(SI_FURYSTANKTOOLS_LIGHT_ATTACKS)
+            label = GetString(SI_LIBFURY_LIGHT_ATTACKS)
         elseif slotType == ACTION_SLOT_TYPE_HEAVY_ATTACK or string.find(name, "^Heavy Attack") then
             label = GetString(SI_FURYSTANKTOOLS_HEAVY_ATTACKS_LANDED)   -- heavies that hit, also ones let go early
         elseif name == "Bash" or (BASH_NAME ~= "" and name == BASH_NAME) then

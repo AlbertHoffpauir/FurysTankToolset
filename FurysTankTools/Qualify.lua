@@ -452,7 +452,7 @@ local FOR_TEXT = GetString(SI_FURYSTANKTOOLS_FOR_VETERAN_TRIALS_ONLY_HARD_MODES)
 local function BuildTest()
     if test then return end
     local W, H = 580, 860   -- 800 -> 860 for the synergies line
-    local win = RoleBox.Window(T, NAME .. "Test", W, H, GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST))
+    local win = RoleBox.Window(T, NAME .. "Test", W, H, GetString(SI_FURYSTANKTOOLS_TANK_TEST))
     test = { win = win, rows = {} }
 
     local intro = Label(NAME .. "TestIntro", win, T.FONT_BODY, T.SUB)
@@ -462,7 +462,7 @@ local function BuildTest()
     -- Who the test is for, and what each tier says about you
     local forHead = Label(NAME .. "TestForHead", win, T.FONT_HEADER, T.BLUE)
     forHead:SetAnchor(TOPLEFT, intro, BOTTOMLEFT, 0, 14)
-    forHead:SetText(GetString(SI_FURYSTANKTOOLS_WHAT_IT_SHOWS))
+    forHead:SetText(GetString(SI_LIBFURY_WHAT_IT_SHOWS))
     local forText = Label(NAME .. "TestFor", win, T.FONT_SMALL, T.SUB)
     forText:SetDimensions(W - 48, 0)
     forText:SetAnchor(TOPLEFT, forHead, BOTTOMLEFT, 0, 6)
@@ -498,12 +498,12 @@ local function BuildTest()
     test.status:SetDimensions(W - 48, 0)
     test.status:SetAnchor(TOPLEFT, rules, BOTTOMLEFT, 0, 14)
 
-    test.start = T.Button(NAME .. "TestStart", win, GetString(SI_FURYSTANKTOOLS_START_QUALIFICATION_TEST), function()
+    test.start = T.Button(NAME .. "TestStart", win, GetString(SI_LIBFURY_START_TEST), function()
         if run then Q.Cancel() else Q.Start() end
     end, GetString(SI_FURYSTANKTOOLS_STARTS_THE_TEST_ONLY_AFTER_THIS), "main")
     test.start:SetDimensions(250, 32)
     test.start:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 24, -20)
-    test.card = T.Button(NAME .. "TestCard", win, GetString(SI_FURYSTANKTOOLS_MY_CARDS), function() Q.ShowCards() end,
+    test.card = T.Button(NAME .. "TestCard", win, GetString(SI_LIBFURY_MY_CARDS), function() Q.ShowCards() end,
         GetString(SI_FURYSTANKTOOLS_THE_LIST_OF_YOUR_QUALIFICATION_CARDS))
     test.card:SetDimensions(190, 32)
     test.card:SetAnchor(LEFT, test.start, RIGHT, 12, 0)
@@ -525,7 +525,7 @@ RefreshTest = function(status)
         test.start:SetEnabled(true)
         text = text or GetString(SI_FURYSTANKTOOLS_RUNNING)
     else
-        test.start:SetText(GetString(SI_FURYSTANKTOOLS_START_QUALIFICATION_TEST))
+        test.start:SetText(GetString(SI_LIBFURY_START_TEST))
         local ready = AllPass()
         test.start:SetEnabled(ready)
         if not ready and not text then
@@ -602,7 +602,7 @@ local function BuildCard()
     c.tab2:SetDimensions(90, 28)
     c.tab2:SetAnchor(LEFT, c.tab1, RIGHT, 6, 0)
     -- Keep your best cards, and open any of them.
-    c.list = T.Button(NAME .. "CardList", win, GetString(SI_FURYSTANKTOOLS_MY_CARDS), function() Q.ShowCards() end,
+    c.list = T.Button(NAME .. "CardList", win, GetString(SI_LIBFURY_MY_CARDS), function() Q.ShowCards() end,
         GetString(SI_FURYSTANKTOOLS_THE_LIST_OF_YOUR_QUALIFICATION_CARDS))
     c.list:SetDimensions(186, 28)
     c.list:SetAnchor(TOPLEFT, c.tab1, BOTTOMLEFT, 0, 6)

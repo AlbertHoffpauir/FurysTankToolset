@@ -35,7 +35,7 @@ local ROWS = {
       tip = GetString(SI_FURYSTANKTOOLS_WHAT_THE_DAMAGE_YOU_TOOK_THIS) },
     { key = "healed",  label = GetString(SI_FURYSTANKTOOLS_HEALING_IN),
       tip = GetString(SI_FURYSTANKTOOLS_ALL_THE_HEALING_YOU_GOT_THIS) },
-    { key = "shield",  label = GetString(SI_FURYSTANKTOOLS_SHIELDED),
+    { key = "shield",  label = GetString(SI_LIBFURY_SHIELDED),
       tip = GetString(SI_FURYSTANKTOOLS_THE_DAMAGE_YOUR_DAMAGE_SHIELDS_SOAKED) },
     { key = "blocked", label = GetString(SI_FURYSTANKTOOLS_HITS_BLOCKED),
       tip = GetString(SI_FURYSTANKTOOLS_HOW_MANY_ENEMY_HITS_YOU_BLOCKED) },

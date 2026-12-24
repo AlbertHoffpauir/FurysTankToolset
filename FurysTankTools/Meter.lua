@@ -325,7 +325,7 @@ function TT.MeterDebug()
             Fmt(GetPlayerStat(STAT_STAMINA_REGEN_COMBAT)), Fmt(GetPlayerStat(STAT_STAMINA_REGEN_IDLE)),
             Fmt(GetPlayerStat(STAT_MAGICKA_REGEN_COMBAT)), Fmt(GetPlayerStat(STAT_MAGICKA_REGEN_IDLE))))
     else
-        TT.Msg(GetString(SI_FURYSTANKTOOLS_DEBUG_OFF))
+        TT.Msg(GetString(SI_LIBFURY_DEBUG_OFF))
     end
 end
 
