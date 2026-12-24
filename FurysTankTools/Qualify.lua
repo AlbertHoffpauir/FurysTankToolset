@@ -34,6 +34,14 @@ local function SV() return TT.SV() end
 -- first.
 function Q.TrimCards(cards) LibFury.Roles.TrimCards(cards, "keep", KEEP_CARDS) end
 
+local function KeptCount()
+    local n = 0
+    for _, card in ipairs(SV().qualifyCards or {}) do
+        if card.keep then n = n + 1 end
+    end
+    return n
+end
+
 local function Say(text) TT.Msg(text) end
 
 local Clock = LibFury.Clock
@@ -1307,11 +1315,6 @@ local function ShowText(title, hint, text, selectable)
 end
 
 Q.ShowText = ShowText
-
--- The card's copy is the one Discord post (QualifyStats.lua).
-function Q.CopyCard(card)
-    Q.CopyDiscord(card)
-end
 
 function Q.Verify(args)
     T = TT.Theme
