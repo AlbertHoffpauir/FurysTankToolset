@@ -11,7 +11,7 @@ local FADE_SHOW = 600            -- ms: how long it stays after the tip ends
 local REPEAT_GAP = 120           -- ms between the plays of "Times it plays"
 local WIDTH, HEIGHT = 520, 96
 
-local win, box, word, line
+local win, box, word, line, grip
 local listening = false
 local hooked = false
 local shownId                    -- the tip on screen now
@@ -134,6 +134,12 @@ local function Build()
     box.moveBg = T.Rect(NAME .. "MoveBg", box, T.STRIPE, DL_BACKGROUND, 1)
     box.moveBg:SetAnchorFill(box)
     box.moveBg:SetAlpha(0.7)
+    grip = LibFury.RoleBox.SizeGrip(T, win, { low = 50, high = 300, step = 10,
+        get = function() return TT.SV().warnSize end,
+        set = function(size)
+            TT.SV().warnSize = size
+            TT.RefreshWarn()
+        end })
     box:SetHidden(true)
     local fragment = ZO_HUDFadeSceneFragment:New(win)
     HUD_SCENE:AddFragment(fragment)
@@ -155,6 +161,7 @@ function TT.RefreshWarn()
     win:SetAnchor(CENTER, GuiRoot, CENTER, sv.warnX, sv.warnY)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
+    grip:SetHidden(not sv.moving)
     box.moveBg:SetHidden(not sv.moving)
     if sv.moving then
         word:SetText(GetString(SI_FURYSTANKTOOLS_WARN_BLOCK))

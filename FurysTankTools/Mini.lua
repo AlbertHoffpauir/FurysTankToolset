@@ -67,7 +67,7 @@ local DEBUFF_NAMES = {
     minorVuln = "Minor Vulnerability", offBalance = "Off Balance",
 }
 
-local win, box, hud, closeX
+local win, box, hud, closeX, grip
 local rows = {}
 local running = false
 local listening = false
@@ -491,6 +491,7 @@ function TT.RefreshMini()
     win:SetAnchor(CENTER, GuiRoot, CENTER, sv.miniX, sv.miniY)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
+    grip:SetHidden(not sv.moving)
     -- The shared floating panel look (LibFury, T.Hud): violet line on top, thin frame, and a violet
     -- frame with "Unlocked: drag to move" above it while the boxes are unlocked.
     hud.Set(sv.meterBg, sv.moving)
@@ -529,6 +530,12 @@ Build = function()
     box = WINDOW_MANAGER:CreateControl(NAME .. "Box", win, CT_CONTROL)
     box:SetAnchorFill(win)
     hud = T.Hud(NAME, box)
+    grip = LibFury.RoleBox.SizeGrip(T, win, { low = 60, high = 200, step = 5,
+        get = function() return TT.SV().miniScale end,
+        set = function(size)
+            TT.SV().miniScale = size
+            TT.RefreshMini()
+        end })
     closeX = TT.AddCloseX(box, NAME .. "Close")
 
     for _, spec in ipairs(ROWS) do

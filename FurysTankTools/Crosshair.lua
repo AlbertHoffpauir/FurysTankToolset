@@ -18,7 +18,7 @@ TT.CROSS_SHAPES = {
     { key = "square",  name = GetString(SI_FURYSTANKTOOLS_PLAIN_SQUARE), file = nil },
 }
 
-local win, icon
+local win, icon, grip
 local running = false
 
 local function ShapeFile(key)
@@ -201,6 +201,7 @@ function TT.RefreshCrosshair()
     win:SetAnchor(CENTER, GuiRoot, CENTER, sv.crossX, sv.crossY)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
+    grip:SetHidden(not sv.moving)
 
     EVENT_MANAGER:UnregisterForEvent(UPDATE_NAME, EVENT_RETICLE_TARGET_CHANGED)
     if sv.crossOn then
@@ -227,6 +228,12 @@ Build = function()
     icon = WINDOW_MANAGER:CreateControl("FurysTankTools_CrosshairIcon", win, CT_TEXTURE)
     icon:SetAnchorFill(win)
     icon:SetHidden(true)
+    grip = LibFury.RoleBox.SizeGrip(TT.Theme, win, { low = 16, high = 128, step = 2,
+        get = function() return TT.SV().crossSize end,
+        set = function(size)
+            TT.SV().crossSize = size
+            TT.RefreshCrosshair()
+        end })
 
     -- Only on the game screen (with or without the mouse cursor), never in menus.
     local fragment = ZO_HUDFadeSceneFragment:New(win)

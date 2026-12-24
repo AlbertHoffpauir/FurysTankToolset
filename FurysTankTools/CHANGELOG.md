@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.10
+- Move my windows: drag the corner of the crosshair icon, the meter, the Battle Box, the Timers box or the combat warning to size it. The Size sliders still work.
+
 ## 2026.12.23.09
 - Code tidy only: long lines wrapped and crammed lines opened up. Line breaks only; the compiled code is the same. Nothing changes in game.
 

@@ -18,7 +18,7 @@ local UPDATE_NAME = "FurysTankTools_Meter"
 local ROW_H, WIDTH, PAD = 22, 290, 8
 local BLOCK_CAP = 90             -- block mitigation cap, percent
 
-local win, box, hud, closeX
+local win, box, hud, closeX, grip
 local rows = {}          -- key -> { name = label, value = label }
 local order = {}         -- keys of the rows in use, top to bottom
 local running = false
@@ -302,6 +302,7 @@ function TT.RefreshMeter()
     win:SetAnchor(CENTER, GuiRoot, CENTER, sv.meterX, sv.meterY)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
+    grip:SetHidden(not sv.moving)
     -- The shared floating panel look (LibFury, T.Hud): violet line on top, thin frame, and a violet
     -- frame with "Unlocked: drag to move" above it while the boxes are unlocked.
     hud.Set(sv.meterBg, sv.moving)
@@ -348,6 +349,12 @@ Build = function()
     box = WINDOW_MANAGER:CreateControl("FurysTankTools_MeterBox", win, CT_CONTROL)
     box:SetAnchorFill(win)
     hud = T.Hud("FurysTankTools_Meter", box)
+    grip = LibFury.RoleBox.SizeGrip(T, win, { low = 60, high = 200, step = 5,
+        get = function() return TT.SV().meterScale end,
+        set = function(size)
+            TT.SV().meterScale = size
+            TT.RefreshMeter()
+        end })
     closeX = TT.AddCloseX(box, "FurysTankTools_MeterClose")
 
     -- Only on the game screen (with or without the mouse cursor), never in menus.

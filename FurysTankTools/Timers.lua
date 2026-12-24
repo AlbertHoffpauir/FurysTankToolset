@@ -13,7 +13,7 @@ local OFF_BALANCE_IMMUNE_ID = 134599   -- Off Balance Immunity (also matched by 
 local OFF_BALANCE_IMMUNE = "Off Balance Immunity"
 local MAX_ROWS = 14
 
-local win, box, hud, title, bossHead, setsHead, synHead
+local win, box, hud, title, bossHead, setsHead, synHead, grip
 local SYNERGY_CD = 20            -- seconds: a player can take the same synergy once every 20 seconds
 local synergies = {}             -- synergy name -> second it can be taken again
 local synOrder = {}
@@ -504,6 +504,12 @@ local function Build()
     box:SetAnchor(TOPLEFT, win, TOPLEFT, 0, 0)
     box:SetDimensions(WIDTH, 100)
     hud = T.Hud(NAME, box)
+    grip = LibFury.RoleBox.SizeGrip(T, win, { low = 60, high = 250, step = 5, topLeft = true,
+        get = function() return TT.SV().timersScale end,
+        set = function(size)
+            TT.SV().timersScale = size
+            TT.RefreshTimers()
+        end })
     title = WINDOW_MANAGER:CreateControl(NAME .. "Title", box, CT_LABEL)
     title:SetFont(T.FONT_HEADER)
     T.Paint(title, T.VIOLET)
@@ -550,6 +556,7 @@ function TT.RefreshTimers()
     win:SetAnchor(TOPLEFT, GuiRoot, CENTER, sv.timersX, sv.timersY)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
+    grip:SetHidden(not sv.moving)
     hud.Set(sv.meterBg, sv.moving)
     local needed = sv.moving or (sv.timersOn and (not sv.timersCombatOnly or IsUnitInCombat("player")))
     if needed then StartLoop() else StopLoop() end
