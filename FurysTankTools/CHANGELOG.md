@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.23.11
+- README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
+
 ## 2026.12.23.10
 - Move my windows: drag the corner of the crosshair icon, the meter, the Battle Box, the Timers box or the combat warning to size it. The Size sliders still work.
 
