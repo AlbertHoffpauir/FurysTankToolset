@@ -7,7 +7,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.24.06"
+TT.version = "2026.12.25.01"
 
 TT.defaults = {
     welcomed = false,          -- the one-time welcome line was shown
@@ -25,7 +25,7 @@ TT.defaults = {
 
 -- "What each part does" (/ftank guide). The Video tutorial button sits right after the title.
 local VIDEO_URL = "https://youtube.com/live/JoKIYP2f_t8"
-function TT.OpenVideo() RequestOpenUnsafeURL(VIDEO_URL) end
+local function OpenVideo() RequestOpenUnsafeURL(VIDEO_URL) end
 
 local function VideoButton(win)
     local T = TT.Theme
@@ -33,7 +33,7 @@ local function VideoButton(win)
     video:SetDimensions(170, 28)
     video:SetAnchor(LEFT, win:GetNamedChild("Title"), RIGHT, T.StartOffset(win), 0)
     video:SetText(GetString(SI_LIBFURY_W_VIDEO_TUTORIAL))
-    video:SetHandler("OnClicked", TT.OpenVideo)
+    video:SetHandler("OnClicked", OpenVideo)
     T.Tip(video, GetString(SI_FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE))
     return video
 end
@@ -101,11 +101,11 @@ local START_SECTIONS = {
 
 -- "Where are you as a tank?"
 local STEPS = {
-    { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT), text = GetString(SI_FURYSTANKTOOLS_STEP_STARTING_OUT_TEXT),
+    { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT), text = GetString(SI_FURYSTANKTOOLS_SH2_1_1),
       on = { "crossOn", "listOn", "tauntSoundOn", "meterOn", "fightsOn", "fightsOpen" } },
-    { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS), text = GetString(SI_FURYSTANKTOOLS_STEP_DUNGEONS_TEXT),
+    { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS), text = GetString(SI_FURYSTANKTOOLS_SH2_1_2),
       on = { "debOn", "setsOn", "liveOn" } },
-    { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS), text = GetString(SI_FURYSTANKTOOLS_STEP_TRIALS_TEXT),
+    { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS), text = GetString(SI_FURYSTANKTOOLS_SH2_1_3),
       on = { "warnOn", "listPriority", "keepOn", "trkOn" } },
 }
 
@@ -152,6 +152,7 @@ end
 -- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to TT.
 LibFury.Roles.Toolset(TT, {
     key = "tank", role = LFG_ROLE_TANK, short = "Tank Toolset",
+    video = VIDEO_URL,   -- the intro video in Start here
     slash = "/ftank", longSlash = "/furytank", saved = "FurysTankTools_SV", cards = "qualifyCards",
     only = "TankOnly", test = SI_FURYSTANKTOOLS_TANK_TEST, testTip = SI_FURYSTANKTOOLS_OPENS_THE_QUALIFICATION_TEST_HOLD_THE,
     fightsTip = SI_FURYSTANKTOOLS_FIGHT_NUMBERS_ON_THE_TANK_PAGE,

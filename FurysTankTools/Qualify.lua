@@ -364,6 +364,7 @@ local function Hide(win) SCENE_MANAGER:HideTopLevel(win) end
 
 -- The card window
 local cardWin
+function Q.CardWindow() return cardWin and cardWin.win end
 local PressKeep, RefreshKeep, ShowCard
 local CW, CH = 780, 1050
 local ROWS = 8           -- effect rows shown (2 columns x 4)

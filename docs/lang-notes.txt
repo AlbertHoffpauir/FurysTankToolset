@@ -242,41 +242,24 @@ SI_FURYSTANKTOOLS_MISSED_BLOCKS_2	chat post, label before a value | no limit | f
 SI_FURYSTANKTOOLS_DEATHS_N	item in the fight summary chat post, %d count | no limit | fight summary to chat
 SI_FURYSTANKTOOLS_MAX_STAMINA	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats
 SI_FURYSTANKTOOLS_MAX_MAGICKA	row label on the Tank Stats page of the card | ~25 chars (guess) | tank stats
-SI_FURYSTANKTOOLS_COMPARE_GEAR	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | gear compare
-SI_FURYSTANKTOOLS_SAVE_YOUR_NUMBERS_CHANGE_GEAR_OR	hover tip on a section title | long, wraps | gear compare
-SI_FURYSTANKTOOLS_NOTHING_SAVED_YET	note line on the tank page (/ftank) | wraps, no limit | gear compare
-SI_FURYSTANKTOOLS_SAVED_WHEN	note line, %s date/time | wraps | gear compare
 SI_FURYSTANKTOOLS_TANK_TEST	Fury button on the tank page title bar | tight, ~12 chars (font shrinks to 13) | Qualification test
 SI_FURYSTANKTOOLS_OPENS_THE_QUALIFICATION_TEST_HOLD_THE	tooltip on the Tank test button | long, wraps | Qualification test
-SI_FURYSTANKTOOLS_SAVE_FOR_COMPARE	button below the stats on the tank page | 190 px, ~24 chars | gear comparison
-SI_FURYSTANKTOOLS_SAVES_THE_NUMBERS_YOU_HAVE_NOW	tooltip on the Save for compare button | long, wraps | gear comparison
-SI_FURYSTANKTOOLS_FORGETS_THE_SAVED_NUMBERS	tooltip on the Clear button | long, wraps | gear comparison
-SI_FURYSTANKTOOLS_A_CODE_HAS_18_LETTERS_AND	error text when /ftank verify gets a code of wrong length | no limit | card verification
-SI_FURYSTANKTOOLS_THAT_CODE_HAS_A_LETTER_A	error text when /ftank verify gets a code with an invalid letter | no limit | card verification
 SI_FURYSTANKTOOLS_YOU_LEFT_ASYLUM_SANCTORIUM	fragment: fail reason, shown after Qualification test failed: in chat, alert and window | no limit | Qualification test
-SI_FURYSTANKTOOLS_SOMEONE_JOINED_YOU_A_GROUP_MEMBER	fragment: fail reason, shown after Qualification test failed: in chat, alert and window | no limit | Qualification test
-SI_FURYSTANKTOOLS_THE_ENCOUNTER_LOG_WAS_TURNED_OFF	fragment: fail reason, shown after Qualification test failed: in chat, alert and window | no limit | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_THE_CLOCK_IS_RUNNING	center screen alert when the test clock starts | one line, ~45 chars | Qualification test
 SI_FURYSTANKTOOLS_THE_CLOCK_STARTED_ON_HOLD_IT_FOR_10_00	chat line, %s boss name | no limit | Qualification test
 SI_FURYSTANKTOOLS_BOSS_LEFT_THE_FIGHT_AT	fail reason, %s boss name, %s time (m:ss) | no limit | Qualification test
 SI_FURYSTANKTOOLS_YOUR_TAUNT_ON_WAS_DOWN_FOR	fail reason, %s = boss name, %s = time m:ss | no limit | Qualification test
-SI_FURYSTANKTOOLS_THE_FIGHT_ENDED_AT_TIME	fail reason, %s time (m:ss) | no limit | Qualification test
-SI_FURYSTANKTOOLS_YOU_DIED_AT_TIME	fail reason, %s time (m:ss) | no limit | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_STARTED_TAUNT_THE_BOSS	chat line | no limit | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_STOPPED	chat line | no limit | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_FAILED_WHY	chat line, %s fail reason | no limit | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_FAILED_2	center screen alert title, the reason shows below | one line, ~45 chars | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_TEST_PASSED_THE_TEST_IS	chat line, %s = tier name | no limit | Qualification test
-SI_FURYSTANKTOOLS_STOPS_THE_QUALIFICATION_TEST_NOTHING_IS	tooltip on the Stop the test button of the HUD | long, wraps | Qualification test
 SI_FURYSTANKTOOLS_QUALIFICATION_10_00	HUD box line while the test runs, %s = elapsed time | 234 px, ~30 chars | Qualification test
 SI_FURYSTANKTOOLS_TAUNT_THE_BOSS_TO_START	HUD box line before the clock starts | 234 px, ~30 chars | Qualification test
 SI_FURYSTANKTOOLS_IN_ASYLUM_SANCTORIUM	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
 SI_FURYSTANKTOOLS_NOT_IN_ASYLUM_SANCTORIUM	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
 SI_FURYSTANKTOOLS_VETERAN_DIFFICULTY	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
 SI_FURYSTANKTOOLS_NOT_ON_VETERAN_DIFFICULTY	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
-SI_FURYSTANKTOOLS_ALONE_NO_GROUP_NO_COMPANION_OUT	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
-SI_FURYSTANKTOOLS_NOT_ALONE_LEAVE_YOUR_GROUP_AND	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
-SI_FURYSTANKTOOLS_ENCOUNTER_LOG_IS_ON	check line in the Qualification test window, next to Yes/No | ~50 chars, wraps | test conditions
 SI_FURYSTANKTOOLS_FOR_VETERAN_TRIALS_ONLY_HARD_MODES	What it shows text in the test window: what the card means, then one line per tier | wraps | Qualification test
 SI_FURYSTANKTOOLS_HOLD_THE_BOSS_IN_VETERAN_ASYLUM	intro text at the top of the Qualification test window | wraps | Qualification test
 SI_FURYSTANKTOOLS_THE_TEST_FAILS_WHEN_YOU_DIE	rules text in the Qualification test window, small font | wraps | Qualification test
@@ -309,12 +292,6 @@ SI_FURYSTANKTOOLS_VETERAN_SOLO_NO_COMPANION_ENCOUNTER_LOG	footer line on the car
 SI_FURYSTANKTOOLS_KEPT_OF	Keep button text when the card is kept, %d of %d | 186 px, ~22 chars (font shrinks to 13) | Qualification Cards
 SI_FURYSTANKTOOLS_NO_CARDS_YET_FTANK_TEST_OPENS	line in the empty card list | one line, ~50 chars | Qualification Cards
 SI_FURYSTANKTOOLS_NO_QUALIFICATION_CARD_YET_FTANK_TEST	chat line on /ftank card without cards | no limit | Qualification Cards
-SI_FURYSTANKTOOLS_TYPE_FTANK_VERIFY_CODE_ACCOUNT_WITH	chat line, usage of /ftank verify | no limit | card verification
-SI_FURYSTANKTOOLS_THIS_CODE_DOES_NOT_MATCH_THE_CARD_WAS_CHANGED	result of /ftank verify, %s @account | no limit | card verification
-SI_FURYSTANKTOOLS_WHAT_THE_CODE_SAYS	subtitle of the verify result window | one line | card verification
-SI_FURYSTANKTOOLS_THIS_CODE_MATCHES_IT_SAYS	result of /ftank verify, first line, %s @account | no limit | card verification
-SI_FURYSTANKTOOLS_CARD_NO	line in the verify result, %s = tier name, %04d = card number | no limit | card verification
-SI_FURYSTANKTOOLS_PASSED_TIME_YOUR_CLOCK	result of /ftank verify, %s date and time in your local time | no limit | card verification
 SI_FURYSTANKTOOLS_TAUNT_UP_HELD_10_00_NO_DEATHS	result of /ftank verify, %s taunt uptime percent | no limit | card verification
 SI_FURYSTANKTOOLS_IF_THE_CARD_YOU_WERE_SHOWN	line in the verify result | no limit | card verification
 SI_FURYSTANKTOOLS_A_CODE_CAN_ONLY_CATCH_AN	line in the verify result | no limit | card verification
@@ -373,37 +350,11 @@ SI_FURYSTANKTOOLS_VS_THE_MOST_ITS_SET_ALLOWS_VERIFY	Discord post footnote (Markd
 SI_FURYSTANKTOOLS_VERIFY_FTANK_VERIFY_CODE	Discord post footnote (Markdown), %s code, %s @account | no limit | tank qualification, verify command
 SI_FURYSTANKTOOLS_PRESS_CTRL_C_THEN_PASTE_IT	instruction text in the Copy for Discord popup | long, wraps | tank qualification
 SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_FTANK_OPENS_THE	settings intro description | long, wraps | Tank Toolset overview, settings boxes, Start here guide
-SI_FURYSTANKTOOLS_ON_THE_BOSS	settings checkbox label, indented sub-option | ~35 chars | Timers box, debuffs on the boss
-SI_FURYSTANKTOOLS_YOUR_SETS_2	settings checkbox label, indented sub-option | ~35 chars | Timers box, proc set cooldowns
 SI_FURYSTANKTOOLS_FIGHT_NUMBERS_ON_THE_TANK_PAGE	settings box tooltip, joined after the Click to show.. fragments | long, wraps | tank page, fight tracking
 SI_FURYSTANKTOOLS_NO_FIGHT_TRACKING_IN_PVP	settings checkbox label | ~40-45 chars, wraps | fight tracking in PvP
 SI_FURYSTANKTOOLS_TURNS_ALL_FIGHT_TRACKING_THE_TANK	settings tooltip | long, wraps | fight tracking in PvP zones
 SI_FURYSTANKTOOLS_TAUNT_DEBUG_ON_A_LINE_SHOWS	chat line | no limit | taunt debug output
 SI_FURYSTANKTOOLS_TAUNT_DEBUG_OFF	chat line | no limit | taunt debug output
-SI_FURYSTANKTOOLS_ON_THE_BOSS_2	small section heading in Timers box | ~20 chars | boss debuffs
-SI_FURYSTANKTOOLS_THIS_GUIDE_SHOWS_YOU_EVERY_PART	guide note at the bottom of the first step | long, wraps | Start here walkthrough
-SI_FURYSTANKTOOLS_YOU_CAN_OPEN_THIS_GUIDE_AGAIN	guide note at the bottom of the last step | long, wraps | Start here walkthrough
-SI_FURYSTANKTOOLS_WELCOME_TANK_THIS_ADDON_HELPS_YOU	guide (Start here walkthrough) step text | long, wraps | welcome
-SI_FURYSTANKTOOLS_NOTHING_IS_TURNED_ON_YET_YOU	guide (Start here walkthrough) step text | long, wraps | welcome
-SI_FURYSTANKTOOLS_SOME_SWITCHES_SAY_SUGGESTED_THOSE_MAKE	guide (Start here walkthrough) step text | long, wraps | welcome, suggested switches
-SI_FURYSTANKTOOLS_ONE_THING_WORKS_RIGHT_AWAY_WITH	guide (Start here walkthrough) step text | long, wraps | tank page
-SI_FURYSTANKTOOLS_WANT_A_KEY_FOR_IT_PRESS	guide (Start here walkthrough) step text | long, wraps | keybinds
-SI_FURYSTANKTOOLS_TANK_TOOLSET_CAN_KEEP_THE_NUMBERS	guide (Start here walkthrough) step text | long, wraps | fight tracking
-SI_FURYSTANKTOOLS_WANT_TO_SHOW_A_GROUP_YOU	guide (Start here walkthrough) step text | long, wraps | tank qualification test
-SI_FURYSTANKTOOLS_N1_GO_TO_VETERAN_ASYLUM_SANCTORIUM	guide (Start here walkthrough) step text | long, wraps | qualification test, trial name
-SI_FURYSTANKTOOLS_N2_OPEN_THE_TEST_AND_CLICK	guide (Start here walkthrough) step text | long, wraps | tank qualification test
-SI_FURYSTANKTOOLS_N3_HOLD_THE_BOSS_FOR_10	guide (Start here walkthrough) step text | long, wraps | tank qualification test
-SI_FURYSTANKTOOLS_N4_YOU_GET_A_QUALIFICATION_CARD	guide (Start here walkthrough) step text | long, wraps | qualification card tiers
-SI_FURYSTANKTOOLS_NOTHING_RUNS_UNTIL_YOU_CLICK_START	guide (Start here walkthrough) step text | long, wraps | tank qualification test
-SI_FURYSTANKTOOLS_WHAT_YOUR_SCREEN_IS_TELLING_YOU	guide step title | one line, ~40 chars | reading the HUD
-SI_FURYSTANKTOOLS_A_QUICK_LIST_SO_YOU_KNOW	guide (Start here walkthrough) step text | long, wraps | reading the HUD
-SI_FURYSTANKTOOLS_N1_AN_ICON_BY_YOUR_CROSSHAIR	guide (Start here walkthrough) step text | long, wraps | reading the HUD, taunting
-SI_FURYSTANKTOOLS_N2_A_TAUNT_LIST_BAR_TURNS	guide (Start here walkthrough) step text | long, wraps | reading the HUD, taunting
-SI_FURYSTANKTOOLS_N3_A_TAUNT_LIST_ROW_FLASHES	guide (Start here walkthrough) step text | long, wraps | reading the HUD, taunting
-SI_FURYSTANKTOOLS_N4_A_RED_OFF_IN_THE	guide (Start here walkthrough) step text | long, wraps | reading the HUD, boss debuffs
-SI_FURYSTANKTOOLS_N5_A_BIG_WORD_IN_THE	guide (Start here walkthrough) step text | long, wraps | reading the HUD, combat warning
-SI_FURYSTANKTOOLS_N6_A_METER_NUMBER_IN_YELLOW	guide (Start here walkthrough) step text | long, wraps | reading the HUD, stat caps
-SI_FURYSTANKTOOLS_N7_AFTER_THE_FIGHT_TYPE_FTANK	guide (Start here walkthrough) step text | long, wraps | tank page
 SI_FURYSTANKTOOLS_N100_000_PHYSICAL_HIT_BECOMES	row label on the tank page, shown pushed in under Physical damage stopped | ~29 chars, cut with ... | mitigation
 SI_FURYSTANKTOOLS_N100_000_SPELL_HIT_BECOMES	row label on the tank page, shown pushed in under Spell damage stopped | ~29 chars, cut with ... | mitigation
 SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO	Start here guide line and Qualification test window note | long, wraps | synergies on the card
@@ -423,3 +374,26 @@ SI_FURYSTANKTOOLS_UPTIME_IN_YOUR_FIGHT	Setup check, line over the debuffs | long
 SI_FURYSTANKTOOLS_FIX_TAUNT	Fights tab, What to fix | long, wraps | enemy name, share of the fight
 SI_FURYSTANKTOOLS_FIX_LAST_HIT	Fights tab, What to fix | long, wraps | attack, enemy, damage
 SI_FURYSTANKTOOLS_FIX_MISSED	Fights tab, What to fix | long, wraps | how many, the damage of the biggest
+SI_FURYSTANKTOOLS_SH1_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH1_2_1	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH1_2_4	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH2_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH2_1_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH2_1_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH2_1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH3_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH3_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH3_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH4_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH6_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH6_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH6_1_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH6_1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH6_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH7_FOLLOW	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH1_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH5_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH7_OPEN	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH7_AGAIN	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH7_SETTINGS	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSTANKTOOLS_SH4_MORE	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences

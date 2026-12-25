@@ -121,12 +121,9 @@ the tabs-in-exports rule).
 Above `local TT = FurysTankTools`:
 
 ```text
-Fury's Tank Toolset - Start here: a first-time walkthrough with the real switches in it
-(LibFury). It opens with the tank page the first time on a new install; the Start here
-button on the tank page, the settings page and /ftank start bring it back. The page it replaced
-is still there, as "What each feature does" (last step, and /ftank guide).
-
-Every choice is the user's own click. No button turns on several things at once; a few
-switches carry a (suggested) tag, which is a word and not a color. The Battle Box is not
-suggested: it is a lot on screen for a first-timer.
+Start here is made by LibFury (Roles.Toolset, A.Walk.Guide): seven steps, the same in every role
+toolset. Walkthrough.lua only holds what is the tank's own: texts and which boxes a step has.
+Every choice is the user's own click. No button turns on several things at once; the (suggested)
+tag of a switch comes from the level picked on the second step. The intro video's link is `video`
+in the table given to Roles.Toolset.
 ```

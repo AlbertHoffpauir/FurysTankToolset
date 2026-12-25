@@ -1,5 +1,12 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.25.01
+- **New Start here guide.** Seven short steps in plain words, about 2 minutes: where you play, the boxes that tell you when to act, the boxes for a quick look, your fights, the test, and a list of what you turned on. It was 17 steps long.
+- Every switch and button has a small line under it that says what it does. **See them and place them** shows your boxes right from the step where you turned them on, and brings you back to that step. So does the Fights tab, the test and My cards.
+- Tank, Healer and DPS Toolset now have the same seven steps.
+- **Watch the intro video** is on the first and the last step.
+- Size: the texts of the new guide in 7 languages.
+
 ## 2026.12.24.06
 - **What to fix** on the Fights tab also names the debuffs you put up yourself when they were up for less than 70% of the fight, as Healer and DPS Toolset do. Off Balance is left out, because the game does not let it stay up longer. Fights saved before this version don't know whose debuff it was.
 - Taunts: **Dropped** counts the same drops as the list under it. A short drop could be in the list while the count said 0.
