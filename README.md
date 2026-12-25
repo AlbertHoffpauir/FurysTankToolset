@@ -37,13 +37,24 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 
 ## The Start here guide
 
-Start here is a short tour, one step at a time. Each step explains one part of the addon in a few lines, with its real switches and buttons right there. What you set in the guide is really set.
+Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 
 - It opens by itself the first time you open the window.
-- You can go **Back**, **Next** or **Skip** at any time.
+- **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
 - Nothing turns on by itself. Some switches are tagged **(suggested)** as a good first setup, but each one stays off until you click it.
-- The last step tells you which parts are on.
+- The first and the last step have a button for the intro video.
+- The last step shows what is on and what is off.
 - Want it again? Click **Start here** at the top of the window, or type `/ftank start`.
+
+The 7 steps:
+
+1. **Welcome to Fury's Tank Toolset**: Tanking means the boss hits you, and not your friends. This toolset shows you how well that is going.
+2. **Where do you tank?**: Pick the one that fits you. It marks the best boxes for you with (suggested).
+3. **Keep the boss on you**: These boxes tell you when to act. Look at them during the fight.
+4. **Know your numbers**: These boxes are for a quick look. They show how strong you are right now.
+5. **Look back at your fights**: The toolset can save each fight. Later you can see what went well and what did not.
+6. **Take the tank test**: Want to show a group you can tank? Take the test and earn a card.
+7. **You're set**: Good work. Here is what you turned on.
 
 What each of the three picks suggests:
 

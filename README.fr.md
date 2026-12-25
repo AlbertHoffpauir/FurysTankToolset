@@ -39,13 +39,24 @@ L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour
 
 ## Le guide « Commencer ici »
 
-Commencer ici est une courte visite, une étape à la fois. Chaque étape explique une partie de l'addon en quelques lignes, avec ses vrais interrupteurs et boutons juste à côté. Ce que vous réglez dans le guide est vraiment réglé.
+Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 7 étapes et prend environ 2 minutes.
 
 - Il s'ouvre tout seul la première fois que vous ouvrez la fenêtre.
-- Vous pouvez faire **Précédent**, **Suivant** ou **Passer** à tout moment.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Rien ne s'active tout seul. Certains interrupteurs portent la mention **(conseillé)** comme bonne première configuration, mais chacun reste désactivé jusqu'à ce que vous cliquiez dessus.
-- La dernière étape vous dit quelles parties sont actives.
+- La première et la dernière étape ont un bouton pour la vidéo d'introduction.
+- La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - Vous voulez le revoir ? Cliquez sur **Commencer ici** en haut de la fenêtre, ou tapez `/ftank start`.
+
+Les 7 étapes :
+
+1. **Bienvenue dans Fury's Tank Toolset** : Être tank, c'est faire en sorte que le boss vous frappe vous, et pas vos amis. Ce toolset vous montre si ça marche bien.
+2. **Où tankez-vous ?** : Choisissez ce qui vous va. Les meilleurs cadres pour vous sont alors marqués (conseillé).
+3. **Gardez le boss sur vous** : Ces cadres vous disent quand agir. Regardez-les pendant le combat.
+4. **Connaître vos chiffres** : Ces cadres servent à un coup d'œil rapide. Ils montrent votre force en ce moment.
+5. **Revoir vos combats** : Le toolset peut garder chaque combat. Plus tard, vous voyez ce qui a bien marché ou non.
+6. **Passez le test de tank** : Vous voulez montrer à un groupe que vous savez tanker ? Passez le test et gagnez une carte.
+7. **C'est prêt** : Bravo. Voici ce que vous avez activé.
 
 Ce que chacun des trois paliers conseille :
 

@@ -39,13 +39,24 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 
 ## La guía «Empieza aquí»
 
-Empieza aquí es un recorrido corto, paso a paso. Cada paso explica una parte del addon en pocas líneas, con sus interruptores y botones reales justo ahí. Lo que ajustas en la guía queda ajustado de verdad.
+Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 7 pasos y lleva unos 2 minutos.
 
 - Se abre sola la primera vez que abres la ventana.
-- Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Nada se activa solo. Algunos interruptores llevan la marca **(recomendado)** como una buena primera configuración, pero cada uno sigue desactivado hasta que haces clic en él.
-- El último paso te dice qué partes están activadas.
+- El primer paso y el último tienen un botón para el vídeo de introducción.
+- El último paso muestra qué está activado y qué no.
 - ¿La quieres otra vez? Haz clic en **Empieza aquí** en la parte de arriba de la ventana, o escribe `/ftank start`.
+
+Los 7 pasos:
+
+1. **Te damos la bienvenida a Fury's Tank Toolset**: Ser tanque significa que el jefe te pega a ti y no a tus amigos. Este toolset te muestra qué tal va.
+2. **¿Dónde tanqueas?**: Elige lo que te encaja. Marca los mejores cuadros para ti con (recomendado).
+3. **Mantén al jefe contigo**: Estos cuadros te dicen cuándo actuar. Míralos durante el combate.
+4. **Conoce tus números**: Estos cuadros son para un vistazo rápido. Muestran lo fuerte que eres ahora mismo.
+5. **Repasa tus combates**: El toolset puede guardar cada combate. Después puedes ver qué salió bien y qué no.
+6. **Haz el examen de tanque**: ¿Quieres mostrar a un grupo que sabes tanquear? Haz el examen y gana una tarjeta.
+7. **Todo listo**: Buen trabajo. Esto es lo que has activado.
 
 Lo que recomienda cada uno de los tres niveles:
 

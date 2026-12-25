@@ -39,13 +39,24 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 
 ## Die Anleitung „Hier starten“
 
-Hier starten ist eine kurze Tour, Schritt für Schritt. Jeder Schritt erklärt einen Teil des Addons in ein paar Zeilen, mit seinen echten Schaltern und Knöpfen direkt dabei. Was du in der Anleitung einstellst, ist wirklich eingestellt.
+Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 7 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich von selbst, wenn du das Fenster zum ersten Mal öffnest.
-- Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Nichts schaltet sich von selbst ein. Manche Schalter tragen den Hinweis **(empfohlen)** als gute erste Einrichtung, aber jeder bleibt aus, bis du ihn anklickst.
-- Der letzte Schritt sagt dir, welche Teile an sind.
+- Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.
+- Der letzte Schritt zeigt, was an und was aus ist.
 - Willst du sie noch einmal? Klicke oben im Fenster auf **Hier starten**, oder gib `/ftank start` ein.
+
+Die 7 Schritte:
+
+1. **Willkommen beim Fury's Tank Toolset**: Tanken heißt: Der Boss schlägt dich und nicht deine Freunde. Dieses Toolset zeigt dir, wie gut das läuft.
+2. **Wo tankst du?**: Wähle, was zu dir passt. Die besten Boxen für dich bekommen dann den Zusatz (empfohlen).
+3. **Halte den Boss bei dir**: Diese Boxen sagen dir, wann du handeln musst. Schau im Kampf auf sie.
+4. **Kenne deine Zahlen**: Diese Boxen sind für einen schnellen Blick. Sie zeigen, wie stark du gerade bist.
+5. **Auf deine Kämpfe zurückblicken**: Das Toolset kann jeden Kampf speichern. Später siehst du, was gut lief und was nicht.
+6. **Mach den Tank-Test**: Willst du einer Gruppe zeigen, dass du tanken kannst? Mach den Test und verdiene dir eine Karte.
+7. **Alles bereit**: Gut gemacht. Das hast du eingeschaltet.
 
 Was jede der drei Stufen empfiehlt:
 

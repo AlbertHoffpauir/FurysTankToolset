@@ -46,13 +46,24 @@ Lost a taunt and didn't notice until the healer died? This addon puts the things
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]Start here is a short tour, one step at a time. Each step explains one part of the addon in a few lines, with its real switches and buttons right there. What you set in the guide is really set.
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 [LIST]
 [*]It opens by itself the first time you open the window.
-[*]You can go [B]Back[/B], [B]Next[/B] or [B]Skip[/B] at any time.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
 [*]Nothing turns on by itself. Some switches are tagged [B](suggested)[/B] as a good first setup, but each one stays off until you click it.
-[*]The last step tells you which parts are on.
+[*]The first and the last step have a button for the intro video.
+[*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] at the top of the window, or type [FONT="Courier New"][B]/ftank start[/B][/FONT].
+[/LIST]
+The 7 steps:
+[LIST=1]
+[*][B]Welcome to Fury's Tank Toolset[/B]: Tanking means the boss hits you, and not your friends. This toolset shows you how well that is going.
+[*][B]Where do you tank?[/B]: Pick the one that fits you. It marks the best boxes for you with (suggested).
+[*][B]Keep the boss on you[/B]: These boxes tell you when to act. Look at them during the fight.
+[*][B]Know your numbers[/B]: These boxes are for a quick look. They show how strong you are right now.
+[*][B]Look back at your fights[/B]: The toolset can save each fight. Later you can see what went well and what did not.
+[*][B]Take the tank test[/B]: Want to show a group you can tank? Take the test and earn a card.
+[*][B]You're set[/B]: Good work. Here is what you turned on.
 [/LIST]
 
 What each of the three picks suggests:
