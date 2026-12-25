@@ -4,25 +4,25 @@
 
 [CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/banner2.png[/IMG][/CENTER]
 
-[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.24.04) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6). In Minion, search for each one.
+[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.24.13) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6). In Minion, search for each one.
 [SIZE="1"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
-[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#the-start-here-guide"]Start here[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#the-tank-page"]The tank page[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#your-last-fight-and-saved-fights"]Fights[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#taunt-list"]Taunt list[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#qualification-test"]Tank test[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#commands-and-keys"]Commands[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#questions"]Questions[/URL] [/CENTER]
+[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#the-start-here-guide"]Start here[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#the-tank-toolset-window"]The window[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#fights"]Fights[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#the-boxes"]The boxes[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#tank-test"]Tank test[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#commands-and-keys"]Commands[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md#questions"]Questions[/URL] [/CENTER]
 
-Lost a taunt and didn't notice until the healer died? This addon puts the things a tank watches on your screen in small pieces you can move. It also gives you a tank page with your mitigation, the caps, and a full breakdown of every fight. Everything starts turned off, so you turn on only what you want.
+Lost a taunt and didn't notice until the healer died? This addon puts the things a tank watches on your screen in small boxes you can move. It also gives you a window with your mitigation, the caps, and a full breakdown of every fight. Everything starts turned off, so you turn on only what you want.
 
 [CENTER][YOUTUBE]JoKIYP2f_t8[/YOUTUBE]
 [SIZE="1"][URL="https://youtube.com/live/JoKIYP2f_t8"]Watch it on YouTube[/URL][/SIZE][/CENTER]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/divider.png[/IMG]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/icon-target.png[/IMG] [COLOR="#A08CFF"][B]Never lose a taunt.[/B][/COLOR] A crosshair icon for enemies nobody has taunted, a taunt list with the time left, and a sound at 5 seconds.
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/icon-target.png[/IMG] [COLOR="#A08CFF"][B]Never lose a taunt.[/B][/COLOR] An icon by the crosshair for enemies nobody has taunted, a taunt list with the time left, and a sound at 5 seconds.
 
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/icon-shield.png[/IMG] [COLOR="#A08CFF"][B]The tank page.[/B][/COLOR] What your gear really stops, against the caps, with wasted points marked. Works with nothing turned on.
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/icon-shield.png[/IMG] [COLOR="#A08CFF"][B]Your mitigation.[/B][/COLOR] What your gear really stops, against the caps, with wasted points marked. Works with nothing turned on.
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/icon-gear.png[/IMG] [COLOR="#A08CFF"][B]Compare gear.[/B][/COLOR] Save your numbers, swap a piece, see green or red.
 
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/icon-chart.png[/IMG] [COLOR="#A08CFF"][B]Your last fight.[/B][/COLOR] A graph with a taunt strip, taunt drops, big hits, missed blocks, deaths and who healed you. Save it and post it.
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/icon-chart.png[/IMG] [COLOR="#A08CFF"][B]Your last fight.[/B][/COLOR] A graph with a taunt strip, taunt drops, big hits, missed blocks, deaths and who healed you. Keep it and post it.
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/icon-star.png[/IMG] [COLOR="#A08CFF"][B]Qualification Card.[/B][/COLOR] 10 minutes in veteran Asylum Sanctorium, three levels, and a code anyone can verify.
 
@@ -36,47 +36,39 @@ Lost a taunt and didn't notice until the healer died? This addon puts the things
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Start in one minute[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/divider.png[/IMG]
 [LIST=1]
-[*]Install the addon and the four libraries, then start the game.
-[*]Type [FONT="Courier New"][B]/ftank[/B][/FONT] in chat and press Enter. The tank page opens, and the first time the [B]Start here[/B] guide opens too.
+[*]Install the addon and the three libraries, then start the game.
+[*]Type [FONT="Courier New"][B]/ftank[/B][/FONT] in chat and press Enter. The Tank Toolset window opens, and the first time the [B]Start here[/B] guide opens too.
 [*]On [B]Where are you as a tank?[/B], pick Starting out, Dungeons or Trials. Nothing turns on: the switches for your step say (suggested), and you click the ones you want.
-[*]In the guide, click [B]Move my boxes[/B] and drag each piece where you like it. Click [B]Done[/B] or press Esc.
+[*]In the guide, click [B]Move my boxes[/B] and drag each box where you like it. Click [B]Done[/B] or press Esc.
 [*]Go pull something. Watch your screen.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]A short tour, one step at a time. Each step explains one part of the addon in a few lines, with its real switches and buttons right there. What you set in the guide is really set. It opens by itself the first time you open the tank page. Nothing turns on by itself: some switches are tagged (suggested), but each one stays off until you click it. Want it again? Click [B]Start here[/B] on the tank page, or type [FONT="Courier New"][B]/ftank start[/B][/FONT].
-[LIST=1]
-[*][B]Welcome:[/B] what the addon does, and the tank page that works with nothing turned on.
-[*][B]Where are you as a tank?[/B] Starting out, Dungeons or Trials. It only decides which switches say (suggested).
-[*][B]Crosshair warning:[/B] an icon by your crosshair for an enemy nobody has taunted.
-[*][B]Taunt list:[/B] the enemies you taunted, with the time left.
-[*][B]Taunt sound:[/B] a sound when a taunt has 5 seconds left. [B]Play sound[/B] lets you hear it.
-[*][B]Tank meter:[/B] your resistances, block, mitigation and regen.
-[*][B]Timers box:[/B] your debuffs on the boss and your sets' cooldowns.
-[*][B]Combat warning:[/B] a big Block, Dodge or Interrupt. [B]Test[/B] shows it.
-[*][B]Place your boxes:[/B] Move my boxes and Reset places.
-[*][B]Numbers about the fight:[/B] fight tracking for the tank page, and the Battle Box.
-[*][B]Tank test:[/B] what it is, with buttons for the test and My cards.
-[*][B]What your screen is telling you:[/B] what to do when you see each thing.
-[*][B]You're set:[/B] what is on, with buttons for the tank page, the settings and the video.
-[/LIST]
-[B]What each of the three picks suggests[/B]
+[SPOILER]Start here is a short tour, one step at a time. Each step explains one part of the addon in a few lines, with its real switches and buttons right there. What you set in the guide is really set.
 [LIST]
-[*][B]Starting out[/B]: the crosshair warning, the taunt list with its sound, the Tank meter with your resistances, and fight tracking for the tank page.
-[*][B]Dungeons[/B]: everything in Starting out, plus the Timers box, block on the Tank meter, the count of enemies ready for an area taunt, and the Battle Box.
-[*][B]Trials[/B]: everything in Dungeons, plus the big combat warning, only bosses and big adds on the taunt list, and fights kept for you to look at later.
+[*]It opens by itself the first time you open the window.
+[*]You can go [B]Back[/B], [B]Next[/B] or [B]Skip[/B] at any time.
+[*]Nothing turns on by itself. Some switches are tagged [B](suggested)[/B] as a good first setup, but each one stays off until you click it.
+[*]The last step tells you which parts are on.
+[*]Want it again? Click [B]Start here[/B] at the top of the window, or type [FONT="Courier New"][B]/ftank start[/B][/FONT].
 [/LIST]
-Picking one turns nothing on. Until you pick, the Starting out switches are suggested.
 
-[B]What your screen is telling you[/B]
+What each of the three picks suggests:
+[LIST]
+[*][B]Starting out[/B]: the target warning, the taunt list with its sound, the meter, and your fights.
+[*][B]Dungeons[/B]: everything in Starting out, plus enemy debuffs, set timers and the Battle Box.
+[*][B]Trials[/B]: everything in Dungeons, plus the big combat warning, bosses and big adds first on the taunt list, what you keep up, and your trackers.
+[/LIST]
+
+[COLOR="#A08CFF"][B]What your screen is telling you[/B][/COLOR]
 Once things are on, this is what to do when you see them:
 [LIST=1]
 [*][B]An icon by your crosshair[/B]: the enemy you look at is in the fight, but nobody has taunted it. Taunt it.
 [*][B]A taunt list bar turns orange[/B], or the taunt sound plays: 5 seconds left. Taunt again.
-[*][B]A taunt list row flashes red and says Lost[/B]: your taunt ran out. [B]Blue and Taken[/B]: someone else took it.
-[*][B]A red "off" in the Timers box[/B]: a debuff you put on the boss dropped. Put it back up.
+[*][B]A taunt list row flashes red[/B]: your taunt ran out. [B]Blue[/B]: someone else took it.
+[*][B]A red "off" in Enemy debuffs[/B]: a debuff you give is not on the boss. Put it back up.
 [*][B]A big word in the middle of the screen[/B]: do it now (Block, Dodge or Interrupt).
 [*][B]A meter number in yellow or red[/B]: you are over the cap. Those points are wasted.
 [*][B]After the fight[/B], type [FONT="Courier New"][B]/ftank fights[/B][/FONT] to see how it went.
@@ -84,153 +76,111 @@ Once things are on, this is what to do when you see them:
 [B]Every feature[/B]
 [SPOILER]Short version. The full text is in the [URL="https://github.com/AlbertHoffpauir/FurysTankToolset/blob/main/README.md"]guide on GitHub[/URL].
 
-[COLOR="#A08CFF"][B]The tank page[/B][/COLOR]
-Type [FONT="Courier New"][B]/ftank[/B][/FONT]. This works right away, with nothing turned on. The page has six tabs.
+[COLOR="#A08CFF"][B]The Tank Toolset window[/B][/COLOR]
+Type [FONT="Courier New"][B]/ftank[/B][/FONT]. This works right away, with nothing turned on. The window has six tabs.
 [LIST]
-[*][B]Overview[/B]: your mitigation with the gear you wear right now, against the caps: 33,100 resistance and 90% block. Anything past a cap is marked wasted. How much physical and spell damage you stop, not blocking and blocking, and what a 100,000 hit becomes. Your effective health and block sustain. Your defensive buffs (Resolve, Protection, Evasion) and the debuffs on your target, with their uptime in the last fight.
-[*][B]Setup check[/B]: your defensive champion stars (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff and more), counted in the numbers. [B]Your gear[/B], in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no trait or enchant. It never names a set. [B]Compare gear[/B]: click [B]Save for compare[/B], change gear, and the page shows what got better (green) or worse (red).
-[*][B]Fights[/B]: your last fight and your saved fights.
-[*][B]Test[/B]: the Tank test and your cards. The test opens in its own small window that stays up while you fight.
-[*][B]Trackers[/B]: your own trackers, picked from the effects the game showed in your last fight (on you, on the group, on the enemy). No ids to type. Up to 12, each with Only when missing, Only mine, Sound when it drops and Only in combat, and each with its own trigger: a skill on your bars, or an effect of yours for a passive. They show in the [B]Your trackers[/B] box, and the Fights tab lists each one's time up.
-[*][B]Learn[/B]: outcomes, not recipes. 8 outcomes tanking guides agree on, in our own words, each with where the addon shows it, and 5 short Why notes (the cap, blocking, the taunt clock, your debuffs, running dry). It never names a skill, a set or a champion star.
+[*][B]Overview[/B]: your role and stats, which parts are on, your last fight and your last card.
+[*][B]Setup check[/B]: your mitigation with the gear you wear right now, against the caps (33,100 resistance and 90% block; anything past a cap is marked wasted), how much physical and spell damage you stop, blocking and not blocking, what a 100,000 hit becomes, your effective health and block sustain, your defensive champion stars counted in the numbers, your defensive buffs with their uptime in the last fight, and whether you are ready (food, mundus, gear, empty slots).
+[*][B]Your gear[/B] (in Setup check), in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no trait or enchant. It never names a set.
+[*][B]Compare gear[/B] (in Setup check): save your numbers, change gear, and see what got better (green) or worse (red). Going past a cap does not count as better.
+[*][B]Fights[/B]: your kept fights.
+[*][B]Test[/B]: the Tank test and your cards.
+[*][B]Trackers[/B]: pick effects from your last fight, on you, on the group or on the enemy. Each gets a row in the [B]Your trackers[/B] box and its uptime on the Fights tab. Up to 12, each with its own options, and a trigger skill if you want one.
+[*][B]Learn[/B]: what tanking guides agree on.
 [/LIST]
-[B]With more than one role toolset:[/B] if you use two or more of Fury's Tank, Healer and DPS Toolsets, a row of role tabs (Tank, Healer, DPS) sits above the window and switches between them. Next to it, [B]Follow my group role[/B] makes every "only when I am a ..." switch follow the role you picked for your group.
-[B]Shared between toolsets:[/B] each Fights tab also shows what the other role toolsets saved about the same fight, under [B]The same fight: <role>[/B]. Fights and cards remember the build you had loaded in Fury's Armory Toolset ([B]Armory Toolset build: <name>[/B]).
-[B]Working with the other role toolsets:[/B] the Timers box parts are headed Enemy debuffs and Set timers (the settings switches too), the same boxes as in the other Fury role toolsets; with several installed, each shows once, from the toolset of your group role first. Cards earned in more than one role share one check code, which any role toolset's verify command reads.
-[B]Start here[/B], the settings gear and [B]Pin[/B] are at the top of the page. [B]Pin[/B] keeps the page on screen while you play.
 
-[COLOR="#A08CFF"][B]Your last fight and saved fights[/B][/COLOR]
-Turn on [B]Track fights for the page[/B] (Tank Toolset settings > Fights). Then the [B]Fights[/B] tab shows your last fight under [B]Your last fight[/B]. [FONT="Courier New"][B]/ftank fights[/B][/FONT] opens it.
+[B]Start here[/B], the settings gear and [B]Pin[/B] are at the top of the window. [B]Pin[/B] keeps the window on screen while you play.
+
+[COLOR="#A08CFF"][B]The Learn tab[/B][/COLOR]
+Outcomes, not recipes. How you get there is your choice. Nothing on it names a skill, a set or a champion star.
+
+[B]What tanking guides agree on[/B] (8 outcomes, each with where the addon shows it):
+[LIST=1]
+[*]The boss stays on you. Your taunt never runs out.
+[*]You block the big hits.
+[*]Your resistances sit near the cap, not far under it and not far over it.
+[*]You never run dry. There is always stamina left to block and magicka left for the next skill.
+[*]The buffs you bring for the group and the debuffs you put on the boss stay up.
+[*]The boss stands still and faces away from the group.
+[*]Stray enemies get picked up fast, and the group gets synergies from you.
+[*]You stay alive. A dead tank holds nothing.
+[/LIST]
+
+[B]Why[/B] (5 short notes): Why the cap matters. Why you block. Why the taunt clock matters. Why your debuffs matter more than your damage. Why tanks run dry.
+
+[COLOR="#A08CFF"][B]Fights[/B][/COLOR]
+Turn on [B]Keep fights[/B] (Tank Toolset settings > Fights). Then your fights are on the [B]Fights[/B] tab. [FONT="Courier New"][B]/ftank fights[/B][/FONT] opens it.
 
 What you see:
 [LIST]
+[*][B]What to fix[/B], worst first.
+[*][B]Your numbers[/B]: taunt and block uptime, damage taken and healing in, for the whole fight and per second.
+[*][B]Taunt uptime[/B], drops and immunity for each enemy. Time when the boss is gone for a phase, another tank holds it, it can't be taunted, or you are dead does not count against you.
 [*][B]Fight graph[/B]: your health, stamina and magicka, the boss's health, and the damage you took. A strip under it is green while your taunt was up and red while it was down.
-[*][B]Taunt uptime[/B], drops and immunity for each mob. Time when the boss is gone for a phase, another tank holds it, it can't be taunted, or you are dead does not count against you.
-[*][B]Taunt drops[/B]: every time your taunt fell off a mob before you taunted it again, with the fight time, the mob, and how long it stayed down.
 [*][B]Hits on you[/B]: normal, critical, blocked, over time and shielded. Damage by attack and by enemy. Big hits, and the big hits you did not block.
 [*][B]Deaths[/B], the last hit before each one, and who healed you.
-[*][B]Resources[/B]: stamina and magicka spent and got back, averages, and time under 25%.
-[*][B]Casts[/B]: taunts a minute, the skills you cast, light and heavy attacks, bashes and roll dodges.
-[*][B]Stuns and synergies[/B]: how often you were stunned, how often you broke free, and the synergies you took.
-[*]Kill or wipe, your sets' own effects, and Major and Minor buffs on your group.
+[*][B]Resources[/B], the skills you cast, light and heavy attacks, bashes and roll dodges.
+[*][B]Stuns and synergies[/B]: how often you were stunned, how often you broke free, the synergies you took and gave.
+[*]Your debuffs on the enemy, your sets' own effects, and Major and Minor buffs on your group.
 [/LIST]
+
 What you can do with a fight:
 [LIST]
-[*][B]Save[/B] it for good. You can keep up to 50, until you delete them.
+[*][B]Keep[/B] it for good. Up to 50, until you delete them.
 [*][B]Name[/B] it, or [B]Post[/B] a short summary to your chat box (you press Enter to send it).
-[*]Pick a fight from the [B]Fight[/B] drop-down. [B]Delete[/B] removes one (it asks first).
+[*]Pick a fight from the [B]Fight[/B] list. [B]Delete[/B] removes one (it asks first).
 [/LIST]
-Optional switches: [B]Hold my last boss fight[/B] (keeps it until the next boss), [B]Keep my last fights[/B] (boss fights only or all), [B]No fight tracking in PvP[/B], and [B]Only track fights when my role is Tank[/B].
 
-[COLOR="#A08CFF"][B]Crosshair warning[/B][/COLOR]
-Look at an enemy. If it is in the fight (fighting anyone, even a healer) but nobody has taunted it, an icon shows next to your crosshair. Taunt it and the icon goes away.
+[B]Parts of a fight[/B] (Tank Toolset settings > Fights) turns each part on or off, and adds the parts of the other roles when their toolset is installed. Other switches: [B]Boss fights only[/B], the shortest fight to keep, [B]Open the fight when it ends[/B], [B]Only when my group role is Tank[/B], and [B]Encounter log in dungeons and trials[/B] (turns the game's encounter log on when you enter one, and off when you leave).
+
+Fights and cards also remember the build you had loaded in Fury's Armory Toolset.
+
+[COLOR="#A08CFF"][B]The boxes[/B][/COLOR]
+Every box is off until you turn it on. The same 13 boxes are in Fury's Tank, Healer and DPS Toolset, and all of them work in every role, also when you have only one of the three.
 [LIST]
-[*]An enemy another tank has taunted counts as taunted.
-[*]An enemy that can't be taunted shows nothing.
-[*]Pick the shape, size and color. Show it only while your group role is Tank.
+[*][B]Battle Box[/B]: your numbers for the fight you are in. For a tank: fight time, taunt and block uptime, damage taken, biggest hit, healing in, shields, hits blocked, missed blocks, your average health, stamina and magicka, [B]If base only[/B] (the damage with only your resistances), and Breach, Minor Vulnerability and Off Balance on your target. For a healer: healing per second, the same with overheal, and the overheal share. For a damage dealer: DPS and boss DPS.
+[*][B]Alerts[/B]: short lines that come up when something needs you and go away by themselves: low health, a dead group member, a buff about to drop, an effect that is off, ultimate ready, running dry, potion ready, heavy hits on you or your group, a target nobody has taunted, your taunt running out, something to cleanse, who is out of your heal range, and your finisher.
+[*][B]Target warning[/B]: an icon by the crosshair while one of the alerts you pick is true. For a tank that is an enemy nobody has taunted. An enemy another tank has taunted shows nothing.
+[*][B]Combat warning[/B]: a big word in the middle of the screen: the game's own combat tips (Block, Dodge, Interrupt, Break free) or any of the alerts. The tips need the game's own setting: Settings > Combat > [B]Active Combat Tips[/B] on [B]Always[/B].
+[*][B]What you keep up[/B]: one row for everything on your bars that lasts, with the seconds left. Heals over time, group buffs, debuffs on the boss, set effects, the synergies you give and the ones you take, and four overheal trackers (Ink-Scribe's Verve, Spell Power Cure, Maligalig's Maelstrom, Enlivening Overflow).
+[*][B]Enemy debuffs[/B]: the boss and your current target, with the seconds left on each Major and Minor debuff and on yours. A red "off" is a debuff of yours that is not on it. The game hides some effects other players apply, so a few rows may show only your own.
+[*][B]Set timers[/B]: a line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. Outside the English game the cooldown can't be read, so the line shows how long ago the set last fired.
+[*][B]Group buffs[/B]: one row per group member, one column per buff. A green number is from you, blue is from someone else, a red x is missing, a grey - is out of your heal range. [B]Only who is missing something[/B] hides everyone who is covered.
+[*][B]Meter[/B]: your resistances against the cap, max health, critical resistance, block mitigation and cost, how much of a hit you stop, what a 100,000 hit becomes, and your regen. Green is at the cap, yellow and red are wasted points.
+[*][B]Resources and horn[/B]: magicka, stamina, ultimate, whether your War Horn is ready, and Major Force on you.
+[*][B]Rhythm[/B]: skills a minute, how many had a light attack before them, and the share of the time you were casting, each with its aim.
+[*][B]Taunt list[/B]: one row per enemy with the time left on its taunt, the taunt counter and immunity. It flashes red when your taunt is lost and orange when your taunt did not land. It can also flash blue when another tank took it, show the taunts of other tanks, how many enemies an area taunt would take now, and play a sound when a taunt has 5 seconds left.
+[*][B]Your trackers[/B]: the effects you picked on the Trackers tab, with the seconds left.
 [/LIST]
 
-[COLOR="#A08CFF"][B]Taunt list[/B][/COLOR]
-One row for each enemy you taunted.
-[LIST]
-[*]A bar shows the time left on your taunt. It turns orange in the last 5 seconds.
-[*]The taunt counter (x3) and [B]Immune[/B] with the time left, so you stop wasting taunts.
-[*]When your taunt drops, the row flashes red and says [B]Lost[/B]. With [B]Flash blue when my taunt is taken[/B] on, a taunt someone else took flashes blue and says [B]Taken[/B].
-[*][B]No taunt[/B]: your taunt skill hit an enemy but no taunt followed. The row flashes orange and says so.
-[*]An enemy that dies just leaves the list.
-[*][B]Count mobs ready for an area taunt[/B]: area taunts like Unstoppable take up to 6 enemies. The list's title says how many of your enemies one would take right now.
-[*][B]Show taunts held by other tanks[/B]: an enemy another tank has taunted gets its own blue row with the time left on that taunt. It works with two tanks, three or more. The game doesn't say which tank it was.
-[*][B]Sound when 3 or more are ready for an area taunt[/B]: plays your taunt sound once, and again after the count has dropped under 3.
-[*][B]Only bosses and big adds[/B] leaves trash off the list.
-[*][B]Most rows[/B]: how many rows it shows, most urgent first.
-[/LIST]
+[B]Pick what a box shows.[/B] In the settings of a box, [B]Lines for Tank[/B] is a list you tick. The lines made for your role come first, then the ones of the other roles. So a healer who also does damage can put DPS in the Battle Box, and a damage dealer who holds adds can have the taunt list.
 
-[COLOR="#A08CFF"][B]Taunt sound[/B][/COLOR]
-A sound plays once when one of your taunts has 5 seconds left. It works even with the taunt list hidden. Pick any of the game's sounds, and click [B]Play sound[/B] to hear it. The volume is the game's Interface volume (Settings > Audio).
+[B]When a box shows.[/B] Every box has the same choices: [B]Only in combat[/B], only when your group role is Tank, and [B]After a fight[/B]: hide right away, stay up 1 to 10 minutes, or stay until you close it with the small X above it (or [FONT="Courier New"][B]/ftank close[/B][/FONT]).
 
-[COLOR="#A08CFF"][B]Tank meter[/B][/COLOR]
-A small box with your own numbers. Turn on [B]Show the Tank meter[/B], then pick its parts:
-[LIST]
-[*][B]Resistances[/B]: physical and spell, against the 33,100 cap. White is under, green is at the cap, yellow and red mean wasted points.
-[*][B]Health and crit resistance[/B].
-[*][B]Block[/B]: how much of a hit your block stops (green at the 90% cap, red past it), and block cost.
-[*][B]Mitigation[/B]: damage stopped and the 100,000 hit, not blocking and blocking.
-[*][B]Regen[/B]: stamina and magicka regen. A line turns red and says [B]Stopped[/B] when that regen is 0.
-[/LIST]
-You can turn single lines off. You can also show it in the inventory (watch the numbers change as you swap gear), only in combat, or only while your group role is Tank.
+[B]Moving and sizing.[/B] Click [B]Move my boxes[/B] (or type [FONT="Courier New"][B]/ftank move[/B][/FONT]), drag a box to move it, and drag its corner to size it. Click [B]Done[/B] or press Esc. [B]Reset places[/B] puts them all back.
 
-[COLOR="#A08CFF"][B]Timers box[/B][/COLOR]
-[LIST]
-[*][B]On the boss[/B]: one bar for each debuff you put on the boss (Major and Minor debuffs, Crusher, and your sets' debuffs) with the time left. It turns orange in the last 3 seconds. A red [B]off[/B] means it dropped, so put it back up.
-[*][B]Off Balance[/B] and its immunity share one bar: violet while it is up, grey while the boss is immune.
-[*][B]Your sets[/B]: one row for each proc set you wear. Green [B]ready[/B], or the seconds until it can go off again.
-[*][B]Area taunt[/B]: one row with how many of your enemies an area taunt would take right now, or the seconds until the next one is ready.
-[*][B]Synergies[/B]: one row per synergy you took in this fight. Green [B]ready[/B], or the seconds until you can take it again (the same synergy once every 20 seconds).
-[/LIST]
-It shows only in combat to begin with. You can also show it only while your group role is Tank, and pick its size.
-
-[COLOR="#A08CFF"][B]Combat warning[/B][/COLOR]
-When the game gives a combat tip, you get a big word in the middle of the screen (Block, Dodge, Interrupt) instead of the game's small one.
-[LIST]
-[*]Pick its size, its place, its sound, and how many times the sound plays. [B]Test[/B] shows it.
-[*]It needs the game's own tips on: press Esc, click [B]Settings[/B], click [B]Combat[/B], and set [B]Active Combat Tips[/B] to [B]Always[/B]. The game sends no tips with it off.
-[/LIST]
-
-[COLOR="#A08CFF"][B]Battle Box[/B][/COLOR]
-A small box with live numbers during the fight: fight time, taunt uptime, block uptime, average health, stamina and magicka (and time under 25%), damage taken and healing in (total and per second), shielded, hits blocked, and biggest hit.
-[LIST]
-[*][B]If base only[/B]: what the damage would have been with only your resistances, and how much your active mitigation saved.
-[*][B]Debuff uptime[/B]: Major and Minor Breach, Minor Vulnerability and Off Balance on your target.
-[*][B]Missed blocks[/B]: the big hits you took without blocking (see below).
-[*]Turn each line on or off. Show it only in combat, only in boss fights, or only while your group role is Tank. Pick its size.
-[/LIST]
+[B]Outline in your role's color.[/B] A soft glow around your boxes: blue for Tank, green for Healer, red for DPS. You can change each color. It is off until you turn it on.
 
 [COLOR="#A08CFF"][B]Missed blocks[/B][/COLOR]
-A Battle Box line that counts the big hits you took without blocking. It shows the damage of the last one, and turns red for 2 seconds after each miss. Rest your mouse on it to see the last 5. The [B]Fights[/B] tab lists them too, under Your last fight.
-
-You pick what counts as big, as a % of your max health. There is no list of boss attacks to keep up to date. A hit that lands for full damage while you hold block, on an attack you have blocked before, counts as a late block.
-
-[COLOR="#A08CFF"][B]The same in every role[/B][/COLOR]
-Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same names and the same settings, so you know where to look whatever you play.
-[LIST]
-[*][B]Battle Box[/B]: your numbers for the fight you are in, made for your role.
-[*][B]Your trackers[/B]: pick effects from your last fight on the [B]Trackers[/B] tab, on you, on the group or on the enemy. Each gets a row in its own box with the seconds left. Up to 12 per role.
-[/LIST]
-With two or more of the three installed:
-[LIST]
-[*]Each toolset shows its boxes only while you play its role. [B]Follow my group role[/B] turns that off.
-[*][FONT="Courier New"][B]/frole[/B][/FONT] opens the toolset of the role you have selected.
-[*][B]All role toolsets[/B] is the first box on the settings page. Each shared box and switch has a list there: tick Tank, Healer or DPS.
-[*][B]Same places in these roles[/B]: the boxes that every role has sit in the same place in the roles you tick.
-[/LIST]
-
-[COLOR="#A08CFF"][B]After a fight[/B][/COLOR]
-Every box that shows only in combat has its own choice for what happens after the fight: the meter, the Battle Box and the Timers box. Under [B]After a fight[/B] in the box's settings, pick [B]Hide right away[/B], [B]Stay up[/B] for 1 to 10 minutes, or [B]Until I close it[/B]. Put the boxes away with the small X above them, [FONT="Courier New"][B]/ftank close[/B][/FONT], or a key. A new fight always brings them back.
-
-[COLOR="#A08CFF"][B]Places[/B][/COLOR]
-Click [B]Move my boxes[/B] (in the guide, or Tank Toolset settings > Places), or type [FONT="Courier New"][B]/ftank move[/B][/FONT].
-[LIST=1]
-[*]Everything you turned on shows up, unlocked. Windows of your other Fury addons unlock too, so you can line them up.
-[*]Drag each piece with the mouse.
-[*]Click [B]Done[/B] or press Esc. Everything locks in place.
-[/LIST]
-[B]Reset places[/B] puts all the pieces back where they started.
+A line in the Battle Box and a part of the Fights tab. It counts the big hits you took without blocking, and turns red for 2 seconds after each miss. You pick what counts as big, as a % of your max health. There is no list of boss attacks to keep up to date. A hit that lands for full damage while you hold block, on an attack you have blocked before, counts as a late block.
 
 [COLOR="#A08CFF"][B]Tank test[/B][/COLOR]
 Show a group you can tank.
 [LIST=1]
 [*]Go to veteran Asylum Sanctorium, alone (no group, no companion out). The encounter log must be on.
-[*]Open the [B]Test[/B] tab of the tank page and click [B]Tank test[/B], or type [FONT="Courier New"][B]/ftank test[/B][/FONT]. The test opens in its own small window.
+[*]Open the [B]Test[/B] tab and click [B]Tank test[/B], or type [FONT="Courier New"][B]/ftank test[/B][/FONT]. The test opens in its own small window that stays up while you fight.
 [*]Click [B]Start the test[/B]. Nothing runs before that.
 [*]Hold the boss for 10 minutes. Keep your taunt up the whole time, and don't die.
 [*]Pass and you get a [B]Qualification Card[/B]. Take a screenshot and post it in Discord.
 [/LIST]
+
 The card levels:
 [LIST]
 [*][B]Basic[/B]: you passed.
 [*][B]Advanced[/B]: 3 of your buffs and debuffs were up 50% or more of the time they could be up.
 [*][B]Expert[/B]: 5 of them were up 80% or more.
 [/LIST]
+
 Only effects you put up count: debuffs on the boss, and buffs your skills or sets give the group.
 
 [B]Page 2: Tank stats.[/B] Everything another tank needs to judge your setup or copy it: damage taken, hits blocked, healing in, shields, taunts, biggest hit and stuns; your defense stats; your taunt uptime for each taunt skill and every buff and debuff of yours; skills on both bars; gear with sets, traits and enchants; champion stars, class, race, attributes, mundus, food and potion. [B]Copy for Discord[/B] makes one post that sums it all up.
@@ -238,34 +188,50 @@ Only effects you put up count: debuffs on the boss, and buffs your skills or set
 [B]Keep your best cards.[/B] Your 10 newest cards are kept by themselves. Click [B]Keep this card[/B] to keep up to 5 more for good: new passes never push them out. [B]My cards[/B] (or [FONT="Courier New"][B]/ftank cards[/B][/FONT]) lists them. Click one to open it.
 
 [B]Check a card.[/B] Anyone with Tank Toolset can type [FONT="Courier New"][B]/ftank verify CODE @account[/B][/FONT]. The code catches an edited card. The encounter log of that fight is the real proof.
-[B]Your cards in every role:[/B] with another of Fury's role toolsets installed, the Test tab lists the newest card of each role with its level, date and check command.
+
+[B]Your cards in every role.[/B] With another of Fury's role toolsets installed, the Test tab lists the newest card of each role with its level, date and check command.
+
+[COLOR="#A08CFF"][B]The same in every role[/B][/COLOR]
+Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same boxes, the same names, the same settings and the same five keys, so you know where to look whatever you play.
+
+With two or more of the three installed:
+[LIST]
+[*]Each toolset shows its boxes only while you play its role. [B]Follow my group role[/B] turns that off.
+[*]A row of role tabs (Tank, Healer, DPS) sits above the window and switches between them.
+[*][FONT="Courier New"][B]/frole[/B][/FONT] opens the toolset of the role you have selected. The other words work too: [FONT="Courier New"][B]/frole fights[/B][/FONT], [FONT="Courier New"][B]/frole setup[/B][/FONT] and so on.
+[*]In the settings of a box, [B]Show it in[/B] picks the roles it is on in, and there is a [B]Lines for[/B] list for each role.
+[*][B]All role toolsets[/B] is the first box on the settings page. It has every shared box and switch in one place.
+[*][B]Same places in these roles[/B]: a box sits in the same place and size in the roles you tick. Move one and it moves in the others.
+[*]Each [B]Fights[/B] tab also shows what the others saved about the same fight. With [B]Parts of a fight[/B] you can add the parts of the other roles to yours, such as the DPS sheets on a healer.
+[*]Trackers can be copied from another role. Cards earned in more than one role share one check code.
+[/LIST]
 
 [COLOR="#A08CFF"][B]Where the settings are[/B][/COLOR]
 Press Esc, click [B]Settings[/B], click [B]Addons[/B], then click [B]Fury's Tank Toolset[/B]. Or type [FONT="Courier New"][B]/ftank settings[/B][/FONT].
 
-Each feature has its own box. Click the box name to open it. They run from A to Z: Battle Box, Combat warning, Crosshair warning, Fights, Missed blocks, Places, Tank meter, Taunt list, Timers and Your trackers. [B]Where are you as a tank?[/B] marks the switches that fit your step.
-At the very top, [B]Characters[/B] lets one character have its own settings. At the bottom are [B]Chat messages[/B] and [B]Theme[/B] (Fury's look or the game's own look).
+Each part has its own box, from A to Z. Click the name to open it. [B]Where are you as a tank?[/B] marks the switches that fit your step. [B]Characters[/B] lets one character have its own settings. [B]Chat messages[/B] and [B]Theme[/B] (Fury's look or the game's own look) are there too.
 
 [COLOR="#A08CFF"][B]All characters or one[/B][/COLOR]
 All your characters share the same settings. Want one character to have its own? Open Tank Toolset settings and pick [B]This character only[/B] under [B]Characters[/B]. Its own settings start as a copy of the shared ones. [B]Copy to all characters[/B] hands them back to the shared settings. Switching asks first, then reloads the UI.
 
-[COLOR="#A08CFF"][B]Good to know[/B][/COLOR]
-The addon is made for keyboard and mouse. It is not built or tested for gamepad mode. A few things read English names, so they need the English game client: the Major and Minor buff lines in the fight details, and the set cooldowns in the Timers box and the Tank test.[/SPOILER]
+The addon is made for keyboard and mouse. It is not built or tested for gamepad mode. The set cooldowns in Set timers and the Tank test read English set text. In the other languages a line shows how long ago the set last fired.[/SPOILER]
 [B]Commands and keys[/B]
 [SPOILER][LIST]
-[*][FONT="Courier New"][B]/ftank[/B][/FONT] opens or closes the tank page.
+[*][FONT="Courier New"][B]/ftank[/B][/FONT] opens or closes the window.
 [*][FONT="Courier New"][B]/ftank start[/B][/FONT] opens the Start here guide.
-[*][FONT="Courier New"][B]/ftank guide[/B][/FONT] opens the page on what each feature does.
-[*][FONT="Courier New"][B]/ftank fights[/B][/FONT] opens the Fights tab. [FONT="Courier New"][B]/ftank overview[/B][/FONT], [FONT="Courier New"][B]/ftank setup[/B][/FONT] and [FONT="Courier New"][B]/ftank learn[/B][/FONT] open the other tabs.
+[*][FONT="Courier New"][B]/ftank guide[/B][/FONT] opens the page on what each part does.
+[*][FONT="Courier New"][B]/ftank fights[/B][/FONT] opens the Fights tab. [FONT="Courier New"][B]/ftank overview[/B][/FONT], [FONT="Courier New"][B]/ftank setup[/B][/FONT], [FONT="Courier New"][B]/ftank test[/B][/FONT], [FONT="Courier New"][B]/ftank trackers[/B][/FONT] and [FONT="Courier New"][B]/ftank learn[/B][/FONT] open the other tabs.
+[*][FONT="Courier New"][B]/frole[/B][/FONT] opens the toolset of the role you have selected (with Healer or DPS Toolset installed too).
 [*][FONT="Courier New"][B]/ftank settings[/B][/FONT] opens the settings. [FONT="Courier New"][B]/ftank options[/B][/FONT] does the same.
-[*][FONT="Courier New"][B]/ftank move[/B][/FONT] lets you place the pieces on screen.
+[*][FONT="Courier New"][B]/ftank move[/B][/FONT] lets you place the boxes on screen.
 [*][FONT="Courier New"][B]/ftank close[/B][/FONT] puts away the boxes that stay up after a fight.
-[*][FONT="Courier New"][B]/ftank test[/B][/FONT] opens the Tank test. [FONT="Courier New"][B]/ftank card[/B][/FONT] shows your last card. [FONT="Courier New"][B]/ftank cards[/B][/FONT] lists your cards.
+[*][FONT="Courier New"][B]/ftank card[/B][/FONT] shows your last card. [FONT="Courier New"][B]/ftank cards[/B][/FONT] lists your cards.
 [*][FONT="Courier New"][B]/ftank verify CODE @account[/B][/FONT] checks someone's card.
 [*][FONT="Courier New"][B]/ftank help[/B][/FONT] lists every command.
 [*][FONT="Courier New"][B]/furytank[/B][/FONT] does the same, in case another addon uses [FONT="Courier New"][B]/ftank[/B][/FONT].
 [/LIST]
-[B]Keys:[/B] press Esc, click [B]Controls[/B], then click [B]Fury's Addons[/B]. Under [B]Fury's Tank Toolset[/B] you can set keys for the tank page, the page on what each feature does, Move, opening the Tank test, and putting the boxes away after a fight. They start with no key.[/SPOILER]
+
+[B]Keys:[/B] press Esc, click [B]Controls[/B], then click [B]Fury's Addons[/B]. Under [B]Fury's Tank Toolset[/B] you can set keys for the window, the page on what each part does, Move my boxes, the test, and putting the boxes away after a fight. They start with no key.[/SPOILER]
 [B]Questions[/B]
 [SPOILER][B]Where do the taunt numbers come from?[/B] The game. How long a taunt lasts, the taunt counter and immunity are read live, so a game change does not break them.
 
