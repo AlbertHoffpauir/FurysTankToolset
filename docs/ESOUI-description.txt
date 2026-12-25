@@ -55,16 +55,21 @@ Lost a taunt and didn't notice until the healer died? This addon puts the things
 [*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] at the top of the window, or type [FONT="Courier New"][B]/ftank start[/B][/FONT].
 [/LIST]
-The 7 steps:
-[LIST=1]
-[*][B]Welcome to Fury's Tank Toolset[/B]: Tanking means the boss hits you, and not your friends. This toolset shows you how well that is going.
-[*][B]Where do you tank?[/B]: Pick the one that fits you. It marks the best boxes for you with (suggested).
-[*][B]Keep the boss on you[/B]: These boxes tell you when to act. Look at them during the fight.
-[*][B]Know your numbers[/B]: These boxes are for a quick look. They show how strong you are right now.
-[*][B]Look back at your fights[/B]: The toolset can save each fight. Later you can see what went well and what did not.
-[*][B]Take the tank test[/B]: Want to show a group you can tank? Take the test and earn a card.
-[*][B]You're set[/B]: Good work. Here is what you turned on.
-[/LIST]
+The 7 steps. The pictures are examples, with the suggested switches clicked on.
+[B]1. Welcome to Fury's Tank Toolset[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/start-1.jpg[/IMG]
+[B]2. Where do you tank?[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/start-2.jpg[/IMG]
+[B]3. Keep the boss on you[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/start-3.jpg[/IMG]
+[B]4. Know your numbers[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/start-4.jpg[/IMG]
+[B]5. Look back at your fights[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/start-5.jpg[/IMG]
+[B]6. Take the tank test[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/start-6.jpg[/IMG]
+[B]7. You're set[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysTankToolset/main/docs/images/start-7.jpg[/IMG]
 
 What each of the three picks suggests:
 [LIST]
