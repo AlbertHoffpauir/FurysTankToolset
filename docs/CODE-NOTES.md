@@ -26,6 +26,15 @@ left out. The last skill pressed outside a fight is kept, and counted when a fig
 within OPENER_MS of it (TT.DetailsNewFight).
 ```
 
+Above `local function SampleDebuffs(tag, name)`:
+
+```text
+Debuffs per boss. A boss can stand there alive at full health while the group fights the other one, so the time of each
+starts with its first lost health. Kept with a fight only when two or more bosses joined it; the Fights tab then shows
+these lists instead of the Battle Box lines, which follow the first living boss. Same names (a boss that splits) are
+numbered in the order of the game's boss units.
+```
+
 Above `local function Shrink(values, lowest)`:
 
 ```text

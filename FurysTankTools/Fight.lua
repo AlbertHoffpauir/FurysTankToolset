@@ -37,6 +37,7 @@ local function NewDetails(now)
         power = { [POWERTYPE_STAMINA] = { spent = 0, gained = 0 }, [POWERTYPE_MAGICKA] = { spent = 0, gained = 0 } },
         lowest = 1,                                  -- of the bigger of your two pools, as a share
         sets = {}, buffs = {}, debuffs = {}, mine = {}, looks = 0, targetLooks = 0,
+        bosses = {}, bossOf = {},                    -- bosses in the order they joined; bossOf: the same by name
         group = {}, members = {}, accounts = {},     -- group: [buff] = { [member] = looks }
         graph = { h = {}, s = {}, m = {}, dmg = {}, boss = {} }, graphDamage = 0,
         bossLast = nil, bossName = nil, result = nil, cc = 0, breaks = 0,
@@ -324,19 +325,50 @@ local function SampleMember(tag)
 end
 
 -- Which debuffs on the enemy were yours at least once: What to fix names only these.
-local function SampleMine(tag)
+local function SampleMine(tag, mine)
     for _, e in ipairs(FR.Buffs(tag)) do
-        if e.byMe then d.mine[e.name] = true end
+        if e.byMe then mine[e.name] = true end
+    end
+end
+
+local function CountEffects(tag, list, into)
+    local names = FR.Names(tag)
+    for _, name in ipairs(list) do
+        if names[Roles.EffectName(name)] then into[name] = (into[name] or 0) + 1 end
     end
 end
 
 local function SampleEffects(tag, list, into, field)
-    local names, plain = FR.Names(tag), FR.Names(tag, true)
-    for _, name in ipairs(list) do
-        if names[Roles.EffectName(name)] then into[name] = (into[name] or 0) + 1 end
-    end
+    CountEffects(tag, list, into)
+    local plain = FR.Names(tag, true)
     for _, set in ipairs(d.sets) do
         if plain[set.name] then set[field] = set[field] + 1 end
+    end
+end
+
+-- A boss is in the fight from its first lost health, while it lives and is there. These four show even at 0%.
+local function SampleDebuffs(tag, name)
+    local boss = d.bossOf[name]
+    if IsUnitDead(tag) or not boss and Share(tag, POWERTYPE_HEALTH, math.floor) >= 100 then return end
+    if not boss then
+        boss = { name = name, looks = 0, mine = {},
+            debuffs = { ["Major Breach"] = 0, ["Minor Breach"] = 0, ["Minor Vulnerability"] = 0, ["Off Balance"] = 0 } }
+        d.bossOf[name], d.bosses[#d.bosses + 1] = boss, boss
+    end
+    boss.looks = boss.looks + 1
+    CountEffects(tag, FI.DEBUFFS, boss.debuffs)
+    SampleMine(tag, boss.mine)
+end
+
+-- Bosses with the same name are told apart by a number.
+local function SampleBosses()
+    local seen = {}
+    for _, tag in ipairs(FR.BOSSES) do
+        if DoesUnitExist(tag) then
+            local name = Clean(GetUnitName(tag))
+            seen[name] = (seen[name] or 0) + 1
+            SampleDebuffs(tag, seen[name] > 1 and name .. " " .. seen[name] or name)
+        end
     end
 end
 
@@ -360,6 +392,7 @@ local function Sample()
     if not d.active or not IsUnitInCombat("player") then return end
     sampleCount = sampleCount + 1
     SampleBoss()
+    SampleBosses()
     SampleLowest()
     d.looks = d.looks + 1
     SampleEffects("player", FI.BUFFS, d.buffs, "onYou")
@@ -367,7 +400,7 @@ local function Sample()
     if target then
         d.targetLooks, d.targetName = d.targetLooks + 1, Clean(GetUnitName(target))
         SampleEffects(target, FI.DEBUFFS, d.debuffs, "onTarget")
-        SampleMine(target)
+        SampleMine(target, d.mine)
     end
     for index = 1, GetGroupSize() do
         local tag = GetGroupUnitTagByIndex(index)
@@ -434,6 +467,21 @@ local function Uptimes(names, counts, looks, mine)
         if counts[name] then
             list[#list + 1] = { name = name, up = counts[name] / looks, mine = mine and mine[Roles.EffectName(name)] }
         end
+    end
+    return list
+end
+
+-- The debuffs on each boss, for a fight with two or more. What one boss had shows on the others too, at 0%.
+local function BossDebuffs()
+    if #d.bosses < 2 then return nil end
+    local any, list = {}, {}
+    for _, boss in ipairs(d.bosses) do
+        for name in pairs(boss.debuffs) do any[name] = 0 end
+    end
+    for i, boss in ipairs(d.bosses) do
+        local counts = ZO_ShallowTableCopy(any)
+        ZO_ShallowTableCopy(boss.debuffs, counts)
+        list[i] = { name = boss.name, debuffs = Uptimes(FI.DEBUFFS, counts, boss.looks, boss.mine) }
     end
     return list
 end
@@ -512,7 +560,8 @@ local function Snapshot(now)
     for i, miss in ipairs(c.miss.recent) do missed[i] = string.format("%s %s", miss.name, LibFury.Num(miss.value)) end
     local snap = { ms = ms, zone = c.zone, boss = c.boss, lines = Lines(c, now), missed = missed, misses = c.miss.count,
         biggestMissed = c.miss.count > 0 and c.miss.biggest or nil, details = Details(c, ms),
-        buffs = Uptimes(FI.BUFFS, d.buffs, d.looks), debuffs = Uptimes(FI.DEBUFFS, d.debuffs, d.targetLooks, d.mine) }
+        buffs = Uptimes(FI.BUFFS, d.buffs, d.looks), debuffs = Uptimes(FI.DEBUFFS, d.debuffs, d.targetLooks, d.mine),
+        bosses = BossDebuffs() }
     AddTaunts(snap, now)
     return snap
 end

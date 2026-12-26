@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.26.01
+- **Enemy debuffs for each boss.** In a fight with two or more bosses, the Fights tab lists the debuffs under each boss. A boss counts from the moment it first loses health, while it is alive and there. **What to fix** names the boss too. Before, only the first living boss was read. Bosses with the same name get a number.
+- Fights with one boss, and fights you kept before, look the same as they did.
+- **Hits blocked** counts the right hits, with LibFury 2026.12.26.07: also a blocked hit that your shields soaked up whole, and no attacks you have never blocked.
+
 ## 2026.12.25.03
 - A trash fight next to a boss that only stands there no longer says "Wipe or reset". With LibFury 2026.12.25.09 a boss that joins your trash gets a fight of its own.
 
