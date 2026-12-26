@@ -232,16 +232,15 @@ end
 -- Your skills and ultimates. The last one from before the fight opened it.
 local OPENER_MS = 2000
 local openerName, openerAt
-local function OnSlotUsed(slot)
-    if slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then return end
-    local name = Clean(GetSlotName(slot))
+local function OnCast(_, _, id, slotName)
+    local name = Clean(slotName)
     if name == "" then return end
     if not d.active then
         openerName, openerAt = name, GetFrameTimeMilliseconds()
         return
     end
     Count(d.casts, name)
-    if FI.GivesSynergy(LibFury.Loadout.Slot(slot, GetActiveHotbarCategory())) then Count(d.given, name) end
+    if FI.GivesSynergy(id) then Count(d.given, name) end
 end
 
 -- Light attacks, heavy attacks and bashes: one count per hit that landed. The game says what kind of attack a hit
@@ -527,7 +526,7 @@ end
 function FI.Live(now) return going and Snapshot(now) or nil end
 
 -- When fights are read
-local FEEDS = { hitOnPlayer = OnHitOnYou, stamina = OnPower, magicka = OnPower, slotUsed = OnSlotUsed, death = OnDeath,
+local FEEDS = { hitOnPlayer = OnHitOnYou, stamina = OnPower, magicka = OnPower, cast = OnCast, death = OnDeath,
     playerDamage = OnYourHit, stunned = OnStunned }
 local listening = false
 local function Listen(on)

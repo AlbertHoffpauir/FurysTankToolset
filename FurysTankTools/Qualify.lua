@@ -118,10 +118,9 @@ end
 
 -- Synergies you give count like buffs and debuffs: up for SYNERGY_MS after each cast of the skill that offers one.
 -- Who takes it is not reported. 100% = a fresh one every 20 seconds.
-local function OnSlotUsed(slot)
+local function OnCast(_, _, id)
     local run = Q.Run()
-    if not run.startMs or slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then return end
-    local id = LibFury.Loadout.Slot(slot, GetActiveHotbarCategory())
+    if not run.startMs then return end
     if not TT.Fight.GivesSynergy(id) then return end
     run.synergies[Clean(GetAbilityName(id))] = { icon = GetAbilityIcon(id), last = GetFrameTimeMilliseconds() }
 end
@@ -287,12 +286,12 @@ local Start, Stop = Q.Start, Q.Stop
 function Q.Start()
     Start()
     if not Q.Running() then return end
-    FR.On(NAME, "slotUsed", OnSlotUsed)
+    FR.On(NAME, "cast", OnCast)
     Q.StatsArm()
 end
 function Q.Stop()
     if Q.Running() then
-        FR.Off(NAME, "slotUsed")
+        FR.Off(NAME, "cast")
         Q.StatsStop()
     end
     Stop()

@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.25.02
+- **Casts count when the skill goes off,** not with every press. Pressing a skill again while it waited for the one before it could add a cast. This goes for the casts of a fight, the synergies you gave and page 2 of the test card.
+- Fights and cards saved before this version keep their old numbers.
+
 ## 2026.12.25.01
 - **New Start here guide.** Seven short steps in plain words, about 2 minutes: where you play, the boxes that tell you when to act, the boxes for a quick look, your fights, the test, and a list of what you turned on. It was 17 steps long.
 - Every switch and button has a small line under it that says what it does. **See them and place them** shows your boxes right from the step where you turned them on, and brings you back to that step. So does the Fights tab, the test and My cards.
