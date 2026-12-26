@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.25.03
+- A trash fight next to a boss that only stands there no longer says "Wipe or reset". With LibFury 2026.12.25.09 a boss that joins your trash gets a fight of its own.
+
 ## 2026.12.25.02
 - **Casts count when the skill goes off,** not with every press. Pressing a skill again while it waited for the one before it could add a cast. This goes for the casts of a fight, the synergies you gave and page 2 of the test card.
 - Fights and cards saved before this version keep their old numbers.

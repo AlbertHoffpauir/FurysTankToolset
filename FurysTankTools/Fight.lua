@@ -340,8 +340,9 @@ local function SampleEffects(tag, list, into, field)
     end
 end
 
+-- Not in trash next to a boss that only stands there: that has no kill and no wipe.
 local function SampleBoss()
-    if not DoesUnitExist("boss1") then return end
+    if not FR.BossName() or not DoesUnitExist("boss1") then return end
     -- Rounded down, so a boss at 99.6% reads 99%.
     d.bossLast, d.bossName = Share("boss1", POWERTYPE_HEALTH, math.floor), d.bossName or Clean(GetUnitName("boss1"))
 end
