@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.27.04
+- Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
+
 ## 2026.12.27.03
 - Fights tab, "Damage by attack": a hit that your damage shield soaked whole is now counted as a hit (blocked or not) with 0 damage. Before, such hits were left out, so the list showed fewer hits than the "hits blocked" line above it.
 

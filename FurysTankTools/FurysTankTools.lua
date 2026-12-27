@@ -7,7 +7,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.27.03"
+TT.version = "2026.12.27.04"
 
 TT.defaults = {
     welcomed = false,          -- the one-time welcome line was shown
