@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.27.01
+- **What to fix** now covers Crux: how often a skill that spends Crux (Runespite Ward, Unbreakable Fate and the like) went off below 3, with how many each time, and how much Crux you held on average. Molten Whip, Bound Armaments and Grim Focus are read the same way. Only shows when one of these skills is on your bars.
+- **What you keep up** has a new line, **Charges** ("Crux 2 / 3"). It starts unticked.
+- Needs LibFury 2026.12.27.01.
+
 ## 2026.12.26.01
 - **Enemy debuffs for each boss.** In a fight with two or more bosses, the Fights tab lists the debuffs under each boss. A boss counts from the moment it first loses health, while it is alive and there. **What to fix** names the boss too. Before, only the first living boss was read. Bosses with the same name get a number.
 - Fights with one boss, and fights you kept before, look the same as they did.

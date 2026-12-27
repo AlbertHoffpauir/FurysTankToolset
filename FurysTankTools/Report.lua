@@ -394,6 +394,7 @@ local function Fix(L, f)
             string.format(GetString(SI_FURYSTANKTOOLS_LAST_MISSED_BLOCKS_LIST), table.concat(f.missed, ", ")))
     end
     DebuffFixes(Add, f)
+    Roles.Charges.Fixes(Add, TT.Theme, f.charges, "tank")
     if d and d.cc and d.cc > d.breaks then
         Add("warn", string.format(GetString(SI_FURYSTANKTOOLS_YOU_DIDN_T_BREAK_WAITED_IT), d.cc - d.breaks))
     end
