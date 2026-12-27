@@ -110,8 +110,27 @@ local function OnEnemyHit(ability, from, kind, value)
     d.big[KEEP_BIG + 1] = nil
 end
 
+-- A hit your damage shield soaked whole comes with 0 damage. It still was a hit, blocked or not, so the list by attack
+-- counts it like the "hits blocked" line does; it adds nothing to the damage.
+local function OnEnemySoaked(ability, from, kind)
+    local entry = Entry(d.abilities, ability)
+    entry.hits = (entry.hits or 0) + 1
+    entry.blocked = (entry.blocked or 0) + (kind == "blocked" and 1 or 0)
+    entry.total, entry.max = entry.total or 0, entry.max or 0
+    entry = Entry(d.enemies, from)
+    entry.total, entry.hits = entry.total or 0, (entry.hits or 0) + 1
+end
+
 local function OnHitOnYou(result, isError, abilityName, _, _, sourceName, sourceType, _, _, value)
-    if isError or not d.active or value <= 0 then return end
+    if isError or not d.active then return end
+    if value <= 0 then
+        local kind = KIND[result]
+        local enemy = sourceType ~= COMBAT_UNIT_TYPE_PLAYER and sourceType ~= COMBAT_UNIT_TYPE_PLAYER_PET
+        if value == 0 and kind and kind ~= "dot" and enemy then
+            OnEnemySoaked(Named(abilityName), Named(sourceName), kind)
+        end
+        return
+    end
     if HEAL[result] then return OnHealed(Named(sourceName), value) end
     if result == ACTION_RESULT_DAMAGE_SHIELDED then
         d.hit.shielded = d.hit.shielded + value

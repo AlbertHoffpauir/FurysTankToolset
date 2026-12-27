@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.27.03
+- Fights tab, "Damage by attack": a hit that your damage shield soaked whole is now counted as a hit (blocked or not) with 0 damage. Before, such hits were left out, so the list showed fewer hits than the "hits blocked" line above it.
+
 ## 2026.12.27.02
 - **Damage you take** on the Setup page now counts skills that cut damage taken for each Crux you hold, such as Runic Jolt and its morphs (2% per Crux while slotted, up to 6%). Each is its own multiplier on top of Protection and champion stars. A new line under the numbers names them with their value right now. "If base only" in the fight numbers counts it too. English game only for now.
 - Needs LibFury 2026.12.27.03.
