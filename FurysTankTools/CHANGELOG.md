@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.27.02
+- **Damage you take** on the Setup page now counts skills that cut damage taken for each Crux you hold, such as Runic Jolt and its morphs (2% per Crux while slotted, up to 6%). Each is its own multiplier on top of Protection and champion stars. A new line under the numbers names them with their value right now. "If base only" in the fight numbers counts it too. English game only for now.
+- Needs LibFury 2026.12.27.03.
+
 ## 2026.12.27.01
 - **What to fix** now covers Crux: how often a skill that spends Crux (Runespite Ward, Unbreakable Fate and the like) went off below 3, with how many each time, and how much Crux you held on average. Molten Whip, Bound Armaments and Grim Focus are read the same way. Only shows when one of these skills is on your bars.
 - **What you keep up** has a new line, **Charges** ("Crux 2 / 3"). It starts unticked.

@@ -88,6 +88,14 @@ local function Counted(s)
         #stars > 0 and table.concat(stars, ", ") or none)
 end
 
+-- What else is counted: skills that cut damage taken for each charge you hold. Nothing without one.
+local function Others(L, s)
+    local list = {}
+    for _, other in ipairs(s.others) do list[#list + 1] = other.name .. " " .. Pct(other.value) end
+    if #list == 0 then return end
+    L.Add(string.format(GetString(SI_FURYSTANKTOOLS_COUNTED_OTHERS), table.concat(list, ", ")), "sub")
+end
+
 local function DrawTaken(L, s)
     local open, blocking = GetString(SI_FURYSTANKTOOLS_NOT_BLOCKING), GetString(SI_FURYSTANKTOOLS_BLOCKING)
     Title(L, SI_FURYSTANKTOOLS_DAMAGE_YOU_TAKE, SI_FURYSTANKTOOLS_WORKED_OUT_FROM_YOUR_RESISTANCE_YOUR)
@@ -98,6 +106,7 @@ local function DrawTaken(L, s)
         L.Row("    " .. GetString(kind[4]), { Num(HIT * (1 - free)), Num(HIT * (1 - guarded)) }, GetString(kind[5]))
     end
     L.Add(Counted(s), "sub")
+    Others(L, s)
     Title(L, SI_FURYSTANKTOOLS_EFFECTIVE_HEALTH, SI_FURYSTANKTOOLS_HOW_BIG_A_HIT_YOU_COULD)
     L.Heads(open, blocking)
     for _, kind in ipairs(KINDS) do

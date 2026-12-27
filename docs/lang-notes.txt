@@ -112,6 +112,7 @@ SI_FURYSTANKTOOLS_MAJOR_AND_MINOR	in a note: protection N% (X) | short | Major a
 SI_FURYSTANKTOOLS_MAJOR	in a note: protection N% (X) | short | Major Protection buff (kept English like buff names)
 SI_FURYSTANKTOOLS_MINOR	in a note: protection N% (X) | short | Minor Protection buff (kept English like buff names)
 SI_FURYSTANKTOOLS_COUNTED_PROTECTION_CHAMPION_POINTS	note under the mitigation rows, %s protection value, %s list of counted champion stars | wraps, no limit | mitigation math limits
+SI_FURYSTANKTOOLS_COUNTED_OTHERS	second note under the mitigation rows, %s list of skills with their percent now | wraps, no limit | mitigation math
 SI_FURYSTANKTOOLS_EFFECTIVE_HEALTH	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | effective health
 SI_FURYSTANKTOOLS_HOW_BIG_A_HIT_YOU_COULD	hover tip on a section title | long, wraps | effective health
 SI_FURYSTANKTOOLS_AGAINST_PHYSICAL_DAMAGE	row label on the tank page (/ftank) | one line, ~33 chars (270 px), cut with ... | effective health
