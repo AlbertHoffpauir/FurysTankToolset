@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.28.01
+- Texts only: the addon page and the READMEs now say that the Setup check counts Protection, Aegis and the 10% every character has. The notes of 2026.12.27.04 now say that it needs one full game restart.
+
 ## 2026.12.27.06
 - **Damage you take** and the meter now match how the game works out a hit. Every reduction multiplies; before, Major/Minor Protection and your champion stars were added together, which showed a little too much mitigation.
 - Now counted too: Major/Minor Aegis, and the 10% less damage that every character takes. The line under the numbers names each part. Aegis works against the monsters of dungeons, trials and arenas only.
@@ -11,6 +14,7 @@
 - Fixed: on the Qualification Card, the "2 Stats" button sat too low and the gold line on the left was higher than the one on the right (since 2026.12.27.04).
 
 ## 2026.12.27.04
+- **Restart the game once after this update** (a reload of the UI is not enough): there is a new file, and the game only finds new files when it starts.
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
 
 ## 2026.12.27.03

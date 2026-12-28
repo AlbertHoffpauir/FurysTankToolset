@@ -87,7 +87,7 @@ Each part has its own box, from A to Z. Click the name to open it. **Where are y
 Type `/ftank`. This works right away, with nothing turned on. The window has six tabs.
 
 - **Overview**: your role and stats, which parts are on, your last fight and your last card.
-- **Setup check**: your mitigation with the gear you wear right now, against the caps (33,100 resistance and 90% block; anything past a cap is marked wasted), how much physical and spell damage you stop, blocking and not blocking, what a 100,000 hit becomes, your effective health and block sustain, your defensive champion stars counted in the numbers, your defensive buffs with their uptime in the last fight, and whether you are ready (food, mundus, gear, empty slots).
+- **Setup check**: your mitigation with the gear you wear right now, against the caps (33,100 resistance and 90% block; anything past a cap is marked wasted), how much physical and spell damage you stop, blocking and not blocking, what a 100,000 hit becomes, your effective health and block sustain, with Major/Minor Protection, Major/Minor Aegis, your defensive champion stars and the 10% every character has counted in the numbers, your defensive buffs with their uptime in the last fight, and whether you are ready (food, mundus, gear, empty slots).
 - **Your gear** (in Setup check), in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no trait or enchant. It never names a set.
 - **Compare gear** (in Setup check): save your numbers, change gear, and see what got better (green) or worse (red). Going past a cap does not count as better.
 - **Fights**: your kept fights (next section).
