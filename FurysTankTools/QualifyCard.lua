@@ -85,7 +85,7 @@ local CW, CH = 780, 1050
 local ROWS = 8           -- effect rows shown (2 columns x 4)
 -- Where each part of the card starts, top to bottom.
 local TILE_Y, TILE_W, TILE_H, GAP = 430, 204, 112, 18
-local LEFT = (CW - 3 * TILE_W - 2 * GAP) / 2
+local TILES_X = (CW - 3 * TILE_W - 2 * GAP) / 2
 local EFF_Y, COL_W, ROW_H = TILE_Y + TILE_H + 22, (CW - 128 - 30) / 2, 44
 local LADDER_Y, LADDER_H = EFF_Y + 34 + 4 * ROW_H + 44, 58
 local FOOT_Y = LADDER_Y + LADDER_H + 58
@@ -196,7 +196,7 @@ local function DrawCardTiles(c)
     local win, G = c.win, c.G
     c.tiles = {}
     for i = 1, 3 do
-        local x = LEFT + (i - 1) * (TILE_W + GAP)
+        local x = TILES_X + (i - 1) * (TILE_W + GAP)
         Fill(NAME .. "CardTileBg" .. i, win, x, TILE_Y, TILE_W, TILE_H, T.SELECT, 0.55)
         Outline(NAME .. "CardTileEdge" .. i, win, x, TILE_Y, TILE_W, TILE_H, G, 0.45)
         local head = Label(NAME .. "CardTileHead" .. i, win, LibFury.FONT_15_THICK, G, TEXT_ALIGN_CENTER)
@@ -256,7 +256,7 @@ local function DrawCardLadder(c)
     local win, G = c.win, c.G
     c.ladder = {}
     for i = 1, 3 do
-        local x = LEFT + (i - 1) * (TILE_W + GAP)
+        local x = TILES_X + (i - 1) * (TILE_W + GAP)
         local bg = Fill(NAME .. "CardLadderBg" .. i, win, x, LADDER_Y, TILE_W, LADDER_H, G, 0.08)
         local pips = {}
         for p = 1, i do

@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.27.05
+- Fixed: on the Qualification Card, the "2 Stats" button sat too low and the gold line on the left was higher than the one on the right (since 2026.12.27.04).
+
 ## 2026.12.27.04
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
 
