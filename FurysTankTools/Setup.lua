@@ -74,18 +74,23 @@ local KINDS = {
         SI_FURYSTANKTOOLS_AGAINST_SPELL_DAMAGE, SI_FURYSTANKTOOLS_YOUR_MAX_HEALTH_DIVIDED_BY_THE_2 },
 }
 
--- What the numbers count: Protection and your champion stars.
-local function Counted(s)
-    local none = GetString(SI_FURYSTANKTOOLS_NONE)
-    local major, minor = s.buffs[Roles.EffectName("Major Protection")], s.buffs[Roles.EffectName("Minor Protection")]
+-- A Major and Minor pair: how much the two stop together, and which of them you have.
+local function PairText(s, name, left)
+    local major, minor = s.buffs[Roles.EffectName("Major " .. name)], s.buffs[Roles.EffectName("Minor " .. name)]
+    if not major and not minor then return GetString(SI_FURYSTANKTOOLS_NONE) end
     local which = major and minor and SI_FURYSTANKTOOLS_MAJOR_AND_MINOR or major and SI_FURYSTANKTOOLS_MAJOR or SI_FURYSTANKTOOLS_MINOR
-    local protection = s.protection > 0 and string.format("%d%% (%s)", zo_round(s.protection * 100), GetString(which)) or none
+    return string.format("%s (%s)", Pct(1 - left), GetString(which))
+end
+
+-- What the numbers count: the 10% every character has, Protection, Aegis and your champion stars.
+local function Counted(s)
     local stars = {}
     for _, star in ipairs(s.cp.stars) do
         if star.counted then stars[#stars + 1] = star.name .. " " .. Pct(star.value) end
     end
-    return string.format(GetString(SI_FURYSTANKTOOLS_COUNTED_PROTECTION_CHAMPION_POINTS), protection,
-        #stars > 0 and table.concat(stars, ", ") or none)
+    return string.format(GetString(SI_FURYSTANKTOOLS_COUNTED_PROTECTION_CHAMPION_POINTS), Pct(s.everyone),
+        PairText(s, "Protection", s.protectionLeft), PairText(s, "Aegis", s.aegisLeft),
+        #stars > 0 and table.concat(stars, ", ") or GetString(SI_FURYSTANKTOOLS_NONE))
 end
 
 -- What else is counted: skills that cut damage taken for each charge you hold. Nothing without one.

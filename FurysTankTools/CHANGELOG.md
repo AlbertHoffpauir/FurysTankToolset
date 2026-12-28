@@ -1,5 +1,12 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.27.06
+- **Damage you take** and the meter now match how the game works out a hit. Every reduction multiplies; before, Major/Minor Protection and your champion stars were added together, which showed a little too much mitigation.
+- Now counted too: Major/Minor Aegis, and the 10% less damage that every character takes. The line under the numbers names each part. Aegis works against the monsters of dungeons, trials and arenas only.
+- Your numbers will change. Example, at the resistance cap with both Protections, both Aegis, Preparation and Hardy: a 100,000 hit you don't block showed 36,500 and now shows 29,000.
+- "If base only" in the fight numbers uses the same math, for new fights.
+- Needs LibFury 2026.12.27.13.
+
 ## 2026.12.27.05
 - Fixed: on the Qualification Card, the "2 Stats" button sat too low and the gold line on the left was higher than the one on the right (since 2026.12.27.04).
 
