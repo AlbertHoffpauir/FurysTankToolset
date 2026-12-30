@@ -65,7 +65,6 @@ SI_FURYSTANKTOOLS_A_TANK_TEST_YOU_CAN_SHOW = "一个可以拿来展示的坦克�
 SI_FURYSTANKTOOLS_PASS_AND_YOU_GET_A_QUALIFICATION = "通过后你会得到一张资格卡：初级；或高级，要求你的 3 个增益和减益在其可生效时间内覆盖率达到 50% 或以上；或专家级，要求其中 5 个达到 80% 或以上。只有你施加的效果才算：首领身上的 Major 和 Minor 减益、Crusher 和 Off Balance，你的套装在首领身上的减益，以及你的技能或套装给全队的、在你身上的增益（例如 Expansive Frost Cloak 的 Major Resolve）。只给你自己的增益不算。当穿戴的套装说明某个效果每隔若干秒只能触发一次时，会按它最多能覆盖的时间来评判：Stonehulk Domination 的 Major Vulnerability（12 秒，每 15 秒一次）最多覆盖 80% 的时间，所以达到其中的 80% 就够了。",
 SI_FURYSTANKTOOLS_KEEP_YOUR_BEST_CARDS_PRESS_KEEP = "留存你最好的资格卡：在资格卡上按“留存此卡”（最多 5 张）。新通过的测试永远不会把留存的卡挤掉，你最新的 10 张卡也会保留。“我的资格卡”（在资格卡上、“测试”标签页，或 /ftank cards）会列出全部；点击其中一张即可打开。",
 SI_FURYSTANKTOOLS_TAKE_A_SCREENSHOT_OF_THE_CARD = "给资格卡截图，并使用“复制到 Discord”把它粘贴到 Discord。任何装有 Tank Toolset 的人都可以用 /ftank verify CODE @account 验证一张卡。代码能识破被修改过的卡；那场战斗的战斗日志才是真正的证明，所以请保留它，直到没有人怀疑这张卡为止。",
-SI_FURYSTANKTOOLS_N10_COMMANDS_AND_KEYS = "命令和按键",
 SI_FURYSTANKTOOLS_FTANK_OPENS_THE_TANK_PAGE_FTANK = "/ftank 打开和关闭 Tank Toolset 窗口。/ftank start 打开“从这里开始”，/ftank guide 打开各部分的作用，/ftank settings 打开设置。/ftank fights 打开你的战斗，/ftank test 打开坦克测试，/ftank card 打开你的上一张资格卡，/ftank cards 打开你的资格卡列表，/ftank verify CODE @account 验证别人的资格卡。/ftank move 解锁你的框以便摆放。/ftank close 收起战斗后仍显示的框。/ftank help 列出命令。如果其他插件占用了 /ftank，/furytank 作用相同。",
 SI_FURYSTANKTOOLS_UNDER_CONTROLS_FURY_S_ADDONS_FURY = "在 控制 > Fury's Addons > Fury's Tank Toolset 下，你可以为窗口、本页、移动我的框、坦克测试以及战斗后收起各框分别设置按键。",
 SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS = "/ftank test  坦克测试（vAS，单人，10 分钟）",

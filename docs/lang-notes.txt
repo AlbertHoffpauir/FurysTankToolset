@@ -65,7 +65,6 @@ SI_FURYSTANKTOOLS_A_TANK_TEST_YOU_CAN_SHOW	Start here guide line | long, wraps |
 SI_FURYSTANKTOOLS_PASS_AND_YOU_GET_A_QUALIFICATION	Start here guide line | long, wraps | tank qualification test
 SI_FURYSTANKTOOLS_KEEP_YOUR_BEST_CARDS_PRESS_KEEP	Start here guide line | long, wraps | tank qualification test
 SI_FURYSTANKTOOLS_TAKE_A_SCREENSHOT_OF_THE_CARD	Start here guide line | long, wraps | tank qualification test
-SI_FURYSTANKTOOLS_N10_COMMANDS_AND_KEYS	section title in Start here guide | one line, ~40 chars | slash commands and keybinds
 SI_FURYSTANKTOOLS_FTANK_OPENS_THE_TANK_PAGE_FTANK	Start here guide line | long, wraps | slash commands and keybinds
 SI_FURYSTANKTOOLS_UNDER_CONTROLS_FURY_S_ADDONS_FURY	Start here guide line | long, wraps | slash commands and keybinds
 SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS	chat line in /ftank help list | no limit | slash commands
