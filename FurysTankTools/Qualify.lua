@@ -120,9 +120,13 @@ local function WornSets()
     for _, set in ipairs(LibFury.Loadout.Sets()) do
         for name in pairs(set.names) do sets[name] = true end
         for _, bonus in ipairs(set.bonuses) do
-            if bonus.active then BonusCooldowns(bonus, set.name, limits) end
-            if bonus.active and ReachesGroup(bonus.text) then gives.group[set.name] = { [set.name] = true } end
-            if bonus.active then SortEffects(bonus.text, set.name, gives) end
+            if bonus.active then
+                BonusCooldowns(bonus, set.name, limits)
+                SortEffects(bonus.text, set.name, gives)
+            end
+            if bonus.active and ReachesGroup(bonus.text) then
+                gives.group[set.name] = { [set.name] = true }
+            end
         end
     end
     LibFury.Loadout.EachSkill(function(id) SortEffects(Plain(GetAbilityDescription(id, nil, "player")), id, gives) end)
