@@ -1,9 +1,10 @@
 -- Fury's Tank Toolset - the Tank test and its Qualification Card: hold the boss in veteran Asylum Sanctorium for 10
 -- minutes, alone, with your taunt up the whole time and without dying. Nothing here runs until you press Start. The
--- running test, the list of cards and their codes are LibFury's (RoleTest.lua there); the card window is our own.
+-- running test, the list of cards and their codes are LibFury's (RoleTest.lua there), the card's window too
+-- (RoleCard.lua); what the card shows is in QualifyCard.lua.
 
 local TT = FurysTankTools
-TT.qualifyInner = {}
+TT.qualifyInner = { drawn = {} }   -- drawn: what the card shows, filled by QualifyCard.lua
 local I = TT.qualifyInner
 local RoleTest, Roles, FR = LibFury.RoleTest, LibFury.Roles, LibFury.Fight
 
@@ -285,7 +286,7 @@ end
 Q = RoleTest.New(TT, {
     name = NAME, key = "FurysTankTools-Qualify-1", command = "/ftank",
     soFar = SoFar, cards = "qualifyCards", count = "qualifyCount", kept = "keep", boxPos = "qualifyBoxPos",
-    checks = CHECKS, tick = Tick, every = TICK,
+    checks = CHECKS, tick = Tick, every = TICK, drawn = I.drawn,
     elapsed = function(run) return run.startMs and GetFrameTimeMilliseconds() - run.startMs or 0 end,
     texts = {
         started = SI_FURYSTANKTOOLS_QUALIFICATION_TEST_STARTED_TAUNT_THE_BOSS, waiting = SI_FURYSTANKTOOLS_TAUNT_THE_BOSS_TO_START,
@@ -334,4 +335,4 @@ function Q.Stop()
     Stop()
 end
 
-I.NAME, I.ADV_N, I.ADV_PCT, I.EXP_N, I.EXP_PCT, I.TauntText = NAME, ADV_N, ADV_PCT, EXP_N, EXP_PCT, TauntText
+I.ADV_N, I.ADV_PCT, I.EXP_N, I.EXP_PCT, I.TauntText = ADV_N, ADV_PCT, EXP_N, EXP_PCT, TauntText

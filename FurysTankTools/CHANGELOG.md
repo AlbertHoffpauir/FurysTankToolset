@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.30.08
+- **The Qualification Card is the same card in all three role toolsets now.** Tank's card looks as it did; its window moved into LibFury so the Healer and DPS Toolset can show it too. The two page buttons read "Page 1" and "Page 2" (they were "1 Card" and "2 Stats"). Nothing on the card or on the stats page changed.
+- Needs LibFury 2026.12.30.07.
+
 ## 2026.12.30.07
 - **One color rule for how long something was up**, the same on every page of the Tank, Healer and DPS Toolset: green from 90% of the time, yellow from 70%, red under that.
 - Setup check: an effect that was up under 70% of your last fight is red now (yellow used to go down to 50%). The Tank test keeps its own pass marks.

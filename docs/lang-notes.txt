@@ -254,34 +254,20 @@ SI_FURYSTANKTOOLS_FOR_VETERAN_TRIALS_ONLY_HARD_MODES	What it shows text in the t
 SI_FURYSTANKTOOLS_HOLD_THE_BOSS_IN_VETERAN_ASYLUM	intro text at the top of the Qualification test window | wraps | Qualification test
 SI_FURYSTANKTOOLS_THE_TEST_FAILS_WHEN_YOU_DIE	rules text in the Qualification test window, small font | wraps | Qualification test
 SI_FURYSTANKTOOLS_THE_LIST_OF_YOUR_QUALIFICATION_CARDS	tooltip on the My cards button | long, wraps | Qualification Cards
-SI_FURYSTANKTOOLS_N1_CARD	page tab button on the card | 90-110 px, ~11 chars (font shrinks to 13) | Qualification Card
 SI_FURYSTANKTOOLS_PAGE_1_THE_QUALIFICATION_CARD_THIS	tooltip on the 1 Card page tab | long, wraps | Qualification Card
-SI_FURYSTANKTOOLS_N2_STATS	page tab button on the card | 90-110 px, ~11 chars (font shrinks to 13) | Qualification Card
 SI_FURYSTANKTOOLS_PAGE_2_YOUR_TANK_STATS_FROM	tooltip on the 2 Stats page tab | long, wraps | Qualification Card
-SI_FURYSTANKTOOLS_KEEP_THIS_CARD	Fury button on the card | 186 px, ~24 chars (font shrinks to 13) | Qualification Cards
-SI_FURYSTANKTOOLS_KEPT_NEW_PASSES_NEVER_PUSH_THIS	tooltip on the Keep button when the card is kept | long, wraps | Qualification Cards
-SI_FURYSTANKTOOLS_YOU_KEEP_CARDS_ALREADY_THE_MOST	tooltip on the Keep button when the keep limit is reached, %d = limit | long, wraps | Qualification Cards
-SI_FURYSTANKTOOLS_KEEPS_THIS_CARD_NEW_PASSES_NEVER	tooltip on the Keep button, %d = keep limit, %d = newest cards kept | long, wraps | Qualification Cards
 SI_FURYSTANKTOOLS_QUALIFICATION_CARD	card heading, large antique font, upper case | ~30 chars, one line | Qualification Card
-SI_FURYSTANKTOOLS_VERIFY_IN_GAME_FTANK_VERIFY_CODE	footer line on the card, small font | one line, ~50 chars | card verification
 SI_FURYSTANKTOOLS_OPENS_ONE_DISCORD_POST_THAT_SUMS	tooltip on the Copy for Discord button of the card | long, wraps | Discord export
 SI_FURYSTANKTOOLS_CLOSES_THE_CARD_FTANK_CARD_OPENS	tooltip on the Close button | wraps | Qualification Card
-SI_FURYSTANKTOOLS_CARD_NO_V	card number top right, small | one line, ~25 chars | Qualification Card
 SI_FURYSTANKTOOLS_VETERAN_ASYLUM_SANCTORIUM	card line: zone, then %s boss, %s server, %s date | one line, ~70 chars | Qualification Card
 SI_FURYSTANKTOOLS_N10_00_NEEDED	small text under the HELD tile on the card | tile, ~20 chars | Qualification Card
 SI_FURYSTANKTOOLS_NO_GAP_OVER_HALF_A_SECOND	small text under the TAUNT tile on the card | tile, ~22 chars, wraps (guess) | Qualification Card
 SI_FURYSTANKTOOLS_STOOD_THE_WHOLE_FIGHT	small text under the DEATHS tile on the card | tile, ~22 chars, wraps (guess) | Qualification Card
-SI_FURYSTANKTOOLS_KEPT_UP_BY_YOU_AT_80	header of the buffs and debuffs list on the card, %d counts | one line, ~60 chars | Qualification Card
 SI_FURYSTANKTOOLS_ONLY_EFFECTS_YOU_PUT_UP_COUNT_A_WORN_SET	note below the buffs list on the card when a set effect (marked *) is listed | wraps | Qualification Card
 SI_FURYSTANKTOOLS_ONLY_EFFECTS_YOU_PUT_UP_COUNT	note below the buffs list on the card | wraps | Qualification Card
 SI_FURYSTANKTOOLS_NO_BUFFS_OR_DEBUFFS_ONLY_EFFECTS	note below the buffs list on the card when no effects were seen | wraps | Qualification Card
-SI_FURYSTANKTOOLS_TIER_THIS_CARD	tier ladder line on the card, %s tier name | ~30 chars | Qualification Card
-SI_FURYSTANKTOOLS_TIER_EARNED	tier ladder line on the card, %s tier name | ~30 chars | Qualification Card
-SI_FURYSTANKTOOLS_TIER_NOT_EARNED	tier ladder line on the card, %s tier name | ~30 chars | Qualification Card
 SI_FURYSTANKTOOLS_VETERAN_SOLO_NO_COMPANION_ENCOUNTER_LOG	footer line on the card under the code, small font | one line, ~55 chars | Qualification Card
-SI_FURYSTANKTOOLS_KEPT_OF	Keep button text when the card is kept, %d of %d | 186 px, ~22 chars (font shrinks to 13) | Qualification Cards
 SI_FURYSTANKTOOLS_NO_CARDS_YET_FTANK_TEST_OPENS	line in the empty card list | one line, ~50 chars | Qualification Cards
-SI_FURYSTANKTOOLS_NO_QUALIFICATION_CARD_YET_FTANK_TEST	chat line on /ftank card without cards | no limit | Qualification Cards
 SI_FURYSTANKTOOLS_TAUNT_UP_HELD_10_00_NO_DEATHS	result of /ftank verify, %s taunt uptime percent | no limit | card verification
 SI_FURYSTANKTOOLS_IF_THE_CARD_YOU_WERE_SHOWN	line in the verify result | no limit | card verification
 SI_FURYSTANKTOOLS_A_CODE_CAN_ONLY_CATCH_AN	line in the verify result | no limit | card verification
