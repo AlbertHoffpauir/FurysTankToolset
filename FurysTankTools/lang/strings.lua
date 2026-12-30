@@ -366,6 +366,7 @@ SI_FURYSTANKTOOLS_N100_000_PHYSICAL_HIT_BECOMES = "100,000 physical hit becomes"
 SI_FURYSTANKTOOLS_N100_000_SPELL_HIT_BECOMES = "100,000 spell hit becomes",
 -- 2026.12.20.02: synergies you give count on the Qualification Card
 SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO = "Synergies you give count too, like buffs and debuffs: a synergy is up for 20 seconds after each cast of the skill that offers it, because each player can take a synergy once every 20 seconds. A fresh one every 20 seconds is 100%.",
+SI_FURYSTANKTOOLS_SET_FOR_OTHERS_COUNTS = "%s counts too while you are above %d%% health. It helps your group but never you, so there is no buff on you to see.",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS_CLOSEST = "Not %s: it needs %d buffs, debuffs or synergies at %s or more, you had %d. Closest: %s.",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS = "Not %s: it needs %d buffs, debuffs or synergies at %s or more, you had %d.",
 SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN = "Only effects you put up count: debuffs on the boss, buffs on you that your skills or sets give the group, and synergies you give (up 20 s after each cast).",

@@ -359,6 +359,7 @@ SI_FURYSTANKTOOLS_N100_000_PHYSICAL_HIT_BECOMES = "Coup physique de 100 000 devi
 SI_FURYSTANKTOOLS_N100_000_SPELL_HIT_BECOMES = "Coup magique de 100 000 devient",
 -- 2026.12.20.02: synergies you give count on the Qualification Card
 SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO = "Les synergies que vous donnez comptent aussi, comme les bonus et les malus : une synergie est active 20 secondes après chaque lancement de la compétence qui l'offre, car chaque joueur peut prendre une synergie une fois toutes les 20 secondes. Une nouvelle toutes les 20 secondes vaut 100%.",
+SI_FURYSTANKTOOLS_SET_FOR_OTHERS_COUNTS = "%s compte aussi tant que vous avez plus de %d%% de Santé. L'ensemble aide votre groupe mais jamais vous : aucun bonus n'est donc visible sur vous.",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS_CLOSEST = "%s non obtenu : il faut %d bonus, malus ou synergies à %s ou plus, vous en aviez %d. Les plus proches : %s.",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS = "%s non obtenu : il faut %d bonus, malus ou synergies à %s ou plus, vous en aviez %d.",
 SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN = "Seuls les effets que vous posez comptent : les malus sur le boss, les bonus sur vous que vos compétences ou ensembles donnent au groupe, et les synergies que vous donnez (actives 20 s après chaque lancement).",

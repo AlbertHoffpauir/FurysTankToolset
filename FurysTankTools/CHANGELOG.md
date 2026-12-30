@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.30.03
+- **Tank test**: Lucent Echoes (Perfected too) now counts, for the time you are above 50% health. It raises your group's Critical Damage and Critical Healing but never your own, so there is no buff on you and the test never saw it. At 50% health or less it only protects you, so that time does not count.
+- When you wear it on one bar only, it counts while you hold that bar.
+- The Test tab says so when you wear it. English game text only, like the other group buffs in the test.
+
 ## 2026.12.30.02
 - Tidied up the code: the check for buffs that only you get is now in LibFury, shared with the Healer test. The Tank test counts as in 2026.12.30.01.
 - Needs LibFury 2026.12.30.01.
