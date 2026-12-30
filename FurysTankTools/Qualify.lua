@@ -54,18 +54,53 @@ local function ReachesGroup(text)
         or string.find(low, " ally", 1, true) ~= nil
 end
 
-local function AddMajorMinor(text, into)
-    for _, kind in ipairs({ "Major %u%a+", "Minor %u%a+" }) do
-        for name in string.gmatch(text, kind) do into[name] = true end
+-- Words that give an effect to you alone, words that do so when nobody else is named before them, and words that name
+-- others. "Members within 12 meters of you gain" is about the members.
+local YOURS = { "you gain ", "you also gain ", ", gain ", "gaining ", "grants? you ", "granting you ", "while slotted" }
+local YOURS_ALONE = { "%.%s*gain ", " and gain ", " to gain " }
+local THEIRS = { "group", "allies", " ally" }
+local NOT_YOU = { "of you gain ", "near you gain ", "around you gain " }
+
+-- Where the last of these words ends, or 0.
+local function LastOf(low, words)
+    local last = 0
+    for _, word in ipairs(words) do
+        local _, at = string.find(low, "^.*" .. word)
+        last = math.max(last, at or 0)
     end
+    return last
 end
 
--- The Major and Minor buffs your slotted skills (both bars) give the group.
-local function SkillGroupBuffs(into)
-    LibFury.Loadout.EachSkill(function(id)
-        local text = Plain(GetAbilityDescription(id, nil, "player"))
-        if ReachesGroup(text) then AddMajorMinor(text, into) end
-    end)
+-- Who gets an effect named after this part of its sentence: "yours", "theirs" (the group too) or nil when it does not
+-- say. The nearest word decides: "you gain Major X, and you and group members gain Minor Y".
+local function WhoGets(before)
+    local low = "." .. string.lower(before)
+    for _, word in ipairs(NOT_YOU) do low = string.gsub(low, word, "allies ") end
+    local theirs = LastOf(low, THEIRS)
+    local yours = LastOf(low, YOURS)
+    if theirs == 0 then yours = math.max(yours, LastOf(low, YOURS_ALONE)) end
+    if yours > theirs then return "yours" end
+    return theirs > 0 and "theirs" or nil
+end
+
+-- The Major and Minor effects of one skill's or set bonus' text. into.group: the group gets it too, with who gives it
+-- (the skill's id or the set's name). into.yours: only you get it.
+local function SortEffects(text, giver, into)
+    local reaches, who = ReachesGroup(text), {}
+    for sentence in string.gmatch(text, "[^%.\n]+") do
+        for at, name in string.gmatch(sentence, "()(M[ai][jn]or %u%a+)") do
+            local gets = WhoGets(string.sub(sentence, 1, at - 1))
+            who[name] = (who[name] == "theirs" and "theirs") or gets or who[name] or "unsaid"
+        end
+    end
+    for name, gets in pairs(who) do
+        if reaches and gets ~= "yours" then
+            into.group[name] = into.group[name] or {}
+            into.group[name][giver] = true
+        else
+            into.yours[name] = true
+        end
+    end
 end
 
 -- An active set bonus that says "for N seconds ... once every M seconds" limits the effects it names
@@ -81,19 +116,17 @@ local function BonusCooldowns(bonus, setName, into)
 end
 
 local function WornSets()
-    local sets, limits, group = {}, {}, {}
+    local sets, limits, gives = {}, {}, { group = {}, yours = {} }
     for _, set in ipairs(LibFury.Loadout.Sets()) do
         for name in pairs(set.names) do sets[name] = true end
         for _, bonus in ipairs(set.bonuses) do
             if bonus.active then BonusCooldowns(bonus, set.name, limits) end
-            if bonus.active and ReachesGroup(bonus.text) then
-                group[set.name] = true
-                AddMajorMinor(bonus.text, group)
-            end
+            if bonus.active and ReachesGroup(bonus.text) then gives.group[set.name] = { [set.name] = true } end
+            if bonus.active then SortEffects(bonus.text, set.name, gives) end
         end
     end
-    SkillGroupBuffs(group)
-    return sets, limits, group
+    LibFury.Loadout.EachSkill(function(id) SortEffects(Plain(GetAbilityDescription(id, nil, "player")), id, gives) end)
+    return sets, limits, gives
 end
 
 -- The first boss your taunt is on, or nil.
@@ -114,10 +147,25 @@ local function ReadMine(tag, sets, setsOnly, into)
     end
 end
 
+-- Does this buff on you reach the group? When something else you use gives the same buff to you alone, it counts only
+-- while a skill of yours that gives it to the group lasts, from its cast (one without a time lasts on).
+local function GivenToGroup(run, name, now)
+    local from = run.gives.group[name]
+    if not from or not run.gives.yours[name] then return from ~= nil end
+    for giver in pairs(from) do
+        local cast = run.casts and run.casts[giver]
+        local lasts = cast and GetAbilityDuration(giver, nil, "player")
+        if cast and (lasts == 0 or now - cast <= lasts) then return true end
+    end
+    return false
+end
+
 -- Synergies you give count like buffs and debuffs: up for SYNERGY_MS after each cast of the skill that offers one.
 -- Who takes it is not reported. 100% = a fresh one every 20 seconds.
 local function OnCast(_, _, id)
     local run = Q.Run()
+    run.casts = run.casts or {}
+    run.casts[id] = GetFrameTimeMilliseconds()
     if not run.startMs then return end
     if not TT.Fight.GivesSynergy(id) then return end
     run.synergies[Clean(GetAbilityName(id))] = { icon = GetAbilityIcon(id), last = GetFrameTimeMilliseconds() }
@@ -127,9 +175,12 @@ end
 -- whole fight showed.
 local function Sample(run, tag, now)
     run.samples = run.samples + 1
-    local seen = {}
+    local seen, onYou = {}, {}
     ReadMine(tag, run.sets, false, seen)
-    ReadMine("player", run.group, true, seen)
+    ReadMine("player", run.gives.group, true, onYou)
+    for name, info in pairs(onYou) do
+        if GivenToGroup(run, name, now) then seen[name] = info end
+    end
     for name, s in pairs(run.synergies) do
         if now - s.last <= SYNERGY_MS then seen[name] = { icon = s.icon } end
     end
@@ -191,7 +242,7 @@ local function StartClock(run, now)
     run.startMs, run.lastSeen, run.boss = now, now, Clean(GetUnitName(tag))
     run.ticks, run.samples, run.downMs, run.longest = 0, 0, 0, 0
     run.effects, run.synergies = {}, {}
-    run.sets, run.limits, run.group = WornSets()
+    run.sets, run.limits, run.gives = WornSets()
     Q.StatsBegin(now)                              -- page 2 of the card
     TT.Theme.Alert(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_THE_CLOCK_IS_RUNNING), "info", 3000, run.boss, true)
     TT.Msg(string.format(GetString(SI_FURYSTANKTOOLS_THE_CLOCK_STARTED_ON_HOLD_IT_FOR_10_00), run.boss))
