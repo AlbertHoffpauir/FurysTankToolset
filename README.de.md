@@ -194,6 +194,8 @@ Nur Effekte, die du aufträgst, zählen: Beeinträchtigungen auf dem Boss und Ve
 
 **Behalte deine besten Karten.** Deine 10 neuesten Karten bleiben von selbst erhalten. Klicke auf **Diese Karte behalten**, um bis zu 5 weitere dauerhaft zu behalten: Neue bestandene Tests verdrängen sie nie. **Meine Karten** (oder `/ftank cards`) listet sie auf. Klicke eine an, um sie zu öffnen.
 
+**Vorzeitig beendet?** Klicke auf **Test stoppen** oder scheitere, und der Tab Test zeigt deine Ergebnisse bis dahin und die Stufe, die sie ergeben würden. Ein vorzeitig beendeter Test gibt keine Karte.
+
 **Eine Karte prüfen.** Jeder mit Tank Toolset kann `/ftank verify CODE @account` eingeben. Der Code erkennt eine bearbeitete Karte. Das Begegnungsprotokoll dieses Kampfes ist der echte Beweis.
 
 **Deine Karten in jeder Rolle.** Ist ein weiteres Rollen-Toolset von Fury installiert, listet der Reiter Test die neueste Karte jeder Rolle mit Stufe, Datum und Prüfbefehl.

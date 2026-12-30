@@ -194,6 +194,8 @@ Seuls les effets que vous mettez en place comptent : les malus sur le boss, et l
 
 **Gardez vos meilleures cartes.** Vos 10 cartes les plus récentes sont gardées d'office. Cliquez sur **Garder cette carte** pour en garder jusqu'à 5 de plus pour de bon : les nouvelles réussites ne les chassent jamais. **Mes cartes** (ou `/ftank cards`) les liste. Cliquez sur l'une d'elles pour l'ouvrir.
 
+**Arrêté trop tôt ?** Cliquez sur **Arrêter le test**, ou échouez, et l'onglet Test montre vos résultats jusque-là et le niveau qu'ils donneraient. Un test terminé trop tôt ne donne pas de carte.
+
 **Vérifier une carte.** Toute personne qui a Tank Toolset peut taper `/ftank verify CODE @account`. Le code détecte une carte modifiée. Le registre des rencontres de ce combat est la vraie preuve.
 
 **Vos cartes dans chaque rôle.** Si une autre toolset de rôle de Fury est installée, l'onglet Test liste la carte la plus récente de chaque rôle avec son niveau, sa date et sa commande de vérification.

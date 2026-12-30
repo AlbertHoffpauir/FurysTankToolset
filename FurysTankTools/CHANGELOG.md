@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.30.06
+- **Tank test: results so far.** Stop the test, or fail it, and the Test tab shows your taunt uptime, each buff, debuff and synergy with its percent, and the level those numbers would give. A test that ends early still gives no card.
+- Needs LibFury 2026.12.30.05.
+
 ## 2026.12.30.05
 - **Same look as the Healer and DPS Toolset.** A fight on the Fights tab now comes in the same order in all three: What to fix, Your numbers, what you kept up, the graph, Deaths, Resources, Your skills, then the tank's own parts.
 - "Your deaths" is "Deaths" and "Taunts and skills" is "Your skills", the same names as in the other two. The parts you ticked stay ticked.

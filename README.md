@@ -192,6 +192,8 @@ Only effects you put up count: debuffs on the boss, and buffs your skills or set
 
 **Keep your best cards.** Your 10 newest cards are kept by themselves. Click **Keep this card** to keep up to 5 more for good: new passes never push them out. **My cards** (or `/ftank cards`) lists them. Click one to open it.
 
+**Stopped early?** Press **Stop the test**, or fail it, and the Test tab shows your results so far and the level they would give. A test that ends early gives no card.
+
 **Check a card.** Anyone with Tank Toolset can type `/ftank verify CODE @account`. The code catches an edited card. The encounter log of that fight is the real proof.
 
 **Your cards in every role.** With another of Fury's role toolsets installed, the Test tab lists the newest card of each role with its level, date and check command.

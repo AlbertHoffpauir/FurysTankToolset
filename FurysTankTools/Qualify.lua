@@ -190,6 +190,20 @@ local function Judged(run)
     return list, adv, exp
 end
 
+local function TierOf(adv, exp) return (exp >= EXP_N and 3) or (adv >= ADV_N and 2) or 1 end
+
+-- The test ended early: your numbers up to now. Your effects say the level, as they do at the pass.
+local function SoFar(run)
+    if not run.startMs or run.samples == 0 then return nil end
+    local now = GetFrameTimeMilliseconds()
+    local ms = math.max(now - run.startMs, 1)
+    local down = run.downMs + (run.downAt and now - run.downAt or 0)
+    local list, adv, exp = Judged(run)
+    return { ms = ms, tier = TierOf(adv, exp), effects = list, Draw = function(lines)
+        lines.Row(GetString(SI_LIBFURY_LINE_TAUNT), { false, false, TauntText(math.floor((ms - down) * 1000 / ms + 0.5)) })
+    end }
+end
+
 -- 10:00: you passed. Your effects say how far.
 local function Pass(run, now)
     local span = now - run.startMs
@@ -197,7 +211,7 @@ local function Pass(run, now)
     local stats = Q.StatsFinish(span)              -- page 2
     Q.Stop()
     local list, adv, exp = Judged(run)
-    local tier = (exp >= EXP_N and 3) or (adv >= ADV_N and 2) or 1
+    local tier = TierOf(adv, exp)
     Q.Passed({
         time = os.time(), tier = tier, permille = math.min(math.floor((span - run.downMs) * 1000 / span + 0.5), 1000),
         count = tier == 3 and exp or adv, need = tier == 3 and EXP_PCT or ADV_PCT,
@@ -270,7 +284,7 @@ end
 -- The clock box, the test itself, the saved cards, their codes and the copy window are the same in every role toolset.
 Q = RoleTest.New(TT, {
     name = NAME, key = "FurysTankTools-Qualify-1", command = "/ftank",
-    cards = "qualifyCards", count = "qualifyCount", kept = "keep", boxPos = "qualifyBoxPos",
+    soFar = SoFar, cards = "qualifyCards", count = "qualifyCount", kept = "keep", boxPos = "qualifyBoxPos",
     checks = CHECKS, tick = Tick, every = TICK,
     elapsed = function(run) return run.startMs and GetFrameTimeMilliseconds() - run.startMs or 0 end,
     texts = {

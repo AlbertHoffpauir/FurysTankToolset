@@ -194,6 +194,8 @@ Solo cuentan los efectos que pones tú: desventajas en el jefe y ventajas que tu
 
 **Guarda tus mejores tarjetas.** Tus 10 tarjetas más recientes se guardan solas. Haz clic en **Conservar esta tarjeta** para conservar hasta 5 más para siempre: los nuevos aprobados nunca las desplazan. **Mis tarjetas** (o `/ftank cards`) las lista. Haz clic en una para abrirla.
 
+**¿Terminó antes?** Pulsa **Detener el examen**, o suspende, y la pestaña del examen muestra tus resultados hasta ahí y el nivel que darían. Un examen que termina antes no da tarjeta.
+
 **Comprueba una tarjeta.** Cualquiera con Tank Toolset puede escribir `/ftank verify CODE @account`. El código detecta una tarjeta editada. El registro de encuentros de ese combate es la prueba real.
 
 **Tus tarjetas en cada rol.** Con otro toolset de rol de Fury instalado, la pestaña Examen muestra la tarjeta más reciente de cada rol con su nivel, fecha y comando de verificación.
