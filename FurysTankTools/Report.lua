@@ -4,7 +4,7 @@
 local TT = FurysTankTools
 local Roles, Clock = LibFury.Roles, LibFury.Clock
 
-local GOOD_UP, FAIR_UP = 0.9, 0.7                 -- uptimes: green from, yellow from
+local GOOD_UP, FAIR_UP = Roles.UP_GOOD, Roles.UP_FAIR   -- uptimes: green from, yellow from (the same in every role toolset)
 local GOOD_BLOCK, FAIR_BLOCK = 0.7, 0.4           -- hits blocked: green from, yellow from
 local DRY = 0.02                                  -- of the pool: nothing left
 local LONG_DROP = 2                               -- seconds without your taunt that show red

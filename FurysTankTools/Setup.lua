@@ -9,7 +9,6 @@ local Roles, FR = LibFury.Roles, LibFury.Fight
 local Defense = Roles.Defense
 local RESIST_CAP, BLOCK_CAP, Taken = Defense.RESIST_CAP, Defense.BLOCK_CAP, Defense.Taken
 local HIT = 100000             -- the example hit
-local GOOD_UP, FAIR_UP = 0.9, 0.5
 
 local TIPS = {
     ["Major Resolve"] = SI_FURYSTANKTOOLS_MORE_PHYSICAL_AND_SPELL_RESISTANCE_ALREADY,
@@ -136,7 +135,7 @@ end
 local function Uptime(count, looks)
     if looks == 0 then return { "-", "muted" } end
     local share = (count or 0) / looks
-    local color = share >= GOOD_UP and "good" or share >= FAIR_UP and "warn" or share > 0 and "low" or "muted"
+    local color = share > 0 and LibFury.Roles.UpKind(share) or "muted"
     return { zo_round(share * 100) .. "%", color }
 end
 
