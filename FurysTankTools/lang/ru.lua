@@ -234,7 +234,6 @@ SI_FURYSTANKTOOLS_LAST_MISSED_BLOCKS_LIST = "Последние пропущен
 SI_FURYSTANKTOOLS_BIGGEST_MISSED_BLOCK = "Сильнейший пропущенный блок: %s.",
 SI_FURYSTANKTOOLS_NO_TAUNTS_IN_THIS_FIGHT = "В этом бою провокаций не было.",
 SI_FURYSTANKTOOLS_DROPPED = "Спадала",
-SI_FURYSTANKTOOLS_IMMUNE = "Иммунитет",
 SI_FURYSTANKTOOLS_NAME_DIED = "%s  (умер)",
 SI_FURYSTANKTOOLS_TAUNT_UP_2 = "под провокацией",
 SI_FURYSTANKTOOLS_BLOCK_UP_2 = "в блоке",

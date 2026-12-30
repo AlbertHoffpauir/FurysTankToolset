@@ -112,7 +112,7 @@ local function Taunts(L, f)
     Title(L, SI_FURYSTANKTOOLS_TAUNTS_2)
     if #f.taunts == 0 then return L.Add(GetString(SI_FURYSTANKTOOLS_NO_TAUNTS_IN_THIS_FIGHT), "sub") end
     if f.tauntNote then L.Add(f.tauntNote, "sub") end
-    Heads(L, SI_LIBFURY_LINE_TAUNT, SI_FURYSTANKTOOLS_DROPPED, SI_FURYSTANKTOOLS_IMMUNE)
+    Heads(L, SI_LIBFURY_LINE_TAUNT, SI_FURYSTANKTOOLS_DROPPED, SI_LIBFURY_ROT_IMMUNE)
     local tip = GetString(SI_FURYSTANKTOOLS_TAUNT_UP_HOW_MUCH_OF_THE)
     for _, mob in ipairs(f.taunts) do
         L.Row(mob.dead and string.format(GetString(SI_FURYSTANKTOOLS_NAME_DIED), mob.name) or mob.name,

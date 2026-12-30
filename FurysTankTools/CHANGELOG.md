@@ -5,6 +5,7 @@
 - The same goes for every Major or Minor buff that a skill or set gives only to you, also when the same skill helps your group in another way: Major Protection from Hearth and Home, Minor Protection from Runic Defense, Major Mending from Igneous Shield.
 - When you use both, one for the group and one for you alone, the buff counts from each cast of the group skill, for as long as that skill lasts.
 - Cards you already earned stay as they are.
+- Needs LibFury 2026.12.28.04.
 
 ## 2026.12.28.01
 - Texts only: the addon page and the READMEs now say that the Setup check counts Protection, Aegis and the 10% every character has. The notes of 2026.12.27.04 now say that it needs one full game restart.
