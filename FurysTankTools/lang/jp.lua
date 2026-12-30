@@ -359,7 +359,6 @@ SI_FURYSTANKTOOLS_N100_000_PHYSICAL_HIT_BECOMES = "100,000の物理攻撃の結�
 SI_FURYSTANKTOOLS_N100_000_SPELL_HIT_BECOMES = "100,000の呪文攻撃の結果",
 -- 2026.12.20.02: synergies you give count on the Qualification Card
 SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO = "あなたが出すシナジーもバフやデバフと同じように数えます: シナジーを出すスキルを使うたびに20秒間有効とみなします。各プレイヤーは20秒に1回シナジーを使えるためです。20秒ごとに新しく出せば100%です。",
-SI_FURYSTANKTOOLS_SET_FOR_OTHERS_COUNTS = "%sも、自分の体力が%d%%を超えている間は数えられます。グループには効きますが自分には効かないため、自分に強化効果は表示されません。",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS_CLOSEST = "%s には届きません: バフ、デバフ、シナジーを %d 個、%s 以上維持する必要がありますが、あなたは %d 個でした。最も近いもの: %s。",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS = "%s には届きません: バフ、デバフ、シナジーを %d 個、%s 以上維持する必要がありますが、あなたは %d 個でした。",
 SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN = "あなたが付けた効果のみ数えます: ボスへのデバフ、あなたのスキルやセットがグループに与える、あなたについているバフ、そしてあなたが出すシナジー (使用後20秒間有効)。",

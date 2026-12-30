@@ -98,30 +98,6 @@ local function WornSets()
     return sets, limits, gives
 end
 
--- Worn sets that help your group but never you, so no buff of theirs is ever on you to see. Read from the set's own text:
--- "While you have more than 50% Health, ... of any group members not wearing <the set>" (Lucent Echoes).
--- each: name, icon, need, pieces (worn on the body, front and back bar), above (works over this % of your health; 0 = always)
-local function OthersOnlySets()
-    local list = {}
-    for _, set in ipairs(LibFury.Loadout.Sets()) do
-        for _, bonus in ipairs(set.bonuses) do
-            if bonus.active and string.find(bonus.low, "group members not wearing", 1, true) then
-                list[#list + 1] = { name = set.name, icon = GetItemLinkIcon(set.link), need = bonus.need,
-                    pieces = bonus.perfected and set.perfected or set.all,
-                    above = tonumber(string.match(bonus.low, "more than (%d+)%% health")) or 0 }
-            end
-        end
-    end
-    return list
-end
-
--- Does such a set help your group right now: enough pieces on the bar you hold, and enough health?
-local function HelpsOthers(set)
-    local bar = GetActiveWeaponPairInfo() == ACTIVE_WEAPON_PAIR_BACKUP and "back" or "front"
-    local health, most = GetUnitPower("player", POWERTYPE_HEALTH)
-    return set.pieces.body + set.pieces[bar] >= set.need and health * 100 > most * set.above
-end
-
 -- The first boss your taunt is on, or nil.
 local function TauntedBoss()
     for _, tag in ipairs(FR.BOSSES) do
@@ -174,8 +150,8 @@ local function Sample(run, tag, now)
     for name, info in pairs(onYou) do
         if GivenToGroup(run, name, now) then seen[name] = info end
     end
-    for _, set in ipairs(run.othersOnly) do
-        if HelpsOthers(set) then seen[set.name] = { icon = set.icon } end
+    for _, set in ipairs(run.forOthers) do
+        if Roles.Skills.HelpsOthers(set) then seen[set.name] = { icon = set.icon } end
     end
     for name, s in pairs(run.synergies) do
         if now - s.last <= SYNERGY_MS then seen[name] = { icon = s.icon } end
@@ -239,7 +215,7 @@ local function StartClock(run, now)
     run.ticks, run.samples, run.downMs, run.longest = 0, 0, 0, 0
     run.effects, run.synergies = {}, {}
     run.sets, run.limits, run.gives = WornSets()
-    run.othersOnly = OthersOnlySets()
+    run.forOthers = Roles.Skills.SetsForOthers()
     Q.StatsBegin(now)                              -- page 2 of the card
     TT.Theme.Alert(GetString(SI_FURYSTANKTOOLS_QUALIFICATION_TEST_THE_CLOCK_IS_RUNNING), "info", 3000, run.boss, true)
     TT.Msg(string.format(GetString(SI_FURYSTANKTOOLS_THE_CLOCK_STARTED_ON_HOLD_IT_FOR_10_00), run.boss))
@@ -324,9 +300,7 @@ function Q.Fill(lines)
     lines.Add(GetString(SI_LIBFURY_TEST_THE_LEVELS), "title")
     lines.Add(GetString(SI_FURYSTANKTOOLS_FOR_VETERAN_TRIALS_ONLY_HARD_MODES))
     lines.Add(GetString(SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO), "sub")
-    for _, set in ipairs(OthersOnlySets()) do
-        lines.Add(string.format(GetString(SI_FURYSTANKTOOLS_SET_FOR_OTHERS_COUNTS), set.name, set.above), "sub")
-    end
+    Q.AddSetsForOthers(lines)
     Q.AddResult(lines)
 end
 

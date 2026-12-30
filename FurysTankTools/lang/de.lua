@@ -359,7 +359,6 @@ SI_FURYSTANKTOOLS_N100_000_PHYSICAL_HIT_BECOMES = "100.000 physischer Treffer wi
 SI_FURYSTANKTOOLS_N100_000_SPELL_HIT_BECOMES = "100.000 magischer Treffer wird zu",
 -- 2026.12.20.02: synergies you give count on the Qualification Card
 SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO = "Synergien, die du gibst, zählen auch, wie Verbesserungen und Beeinträchtigungen: Eine Synergie ist nach jedem Wirken der Fertigkeit, die sie anbietet, 20 Sekunden lang aktiv, weil jeder Spieler eine Synergie einmal alle 20 Sekunden nehmen kann. Alle 20 Sekunden eine neue sind 100%.",
-SI_FURYSTANKTOOLS_SET_FOR_OTHERS_COUNTS = "%s zählt auch, solange du über %d%% Leben hast. Es hilft deiner Gruppe, aber nie dir selbst, darum siehst du keine Verstärkung an dir.",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS_CLOSEST = "Nicht %s: dafür braucht es %d Verbesserungen, Beeinträchtigungen oder Synergien bei %s oder mehr, du hattest %d. Am nächsten dran: %s.",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS = "Nicht %s: dafür braucht es %d Verbesserungen, Beeinträchtigungen oder Synergien bei %s oder mehr, du hattest %d.",
 SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN = "Nur Effekte, die du aufträgst, zählen: Beeinträchtigungen auf dem Boss, Verbesserungen auf dir, die deine Fertigkeiten oder Sets der Gruppe geben, und Synergien, die du gibst (nach jedem Wirken 20 s aktiv).",

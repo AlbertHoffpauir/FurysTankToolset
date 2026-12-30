@@ -359,7 +359,6 @@ SI_FURYSTANKTOOLS_N100_000_PHYSICAL_HIT_BECOMES = "100,000 物理攻击变为",
 SI_FURYSTANKTOOLS_N100_000_SPELL_HIT_BECOMES = "100,000 法术攻击变为",
 -- 2026.12.20.02: synergies you give count on the Qualification Card
 SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO = "你给出的协同也像增益和减益一样计入：每次施放提供协同的技能后，该协同算作生效 20 秒，因为每名玩家每 20 秒可以使用一次协同。每 20 秒给出一个新的就是 100%。",
-SI_FURYSTANKTOOLS_SET_FOR_OTHERS_COUNTS = "%s在你的生命值高于%d%%时也计入。它只帮助你的队伍，从不作用于你自己，所以你身上看不到增益。",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS_CLOSEST = "未达到%s：需要 %d 个增益、减益或协同达到 %s 或以上，你有 %d 个。最接近的：%s。",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS = "未达到%s：需要 %d 个增益、减益或协同达到 %s 或以上，你有 %d 个。",
 SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN = "只计算你施加的效果：首领身上的减益，你身上由你的技能或套装提供给队伍的增益，以及你给出的协同（每次施放后生效 20 秒）。",

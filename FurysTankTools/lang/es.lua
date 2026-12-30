@@ -359,7 +359,6 @@ SI_FURYSTANKTOOLS_N100_000_PHYSICAL_HIT_BECOMES = "Golpe físico de 100 000 qued
 SI_FURYSTANKTOOLS_N100_000_SPELL_HIT_BECOMES = "Golpe de hechizo de 100 000 queda en",
 -- 2026.12.20.02: synergies you give count on the Qualification Card
 SI_FURYSTANKTOOLS_SYNERGIES_COUNT_TOO = "Las sinergias que das también cuentan, como las ventajas y desventajas: una sinergia está activa 20 segundos tras cada lanzamiento de la habilidad que la ofrece, porque cada jugador puede usar una sinergia una vez cada 20 segundos. Una nueva cada 20 segundos es el 100%.",
-SI_FURYSTANKTOOLS_SET_FOR_OTHERS_COUNTS = "%s también cuenta mientras tengas más del %d%% de salud. Ayuda a tu grupo pero nunca a ti, así que no verás ninguna ventaja sobre ti.",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS_CLOSEST = "Sin %s: hacen falta %d ventajas, desventajas o sinergias al %s o más y tuviste %d. Las más cercanas: %s.",
 SI_FURYSTANKTOOLS_NOT_IT_NEEDS_EFFECTS = "Sin %s: hacen falta %d ventajas, desventajas o sinergias al %s o más y tuviste %d.",
 SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN = "Solo cuentan los efectos que aplicas tú: desventajas en el jefe, ventajas en ti que tus habilidades o conjuntos dan al grupo, y sinergias que das (activas 20 s tras cada lanzamiento).",

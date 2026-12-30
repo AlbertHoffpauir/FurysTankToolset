@@ -91,7 +91,7 @@ Who gets an effect is read from its own sentence (LibFury, Skills.OnlyYours). Wh
 same effect to you alone (Revealing Flare while a group ultimate also names Major Protection), the buff
 on you proves nothing: it then counts only from a cast of the group skill, for that skill's duration.
 A worn set that helps "group members not wearing" it (Lucent Echoes) never puts a buff on you: it counts by its own
-name while enough pieces are on the bar you hold and your health is above the % its text names (OthersOnlySets).
+name while enough pieces are on the bar you hold and your health is above the % its text names (LibFury, Skills.SetsForOthers).
 When a worn set's active bonus says "for N seconds ... once every M seconds", the effects it
 names are judged against the most they can be up (N/M of the fight). From the game's own set
 text (GetItemLinkSetBonusInfo), so no list of sets is kept here. English text only.
