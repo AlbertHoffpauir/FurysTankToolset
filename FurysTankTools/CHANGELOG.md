@@ -1,5 +1,11 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.30.05
+- **Same look as the Healer and DPS Toolset.** A fight on the Fights tab now comes in the same order in all three: What to fix, Your numbers, what you kept up, the graph, Deaths, Resources, Your skills, then the tank's own parts.
+- "Your deaths" is "Deaths" and "Taunts and skills" is "Your skills", the same names as in the other two. The parts you ticked stay ticked.
+- "What each part does": the headings no longer carry leftover numbers.
+- Needs LibFury 2026.12.30.03.
+
 ## 2026.12.30.04
 - Tidied up the code: the rule for Lucent Echoes is now in LibFury, shared with the Healer test. The Tank test counts as in 2026.12.30.03.
 - Needs LibFury 2026.12.30.02.

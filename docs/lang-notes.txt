@@ -68,7 +68,6 @@ SI_FURYSTANKTOOLS_TAKE_A_SCREENSHOT_OF_THE_CARD	Start here guide line | long, wr
 SI_FURYSTANKTOOLS_N10_COMMANDS_AND_KEYS	section title in Start here guide | one line, ~40 chars | slash commands and keybinds
 SI_FURYSTANKTOOLS_FTANK_OPENS_THE_TANK_PAGE_FTANK	Start here guide line | long, wraps | slash commands and keybinds
 SI_FURYSTANKTOOLS_UNDER_CONTROLS_FURY_S_ADDONS_FURY	Start here guide line | long, wraps | slash commands and keybinds
-SI_FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE	button tooltip | long, wraps | help video
 SI_FURYSTANKTOOLS_FTANK_TEST_THE_QUALIFICATION_TEST_VAS	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_TARGET_TURN_ON_OR_OFF	chat line in /ftank help list | no limit | slash commands
 SI_FURYSTANKTOOLS_FTANK_CPINFO_PRINT_THE_DEFENSIVE_CHAMPION	chat line in /ftank help list | no limit | slash commands
@@ -89,8 +88,6 @@ SI_FURYSTANKTOOLS_LESS_RESISTANCE_ON_THE_TARGET_FROM	tooltip on a buff or debuff
 SI_FURYSTANKTOOLS_N_OVER_WASTED	tank page caps column, %s number | tight, ~20 chars | resistance and block caps
 SI_FURYSTANKTOOLS_AT_THE_CAP	value in tank page caps column | tight, ~14 chars | resistance and block caps
 SI_FURYSTANKTOOLS_N_UNDER	tank page caps column, %s number | tight, ~20 chars | resistance and block caps
-SI_FURYSTANKTOOLS_NOW	column header on the tank page | very tight, ~8 chars | stats and caps, gear compare
-SI_FURYSTANKTOOLS_CAP	column header on the tank page | very tight, ~8 chars | stats and caps
 SI_FURYSTANKTOOLS_STOPS_PHYSICAL_BLEED_POISON_AND_DISEASE	hover tip on a row | long, wraps | physical resistance and its cap
 SI_FURYSTANKTOOLS_STOPS_FLAME_FROST_SHOCK_AND_MAGIC	hover tip on a row | long, wraps | spell resistance and its cap
 SI_FURYSTANKTOOLS_HOW_MUCH_OF_A_HIT_YOUR_2	hover tip on a row | long, wraps | block mitigation and its cap
@@ -125,7 +122,6 @@ SI_FURYSTANKTOOLS_OVER_TIME_ONLY	value cell (3rd column) | ~22 chars (200 px), o
 SI_FURYSTANKTOOLS_CHAMPION_POINTS_DEFENSE	section title on the tank page (/ftank) | one line, ~45 chars (720 px, size 22) | defensive champion points
 SI_FURYSTANKTOOLS_YOUR_DEFENSIVE_CHAMPION_STARS_WITH_POINTS	hover tip on a section title | long, wraps | defensive champion points
 SI_FURYSTANKTOOLS_NO_POINTS_IN_HARDY_ELEMENTAL_AEGIS	note line on the tank page (/ftank) | wraps, no limit | defensive champion stars (names kept English)
-SI_FURYSTANKTOOLS_POINTS	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | champion points in a star
 SI_FURYSTANKTOOLS_SLOT	column header for the gear slot (Tank Stats) and CP star slot (tank page) | tight, ~12 chars | gear, champion points
 SI_FURYSTANKTOOLS_IN_THE_NUMBERS	column header (3rd), tank page (/ftank) | ~22 chars (200 px) | is the CP star counted in the numbers
 SI_FURYSTANKTOOLS_SLOTTED	value cell in a row | tight, ~13 chars (110 px, shrinks once) | CP star slotted
@@ -177,7 +173,6 @@ SI_FURYSTANKTOOLS_DAMAGE_YOUR_DAMAGE_SHIELDS_SOAKED_UP	hover tip on a row | long
 SI_FURYSTANKTOOLS_DAMAGE_BY_ATTACK	small violet heading on the tank page (/ftank) | one line, ~55 chars | damage by enemy attack
 SI_FURYSTANKTOOLS_EACH_ENEMY_ATTACK_THAT_HIT_YOU	hover tip on a section title | long, wraps | damage by enemy attack
 SI_FURYSTANKTOOLS_BIGGEST	column header (3rd), tank page (/ftank) | ~22 chars (200 px) | biggest single hit
-SI_FURYSTANKTOOLS_OF	value cell in a row | tight, ~13 chars (110 px, shrinks once) | hits blocked of total
 SI_FURYSTANKTOOLS_OVER_TIME	value cell in a row | tight, ~13 chars (110 px, shrinks once) | damage over time (not blockable)
 SI_FURYSTANKTOOLS_AND_MORE	note line on the tank page (/ftank) | wraps, no limit | list cut off
 SI_FURYSTANKTOOLS_DAMAGE_BY_ENEMY	small violet heading on the tank page (/ftank) | one line, ~55 chars | damage by enemy
@@ -186,13 +181,11 @@ SI_FURYSTANKTOOLS_BIG_HITS	small violet heading on the tank page (/ftank) | one 
 SI_FURYSTANKTOOLS_HITS_OF_10_OF_YOUR_MAX	hover tip on a section title | long, wraps | big hits
 SI_FURYSTANKTOOLS_NONE_2	note line on the tank page (/ftank) | wraps, no limit | empty list
 SI_FURYSTANKTOOLS_YES_2	value cell (yes/no) | tight, ~13 chars | big hit blocked
-SI_FURYSTANKTOOLS_YOUR_DEATHS	small violet heading on the tank page (/ftank) | one line, ~55 chars | deaths
 SI_FURYSTANKTOOLS_WHEN_YOU_DIED_AND_THE_LAST	hover tip on a section title | long, wraps | deaths
 SI_FURYSTANKTOOLS_YOU_DIDN_T_DIE	note line on the tank page (/ftank) | wraps, no limit | deaths
 SI_FURYSTANKTOOLS_LAST_HIT	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | killing blow before a death
 SI_FURYSTANKTOOLS_WHO_HEALED_YOU	small violet heading on the tank page (/ftank) | one line, ~55 chars | healing received
 SI_FURYSTANKTOOLS_HEALING_YOU_GOT_BY_WHO_CAST	hover tip on a section title | long, wraps | healing received
-SI_FURYSTANKTOOLS_PER_SECOND	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | per second
 SI_FURYSTANKTOOLS_STAMINA_AND_MAGICKA_YOU_SPENT_BLOCKS	hover tip on a section title | long, wraps | stamina and magicka spent and regained
 SI_FURYSTANKTOOLS_GOT_BACK	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | resources regained
 SI_FURYSTANKTOOLS_TAUNT_DROPS	small violet heading on the tank page (/ftank) | one line, ~55 chars | taunt drops
@@ -204,13 +197,11 @@ SI_FURYSTANKTOOLS_S_NEVER_BACK	value cell in a row | tight, ~13 chars (110 px, s
 SI_FURYSTANKTOOLS_S	value cell in a row | tight, ~13 chars (110 px, shrinks once) | taunt down time
 SI_FURYSTANKTOOLS_N1_DROP_S_DOWN_IN_ALL	note line on the tank page, %d count (1), %.1f seconds | wraps, no limit | taunt drops total
 SI_FURYSTANKTOOLS_N_DROPS_S_DOWN_IN_ALL	note line on the tank page, %d count (2 or more), %.1f seconds | wraps, no limit | taunt drops total
-SI_FURYSTANKTOOLS_TAUNTS_AND_SKILLS	small violet heading on the tank page (/ftank) | one line, ~55 chars | taunts and skills cast
 SI_FURYSTANKTOOLS_HOW_OFTEN_YOU_TAUNTED_THE_SKILLS	hover tip on a section title | long, wraps | taunts and skills cast
 SI_FURYSTANKTOOLS_TAUNTS_2	row label, also title of the taunt list window | ~25 chars | taunts cast
 SI_FURYSTANKTOOLS_A_MINUTE	value cell in a row | tight, ~13 chars (110 px, shrinks once) | taunts per minute
 SI_FURYSTANKTOOLS_EVERY_S	value cell, %.1f = seconds between taunts | 100 px, ~14 chars | taunt
 SI_FURYSTANKTOOLS_ALL_YOUR_TAUNTS_THIS_FIGHT_HOW	hover tip on a row | long, wraps | taunts cast
-SI_FURYSTANKTOOLS_CASTS	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | skill casts
 SI_FURYSTANKTOOLS_A_MINUTE_2	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | per minute
 SI_FURYSTANKTOOLS_STUNS_AND_SYNERGIES	small violet heading on the tank page (/ftank) | one line, ~55 chars | crowd control and synergies
 SI_FURYSTANKTOOLS_HOW_OFTEN_YOU_WERE_STUNNED_OR	hover tip on a section title | long, wraps | crowd control and synergies
@@ -228,7 +219,6 @@ SI_FURYSTANKTOOLS_HOW_MUCH_OF_THE_FIGHT_THIS	hover tip on a row | long, wraps | 
 SI_FURYSTANKTOOLS_MAJOR_AND_MINOR_ON_YOUR_GROUP	small violet heading on the tank page (/ftank) | one line, ~55 chars | group buffs (%d people)
 SI_FURYSTANKTOOLS_EACH_MAJOR_AND_MINOR_BUFF_YOUR	hover tip on a section title | long, wraps | group buffs
 SI_FURYSTANKTOOLS_AVERAGE	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | average uptime
-SI_FURYSTANKTOOLS_LOWEST	column header, tank page (/ftank) | tight, ~12 chars (110 px, size 19) | lowest uptime
 SI_FURYSTANKTOOLS_WHO	column header (3rd), tank page (/ftank) | ~22 chars (200 px) | group member with lowest uptime
 SI_FURYSTANKTOOLS_LAST_MISSED_BLOCKS_LIST	note line on the tank page, %s list of times | wraps | missed blocks
 SI_FURYSTANKTOOLS_BIGGEST_MISSED_BLOCK	note line on the tank page (/ftank) | wraps, no limit | missed blocks

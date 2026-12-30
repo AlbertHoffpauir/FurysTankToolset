@@ -7,7 +7,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.30.04"
+TT.version = "2026.12.30.05"
 
 TT.defaults = {
     welcomed = false,          -- the one-time welcome line was shown
@@ -23,20 +23,7 @@ TT.defaults = {
     qualifyCount = 0,
 }
 
--- "What each part does" (/ftank guide). The Video tutorial button sits right after the title.
-local VIDEO_URL = "https://youtube.com/live/JoKIYP2f_t8"
-local function OpenVideo() RequestOpenUnsafeURL(VIDEO_URL) end
-
-local function VideoButton(win)
-    local T = TT.Theme
-    local video = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual("FurysTankTools_StartHereVideo", win, "ZO_DefaultButton"))
-    video:SetDimensions(170, 28)
-    video:SetAnchor(LEFT, win:GetNamedChild("Title"), RIGHT, T.StartOffset(win), 0)
-    video:SetText(GetString(SI_LIBFURY_W_VIDEO_TUTORIAL))
-    video:SetHandler("OnClicked", OpenVideo)
-    T.Tip(video, GetString(SI_FURYSTANKTOOLS_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE))
-    return video
-end
+local VIDEO_URL = "https://youtube.com/live/JoKIYP2f_t8"     -- the Video tutorial button of the guide, and Start here
 
 local START_SECTIONS = {
     { title = GetString(SI_FURYSTANKTOOLS_N1_TURN_ON_WHAT_YOU_WANT), lines = {
@@ -158,8 +145,7 @@ LibFury.Roles.Toolset(TT, {
     fightsTip = SI_FURYSTANKTOOLS_FIGHT_NUMBERS_ON_THE_TANK_PAGE,
     steps = STEPS, stepPicked = function() TT.RefreshPage() end,
     prepare = function(shared) TT.JoinCards(shared) end, upgrade = function(sv) TT.Upgrade(sv) end,
-    guide = { intro = GetString(SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_EVERYTHING_STARTS_TURNED), sections = START_SECTIONS,
-        extra = VideoButton },
+    guide = { intro = GetString(SI_FURYSTANKTOOLS_TOOLS_FOR_TANKS_EVERYTHING_STARTS_TURNED), sections = START_SECTIONS },
     -- On a new install Start here opens with the window the first time.
     activated = function(first)
         if first then TT.SV().walkthroughPending = true end
