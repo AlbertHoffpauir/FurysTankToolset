@@ -87,7 +87,7 @@ Counted effects are only the ones YOU put up: Major and Minor debuffs, Crusher a
 on the boss, the effects of the sets you wear (by the set's name) on the boss, and buffs on you
 that reach the group: a Major/Minor named in a slotted skill's or worn set's text that
 says group/allies, or a group set's own buff. Self-only buffs don't count. English text only.
-Who gets an effect is read from its own sentence (WhoGets). When a slotted skill or worn set gives the
+Who gets an effect is read from its own sentence (LibFury, Skills.OnlyYours). When a slotted skill or worn set gives the
 same effect to you alone (Revealing Flare while a group ultimate also names Major Protection), the buff
 on you proves nothing: it then counts only from a cast of the group skill, for that skill's duration.
 When a worn set's active bonus says "for N seconds ... once every M seconds", the effects it

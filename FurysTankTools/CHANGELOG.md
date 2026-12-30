@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.30.02
+- Tidied up the code: the check for buffs that only you get is now in LibFury, shared with the Healer test. The Tank test counts as in 2026.12.30.01.
+- Needs LibFury 2026.12.30.01.
+
 ## 2026.12.30.01
 - **Tank test**: a buff that only you get no longer counts, as the card always said. Revealing Flare and its morphs gave credit for Major Protection when another skill on your bars, or a set you wear, gives that buff to the group.
 - The same goes for every Major or Minor buff that a skill or set gives only to you, also when the same skill helps your group in another way: Major Protection from Hearth and Home, Minor Protection from Runic Defense, Major Mending from Igneous Shield.

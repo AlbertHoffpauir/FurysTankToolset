@@ -54,47 +54,12 @@ local function ReachesGroup(text)
         or string.find(low, " ally", 1, true) ~= nil
 end
 
--- Words that give an effect to you alone, words that do so when nobody else is named before them, and words that name
--- others. "Members within 12 meters of you gain" is about the members.
-local YOURS = { "you gain ", "you also gain ", ", gain ", "gaining ", "grants? you ", "granting you ", "while slotted" }
-local YOURS_ALONE = { "%.%s*gain ", " and gain ", " to gain " }
-local THEIRS = { "group", "allies", " ally" }
-local NOT_YOU = { "of you gain ", "near you gain ", "around you gain " }
-
--- Where the last of these words ends, or 0.
-local function LastOf(low, words)
-    local last = 0
-    for _, word in ipairs(words) do
-        local _, at = string.find(low, "^.*" .. word)
-        last = math.max(last, at or 0)
-    end
-    return last
-end
-
--- Who gets an effect named after this part of its sentence: "yours", "theirs" (the group too) or nil when it does not
--- say. The nearest word decides: "you gain Major X, and you and group members gain Minor Y".
-local function WhoGets(before)
-    local low = "." .. string.lower(before)
-    for _, word in ipairs(NOT_YOU) do low = string.gsub(low, word, "allies ") end
-    local theirs = LastOf(low, THEIRS)
-    local yours = LastOf(low, YOURS)
-    if theirs == 0 then yours = math.max(yours, LastOf(low, YOURS_ALONE)) end
-    if yours > theirs then return "yours" end
-    return theirs > 0 and "theirs" or nil
-end
-
 -- The Major and Minor effects of one skill's or set bonus' text. into.group: the group gets it too, with who gives it
 -- (the skill's id or the set's name). into.yours: only you get it.
 local function SortEffects(text, giver, into)
-    local reaches, who = ReachesGroup(text), {}
-    for sentence in string.gmatch(text, "[^%.\n]+") do
-        for at, name in string.gmatch(sentence, "()(M[ai][jn]or %u%a+)") do
-            local gets = WhoGets(string.sub(sentence, 1, at - 1))
-            who[name] = (who[name] == "theirs" and "theirs") or gets or who[name] or "unsaid"
-        end
-    end
-    for name, gets in pairs(who) do
-        if reaches and gets ~= "yours" then
+    local reaches, yours = ReachesGroup(text), Roles.Skills.OnlyYours(text)
+    for name in string.gmatch(text, "M[ai][jn]or %u%a+") do
+        if reaches and not yours[name] then
             into.group[name] = into.group[name] or {}
             into.group[name][giver] = true
         else
