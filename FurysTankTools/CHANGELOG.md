@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2026.12.30.07
+- **One color rule for how long something was up**, the same on every page of the Tank, Healer and DPS Toolset: green from 90% of the time, yellow from 70%, red under that.
+- Setup check: an effect that was up under 70% of your last fight is red now (yellow used to go down to 50%). The Tank test keeps its own pass marks.
+- Needs LibFury 2026.12.30.06.
+
 ## 2026.12.30.06
 - **Tank test: results so far.** Stop the test, or fail it, and the Test tab shows your taunt uptime, each buff, debuff and synergy with its percent, and the level those numbers would give. A test that ends early still gives no card.
 - Needs LibFury 2026.12.30.05.
