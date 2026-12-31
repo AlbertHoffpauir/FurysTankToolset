@@ -7,7 +7,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Toolset"
-TT.version = "2026.12.30.09"
+TT.version = "2026.12.30.10"
 
 TT.defaults = {
     welcomed = false,          -- the one-time welcome line was shown
@@ -89,7 +89,7 @@ local START_SECTIONS = {
 -- "Where are you as a tank?"
 local STEPS = {
     { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT), text = GetString(SI_FURYSTANKTOOLS_SH2_1_1),
-      on = { "crossOn", "listOn", "tauntSoundOn", "meterOn", "fightsOn", "fightsOpen" } },
+      on = { "crossOn", "listOn", "tauntSoundOn", "meterOn", "fightsOn" } },
     { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS), text = GetString(SI_FURYSTANKTOOLS_SH2_1_2),
       on = { "debOn", "setsOn", "liveOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS), text = GetString(SI_FURYSTANKTOOLS_SH2_1_3),
