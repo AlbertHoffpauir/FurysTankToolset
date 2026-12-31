@@ -60,13 +60,14 @@ end
 
 -- The note under the rows. Cards that counted the synergies you gave say so.
 local function Note(card, count, anySet)
+    local id = anySet and SI_FURYSTANKTOOLS_ONLY_EFFECTS_YOU_PUT_UP_COUNT_A_WORN_SET or SI_FURYSTANKTOOLS_ONLY_EFFECTS_YOU_PUT_UP_COUNT
     if card.synergies then
-        if count == 0 then return GetString(SI_FURYSTANKTOOLS_NO_EFFECTS_SYN) end   -- no effects shown, so no set either
-        return GetString(anySet and SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN_WORN_SET or SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN)
+        id = anySet and SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN_WORN_SET or SI_FURYSTANKTOOLS_ONLY_EFFECTS_SYN
     end
-    if count == 0 then return GetString(SI_FURYSTANKTOOLS_NO_BUFFS_OR_DEBUFFS_ONLY_EFFECTS) end
-    return GetString(anySet and SI_FURYSTANKTOOLS_ONLY_EFFECTS_YOU_PUT_UP_COUNT_A_WORN_SET
-        or SI_FURYSTANKTOOLS_ONLY_EFFECTS_YOU_PUT_UP_COUNT)
+    if count == 0 then   -- no effects shown, so no set either
+        id = card.synergies and SI_FURYSTANKTOOLS_NO_EFFECTS_SYN or SI_FURYSTANKTOOLS_NO_BUFFS_OR_DEBUFFS_ONLY_EFFECTS
+    end
+    return GetString(id)
 end
 
 -- What LibFury draws on the card.
