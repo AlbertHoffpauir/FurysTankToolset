@@ -1,6 +1,6 @@
 # Fury's Tank Toolset changelog
 
-## 2026.12.30.08
+## 2026.12.30.09
 - **The Qualification Card is the same card in all three role toolsets now.** Tank's card looks as it did; its window moved into LibFury so the Healer and DPS Toolset can show it too. The two page buttons read "Page 1" and "Page 2" (they were "1 Card" and "2 Stats"). Nothing on the card or on the stats page changed.
 - Needs LibFury 2026.12.30.08.
 
