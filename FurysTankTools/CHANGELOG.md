@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2027.01.01.03
+- Two texts said the boxes and the taunt sound are set in the settings. They are in Battle HUD: the line on top of the settings page and the taunt sound line in "What each part does" say so now.
+- Size: no code.
+
 ## 2027.01.01.02
 - The manifest asks for the same LibFury as before (2026.12.30.10). The last version asked for a newer one by mistake. Nothing you see changes. A reload of the UI is enough.
 
