@@ -8,8 +8,6 @@
 
 *Traduction automatique du README anglais. En cas de différence, l'original anglais fait foi. L'addon affiche ses textes dans la langue de votre client de jeu.*
 
-**Mention IA :** Le code de cet addon a été écrit avec l'aide de l'IA, selon mes plans et mes indications. Je teste chaque version en jeu dans mes propres guildes avant sa sortie, et j'en assure la maintenance.
-
 <!-- md-only -->
 **Gardez vos provocations, surveillez vos résistances, voyez chaque combat. N'activez que ce que vous voulez.**
 <!-- /md-only -->

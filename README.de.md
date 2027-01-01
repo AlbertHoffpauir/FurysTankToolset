@@ -8,8 +8,6 @@
 
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
-**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe von KI geschrieben, nach meinen Entwürfen und Vorgaben. Ich teste jede Version im Spiel in meinen eigenen Gilden, bevor sie erscheint, und ich pflege das Addon.
-
 <!-- md-only -->
 **Halte deine Spotts, behalte deine Resistenzen im Blick, sieh jeden Kampf. Schalte nur ein, was du willst.**
 <!-- /md-only -->
