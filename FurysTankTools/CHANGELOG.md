@@ -1,5 +1,8 @@
 # Fury's Tank Toolset changelog
 
+## 2027.01.01.02
+- The manifest asks for the same LibFury as before (2026.12.30.10). The last version asked for a newer one by mistake. Nothing you see changes. A reload of the UI is enough.
+
 ## 2027.01.01.01
 - "What each part does": the first lines now send you to Start here and to Battle HUD (/ftank hud) for the boxes. They still said every feature has its own box on the settings page.
 - Removed texts of two guide steps that are no longer shown. A reload of the UI is enough.
