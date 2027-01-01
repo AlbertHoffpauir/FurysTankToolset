@@ -1,5 +1,9 @@
 # Fury's Tank Toolset changelog
 
+## 2027.01.01.01
+- "What each part does": the first lines now send you to Start here and to Battle HUD (/ftank hud) for the boxes. They still said every feature has its own box on the settings page.
+- Removed texts of two guide steps that are no longer shown. A reload of the UI is enough.
+
 ## 2026.12.30.10
 - **Start here: opening a fight by itself is no longer suggested**, and the Starting out kit no longer turns it on. The switch "Open the fight when it ends" is still there, and if you have it on it stays on.
 - **Start here: new step "Share with your group"**, with the reasons why sharing your fight numbers is good. The switch is suggested and stays off until you click it.
