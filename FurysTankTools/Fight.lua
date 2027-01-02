@@ -249,16 +249,10 @@ function FI.GivesSynergy(id)
     return synergyGiver[id]
 end
 
--- Your skills and ultimates. The last one from before the fight opened it.
-local OPENER_MS = 2000
-local openerName, openerAt
+-- Your skills and ultimates. LibFury tells the one that opened the fight right after its start.
 local function OnCast(_, _, id, slotName)
     local name = Clean(slotName)
-    if name == "" then return end
-    if not d.active then
-        openerName, openerAt = name, GetFrameTimeMilliseconds()
-        return
-    end
+    if name == "" or not d.active then return end
     Count(d.casts, name)
     if FI.GivesSynergy(id) then Count(d.given, name) end
 end
@@ -596,7 +590,7 @@ function FI.Live(now) return going and Snapshot(now) or nil end
 
 -- When fights are read
 local FEEDS = { hitOnPlayer = OnHitOnYou, stamina = OnPower, magicka = OnPower, cast = OnCast, death = OnDeath,
-    playerDamage = OnYourHit, stunned = OnStunned }
+    playerDamage = OnYourHit, openingHit = OnYourHit, stunned = OnStunned }
 local listening = false
 local function Listen(on)
     if on == listening then return end
@@ -649,8 +643,6 @@ local function Begin(startMs)
     if not tracking then return end
     d, going, sampleCount = NewDetails(startMs), true, 0
     d.sets = ReadSets()
-    if openerName and GetFrameTimeMilliseconds() - openerAt <= OPENER_MS then Count(d.casts, openerName) end
-    openerName = nil
     for powerType, power in pairs(d.power) do power.last = GetUnitPower("player", powerType) end
     Loop(true)
 end

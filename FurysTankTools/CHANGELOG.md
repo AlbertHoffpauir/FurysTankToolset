@@ -1,5 +1,10 @@
 # Fury's Tank Toolset changelog
 
+## 2027.01.01.04
+- Fights, Your skills: the skill that opens a fight counts once. It counted twice.
+- A bash, light attack or heavy attack that starts the fight is counted now.
+- Needs LibFury 2027.01.01.12. A reload of the UI is enough.
+
 ## 2027.01.01.03
 - Two texts said the boxes and the taunt sound are set in the settings. They are in Battle HUD: the line on top of the settings page and the taunt sound line in "What each part does" say so now.
 - Size: no code.
